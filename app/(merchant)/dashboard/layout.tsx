@@ -18,6 +18,8 @@ import DashboardI18nProvider from "@/lib/i18n/dashboard/provider";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 import { storeFamilyOf } from "@/lib/store-family/rules";
 import { loadStoreFamily } from "@/lib/store-family/server";
+import { getDashboardContext, listUserStores } from "@/lib/store/store-guard";
+import { canOpenDashboardPath, dashboardHome, type DashboardAccess } from "@/lib/store/dashboard-sections";
 
 export async function generateMetadata(): Promise<Metadata> {
   await loadDashboardLocale();
@@ -54,8 +56,11 @@ export default async function DashboardLayout({
   const userId = await requireUserId();
   const account = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, emailVerified: true, mustVerifyEmail: true, role: true } });
   if (account && needsEmailVerification(account)) redirect("/verify-email");
+  // The store the user works in: theirs, or one they're on the team of
+  // (lib/store/store-guard). A team member sees only their role's sections.
+  const ctx = await getDashboardContext();
   const storeQuery = {
-    where: { userId },
+    where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     select: {
       id: true,
       name: true,
@@ -78,11 +83,11 @@ export default async function DashboardLayout({
       },
     },
   } as const;
-  let store = await prisma.store.findFirst(storeQuery);
+  let store = ctx ? await prisma.store.findFirst(storeQuery) : null;
 
   // Renew (or move to grace / past due) the moment the merchant shows up, so
   // billing never depends on the cron alone.
-  if (store?.subscriptionEndsAt && store.subscriptionEndsAt.getTime() <= Date.now()) {
+  if (ctx?.isOwner && store?.subscriptionEndsAt && store.subscriptionEndsAt.getTime() <= Date.now()) {
     const outcome = await renewIfDue(store.id).catch((error) => {
       console.error("[dashboard] renewal", error);
       return "none" as const;
@@ -90,24 +95,30 @@ export default async function DashboardLayout({
     if (outcome !== "none") store = await prisma.store.findFirst(storeQuery);
   }
 
-  if (!store) {
+  if (!store || !ctx) {
     // Sales reps have their own workspace; media buyers have the Analytics Center.
     if (account?.role === "SALES") redirect("/sales");
     if (account && isMediaBuyer(account.role)) redirect(MEDIA_BUYER_HOME);
-    // Team members (cashiers) don't own a store: their workspace is the POS.
-    const membership = await prisma.storeMember.findFirst({ where: { userId }, select: { id: true } });
-    redirect(membership ? "/pos" : "/");
+    redirect("/");
   }
 
   const headersList = await headers();
   const pathname = headersList.get("x-pathname") ?? headersList.get("next-url") ?? "";
+  const access: DashboardAccess = { role: ctx.role, isOwner: ctx.isOwner };
+
+  // A team member opens only the sections their role covers; anything else
+  // (settings, billing, the storefront…) sends them to their home section.
+  if (!ctx.isOwner && pathname && !canOpenDashboardPath(access, pathname)) {
+    const home = dashboardHome(access);
+    redirect(home === "/pos" ? "/pos" : `/dashboard${home === "/" ? "" : home}`);
+  }
 
   // Onboarding gate — treat planSelected=true (legacy) as equivalent to onboardingCompleted
   const onboardingDone = store.onboardingCompleted || store.planSelected;
   const isOnChangePlan = pathname.includes("/change-plan");
   const isOnOnboarding = pathname.includes("/onboarding");
 
-  if (!onboardingDone && !isOnChangePlan && !isOnOnboarding) {
+  if (ctx.isOwner && !onboardingDone && !isOnChangePlan && !isOnOnboarding) {
     // A media buyer who never set up a store came for the Analytics Center, not onboarding.
     if (account && isMediaBuyer(account.role)) redirect(MEDIA_BUYER_HOME);
     redirect("/onboarding");
@@ -127,12 +138,14 @@ export default async function DashboardLayout({
     redirect("/dashboard/trial-expired");
   }
 
-  const familyInbox = storeFamilyOf(account?.email);
-  const [{ notifications, unreadCount }, navBadges, storeFamily] = await Promise.all([
+  const familyInbox = ctx.isOwner ? storeFamilyOf(account?.email) : null;
+  const [{ notifications, unreadCount }, navBadges, storeFamily, userStores] = await Promise.all([
     GetNotificationsAction(10),
     countNavBadges(store.id),
     familyInbox ? loadStoreFamily(familyInbox, userId) : null,
+    listUserStores(userId),
   ]);
+  const workspaces = userStores.length > 1 ? userStores.map((s) => ({ ...s, current: s.id === store.id })) : null;
 
   return (
     <DashboardI18nProvider locale={locale}>
@@ -143,6 +156,8 @@ export default async function DashboardLayout({
       initialNavBadges={navBadges}
       notice={account && !account.emailVerified ? <VerifyEmailNotice email={account.email} /> : undefined}
       storeFamily={storeFamily}
+      access={access}
+      workspaces={workspaces}
     >
       {children}
     </DashboardShell>

@@ -4,6 +4,7 @@ import type { OrderStatus } from "@prisma/client";
 import { SearchX, ShoppingCart, Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import {
   LargeTitle,
   Pager,
@@ -40,11 +41,11 @@ type OrdersRouteProps = {
 
 const OrdersRoute = async ({ searchParams }: OrdersRouteProps) => {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
   const params = await searchParams;
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("view_orders"),
     select: { id: true, name: true, slug: true, customDomain: true, customDomainStatus: true },
   });
 

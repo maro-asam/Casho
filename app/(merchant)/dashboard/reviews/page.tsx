@@ -4,6 +4,7 @@ import type { Prisma } from "@prisma/client";
 import { BadgeCheck, MessageSquareText, Plus, SearchX, Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import {
   LargeTitle,
   Pager,
@@ -45,11 +46,11 @@ type ReviewsRouteProps = {
 
 export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
   const params = await searchParams;
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: { id: true, slug: true, customDomain: true, customDomainStatus: true },
   });
 

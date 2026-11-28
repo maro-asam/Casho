@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import * as XLSX from "xlsx";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { ORDER_CHANNELS, ORDER_STATUS_META } from "@/app/(merchant)/dashboard/orders/_components/order-meta";
 import { parseRange } from "@/app/(merchant)/dashboard/reports/_lib/range";
 import { getReportsData } from "@/app/(merchant)/dashboard/reports/_lib/reports-data";
@@ -27,8 +28,8 @@ function attachment(fileName: string) {
 
 export async function GET(request: NextRequest) {
   try {
-    const userId = await requireUserId();
-    const store = await prisma.store.findFirst({ where: { userId }, select: { id: true, name: true } });
+    await requireUserId();
+    const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("view_analytics"), select: { id: true, name: true } });
     if (!store) return NextResponse.json({ error: "مفيش متجر مرتبط بحسابك" }, { status: 404 });
 
     const sp = request.nextUrl.searchParams;

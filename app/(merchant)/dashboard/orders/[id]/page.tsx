@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ChevronRight, MessageCircle, Package, Phone } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { prisma } from "@/lib/prisma";
 import ExportInvoiceButton from "../_components/export-invoice-button";
 import { ORDER_CHANNELS, ORDER_RISK_META, ORDER_STATUS_META, paymentMethodLabel } from "../_components/order-meta";
@@ -67,10 +68,10 @@ function whatsappNumber(phone: string) {
 export default async function OrderDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   await loadDashboardLocale();
   const { id } = await params;
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("view_orders"),
     select: { id: true },
   });
   if (!store) notFound();

@@ -3,13 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GetBranchesAction } from "@/actions/inventory/branches.actions";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { prisma } from "@/lib/prisma";
 import { NewTransferForm } from "../_components/NewTransferForm";
 import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-async function getProducts(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getProducts() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
   if (!store) return [];
   return prisma.product.findMany({
     where: { storeId: store.id, isActive: true, stock: { gt: 0 } },
@@ -21,8 +22,8 @@ async function getProducts(userId: string) {
 
 export default async function NewTransferPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
-  const [branches, products] = await Promise.all([GetBranchesAction(), getProducts(userId)]);
+  await requireUserId();
+  const [branches, products] = await Promise.all([GetBranchesAction(), getProducts()]);
 
   return (
     <div className="space-y-6 p-6">

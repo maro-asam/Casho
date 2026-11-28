@@ -31,6 +31,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { tr } from "@/lib/i18n/dashboard";
+import { canOpenDashboardPath, type DashboardAccess } from "@/lib/store/dashboard-sections";
 
 export type NavLeaf = {
   name: string;
@@ -211,4 +212,18 @@ export function findActiveNav(rawPathname: string): ActiveNav | null {
   }
 
   return best ? { item: best.item, child: best.child } : null;
+}
+
+/**
+ * The nav a store role sees: the owner everything; a team member only the
+ * items (and sub-pages) their permissions open (lib/store/dashboard-sections).
+ */
+export function visibleNav(access: DashboardAccess | null | undefined): { sections: NavSection[]; footer: NavItem[] } {
+  if (!access || access.isOwner) return { sections: NAV_SECTIONS, footer: NAV_FOOTER };
+  const ok = (href: string) => canOpenDashboardPath(access, href);
+  // Spreading reads the translated getters now, at render, in the current locale.
+  const keep = (item: NavItem): NavItem[] =>
+    ok(item.href) ? [{ ...item, children: item.children?.filter((c) => ok(c.href)), related: item.related?.filter((c) => ok(c.href)) }] : [];
+  const sections = NAV_SECTIONS.map((s) => ({ ...s, items: s.items.flatMap(keep) })).filter((s) => s.items.length > 0);
+  return { sections, footer: NAV_FOOTER.flatMap(keep) };
 }

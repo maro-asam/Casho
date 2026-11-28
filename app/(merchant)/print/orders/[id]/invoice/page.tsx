@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import {
   ORDER_CHANNELS,
   paymentMethodLabel,
@@ -51,10 +52,10 @@ type PageProps = {
 export default async function OrderInvoicePage({ params, searchParams }: PageProps) {
   await loadDashboardLocale();
   const [{ id }, query] = await Promise.all([params, searchParams]);
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("view_orders"),
     select: {
       id: true,
       name: true,

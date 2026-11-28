@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { displayHost } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
-import { NAV_FOOTER, NAV_SECTIONS, type ActiveNav, type NavBadges, type NavItem } from "./dashboard-nav";
+import { visibleNav, type ActiveNav, type NavBadges, type NavItem } from "./dashboard-nav";
+import { useDashboardAccess } from "./dashboard-access";
 import { isRtl, tr } from "@/lib/i18n/dashboard";
 
 type Props = {
@@ -43,6 +44,7 @@ const itemIdle = "text-sidebar-foreground/80 hover:bg-sidebar-accent";
 const itemActive = "bg-sidebar-accent font-semibold text-sidebar-foreground";
 
 export default function DashboardSidebar({ store, active, badges, collapsed = false, onToggleCollapsed, onNavigate, prefetch }: Props) {
+  const nav = visibleNav(useDashboardAccess());
   // Groups start open when they contain the current page; the user can toggle freely after.
   const [openGroups, setOpenGroups] = useState<Set<string>>(
     () => new Set(active?.child ? [active.item.href] : []),
@@ -201,7 +203,7 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
         )}
 
         <div className={cn(collapsed ? "space-y-2" : "space-y-5")}>
-          {NAV_SECTIONS.map((section, i) => (
+          {nav.sections.map((section, i) => (
             <div key={section.title ?? i}>
               {section.title &&
                 (collapsed ? (
@@ -216,7 +218,7 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
       </nav>
 
       {/* Footer */}
-      <div className="mx-2 shrink-0 space-y-0.5 border-t-[0.5px] border-sidebar-border py-2">{NAV_FOOTER.map(renderItem)}</div>
+      <div className="mx-2 shrink-0 space-y-0.5 border-t-[0.5px] border-sidebar-border py-2">{nav.footer.map(renderItem)}</div>
     </div>
   );
 }

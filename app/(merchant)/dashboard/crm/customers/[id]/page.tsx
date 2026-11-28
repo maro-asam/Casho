@@ -8,6 +8,7 @@ import { GetTagsAction } from "@/actions/crm/customer-tags.actions";
 import { GetCustomerTimelineAction } from "@/actions/crm/customer-timeline.actions";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { CustomerProfileClient } from "./_components/CustomerProfileClient";
 import { CustomerStatusBadge } from "../../_components/CustomerHealthBadge";
 import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
@@ -19,8 +20,8 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const userId = await requireUserId();
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  await requireUserId();
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
   if (!store) return { title: tr("عميل") };
   const customer = await prisma.customer.findFirst({
     where: { id, storeId: store.id },

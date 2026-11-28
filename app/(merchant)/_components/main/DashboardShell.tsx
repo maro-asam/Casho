@@ -20,6 +20,9 @@ import DashboardTopbar from "./DashboardTopbar";
 import { findActiveNav, type NavBadges } from "./dashboard-nav";
 import { isRtl, tdir, tr } from "@/lib/i18n/dashboard";
 import type { StoreFamilyEntry } from "@/lib/store-family/rules";
+import type { DashboardAccess } from "@/lib/store/dashboard-sections";
+import { DashboardAccessProvider } from "./dashboard-access";
+import type { Workspace } from "./WorkspaceMenu";
 
 interface DashboardShellProps {
   store: {
@@ -36,6 +39,10 @@ interface DashboardShellProps {
   notice?: ReactNode;
   /** Sandbox accounts that may open several stores (lib/store-family). */
   storeFamily?: StoreFamilyEntry[] | null;
+  /** The user's role in this store: a team member sees only their sections. */
+  access: DashboardAccess;
+  /** The stores this user can work in (own + team), when more than one. */
+  workspaces?: Workspace[] | null;
   children: ReactNode;
 }
 
@@ -88,6 +95,8 @@ export default function DashboardShell({
   initialNavBadges,
   notice,
   storeFamily,
+  access,
+  workspaces,
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
@@ -139,6 +148,7 @@ export default function DashboardShell({
   );
 
   return (
+    <DashboardAccessProvider access={access}>
     <TooltipProvider delayDuration={300}>
       <div dir={tdir()} className="apple-ui min-h-screen bg-background text-foreground">
         {/* Desktop sidebar — a floating glass island; content scrolls beside it. */}
@@ -170,6 +180,7 @@ export default function DashboardShell({
             initialUnreadCount={initialUnreadCount}
             menuSlot={mobileMenu}
             storeFamily={storeFamily}
+            workspaces={workspaces}
           />
 
           <main
@@ -182,5 +193,6 @@ export default function DashboardShell({
         </div>
       </div>
     </TooltipProvider>
+    </DashboardAccessProvider>
   );
 }

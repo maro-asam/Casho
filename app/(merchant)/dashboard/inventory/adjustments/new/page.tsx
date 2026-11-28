@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/button";
 import { GetBranchesAction } from "@/actions/inventory/branches.actions";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { NewAdjustmentForm } from "./_components/NewAdjustmentForm";
 import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-async function getProducts(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getProducts() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
   if (!store) return { products: [], branchStock: {} };
   const products = await prisma.product.findMany({
     where: { storeId: store.id, isActive: true },
@@ -28,10 +29,10 @@ async function getProducts(userId: string) {
 
 export default async function NewAdjustmentPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
   const [branches, { products, branchStock }] = await Promise.all([
     GetBranchesAction(),
-    getProducts(userId),
+    getProducts(),
   ]);
 
   return (

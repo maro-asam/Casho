@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ChevronRight, Plus, Tags } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { Unavailable, appleButton } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
 import CreateProductForm from "../_components/CreateProductForm";
@@ -19,10 +20,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CreateNewProductPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: { id: true },
   });
   if (!store) redirect("/");

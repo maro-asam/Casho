@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { BarChart3, Download } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { LargeTitle, Segmented, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { BranchSwitcher } from "@/components/branch/BranchSwitcher";
 import { requireBranchScope } from "@/lib/store/branch-context";
@@ -35,9 +36,9 @@ const TABS: { value: ReportTab; label: string }[] = [
 export default async function ReportsPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await loadDashboardLocale();
   const params = await searchParams;
-  const userId = await requireUserId();
+  await requireUserId();
 
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("view_analytics"), select: { id: true } });
   if (!store) redirect("/");
 
   const range = parseRange({

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -18,51 +19,86 @@ export type StoreContext = {
 export const ACTIVE_STORE_COOKIE = "activeStore";
 
 /**
- * Finds the store the current user owns or is a member of — the picked store
- * first when the user still has access to it.
- * Returns the store ID + the user's role in that store.
- * Redirects to /login if unauthenticated, /dashboard if no store access.
+ * The store a user works in and their role in it.
+ * POS (`usePicked`): the store they picked, whichever it is.
+ * Dashboard: a store they picked that they're a member of (the account
+ * menu's store switcher), else the store they own, else the store they were
+ * added to first. A picked store they own is ignored there, so the owner's
+ * pages — which look their store up by owner — always see the same store.
  */
-export async function requireStoreContext({ usePicked = false }: { usePicked?: boolean } = {}): Promise<StoreContext> {
-  const session = await getCurrentSession();
-  if (!session?.user) redirect("/login");
-
-  const userId = session.user.id;
-
-  // Only the POS follows the picked store; the dashboard is always the user's own store.
-  const picked = usePicked ? (await cookies()).get(ACTIVE_STORE_COOKIE)?.value : undefined;
+async function resolveWorkspace(userId: string, picked: string | undefined, surface: "pos" | "dashboard"): Promise<StoreContext | null> {
   if (picked) {
     const ctx = await resolveStoreAccess(userId, picked);
-    if (ctx) return ctx;
+    if (ctx && (surface === "pos" || !ctx.isOwner)) return ctx;
   }
 
-  // Primary check: owned store
-  const ownedStore = await prisma.store.findFirst({
-    where: { userId },
-    select: { id: true },
-  });
+  const ownedStore = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  if (ownedStore) return { userId, storeId: ownedStore.id, role: "STORE_OWNER", isOwner: true };
 
-  if (ownedStore) {
-    return { userId, storeId: ownedStore.id, role: "STORE_OWNER", isOwner: true };
-  }
-
-  // Secondary check: store membership
   const membership = await prisma.storeMember.findFirst({
     where: { userId },
     select: { storeId: true, role: true },
     orderBy: { joinedAt: "asc" },
   });
+  return membership ? { userId, storeId: membership.storeId, role: membership.role, isOwner: false } : null;
+}
 
-  if (membership) {
-    return {
-      userId,
-      storeId: membership.storeId,
-      role: membership.role,
-      isOwner: false,
-    };
+/**
+ * Finds the store the current user works in (see resolveWorkspace) and their
+ * role there. Redirects to /login if unauthenticated, /dashboard if no store.
+ */
+export async function requireStoreContext({ usePicked = false }: { usePicked?: boolean } = {}): Promise<StoreContext> {
+  const session = await getCurrentSession();
+  if (!session?.user) redirect("/login");
+  const ctx = usePicked ? await resolveWorkspace(session.user.id, await pickedStoreId(), "pos") : await getDashboardContext();
+  if (!ctx) redirect("/dashboard");
+  return ctx;
+}
+
+async function pickedStoreId() {
+  return (await cookies()).get(ACTIVE_STORE_COOKIE)?.value;
+}
+
+/**
+ * The store the dashboard opens for the signed-in user and their role in it,
+ * once per request. Null when signed out or without any store.
+ */
+export const getDashboardContext = cache(async (): Promise<StoreContext | null> => {
+  const session = await getCurrentSession();
+  if (!session?.user) return null;
+  return resolveWorkspace(session.user.id, await pickedStoreId(), "dashboard");
+});
+
+/** Thrown by dashboard actions the user's role may not run. */
+export class StoreAccessError extends Error {
+  constructor(message = "مش مسموحلك تعمل ده في المتجر ده") {
+    super(message);
+    this.name = "StoreAccessError";
   }
+}
 
-  redirect("/dashboard");
+/** The dashboard's store when the user's role there has `permission` (the owner has all), else null. */
+export async function getDashboardStoreFor(permission: StorePermission): Promise<StoreContext | null> {
+  const ctx = await getDashboardContext();
+  if (!ctx || !(ctx.isOwner || hasPermission(ctx.role, permission))) return null;
+  return ctx;
+}
+
+/** Like getDashboardStoreFor, for server actions: throws StoreAccessError instead of null. */
+export async function requireDashboardStore(permission: StorePermission): Promise<StoreContext> {
+  const ctx = await getDashboardStoreFor(permission);
+  if (!ctx) throw new StoreAccessError();
+  return ctx;
+}
+
+/**
+ * Prisma `where` for "the dashboard's store, if this role may do `permission`
+ * there". Drop-in for the owner lookup `{ userId }`: without access it matches
+ * no store, so the caller's existing not-found path runs.
+ */
+export async function dashboardStoreWhere(permission: StorePermission): Promise<{ id: string }> {
+  const ctx = await getDashboardStoreFor(permission);
+  return { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" };
 }
 
 /**

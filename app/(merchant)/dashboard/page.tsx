@@ -2,6 +2,7 @@ import { SubscriptionStatus } from "@prisma/client";
 import { Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { prisma } from "@/lib/prisma";
 
@@ -38,10 +39,10 @@ const ONBOARDING_WHATSAPP = "201211504120";
 
 const MerchantDashboardRoute = async () => {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("view_analytics"),
     include: {
       settings: { select: { shippingPrice: true } },
       orders: {

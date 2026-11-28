@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import * as XLSX from "xlsx";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { buildOrderWhere, parseOrderFilters } from "@/app/(merchant)/dashboard/orders/_components/order-filters";
 import {
   ORDER_CHANNELS,
@@ -50,11 +51,11 @@ function attachment(fileName: string) {
 
 export async function GET(request: NextRequest) {
   try {
-    const userId = await requireUserId();
+    await requireUserId();
     const format = request.nextUrl.searchParams.get("format") === "xlsx" ? "xlsx" : "csv";
 
     const store = await prisma.store.findFirst({
-      where: { userId },
+      where: await dashboardStoreWhere("view_orders"),
       select: { id: true, name: true },
     });
 

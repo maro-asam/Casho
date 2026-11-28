@@ -14,7 +14,9 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { NAV_FOOTER, NAV_SECTIONS } from "./dashboard-nav";
+import { visibleNav } from "./dashboard-nav";
+import { useDashboardAccess } from "./dashboard-access";
+import { canOpenDashboardPath, type DashboardAccess } from "@/lib/store/dashboard-sections";
 import { tr } from "@/lib/i18n/dashboard";
 
 type SearchItem = { label: string; href: string; icon?: LucideIcon };
@@ -28,10 +30,12 @@ const quickActions: SearchItem[] = [
 
 // Same pages as the sidebar (plus the ones inside an item), sub-pages flattened under their parent's name.
 // Built per render: labels are translated getters, read in the active locale.
-const getPageGroups = () => [
-  ...NAV_SECTIONS.map((section) => ({ title: section.title ?? tr("الرئيسية"), items: section.items })),
-  { title: tr("الحساب والدعم"), items: NAV_FOOTER },
-].map(({ title, items }) => ({
+const getPageGroups = (access: DashboardAccess | null) => {
+  const nav = visibleNav(access);
+  return [
+    ...nav.sections.map((section) => ({ title: section.title ?? tr("الرئيسية"), items: section.items })),
+    { title: tr("الحساب والدعم"), items: nav.footer },
+  ].filter((g) => g.items.length > 0).map(({ title, items }) => ({
   title,
   items: items.flatMap<SearchItem>((item) => [
     ...(item.children
@@ -40,13 +44,15 @@ const getPageGroups = () => [
     // Pages inside the item (Apps' tools…) are searchable by their own name.
     ...(item.related ?? []).map((page) => ({ label: tr("{0} · {1}", item.name, page.name), href: page.href, icon: item.icon })),
   ]),
-}));
+  }));
+};
 
 function isMac() {
   return typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 }
 
 export default function DashboardSearch() {
+  const access = useDashboardAccess();
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
@@ -102,9 +108,9 @@ export default function DashboardSearch() {
           <CommandList>
             <CommandEmpty>{tr("مفيش نتايج.")}</CommandEmpty>
 
-            <CommandGroup heading={tr("إجراءات سريعة")}>{quickActions.map(renderItem)}</CommandGroup>
+            <CommandGroup heading={tr("إجراءات سريعة")}>{quickActions.filter((a) => !access || canOpenDashboardPath(access, a.href)).map(renderItem)}</CommandGroup>
 
-            {getPageGroups().map((group) => (
+            {getPageGroups(access).map((group) => (
               <div key={group.title}>
                 <CommandSeparator />
                 <CommandGroup heading={group.title}>{group.items.map(renderItem)}</CommandGroup>

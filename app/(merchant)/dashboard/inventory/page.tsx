@@ -24,6 +24,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { hasFeature, checkLimit, FEATURE_KEYS } from "@/lib/entitlements";
 import { UpgradeRequiredCard } from "@/components/entitlements/UpgradeRequiredCard";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
@@ -234,8 +235,8 @@ async function RestockRecommendations() {
 
 export default async function InventoryDashboardPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  await requireUserId();
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
   const inventoryEnabled = store ? await hasFeature(store.id, FEATURE_KEYS.INVENTORY) : false;
 
   if (!inventoryEnabled) {

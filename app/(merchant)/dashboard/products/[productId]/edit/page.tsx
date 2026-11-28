@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import EditProductForm from "@/app/(merchant)/dashboard/products/_components/EditProductForm";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -24,10 +25,10 @@ export default async function EditProductPage({
 }: EditProductPageProps) {
   await loadDashboardLocale();
   const { productId } = await params;
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: {
       id: true,
       slug: true,

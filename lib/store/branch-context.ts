@@ -88,8 +88,8 @@ async function requestedBranchId() {
 
 /**
  * Store + permission + the branches the user may work in.
- * `surface: "pos"` follows the store the user picked in the POS (employees);
- * the dashboard always works on the user's own store.
+ * `surface: "pos"` follows the store the user picked in the POS; the
+ * dashboard works on the dashboard's store (lib/store/store-guard getDashboardContext).
  */
 export type Surface = "pos" | "dashboard";
 

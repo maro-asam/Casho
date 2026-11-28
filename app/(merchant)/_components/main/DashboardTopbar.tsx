@@ -20,6 +20,8 @@ import { displayHost } from "@/helpers/BuildStoreURL";
 import NotificationsBell from "../notifications/NotificationsBell";
 import DashboardSearch from "./DashboardSearch";
 import { NewFamilyStoreDialog, StoreFamilyItems } from "./StoreFamilyMenu";
+import { WorkspaceItems, type Workspace } from "./WorkspaceMenu";
+import { useDashboardAccess } from "./dashboard-access";
 import type { StoreFamilyEntry } from "@/lib/store-family/rules";
 import type { ActiveNav } from "./dashboard-nav";
 import { currentLocale, tdir, tr } from "@/lib/i18n/dashboard";
@@ -34,6 +36,8 @@ type Props = {
   menuSlot?: React.ReactNode;
   /** Sandbox accounts that may open several stores (lib/store-family). */
   storeFamily?: StoreFamilyEntry[] | null;
+  /** The stores this user can work in (own + team), when more than one. */
+  workspaces?: Workspace[] | null;
 };
 
 function ThemeToggle() {
@@ -52,7 +56,9 @@ function ThemeToggle() {
   );
 }
 
-function AccountMenu({ store, storeFamily }: { store: Props["store"]; storeFamily?: Props["storeFamily"] }) {
+function AccountMenu({ store, storeFamily, workspaces }: { store: Props["store"]; storeFamily?: Props["storeFamily"]; workspaces?: Props["workspaces"] }) {
+  const access = useDashboardAccess();
+  const owner = !access || access.isOwner;
   const initials = store.name.trim().slice(0, 1).toUpperCase();
   const [isLoggingOut, startLogout] = useTransition();
   const [creatingStore, setCreatingStore] = useState(false);
@@ -77,6 +83,7 @@ function AccountMenu({ store, storeFamily }: { store: Props["store"]; storeFamil
           </p>
         </DropdownMenuLabel>
         {storeFamily && <StoreFamilyItems stores={storeFamily} onCreate={() => setCreatingStore(true)} />}
+        {workspaces && workspaces.length > 1 && <WorkspaceItems workspaces={workspaces} />}
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link href={store.url} target="_blank" rel="noreferrer">
@@ -84,24 +91,28 @@ function AccountMenu({ store, storeFamily }: { store: Props["store"]; storeFamil
             {tr("زيارة المتجر")}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/settings">
-            <Settings />
-            {tr("إعدادات المتجر")}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/balance">
-            <Wallet />
-            {tr("الرصيد والاشتراك")}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link href="/support">
-            <Headset />
-            {tr("مركز المساعدة")}
-          </Link>
-        </DropdownMenuItem>
+        {owner && (
+          <>
+            <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <Settings />
+                {tr("إعدادات المتجر")}
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/balance">
+                <Wallet />
+                {tr("الرصيد والاشتراك")}
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/support">
+                <Headset />
+                {tr("مركز المساعدة")}
+              </Link>
+            </DropdownMenuItem>
+          </>
+        )}
         <DropdownMenuItem
           disabled={switching}
           onSelect={(e) => {
@@ -134,7 +145,7 @@ function AccountMenu({ store, storeFamily }: { store: Props["store"]; storeFamil
   );
 }
 
-export default function DashboardTopbar({ store, active, initialNotifications, initialUnreadCount, menuSlot, storeFamily }: Props) {
+export default function DashboardTopbar({ store, active, initialNotifications, initialUnreadCount, menuSlot, storeFamily, workspaces }: Props) {
   return (
     <div className="sticky top-0 z-30 px-3 pt-3 sm:px-5">
       {/* Scroll edge effect: content softens as it slides under the floating bar. */}
@@ -175,7 +186,7 @@ export default function DashboardTopbar({ store, active, initialNotifications, i
         <NotificationsBell initialNotifications={initialNotifications} initialUnreadCount={initialUnreadCount} />
         <ThemeToggle />
         <span aria-hidden className="mx-1 hidden h-5 border-s-[0.5px] border-border sm:block" />
-        <AccountMenu store={store} storeFamily={storeFamily} />
+        <AccountMenu store={store} storeFamily={storeFamily} workspaces={workspaces} />
       </div>
     </header>
     </div>

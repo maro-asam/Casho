@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import { GetSuppliersAction } from "@/actions/inventory/suppliers.actions";
 import { GetBranchesAction } from "@/actions/inventory/branches.actions";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { prisma } from "@/lib/prisma";
 import { NewPOForm } from "../_components/NewPOForm";
 import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-async function getProducts(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getProducts() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
   if (!store) return [];
   return prisma.product.findMany({
     where: { storeId: store.id, isActive: true },
@@ -22,11 +23,11 @@ async function getProducts(userId: string) {
 
 export default async function NewPOPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
   const [suppliersData, branches, products] = await Promise.all([
     GetSuppliersAction({ pageSize: 100 }),
     GetBranchesAction(),
-    getProducts(userId),
+    getProducts(),
   ]);
 
   return (
