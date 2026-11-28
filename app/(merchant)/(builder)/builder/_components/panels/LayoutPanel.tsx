@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardPlus, Coffee, Gamepad2 } from "lucide-react";
+import { ClipboardPlus, Coffee, Gamepad2, PenLine } from "lucide-react";
 import { UpdateThemeLayoutAction } from "@/actions/settings/theme.actions";
 import { SegmentedButtons } from "@/components/saas-page";
 import type { ThemeLayout } from "@/types/store-theme.types";
@@ -179,6 +179,19 @@ export default function LayoutPanel() {
             description={tr("البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب.")}
             checked={layout.grind !== false}
             onCheckedChange={(v) => set("grind", v)}
+          />
+        </Group>
+      )}
+
+      {theme.presetId === "marsam" && (
+        <Group title={tr("خاص بالثيم")} footer={tr("بيظهر في الخدمات بس: المنتجات اللي في خصائصها «مدة التسليم» أو «التعديلات» أو «المقترحات».")}>
+          <SwitchRow
+            icon={PenLine}
+            tint="bg-(--sys-indigo)"
+            label={tr("البريف مع الطلب")}
+            description={tr("العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.")}
+            checked={layout.brief !== false}
+            onCheckedChange={(v) => set("brief", v)}
           />
         </Group>
       )}

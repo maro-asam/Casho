@@ -18,6 +18,7 @@ import { celloTheme } from "./cello";
 import { qiratTheme } from "./qirat";
 import { arenaTheme } from "./arena";
 import { bunnTheme } from "./bunn";
+import { marsamTheme } from "./marsam";
 import { riwaqTheme } from "./riwaq";
 import type { StorefrontTheme } from "./types";
 
@@ -35,6 +36,7 @@ const THEMES: Record<ThemePresetId, StorefrontTheme> = {
   qirat: qiratTheme,
   arena: arenaTheme,
   bunn: bunnTheme,
+  marsam: marsamTheme,
 };
 
 export function getStorefrontTheme(themeId?: string | null): StorefrontTheme {

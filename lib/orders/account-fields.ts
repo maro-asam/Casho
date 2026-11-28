@@ -11,8 +11,15 @@
 export const PLAYER_ID_KEY = "playerId";
 export const PLAYER_NAME_KEY = "playerName";
 
+// A design service (the Marsam theme) asks what goes on the design: the brand
+// name and a line or two about the idea. Same ride, same labels everywhere.
+export const BRAND_NAME_KEY = "brandName";
+export const BRIEF_KEY = "brief";
+
 const MAX_KEYS = 6;
 const MAX_VALUE = 80;
+/** The idea gets a few sentences; every other option stays short. */
+export const MAX_BRIEF = 400;
 const KEY_PATTERN = /^[A-Za-z][\w-]{0,31}$/;
 // Control characters and bidi overrides would garble the merchant's order page.
 const UNPRINTABLE = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/g;
@@ -27,7 +34,11 @@ export function cleanSelectedFeatures(input: unknown): Record<string, string> | 
   for (const [key, raw] of Object.entries(input as Record<string, unknown>)) {
     if (Object.keys(out).length >= MAX_KEYS) break;
     if (typeof raw !== "string" || !KEY_PATTERN.test(key)) continue;
-    const value = raw.replace(UNPRINTABLE, "").replace(/\s+/g, " ").trim().slice(0, MAX_VALUE);
+    const value = raw
+      .replace(UNPRINTABLE, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, key === BRIEF_KEY ? MAX_BRIEF : MAX_VALUE);
     if (value) out[key] = value;
   }
   return Object.keys(out).length > 0 ? out : null;

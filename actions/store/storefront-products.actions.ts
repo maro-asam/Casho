@@ -82,6 +82,7 @@ export async function GetQuickViewProductAction(storeSlug: string, productSlug: 
     colors: p.colors,
     brand: p.brand,
     attributes: readProductAttributes(p.attributes),
+    isDigital: p.isDigital,
     category: p.category,
     rating: count ? { average: p.reviews.reduce((s, r) => s + r.rating, 0) / count, count } : null,
   };

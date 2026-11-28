@@ -46,6 +46,8 @@ export type ProductCardData = {
   isNew: boolean;
   /** The merchant's own "key: value" details (product form → خصائص مخصصة). */
   attributes: ProductAttribute[];
+  /** A file or link handed over on the order page once paid — no shipping, never runs out. */
+  isDigital: boolean;
 };
 
 export type { ProductAttribute };
@@ -189,6 +191,8 @@ export type ProductDetailData = {
   category: { id: string; name: string; slug: string };
   /** The merchant's own "key: value" details (product form → خصائص مخصصة). */
   attributes: ProductAttribute[];
+  /** A file or link handed over on the order page once paid — no shipping, never runs out. */
+  isDigital: boolean;
 };
 
 export type ShippingOption = {

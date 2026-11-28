@@ -4,6 +4,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
@@ -16,6 +17,7 @@
   ],
   " · وفّر {0}٪": [
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/qirat/product/BuyForm.tsx",
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
@@ -35,6 +37,9 @@
   "— تقدر تتابع طلبك بيه في أي وقت ومن أي جهاز.": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
+  "، على صفحة طلبك": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "· {0} أيام": [
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
   ],
@@ -46,6 +51,7 @@
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
@@ -67,6 +73,7 @@
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -85,6 +92,7 @@
   "». جرّب كلمة أبسط.": [
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
@@ -133,6 +141,7 @@
    "app/store/[slug]/_themes/gym/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/mada/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx",
@@ -156,10 +165,14 @@
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
+  "{0} أو أكتر": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+  ],
   "{0} أيام": [
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
@@ -183,6 +196,9 @@
   ],
   "{0} تصنيف في المتجر": [
    "app/store/[slug]/_themes/cello/sections/Collections.tsx"
+  ],
+  "{0} تعديلات": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
   ],
   "{0} تقييم": [
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
@@ -310,7 +326,9 @@
   ],
   "{0} للواحدة": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
-   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx"
+   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "{0} متاحة دلوقتي": [
    "app/store/[slug]/_themes/arena/sections/Games.tsx"
@@ -320,6 +338,12 @@
   ],
   "{0} مجموعة": [
    "app/store/[slug]/_themes/qirat/categories/QiratCategories.tsx"
+  ],
+  "{0} مقترح": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
+  ],
+  "{0} مقترحات أولية": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "{0} مل": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
@@ -372,6 +396,12 @@
    "app/store/[slug]/_themes/market/categories/MarketCategories.tsx",
    "app/store/[slug]/_themes/market/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Categories.tsx",
    "app/store/[slug]/_themes/maximize/categories/MaxCategories.tsx",
    "app/store/[slug]/_themes/maximize/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
@@ -404,6 +434,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
@@ -433,6 +464,7 @@
    "app/store/[slug]/_themes/gym/product/BuyForm.tsx",
    "app/store/[slug]/_themes/mada/product/BuyForm.tsx",
    "app/store/[slug]/_themes/market/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx",
    "app/store/[slug]/_themes/medical/product/BuyForm.tsx",
    "app/store/[slug]/_themes/qirat/product/BuyForm.tsx",
@@ -449,6 +481,7 @@
   "{0}، الصفحة الرئيسية": [
    "app/store/[slug]/_themes/bunn/header/StoreMark.tsx",
    "app/store/[slug]/_themes/market/header/StoreMark.tsx",
+   "app/store/[slug]/_themes/marsam/header/StoreMark.tsx",
    "app/store/[slug]/_themes/qirat/header/StoreMark.tsx",
    "app/store/[slug]/_themes/stage/header/StoreMark.tsx"
   ],
@@ -464,6 +497,7 @@
   "© {0} {1}. كل الحقوق محفوظة.": [
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx",
    "app/store/[slug]/_themes/riwaq/footer/RiwaqFooter.tsx"
   ],
@@ -521,6 +555,7 @@
    "app/store/[slug]/_themes/dune/sections/Testimonials.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -531,6 +566,9 @@
    "app/store/[slug]/_themes/maximize/sections/Editorial.tsx",
    "app/store/[slug]/_themes/medical/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
+  ],
+  "أحدث الأعمال": [
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "أحدث القطع": [
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx"
@@ -554,11 +592,15 @@
   "أدخل بريدك الإلكتروني": [
    "app/store/[slug]/_components/sections/NewsletterSection.tsx"
   ],
+  "أربع خطوات واضحة، وإنت معانا في كل واحدة.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "أرقام الثقة": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -583,9 +625,13 @@
    "app/store/[slug]/_themes/mada/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mada/product/CardActions.tsx",
    "app/store/[slug]/_themes/market/product/Stepper.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/maximize/product/CardActions.tsx",
    "app/store/[slug]/_themes/medical/product/CardActions.tsx",
    "app/store/[slug]/_themes/riwaq/product/QuickAdd.tsx"
+  ],
+  "أضف الخدمة للسلة": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "أضف للحقيبة": [
    "app/store/[slug]/_themes/qirat/cart/WishlistDrawer.tsx",
@@ -604,14 +650,22 @@
    "app/store/[slug]/_themes/gym/product/CardActions.tsx",
    "app/store/[slug]/_themes/mada/product/BuyForm.tsx",
    "app/store/[slug]/_themes/market/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx",
    "app/store/[slug]/_themes/maximize/product/CardActions.tsx",
    "app/store/[slug]/_themes/medical/product/BuyForm.tsx",
    "app/store/[slug]/_themes/medical/product/CardActions.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/Purchase.tsx"
   ],
+  "أضف للسلة وأكّد طلبك في خطوة واحدة.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "أضف للقايمة": [
    "app/store/[slug]/_themes/market/sections/ShoppingList.tsx"
+  ],
+  "أعمال بنحبها": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "أفضل متجر تسوقت منه. خدمة العملاء تعاملت معايا باحترافية عالية وحلّت مشكلتي بسرعة": [
    "app/store/[slug]/_components/sections/TestimonialsSection.tsx"
@@ -621,6 +675,7 @@
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/gym/sections/Hero.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
   ],
@@ -638,6 +693,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -660,6 +716,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -691,11 +748,17 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
    "app/store/[slug]/_themes/riwaq/info/ContactForm.tsx",
    "app/store/[slug]/_themes/stage/info/ContactForm.tsx"
+  ],
+  "أنت": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Hero.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "أهلًا {0}، ": [
    "lib/notifications/email/order-emails.ts"
@@ -722,6 +785,9 @@
   ],
   "أهلًا بيك في {0}. اختار القطعة اللي تشبهك واطلبها بسهولة، وإحنا هنتواصل معاك نأكد كل التفاصيل.": [
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx"
+  ],
+  "أهلًا بيك في {0}. اختار اللي يناسبك واطلبه بسهولة، وإحنا هنتواصل معاك نأكد كل التفاصيل.": [
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx"
   ],
   "أهلًا بيك في {0}. اختار قهوتك واطلبها بسهولة، وإحنا هنتواصل معاك نأكد كل التفاصيل.": [
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx"
@@ -768,6 +834,9 @@
   "أول ما ينزل منتج جديد أو عرض، هيوصلك.": [
    "app/store/[slug]/_themes/stage/sections/Editorial.tsx"
   ],
+  "أول مقترح": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "أول من يعرف": [
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
@@ -801,6 +870,7 @@
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
@@ -819,6 +889,7 @@
   ],
   "إحنا هنا": [
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx"
   ],
   "إحنا هنا.": [
@@ -854,6 +925,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -867,6 +939,7 @@
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/mada/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
@@ -885,6 +958,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -933,6 +1007,9 @@
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickView.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/product/QuickView.tsx",
@@ -955,6 +1032,7 @@
    "app/store/[slug]/_themes/bunn/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
    "app/store/[slug]/_themes/market/header/SearchSheet.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/stage/header/SearchSheet.tsx"
   ],
@@ -969,6 +1047,7 @@
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/mada/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
@@ -979,6 +1058,7 @@
    "app/store/[slug]/_themes/dune/header/MobileNav.tsx",
    "app/store/[slug]/_themes/gym/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/mada/header/MobileDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
    "app/store/[slug]/_themes/maximize/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/medical/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
@@ -1001,6 +1081,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -1032,6 +1113,7 @@
   ],
   "إيقاف العروض": [
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/marsam/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/qirat/sections/HeroSlides.tsx"
   ],
   "إيقاف شريط الإعلانات": [
@@ -1099,6 +1181,7 @@
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/mada/header/SearchPanel.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -1120,6 +1203,7 @@
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
@@ -1130,6 +1214,9 @@
   ],
   "ابدأ تسوّق وضيف اللي يعجبك.": [
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx"
+  ],
+  "ابدأ مشروعك": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "ابعت الروشتة": [
    "app/store/[slug]/_themes/medical/lib/rx.ts",
@@ -1150,6 +1237,7 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
@@ -1173,11 +1261,15 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
    "app/store/[slug]/_themes/riwaq/info/ContactForm.tsx",
    "app/store/[slug]/_themes/stage/info/ContactForm.tsx"
+  ],
+  "ابعت فكرتك": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "ابعت كود جديد بعد {0} ثانية": [
    "app/store/[slug]/order/[orderId]/confirm/ConfirmOrderForm.tsx"
@@ -1200,6 +1292,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -1207,10 +1300,14 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "ابعتلنا على واتساب": [
-   "app/store/[slug]/_themes/bunn/sections/Editorial.tsx"
+   "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "ابعتلنا على واتساب وهنرد عليك في أقرب وقت.": [
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx"
+  ],
+  "ابعتلنا فكرتك، ونرجعلك بخطة وسعر في نفس اليوم.": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "اتأكد إن المبلغ والتاريخ باينين فيها.": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
@@ -1229,7 +1326,8 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "اتأكد من الكتابة، أو جرّب اسم البلد أو كلمة أبسط.": [
-   "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx"
+   "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx"
   ],
   "اتأكد من الكتابة، أو جرّب اسم الخامة أو كلمة أبسط.": [
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
@@ -1256,6 +1354,7 @@
    "app/store/[slug]/_components/offers/offer-ui.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/gym/product/CardActions.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/medical/product/CardActions.tsx"
   ],
   "اتضاف {0} قطع للسلة": [
@@ -1274,7 +1373,8 @@
    "app/store/[slug]/_themes/riwaq/product/QuickAdd.tsx"
   ],
   "اتضاف للسلة: {0}": [
-   "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx"
+   "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx"
   ],
   "اتضافت": [
    "app/store/[slug]/_themes/qirat/product/QuickAdd.tsx"
@@ -1314,6 +1414,8 @@
    "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/gym/product/CardActions.tsx",
    "app/store/[slug]/_themes/market/product/Stepper.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx",
    "app/store/[slug]/_themes/medical/product/CardActions.tsx",
    "app/store/[slug]/_themes/stage/product/BuyButton.tsx"
   ],
@@ -1337,14 +1439,19 @@
   ],
   "اختار {0} الأول.": [
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/qirat/product/BuyForm.tsx",
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "اختار الباقة": [
-   "app/store/[slug]/_themes/arena/game/PackagePicker.tsx"
+   "app/store/[slug]/_themes/arena/game/PackagePicker.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "اختار الحجم أو اللون لـ {0}": [
    "app/store/[slug]/_themes/medical/product/CardActions.tsx"
+  ],
+  "اختار الخدمة": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "اختار الخيارات": [
    "app/store/[slug]/_themes/cello/product/CardActions.tsx",
@@ -1402,6 +1509,9 @@
   "اختار المقاس الأول": [
    "app/store/[slug]/_themes/mada/product/BuyForm.tsx"
   ],
+  "اختار الملف": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "اختار باقة": [
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx"
   ],
@@ -1413,6 +1523,9 @@
   ],
   "اختار باقتك، اكتب معرّفك، وتابع طلبك برقم الطلب.": [
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx"
+  ],
+  "اختار تفاصيل {0}": [
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx"
   ],
   "اختار طريقتك وعدد الفناجين، وإحنا نحسبلك المقادير.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
@@ -1449,6 +1562,9 @@
   ],
   "اختار مقاس": [
    "app/store/[slug]/_themes/mada/product/BuyForm.tsx"
+  ],
+  "اختار من أقسامنا": [
+   "app/store/[slug]/_themes/marsam/sections/Categories.tsx"
   ],
   "اختار من فين تبدأ.": [
    "app/store/[slug]/_themes/stage/categories/StageCategories.tsx"
@@ -1553,7 +1669,11 @@
   ],
   "اختيارنا ليك": [
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
+  ],
+  "اختياري": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "ادفع أونلاين بالكارت أو المحفظة دلوقتي.": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
@@ -1604,6 +1724,12 @@
   "اسأل المتجر على واتساب وهيرد عليك.": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
   ],
+  "اسأل على واتساب وهيرد عليك.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "اسألنا الأول": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "اسألنا على واتساب قبل ما تطلب": [
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
@@ -1619,6 +1745,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -1643,6 +1770,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -1658,11 +1786,18 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
+  ],
+  "استخدمه": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "استلم ملفاتك": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "استلمنا الدفع": [
    "lib/notifications/email/order-emails.ts"
@@ -1688,6 +1823,21 @@
   "استنى ٤ دقايق، وشيل الطبقة اللي على الوش.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
+  "اسم البراند": [
+   "app/store/[slug]/_themes/shared/commerce.ts"
+  ],
+  "اسم البراند أو النشاط": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+  ],
+  "اسم البراند وفكرة سريعة مع الطلب، وبنكمّل التفاصيل معاك واتساب.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "اسم البراند وفكرة سريعة مع الطلب، ونكمّل التفاصيل واتساب.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "اسم البراند: {0}": [
+   "app/store/[slug]/_themes/shared/track/TrackedOrderView.tsx"
+  ],
   "اسم اللاعب": [
    "app/store/[slug]/_themes/shared/commerce.ts"
   ],
@@ -1704,6 +1854,7 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
@@ -1731,6 +1882,7 @@
   ],
   "اشتري أكتر ووفّر": [
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/qirat/product/BuyForm.tsx"
   ],
   "اشتري أكتر ووفّر.": [
@@ -1772,6 +1924,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1780,6 +1933,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1790,6 +1944,7 @@
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1798,6 +1953,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1805,6 +1961,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1813,6 +1970,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1821,6 +1979,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -1833,15 +1992,25 @@
   "اطحن ناعم ووزّع البن في السلة بالتساوي.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
+  "اطلب": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "اطلب الباقة": [
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx"
   ],
+  "اطلب الخدمة": [
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx"
+  ],
   "اطلب دلوقتي": [
-   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx"
+   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "اطلب على واتساب": [
    "app/store/[slug]/_themes/gym/header/UtilityBar.tsx",
    "app/store/[slug]/_themes/medical/header/UtilityBar.tsx"
+  ],
+  "اطلب وادفع": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "اعرف أكتر": [
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
@@ -1853,6 +2022,9 @@
   "اعرف أكتر عنّا": [
    "app/store/[slug]/_themes/gym/sections/Editorial.tsx",
    "app/store/[slug]/_themes/medical/sections/Editorial.tsx"
+  ],
+  "اعرف أكتر عننا": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "اعرف أكثر عنّا": [
    "app/store/[slug]/_components/sections/AboutBrandSection.tsx"
@@ -1887,6 +2059,9 @@
   "اكتب اسم البن أو الأداة اللي بتدوّر عليها.": [
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx"
   ],
+  "اكتب اسم الخدمة أو المنتج اللي بتدوّر عليه.": [
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx"
+  ],
   "اكتب اسم القطعة اللي بتدوّر عليها.": [
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx"
   ],
@@ -1913,6 +2088,7 @@
   "اكتب الكود": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
@@ -1936,6 +2112,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx",
@@ -1955,6 +2132,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -1976,6 +2154,7 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
@@ -1990,13 +2169,15 @@
   ],
   "اكتشف": [
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
   ],
   "اكتشف أفضل المنتجات بأسعار تنافسية": [
    "app/store/[slug]/_components/sections/HeroBannerSection.tsx"
   ],
   "اكتشف أكتر": [
-   "app/store/[slug]/_themes/bunn/sections/Editorial.tsx"
+   "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "اكتشف المجموعات": [
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
@@ -2027,6 +2208,12 @@
   ],
   "الأسعار من {0} إلى {1}": [
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx"
+  ],
+  "الأشمل": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
+  "الأعمال جاية قريب": [
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "الأغلى": [
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx"
@@ -2060,6 +2247,15 @@
    "app/store/[slug]/_themes/market/header/TabBar.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
    "app/store/[slug]/_themes/market/sections/CategoryShelf.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Categories.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Hero.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/medical/footer/MedicalFooter.tsx",
@@ -2080,7 +2276,8 @@
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx"
   ],
   "الأكتر طلبًا عندنا": [
-   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx"
+   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "الأكثر طلبًا": [
    "app/store/[slug]/_themes/arena/sections/Games.tsx",
@@ -2088,6 +2285,7 @@
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx",
    "app/store/[slug]/_themes/mada/home/MadaHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
    "app/store/[slug]/_themes/medical/home/MedicalHome.tsx",
    "app/store/[slug]/_themes/qirat/sections/ProductSections.tsx"
@@ -2106,6 +2304,7 @@
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/mada/home/MadaHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
    "app/store/[slug]/_themes/medical/home/MedicalHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
@@ -2130,6 +2329,9 @@
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
+  ],
+  "الألوان اللي بتحبها، الإحساس اللي عايزه، أمثلة عاجباك…": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "الألوان المتاحة": [
    "app/store/[slug]/_themes/qirat/ui.tsx"
@@ -2158,6 +2360,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -2190,6 +2393,7 @@
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
   ],
@@ -2223,6 +2427,9 @@
   "الباقات في السلة": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx"
   ],
+  "الباقة": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
+  ],
   "الباقة فيها": [
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
@@ -2248,6 +2455,8 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/header/MarketHeader.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/header/MedicalHeader.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
@@ -2266,6 +2475,7 @@
   "البحث في المتجر": [
    "app/store/[slug]/_themes/bunn/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/market/header/SearchSheet.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/stage/header/SearchSheet.tsx"
   ],
@@ -2274,6 +2484,7 @@
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -2281,6 +2492,9 @@
   ],
   "البرازيل": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
+  ],
+  "البرامج": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "البراند": [
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
@@ -2296,6 +2510,8 @@
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -2313,11 +2529,15 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
    "app/store/[slug]/_themes/riwaq/info/RiwaqInfo.tsx",
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
+  ],
+  "البريف": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "البلوم: صب ضعف وزن البن مية، واستنى ٣٠–٤٥ ثانية لحد ما يهدى.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
@@ -2331,6 +2551,7 @@
    "app/store/[slug]/_themes/gym/product/Rail.tsx",
    "app/store/[slug]/_themes/mada/product/ProductCarousel.tsx",
    "app/store/[slug]/_themes/market/product/Rail.tsx",
+   "app/store/[slug]/_themes/marsam/product/Rail.tsx",
    "app/store/[slug]/_themes/maximize/product/Rail.tsx",
    "app/store/[slug]/_themes/medical/product/Rail.tsx",
    "app/store/[slug]/_themes/qirat/product/Rail.tsx",
@@ -2346,7 +2567,11 @@
   ],
   "الترتيب:": [
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/qirat/listing/ListingControls.tsx"
+  ],
+  "الترخيص": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "التصنيف": [
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
@@ -2416,6 +2641,10 @@
    "app/store/[slug]/_themes/riwaq/listing/RiwaqListing.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
+  "التعديلات": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
   "التفاصيل": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
@@ -2442,6 +2671,7 @@
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/mada/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
@@ -2455,6 +2685,7 @@
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
   ],
@@ -2476,6 +2707,8 @@
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -2485,11 +2718,13 @@
   ],
   "التوصيل مجاني على طلبك.": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "التوصيل من {0}": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
@@ -2503,6 +2738,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -2510,6 +2746,7 @@
   ],
   "الجديد": [
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
    "app/store/[slug]/_themes/stage/header/StageHeader.tsx"
   ],
@@ -2559,6 +2796,9 @@
   "الحكاية من الأول.": [
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
+  "الخدمة": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "الخصم": [
    "lib/notifications/email/layout.ts",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
@@ -2570,6 +2810,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -2579,6 +2820,7 @@
   ],
   "الخطوة الأخيرة": [
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx"
   ],
   "الخواتم": [
@@ -2673,6 +2915,12 @@
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/maximize/categories/MaxCategories.tsx",
@@ -2722,6 +2970,7 @@
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/mada/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/maximize/states.tsx",
    "app/store/[slug]/_themes/medical/states.tsx",
    "app/store/[slug]/_themes/qirat/states.tsx",
@@ -2739,6 +2988,7 @@
    "app/store/[slug]/_themes/gym/product/Rail.tsx",
    "app/store/[slug]/_themes/mada/product/ProductCarousel.tsx",
    "app/store/[slug]/_themes/market/product/Rail.tsx",
+   "app/store/[slug]/_themes/marsam/product/Rail.tsx",
    "app/store/[slug]/_themes/maximize/product/Rail.tsx",
    "app/store/[slug]/_themes/medical/product/Rail.tsx",
    "app/store/[slug]/_themes/qirat/product/Rail.tsx",
@@ -2756,6 +3006,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -2770,6 +3021,7 @@
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/mada/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
@@ -2784,6 +3036,7 @@
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/mada/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
@@ -2802,6 +3055,9 @@
   "السلالة": [
    "app/store/[slug]/_themes/bunn/pdp/Passport.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx"
+  ],
+  "السلام عليكم، عايز أبدأ مشروع مع {0}.": [
+   "app/store/[slug]/_themes/marsam/lib/wa.ts"
   ],
   "السلام عليكم، عايز أتابع عروض {0} أول بأول.": [
    "app/store/[slug]/_themes/gym/lib/coach.ts",
@@ -2832,7 +3088,8 @@
    "app/store/[slug]/_themes/medical/lib/rx.ts"
   ],
   "السلام عليكم، عندي سؤال عن: {0}": [
-   "app/store/[slug]/_themes/bunn/lib/coffee.ts"
+   "app/store/[slug]/_themes/bunn/lib/coffee.ts",
+   "app/store/[slug]/_themes/marsam/lib/wa.ts"
   ],
   "السلام عليكم، محتاج مساعدة أختار المنتج اللي يناسبني.": [
    "app/store/[slug]/_themes/gym/lib/coach.ts"
@@ -2870,6 +3127,11 @@
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
    "app/store/[slug]/_themes/market/header/MarketHeader.tsx",
    "app/store/[slug]/_themes/market/header/TabBar.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
@@ -2892,7 +3154,8 @@
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
   ],
   "السلة، فيها {0}": [
-   "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx"
+   "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx"
   ],
   "السلة، فيها {0} منتج": [
    "app/store/[slug]/_themes/cello/header/CelloHeader.tsx",
@@ -2936,6 +3199,7 @@
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
   "الشحن وأكواد الخصم بتتحسب في صفحة السلة والدفع.": [
@@ -2990,6 +3254,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -3004,6 +3269,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -3018,6 +3284,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -3031,6 +3298,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -3051,6 +3319,7 @@
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/mada/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/maximize/states.tsx",
    "app/store/[slug]/_themes/medical/states.tsx",
    "app/store/[slug]/_themes/qirat/states.tsx",
@@ -3071,6 +3340,8 @@
    "app/store/[slug]/_themes/mada/product/QuickView.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickView.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/product/QuickView.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
@@ -3088,6 +3359,7 @@
    "app/store/[slug]/_themes/gym/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/mada/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx",
@@ -3101,6 +3373,7 @@
    "app/store/[slug]/_themes/gym/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/mada/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx",
@@ -3135,6 +3408,7 @@
   ],
   "العرض {0}: {1}": [
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/marsam/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/qirat/sections/HeroSlides.tsx"
   ],
   "العرض التالي": [
@@ -3205,6 +3479,7 @@
    "app/store/[slug]/_themes/gym/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/mada/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/medical/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/qirat/listing/ListingControls.tsx",
@@ -3223,6 +3498,7 @@
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/cello/header/DrawerMenu.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
    "app/store/[slug]/_themes/maximize/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
    "app/store/[slug]/_themes/riwaq/header/MenuOverlay.tsx",
@@ -3241,6 +3517,7 @@
    "app/store/[slug]/_themes/mada/header/MadaHeader.tsx",
    "app/store/[slug]/_themes/mada/header/MobileDrawer.tsx",
    "app/store/[slug]/_themes/market/header/MarketHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
    "app/store/[slug]/_themes/maximize/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
    "app/store/[slug]/_themes/medical/header/DrawerMenu.tsx",
@@ -3262,6 +3539,10 @@
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx",
@@ -3271,6 +3552,7 @@
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
    "app/store/[slug]/_themes/market/categories/MarketCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/riwaq/categories/RiwaqCategories.tsx",
    "app/store/[slug]/_themes/stage/categories/StageCategories.tsx"
@@ -3320,6 +3602,8 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/maximize/sections/TabbedCollection.tsx",
@@ -3342,6 +3626,7 @@
    "app/store/[slug]/_themes/gym/product/BuyForm.tsx",
    "app/store/[slug]/_themes/mada/product/BuyForm.tsx",
    "app/store/[slug]/_themes/market/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx",
    "app/store/[slug]/_themes/medical/product/BuyForm.tsx",
@@ -3359,6 +3644,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -3377,7 +3663,8 @@
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "الكود": [
-   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
+   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "الكود صالح لمدة": [
    "components/storefront/popup-view.tsx"
@@ -3403,6 +3690,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/shared/commerce.ts",
@@ -3442,7 +3730,8 @@
    "app/store/[slug]/_themes/stage/sections/ProductRow.tsx"
   ],
   "اللي بننصح بيه دلوقتي.": [
-   "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx"
+   "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "اللي بننصحك بيه دلوقتي.": [
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
@@ -3451,7 +3740,8 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "اللي تختاره هيستناك هنا.": [
-   "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx"
+   "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx"
   ],
   "المبلغ المطلوب": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
@@ -3459,6 +3749,7 @@
   "المتجر": [
    "app/store/[slug]/order/[orderId]/page.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
    "app/store/[slug]/_themes/maximize/sections/PromotionGrid.tsx",
    "app/store/[slug]/_themes/riwaq/footer/RiwaqFooter.tsx"
   ],
@@ -3467,11 +3758,13 @@
   ],
   "المتجر بيأكد معاك الطلب وميعاد التوصيل قبل الشحن.": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "المتجر بيأكد معاك قبل الشحن": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
@@ -3496,6 +3789,7 @@
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/mada/home/MadaHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
    "app/store/[slug]/_themes/medical/home/MedicalHome.tsx",
    "app/store/[slug]/_themes/riwaq/home/RiwaqHome.tsx",
@@ -3509,6 +3803,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/riwaq/listing/RiwaqListing.tsx",
@@ -3529,6 +3824,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -3546,6 +3842,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx",
@@ -3561,6 +3858,7 @@
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/mada/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/maximize/states.tsx",
    "app/store/[slug]/_themes/medical/states.tsx",
    "app/store/[slug]/_themes/qirat/states.tsx",
@@ -3580,6 +3878,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -3609,6 +3908,8 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
@@ -3626,6 +3927,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -3636,6 +3938,7 @@
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
@@ -3653,6 +3956,7 @@
    "app/store/[slug]/_themes/mada/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
@@ -3687,6 +3991,11 @@
   "المحصول الجديد يوصلك أول ما يتحمّص": [
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx"
   ],
+  "المختارات": [
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx"
+  ],
   "المرحلة {0}": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
@@ -3696,6 +4005,9 @@
   "المزيد": [
    "app/store/[slug]/_themes/classic/header/DesktopNav.tsx",
    "app/store/[slug]/_themes/mada/sections/NewArrivals.tsx"
+  ],
+  "المساحة": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "المساعدة": [
    "app/store/[slug]/_themes/classic/footer/ClassicFooter.tsx",
@@ -3730,6 +4042,7 @@
   "المقاس": [
    "app/store/[slug]/_components/offers/offer-ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/shared/commerce.ts",
    "app/store/[slug]/_themes/stage/ui.tsx",
@@ -3767,14 +4080,35 @@
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
   ],
+  "المقترحات": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
   "المكسيك": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
   "المكملات مكمّلة لأكل متوازن ومش بديل عنه. لو عندك حالة صحية أو بتاخد دوا، اسأل دكتورك الأول، واقرا الجرعة المكتوبة على العبوة.": [
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx"
   ],
+  "الملف بيفتحلك على صفحة طلبك أول ما الدفع يتأكد.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "الملف ده مش صورة. ارفع سكرين شوت للتحويل.": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "الملفات": [
+   "app/store/[slug]/_themes/marsam/ui.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
+  "الملفات اللي بتستلمها": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "الملفات النهائية بكل الصيغ، جاهزة للطباعة والنشر.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "الملفات بتتسلّم رقمي": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "المميزة فقط": [
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx"
@@ -3813,6 +4147,7 @@
    "app/store/[slug]/_themes/gym/product/QuickView.tsx",
    "app/store/[slug]/_themes/mada/product/QuickView.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickView.tsx",
    "app/store/[slug]/_themes/maximize/product/QuickView.tsx",
    "app/store/[slug]/_themes/medical/product/QuickView.tsx",
    "app/store/[slug]/_themes/stage/product/QuickView.tsx"
@@ -3845,6 +4180,7 @@
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -3874,6 +4210,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
@@ -3891,6 +4228,7 @@
   ],
   "المواصفات": [
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
   ],
@@ -3972,12 +4310,14 @@
   "الوضع الغامق": [
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
   "الوضع الفاتح": [
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
@@ -4001,6 +4341,7 @@
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/gym/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Countdown.tsx",
    "app/store/[slug]/_themes/maximize/sections/Countdown.tsx",
    "app/store/[slug]/_themes/medical/sections/Countdown.tsx",
    "app/store/[slug]/_themes/qirat/sections/Countdown.tsx",
@@ -4046,6 +4387,7 @@
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx",
    "app/store/[slug]/_themes/market/sections/ProductRow.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/qirat/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/stage/sections/ProductRow.tsx"
   ],
@@ -4056,13 +4398,15 @@
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "بانر": [
-   "app/store/[slug]/_themes/arena/sections/BannerSlider.tsx"
+   "app/store/[slug]/_themes/arena/sections/BannerSlider.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "بانر مخصص": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -4075,6 +4419,12 @@
   ],
   "بتظهر لوحدها لما يكون عندك قسم بروتين أو مكملات فيه منتجات.": [
    "app/store/[slug]/_themes/gym/home/GymHome.tsx"
+  ],
+  "بتلاقيها على صفحة طلبك أول ما الدفع يتأكد — من غير شحن.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "بتوصلك خلال {0} من تأكيد الطلب.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "بحث": [
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx",
@@ -4094,6 +4444,7 @@
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -4111,6 +4462,9 @@
   "بروتين في اليوم": [
    "app/store/[slug]/_themes/gym/sections/Calculator.tsx"
   ],
+  "بصيغ {0}{1}.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "بطاقة المحصول": [
    "app/store/[slug]/_themes/bunn/pdp/Passport.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx"
@@ -4124,6 +4478,12 @@
   "بعد الدفع": [
    "app/store/[slug]/order/[orderId]/_components/DigitalDownloads.tsx"
   ],
+  "بعد الطلب بنكلمك على رقمك نتفق على التفاصيل.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "بعد الطلب بنكلمك واتساب نكمّل باقي التفاصيل.": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+  ],
   "بعد ما تبعت الطلب، المتجر هيتواصل معاك لتأكيد البيانات وميعاد التوصيل.": [
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx"
   ],
@@ -4134,6 +4494,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -4146,11 +4507,23 @@
   "بن يناسب الطريقة دي": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
+  "بنبدأ أول ما نأكد الطلب معاك.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "بنجهّز": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "بنجهّز الصورة...": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
+  "بنراجع طلبك ونأكد معاك قبل الشحن.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "بنستنى تأكيد العملية من بوابة الدفع — حالة الطلب هتتحدث أول ما يوصل.": [
    "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "بنكمّل البريف معاك واتساب": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "بنما": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
@@ -4189,6 +4562,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx",
@@ -4205,6 +4579,15 @@
   ],
   "بيرو": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
+  ],
+  "بيشمل": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
+  "بيشمل إيه": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "بيقولوا إيه عن شغلنا": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "بيقولوا إيه عن قهوتنا": [
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx"
@@ -4258,6 +4641,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -4314,6 +4698,10 @@
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
    "app/store/[slug]/_themes/market/header/MarketHeader.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/footer/MedicalFooter.tsx",
@@ -4363,6 +4751,13 @@
   "تحميل": [
    "app/store/[slug]/order/[orderId]/_components/DigitalDownloads.tsx"
   ],
+  "تحميل فوري بعد الدفع": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/product/ProductCard.tsx"
+  ],
+  "تختار اتجاه ونظبطه لحد ما يبقى زي ما تحب.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "تخفيض": [
    "app/store/[slug]/_themes/maximize/product/ProductCard.tsx"
   ],
@@ -4392,6 +4787,12 @@
   "تركي": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
+  "تستلم ملفاتك": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "تسليم رقمي — من غير شحن": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
+  ],
   "تسوق": [
    "app/store/[slug]/_themes/classic/footer/ClassicFooter.tsx"
   ],
@@ -4408,6 +4809,7 @@
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
    "app/store/[slug]/_themes/mada/header/MadaHeader.tsx",
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
    "app/store/[slug]/_themes/maximize/header/MegaMenu.tsx",
@@ -4509,6 +4911,7 @@
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/gym/sections/Editorial.tsx",
    "app/store/[slug]/_themes/market/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx",
    "app/store/[slug]/_themes/stage/sections/Editorial.tsx",
    "app/store/[slug]/_themes/stage/sections/Hero.tsx"
@@ -4523,6 +4926,7 @@
   "تسوّق كل المنتجات": [
    "app/store/[slug]/_themes/bunn/sections/Hero.tsx",
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/marsam/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/riwaq/footer/RiwaqFooter.tsx",
    "app/store/[slug]/_themes/stage/header/StageHeader.tsx"
   ],
@@ -4537,6 +4941,7 @@
   ],
   "تشغيل العروض": [
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/marsam/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/qirat/sections/HeroSlides.tsx"
   ],
   "تشغيل تلقائي": [
@@ -4619,6 +5024,12 @@
   "تصفح المنتجات المتاحة": [
    "app/store/[slug]/products/page.tsx"
   ],
+  "تصفح المنتجات وشوف تفاصيل كل واحد.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "تصفّح كل الأعمال": [
+   "app/store/[slug]/_themes/marsam/sections/Hero.tsx"
+  ],
   "تصفح كل المنتجات": [
    "app/store/[slug]/_themes/cello/categories/CelloCategories.tsx",
    "app/store/[slug]/_themes/classic/categories/ClassicCategories.tsx",
@@ -4686,6 +5097,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -4706,6 +5118,9 @@
   "تطحنها بنفسك قبل التحضير": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
+  "تطلب وتبعت فكرتك": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "تعديل الحقيبة": [
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx"
   ],
@@ -4720,15 +5135,32 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCheckout.tsx"
+  ],
+  "تعديل واحد": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
+  ],
+  "تعديلات": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "تعديلات مفتوحة": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
+  ],
+  "تعديلين": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
   ],
   "تعذر التحقق من الدفع": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "تعرّف على {0} وطرق التواصل معانا.": [
    "app/store/[slug]/about/page.tsx"
+  ],
+  "تعليقات العملاء": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "تغيير": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
@@ -4762,6 +5194,7 @@
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
    "app/store/[slug]/_themes/mada/categories/MadaCategories.tsx",
    "app/store/[slug]/_themes/market/categories/MarketCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
    "app/store/[slug]/_themes/maximize/categories/MaxCategories.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/riwaq/categories/RiwaqCategories.tsx",
@@ -4772,6 +5205,7 @@
   ],
   "تقدر تسأل عن أي تفصيلة قبل ما توصلك": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
   ],
   "تقدر تكمّل تسوق أو تروح للسلة تخلّص طلبك.": [
@@ -4799,6 +5233,9 @@
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx",
@@ -4831,6 +5268,7 @@
    "app/store/[slug]/_themes/gym/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/mada/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx",
@@ -4838,6 +5276,7 @@
   ],
   "تكبير: {0}": [
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx"
   ],
   "تكمّل الطلّة": [
@@ -4855,6 +5294,7 @@
   "تلقائي": [
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
@@ -4921,6 +5361,8 @@
    "app/store/[slug]/_themes/mada/home/MadaHome.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
@@ -4939,6 +5381,10 @@
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx",
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -4994,6 +5440,7 @@
   ],
   "توصلك خلال {0}": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
   ],
   "توصيل خلال {0} أيام": [
@@ -5004,6 +5451,7 @@
   ],
   "توصيل مجاني": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
@@ -5032,6 +5480,7 @@
    "app/store/[slug]/_themes/gym/sections/Countdown.tsx",
    "app/store/[slug]/_themes/mada/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Countdown.tsx",
    "app/store/[slug]/_themes/maximize/sections/Countdown.tsx",
    "app/store/[slug]/_themes/medical/sections/Countdown.tsx",
    "app/store/[slug]/_themes/qirat/sections/Countdown.tsx",
@@ -5055,6 +5504,7 @@
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/mada/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/maximize/states.tsx",
    "app/store/[slug]/_themes/medical/states.tsx",
    "app/store/[slug]/_themes/qirat/states.tsx",
@@ -5077,6 +5527,9 @@
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx"
   ],
+  "جاهزة للطباعة والنشر.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "جاوة": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
@@ -5090,6 +5543,8 @@
    "app/store/[slug]/_themes/mada/product/ProductCard.tsx",
    "app/store/[slug]/_themes/mada/sections/NewArrivals.tsx",
    "app/store/[slug]/_themes/market/product/ProductCard.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
+   "app/store/[slug]/_themes/marsam/product/ProductCard.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
    "app/store/[slug]/_themes/maximize/product/ProductCard.tsx",
    "app/store/[slug]/_themes/medical/product/ProductCard.tsx",
@@ -5115,6 +5570,7 @@
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
@@ -5148,6 +5604,9 @@
   "جواتيمالا": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
+  "جوّه الباقة": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "جوّه البوكس": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
   ],
@@ -5168,6 +5627,7 @@
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
@@ -5188,6 +5648,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -5220,6 +5681,7 @@
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/lib/cart-lines.ts",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
@@ -5244,6 +5706,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -5278,8 +5741,13 @@
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/dune/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mada/sections/Merch.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
+  ],
+  "حمّل فورًا": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "حوّل المبلغ": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
@@ -5316,6 +5784,7 @@
   ],
   "خدمة العملاء": [
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx"
   ],
   "خريطة حزام البن ومناشئ القهوة في المتجر": [
@@ -5339,6 +5808,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -5376,6 +5846,8 @@
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
    "app/store/[slug]/_themes/market/product/ProductCard.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/product/ProductCard.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/maximize/product/QuickView.tsx",
@@ -5398,6 +5870,12 @@
   "خط الاستواء": [
    "app/store/[slug]/_themes/bunn/sections/OriginsMap.tsx"
   ],
+  "خطوات الشغل": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "خطوات الطلب": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
   "خطوة أخيرة": [
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx"
   ],
@@ -5407,6 +5885,9 @@
   "خطوة واحدة وطلبك يوصل.": [
    "app/store/[slug]/_themes/stage/cart/StageCheckout.tsx"
   ],
+  "خطوة واحدة، والدفع بالطريقة اللي تريحك.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "خفّفه بنفس كميته مية أو لبن، وحط تلج.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
@@ -5414,6 +5895,7 @@
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
@@ -5428,17 +5910,24 @@
   ],
   "خلص": [
    "app/store/[slug]/_themes/bunn/product/ProductCard.tsx",
-   "app/store/[slug]/_themes/market/product/ProductCard.tsx"
+   "app/store/[slug]/_themes/market/product/ProductCard.tsx",
+   "app/store/[slug]/_themes/marsam/product/ProductCard.tsx"
   ],
   "خلص حاليًا": [
-   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
+   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "خلص دلوقتي. اسأل المتجر على واتساب عن ميعاد رجوعه، أو شوف حاجة قريبة منه تحت.": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "خلص دلوقتي. اسأل المتجر على واتساب عن ميعاد رجوعه، أو شوف قهوة قريبة منه تحت.": [
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx"
   ],
   "خلص من المخزن حاليًا": [
    "app/store/[slug]/_themes/bunn/ui.tsx",
-   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx"
+   "app/store/[slug]/_themes/marsam/ui.tsx",
+   "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "خلصت الكمية": [
    "app/store/[slug]/_themes/stage/product/ProductCard.tsx"
@@ -5464,6 +5953,7 @@
    "app/store/[slug]/_themes/gym/sections/Countdown.tsx",
    "app/store/[slug]/_themes/mada/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Countdown.tsx",
    "app/store/[slug]/_themes/maximize/sections/Countdown.tsx",
    "app/store/[slug]/_themes/medical/sections/Countdown.tsx",
    "app/store/[slug]/_themes/qirat/sections/Countdown.tsx",
@@ -5486,6 +5976,10 @@
   "دوّر على خاتم، سلسلة، ساعة…": [
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx"
+  ],
+  "دوّر على خدمة، قالب، تصميم…": [
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx"
   ],
   "دوّر على لبن، عيش، زيت…": [
    "app/store/[slug]/_themes/market/header/SearchBar.tsx"
@@ -5539,6 +6033,7 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
@@ -5554,6 +6049,7 @@
    "app/store/[slug]/_themes/gym/info/ContactForm.tsx",
    "app/store/[slug]/_themes/mada/info/ContactForm.tsx",
    "app/store/[slug]/_themes/market/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/marsam/info/ContactForm.tsx",
    "app/store/[slug]/_themes/maximize/info/ContactForm.tsx",
    "app/store/[slug]/_themes/medical/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
@@ -5562,6 +6058,7 @@
   ],
   "رقم {0}": [
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/qirat/sections/ProductSections.tsx"
   ],
   "رقم {0} في الأكثر مبيعًا:": [
@@ -5605,6 +6102,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -5677,6 +6175,9 @@
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx",
@@ -5695,6 +6196,9 @@
   "سؤال عن بن، طحنة، أو طلب؟ ابعتلنا وهنرد عليك.": [
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx"
   ],
+  "سؤال عن خدمة أو طلب؟ ابعتلنا وهنرد عليك.": [
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx"
+  ],
   "سؤال عن مقاس، خامة، أو طلب؟ ابعتلنا وهنرد عليك.": [
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx"
   ],
@@ -5710,6 +6214,7 @@
    "app/store/[slug]/_themes/gym/sections/Countdown.tsx",
    "app/store/[slug]/_themes/mada/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Countdown.tsx",
    "app/store/[slug]/_themes/maximize/sections/Countdown.tsx",
    "app/store/[slug]/_themes/medical/sections/Countdown.tsx",
    "app/store/[slug]/_themes/qirat/sections/Countdown.tsx",
@@ -5754,6 +6259,8 @@
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
   "سلتك فاضية": [
@@ -5779,6 +6286,9 @@
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
@@ -5797,6 +6307,7 @@
   ],
   "سياسات المتجر": [
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
    "app/store/[slug]/_themes/shared/policies/PolicyDocument.tsx"
   ],
@@ -5832,6 +6343,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -5850,12 +6362,14 @@
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "شفتها مؤخرًا": [
    "app/store/[slug]/_themes/bunn/sections/RecentlyViewed.tsx",
+   "app/store/[slug]/_themes/marsam/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/qirat/sections/RecentlyViewed.tsx"
   ],
   "شفتهم مؤخرًا": [
@@ -5889,6 +6403,9 @@
   "شوت واحد": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
+  "شوف الأعمال والباقات، واختار اللي يناسب مشروعك.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "شوف الألعاب": [
    "app/store/[slug]/_themes/arena/states.tsx",
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx"
@@ -5907,6 +6424,12 @@
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/bunn/sections/Hero.tsx"
+  ],
+  "شوف المنتجات": [
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx"
   ],
   "شوف كل الاختيارات": [
    "app/store/[slug]/_themes/qirat/sections/GiftFinder.tsx"
@@ -5977,6 +6500,7 @@
    "app/store/[slug]/_themes/gym/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/mada/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/market/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/maximize/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/medical/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx",
@@ -6017,6 +6541,9 @@
   "ضيف": [
    "app/store/[slug]/_components/offers/OfferHost.tsx"
   ],
+  "ضيف «مدة التسليم» و«التعديلات» و«الملفات» في خصائص منتجين أو أكتر من نفس القسم، وهيتقارنوا هنا.": [
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
+  ],
   "ضيف البن (والسكر لو بتحبه) وقلّب كويس.": [
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
@@ -6050,6 +6577,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCheckout.tsx"
@@ -6069,6 +6597,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -6082,6 +6611,7 @@
    "app/store/[slug]/_themes/gym/footer/GymFooter.tsx",
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/medical/footer/MedicalFooter.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx",
@@ -6134,6 +6664,8 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx",
@@ -6181,6 +6713,9 @@
   "طلبك وصلك": [
    "lib/notifications/email/order-emails.ts"
   ],
+  "طلبك يوصلك لحد بابك، وتقدر تتابعه.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "طلبي": [
    "app/store/[slug]/_themes/market/header/TabBar.tsx"
   ],
@@ -6188,7 +6723,8 @@
    "app/store/[slug]/_themes/market/sections/Hero.tsx"
   ],
   "عدد الأقسام: {0}": [
-   "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx"
+   "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx"
   ],
   "عدد المنتجات": [
    "app/store/[slug]/order/[orderId]/page.tsx",
@@ -6203,6 +6739,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -6217,11 +6754,15 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
+  ],
+  "عدّل عليه وانشره، ولو احتجت مساعدة كلّمنا.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "عدّلنا حقيبتك على حسب المتاح": [
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -6235,6 +6776,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
@@ -6269,7 +6811,8 @@
    "app/store/[slug]/_themes/medical/product/CardActions.tsx"
   ],
   "عرض السلة كاملة": [
-   "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx"
+   "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx"
   ],
   "عرض السلة وكود الخصم": [
    "app/store/[slug]/_themes/dune/cart/CartDrawer.tsx"
@@ -6303,6 +6846,7 @@
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/mada/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
@@ -6315,6 +6859,7 @@
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx",
    "app/store/[slug]/_themes/market/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/market/product/Rail.tsx",
+   "app/store/[slug]/_themes/marsam/product/Rail.tsx",
    "app/store/[slug]/_themes/medical/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/medical/product/Rail.tsx",
    "app/store/[slug]/_themes/qirat/product/Rail.tsx",
@@ -6332,6 +6877,7 @@
    "app/store/[slug]/_themes/gym/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/mada/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/medical/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/qirat/listing/ListingControls.tsx",
@@ -6386,6 +6932,7 @@
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/mada/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -6409,6 +6956,8 @@
    "app/store/[slug]/_themes/gym/sections/Editorial.tsx",
    "app/store/[slug]/_themes/market/sections/Editorial.tsx",
    "app/store/[slug]/_themes/market/sections/HeroSlider.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/medical/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/sections/HeroSlides.tsx",
@@ -6446,6 +6995,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -6457,6 +7007,9 @@
   ],
   "على الصدر": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
+  ],
+  "على صفحة طلبك، جاهزة للتحميل.": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "على واتساب أو في رسالة. اكتبه هنا عشان {0} يبدأ يجهّز طلبك ({1}).": [
    "app/store/[slug]/order/[orderId]/confirm/page.tsx"
@@ -6489,6 +7042,10 @@
    "app/store/[slug]/_themes/mada/sections/Merch.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
    "app/store/[slug]/_themes/market/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/maximize/sections/Collections.tsx",
@@ -6507,6 +7064,9 @@
   ],
   "عن البن ده": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
+  ],
+  "عن الخدمة": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "عن القطعة": [
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
@@ -6540,6 +7100,8 @@
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
@@ -6558,6 +7120,7 @@
   ],
   "عن المنتج": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
   ],
   "عند الترقوة": [
@@ -6580,7 +7143,8 @@
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
   "عندك سؤال عن المنتج؟": [
-   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
+   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "عندك سؤال عن باقة أو طلب؟ ابعتلنا وهنرد عليك.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx"
@@ -6602,11 +7166,18 @@
   "عندك سؤال؟": [
    "app/store/[slug]/_themes/medical/lib/rx.ts"
   ],
+  "عندك فكرة مختلفة أو سؤال؟": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
+  ],
+  "عندك فكرة؟ خلّينا نرسمها.": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
+  ],
   "عندك كوبون خصم؟": [
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx"
   ],
   "عندك كود خصم؟": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
@@ -6617,6 +7188,7 @@
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/bunn/lib/coffee.ts",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
@@ -6650,6 +7222,7 @@
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/bunn/lib/coffee.ts",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
@@ -6691,6 +7264,15 @@
   "فشل الدفع": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
+  "فكرة التصميم": [
+   "app/store/[slug]/_themes/shared/commerce.ts"
+  ],
+  "فكرة التصميم: {0}": [
+   "app/store/[slug]/_themes/shared/track/TrackedOrderView.tsx"
+  ],
+  "فكرتك باختصار": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+  ],
   "فلتر / V60": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
@@ -6715,6 +7297,7 @@
    "app/store/[slug]/_themes/gym/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/mada/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/medical/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/stage/listing/ListingControls.tsx"
@@ -6733,6 +7316,7 @@
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
    "app/store/[slug]/_themes/mada/categories/MadaCategories.tsx",
    "app/store/[slug]/_themes/market/categories/MarketCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
    "app/store/[slug]/_themes/maximize/categories/MaxCategories.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/qirat/categories/QiratCategories.tsx",
@@ -6770,6 +7354,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
@@ -6780,6 +7365,7 @@
   ],
   "في منتجات خلصت، فشلناها.": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "فيتنام": [
@@ -6787,6 +7373,9 @@
   ],
   "فيسبوك": [
    "app/store/[slug]/_themes/shared/social.tsx"
+  ],
+  "قارن الباقات واختار": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "قايمة أمنياتك": [
    "app/store/[slug]/_themes/qirat/cart/WishlistDrawer.tsx"
@@ -6817,6 +7406,7 @@
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
@@ -6869,6 +7459,9 @@
   "قهوتنا جاية منين؟": [
    "app/store/[slug]/_themes/bunn/sections/Origins.tsx"
   ],
+  "قوالب وملفات جاهزة، بتشوف تفاصيل كل واحد قبل ما تشتري.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "قولنا محتاج إيه على واتساب": [
    "app/store/[slug]/_themes/gym/header/DrawerMenu.tsx"
   ],
@@ -6917,6 +7510,8 @@
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
    "app/store/[slug]/_themes/market/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/medical/footer/MedicalFooter.tsx",
    "app/store/[slug]/_themes/medical/header/MedicalHeader.tsx",
@@ -6945,6 +7540,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
@@ -6982,7 +7578,11 @@
    "app/store/[slug]/_themes/maximize/header/MegaMenu.tsx"
   ],
   "كل التفاصيل": [
-   "app/store/[slug]/_themes/bunn/product/QuickView.tsx"
+   "app/store/[slug]/_themes/bunn/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickView.tsx"
+  ],
+  "كل الخدمات": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "كل الشركات": [
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx"
@@ -6991,6 +7591,7 @@
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
@@ -7024,6 +7625,7 @@
   "كل المنتجات": [
    "app/store/[slug]/products/page.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
@@ -7055,6 +7657,12 @@
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
    "app/store/[slug]/_themes/market/header/MarketHeader.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Hero.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/maximize/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/maximize/header/MaxHeader.tsx",
@@ -7082,6 +7690,7 @@
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx"
@@ -7139,6 +7748,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -7163,6 +7773,8 @@
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx",
@@ -7182,6 +7794,7 @@
   "كمّل تسوّق": [
    "components/storefront/popup-view.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx"
   ],
   "كمّل تسوّق ›": [
@@ -7209,6 +7822,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
@@ -7239,6 +7853,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
@@ -7299,6 +7914,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -7307,6 +7923,9 @@
   ],
   "لسه ما اخترتش أي قطعة. اكتشف المجموعة أو تصفّح الكوليكشنز.": [
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx"
+  ],
+  "لسه ما اخترتش حاجة. شوف الخدمات والمنتجات.": [
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx"
   ],
   "لسه ما اخترتش حاجة. شوف القهوة أو أدوات التحضير.": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx"
@@ -7372,13 +7991,15 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/riwaq/listing/RiwaqListing.tsx",
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "لسه مفيش منتجات هنا. شوف باقي الأقسام.": [
-   "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx"
+   "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx"
   ],
   "لسه مفيش منتجات هنا. شوف باقي منتجات المتجر.": [
    "app/store/[slug]/_themes/cello/categories/CelloCategories.tsx",
@@ -7408,6 +8029,7 @@
   ],
   "لفترة محدودة": [
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/qirat/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/stage/sections/ProductRow.tsx"
   ],
@@ -7432,6 +8054,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -7468,6 +8091,9 @@
   "لينك تتبّع الطلب": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
+  "ليه {0}": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
+  ],
   "ليه {0}؟": [
    "app/store/[slug]/_themes/stage/sections/Editorial.tsx"
   ],
@@ -7478,8 +8104,12 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
+  ],
+  "ليه تشتغل معانا؟": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "ليه تشحن مننا؟": [
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx"
@@ -7509,6 +8139,7 @@
    "app/store/[slug]/_themes/gym/footer/GymFooter.tsx",
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
    "app/store/[slug]/_themes/market/footer/MarketFooter.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
    "app/store/[slug]/_themes/maximize/footer/MaxFooter.tsx",
    "app/store/[slug]/_themes/medical/footer/MedicalFooter.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx",
@@ -7552,6 +8183,7 @@
   ],
   "متوفر وجاهز للطلب": [
    "app/store/[slug]/_themes/bunn/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
   "متوفر{0}": [
@@ -7583,6 +8215,9 @@
   "مثلًا ٥٤": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
+  "مثلًا: نخلة كافيه": [
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+  ],
   "مجاليش كود — ابعت تاني": [
    "app/store/[slug]/order/[orderId]/confirm/ConfirmOrderForm.tsx"
   ],
@@ -7604,6 +8239,8 @@
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
@@ -7664,6 +8301,7 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "مختار": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/riwaq/product/ProductCard.tsx"
   ],
   "مختارات": [
@@ -7671,6 +8309,7 @@
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/mada/sections/FeaturedCollection.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
    "app/store/[slug]/_themes/medical/home/MedicalHome.tsx"
   ],
@@ -7680,6 +8319,8 @@
   "مختارات المتجر": [
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/footer/QiratFooter.tsx",
    "app/store/[slug]/_themes/qirat/header/QiratHeader.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -7689,6 +8330,7 @@
   ],
   "مختارات ليك": [
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx"
   ],
   "مختارات من المتجر": [
@@ -7723,6 +8365,10 @@
   "مدار السرطان": [
    "app/store/[slug]/_themes/bunn/sections/OriginsMap.tsx"
   ],
+  "مدة التسليم": [
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
   "مدفوع": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
@@ -7746,6 +8392,9 @@
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx"
   ],
+  "مرّر للتكبير": [
+   "app/store/[slug]/_themes/marsam/pdp/Gallery.tsx"
+  ],
   "مساء الخير": [
    "app/store/[slug]/_themes/market/lib/market.ts"
   ],
@@ -7757,6 +8406,7 @@
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/mada/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
@@ -7783,6 +8433,7 @@
    "app/store/[slug]/_themes/mada/header/SearchPanel.tsx",
    "app/store/[slug]/_themes/mada/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -7797,6 +8448,7 @@
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/mada/header/SearchPanel.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -7808,6 +8460,7 @@
    "app/store/[slug]/_themes/cello/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/gym/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/market/sections/RecentlyViewed.tsx",
+   "app/store/[slug]/_themes/marsam/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/maximize/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/medical/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/qirat/sections/RecentlyViewed.tsx",
@@ -7820,6 +8473,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -7839,6 +8493,8 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/ListingControls.tsx",
@@ -7884,6 +8540,7 @@
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
@@ -7893,6 +8550,7 @@
   "مظهر المتجر": [
    "app/store/[slug]/_themes/bunn/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/market/header/AppearanceToggle.tsx",
+   "app/store/[slug]/_themes/marsam/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/qirat/header/AppearanceToggle.tsx",
    "app/store/[slug]/_themes/stage/header/AppearanceToggle.tsx"
   ],
@@ -7908,6 +8566,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -7931,6 +8590,7 @@
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
    "app/store/[slug]/_themes/market/categories/MarketCategories.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
    "app/store/[slug]/_themes/medical/categories/MedicalCategories.tsx",
    "app/store/[slug]/_themes/stage/categories/StageCategories.tsx"
   ],
@@ -7957,6 +8617,7 @@
    "app/store/[slug]/_themes/gym/cart/GymCheckout.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCheckout.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCheckout.tsx",
@@ -7988,6 +8649,7 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/riwaq/listing/RiwaqListing.tsx",
@@ -8008,6 +8670,7 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/ListingControls.tsx",
@@ -8022,6 +8685,7 @@
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -8036,11 +8700,15 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
    "app/store/[slug]/_themes/riwaq/listing/RiwaqListing.tsx",
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
+  ],
+  "مقارنة الباقات": [
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "مقاس {0}": [
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
@@ -8069,6 +8737,9 @@
   "مقترحات ليك.": [
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
   ],
+  "مقترحات وتعديلات": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "مقدرناش نحمّل الحقيبة.": [
    "app/store/[slug]/_themes/qirat/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
@@ -8078,6 +8749,7 @@
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
@@ -8112,6 +8784,8 @@
    "app/store/[slug]/_themes/mada/cart/MadaCheckout.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCart.tsx",
    "app/store/[slug]/_themes/market/cart/MarketCheckout.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
+   "app/store/[slug]/_themes/marsam/cart/MarsamCheckout.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCheckout.tsx",
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
@@ -8130,10 +8804,12 @@
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
   "ممكن تعجبك كمان": [
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
   ],
   "ممكن يعجبك كمان": [
@@ -8173,6 +8849,7 @@
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
+   "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/medical/states.tsx",
    "app/store/[slug]/_themes/stage/states.tsx"
   ],
@@ -8190,6 +8867,7 @@
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mada/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/market/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/marsam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/maximize/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/qirat/listing/FilterPanel.tsx",
@@ -8201,6 +8879,7 @@
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
@@ -8217,6 +8896,9 @@
    "app/store/[slug]/_themes/gym/listing/GymListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
    "app/store/[slug]/_themes/market/listing/MarketListing.tsx",
+   "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Categories.tsx",
    "app/store/[slug]/_themes/maximize/listing/MaxListing.tsx",
    "app/store/[slug]/_themes/medical/listing/MedicalListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx",
@@ -8230,6 +8912,7 @@
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx",
@@ -8241,11 +8924,21 @@
   "من اختيارات المتجر": [
    "app/store/[slug]/_themes/dune/sections/Spotlight.tsx"
   ],
+  "من الاختيار للتحميل": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "من الطلب لحد بابك": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "من العملاء": [
    "app/store/[slug]/_themes/gym/sections/Editorial.tsx"
   ],
+  "من الفكرة للملف النهائي": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
   "من زيارتك": [
    "app/store/[slug]/_themes/bunn/sections/RecentlyViewed.tsx",
+   "app/store/[slug]/_themes/marsam/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/qirat/sections/RecentlyViewed.tsx"
   ],
   "من عملاء جرّبوها": [
@@ -8257,6 +8950,9 @@
   ],
   "من عملائنا.": [
    "app/store/[slug]/_themes/stage/sections/Editorial.tsx"
+  ],
+  "من غير تعديلات": [
+   "app/store/[slug]/_themes/marsam/ui.tsx"
   ],
   "من قسم {0}": [
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
@@ -8275,7 +8971,8 @@
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx"
   ],
   "من نفس القسم": [
-   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
+   "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "من نفس المجموعة": [
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
@@ -8291,6 +8988,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/riwaq/info/RiwaqInfo.tsx",
@@ -8311,6 +9009,7 @@
    "app/store/[slug]/_themes/gym/sections/Hero.tsx",
    "app/store/[slug]/_themes/mada/header/SearchPanel.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
@@ -8341,6 +9040,7 @@
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx",
+   "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
@@ -8359,6 +9059,9 @@
   ],
   "منتجين في الصف": [
    "app/store/[slug]/_themes/dune/listing/ListingControls.tsx"
+  ],
+  "مود بورد": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
   ],
   "موقع شركة الشحن: {0}": [
    "lib/notifications/email/order-emails.ts"
@@ -8391,6 +9094,7 @@
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx",
+   "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx",
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
   ],
   "نتائج «{0}».": [
@@ -8403,6 +9107,7 @@
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/mada/header/SearchPanel.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/marsam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/maximize/header/SearchBar.tsx",
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx",
    "app/store/[slug]/_themes/qirat/header/SearchBar.tsx",
@@ -8442,6 +9147,7 @@
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -8464,6 +9170,7 @@
    "app/store/[slug]/_themes/mada/sections/QuickViewButton.tsx",
    "app/store/[slug]/_themes/market/product/CardActions.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
+   "app/store/[slug]/_themes/marsam/product/QuickView.tsx",
    "app/store/[slug]/_themes/maximize/product/CardActions.tsx",
    "app/store/[slug]/_themes/maximize/product/QuickView.tsx",
    "app/store/[slug]/_themes/medical/product/CardActions.tsx",
@@ -8517,11 +9224,17 @@
   "نفدت حاليًا": [
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
   ],
+  "نفس الخدمة بمستويات مختلفة — شوف الفرق في سطر.": [
+   "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
+  ],
   "نهارك سعيد": [
    "app/store/[slug]/_themes/market/lib/market.ts"
   ],
   "نور حسن": [
    "app/store/[slug]/_components/sections/TestimonialsSection.tsx"
+  ],
+  "نوريك اتجاهات، تختار واحد، ونظبطه لحد ما تبقى راضي.": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "نوع القطعة": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx",
@@ -8545,6 +9258,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -8571,13 +9285,15 @@
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
   "هتظهر هنا أول ما تضيف قسم فيه منتجات.": [
-   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx"
+   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "هتظهر هنا لوحدها أول ما المتجر يبدأ يبيع.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/market/home/MarketHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx",
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
@@ -8599,6 +9315,7 @@
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
@@ -8606,7 +9323,8 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "هيتملى من أقسامك أول ما يبقى عندك قسمين فيهم منتجات.": [
-   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx"
+   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
+   "app/store/[slug]/_themes/marsam/home/MarsamHome.tsx"
   ],
   "هيتملى من ألعابك أول ما يبقى عندك لعبتين بصور.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx"
@@ -8640,6 +9358,8 @@
    "app/store/[slug]/_themes/mada/footer/MadaFooter.tsx",
    "app/store/[slug]/_themes/mada/info/MadaInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx",
+   "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx",
    "app/store/[slug]/_themes/maximize/info/MaxInfo.tsx",
    "app/store/[slug]/_themes/medical/header/UtilityBar.tsx",
    "app/store/[slug]/_themes/medical/info/MedicalInfo.tsx",
@@ -8661,7 +9381,9 @@
   "وصل جديد": [
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
-   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx"
+   "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
+   "app/store/[slug]/_themes/marsam/footer/MarsamFooter.tsx",
+   "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx"
   ],
   "وصل حديثًا": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
@@ -8732,6 +9454,7 @@
   ],
   "وفّر {0}٪": [
    "app/store/[slug]/_themes/bunn/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
@@ -8751,6 +9474,12 @@
   ],
   "يبدو أن الطلب غير موجود أو لا تملك صلاحية عرض تفاصيله.": [
    "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "يلا نشتغل": [
+   "app/store/[slug]/_themes/marsam/sections/Editorial.tsx"
+  ],
+  "يوصلك": [
+   "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
   "يوصلك خلال {0}": [
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
@@ -8773,6 +9502,7 @@
    "app/store/[slug]/_themes/gym/sections/Countdown.tsx",
    "app/store/[slug]/_themes/mada/sections/Countdown.tsx",
    "app/store/[slug]/_themes/market/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/marsam/sections/Countdown.tsx",
    "app/store/[slug]/_themes/maximize/sections/Countdown.tsx",
    "app/store/[slug]/_themes/medical/sections/Countdown.tsx",
    "app/store/[slug]/_themes/qirat/sections/Countdown.tsx",
@@ -8783,6 +9513,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
@@ -8790,6 +9521,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
+   "app/store/[slug]/_themes/marsam/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],

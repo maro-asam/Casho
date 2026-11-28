@@ -23,6 +23,12 @@ describe("cleanSelectedFeatures", () => {
     expect(cleaned?.playerName).toHaveLength(80);
   });
 
+  it("lets the design brief run longer than other options", () => {
+    const cleaned = cleanSelectedFeatures({ brandName: "ن".repeat(200), brief: "فكرة ".repeat(200) });
+    expect(cleaned?.brandName).toHaveLength(80);
+    expect(cleaned?.brief).toHaveLength(400);
+  });
+
   it("keeps at most six options", () => {
     const many = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`k${i}`, "v"]));
     expect(Object.keys(cleanSelectedFeatures(many) ?? {})).toHaveLength(6);

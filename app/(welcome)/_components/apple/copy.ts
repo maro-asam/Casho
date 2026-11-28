@@ -239,6 +239,7 @@ const ar = {
       { id: "qirat", name: "كاشو قيراط", note: "سيريف ودهبي. مجوهرات وإكسسوارات." },
       { id: "arena", name: "كاشو أرينا", note: "بنفسجي متوهج. شحن ألعاب وتطبيقات." },
       { id: "bunn", name: "كاشو بُن", note: "كرافت وإسبريسو. قهوة ومحامص." },
+      { id: "marsam", name: "كاشو مَرسم", note: "ملف تصميم. مصممين وخدمات رقمية." },
     ],
   },
   showcase: {
@@ -563,6 +564,7 @@ const en: LandingCopy = {
       { id: "qirat", name: "Casho Qirat", note: "Serif and gold. Jewelry and accessories." },
       { id: "arena", name: "Casho Arena", note: "Glowing violet. Game and app top-ups." },
       { id: "bunn", name: "Casho Bunn", note: "Kraft and espresso. Coffee and roasters." },
+      { id: "marsam", name: "Casho Marsam", note: "A design file. Designers and digital services." },
     ],
   },
   showcase: {

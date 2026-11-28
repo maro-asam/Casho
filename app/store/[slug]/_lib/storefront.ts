@@ -115,6 +115,7 @@ export async function toProductCards(rows: CardRow[]): Promise<ProductCardData[]
     brand: p.brand,
     isNew: now - p.createdAt.getTime() < NEW_FOR_MS,
     attributes: readProductAttributes(p.attributes),
+    isDigital: p.isDigital,
   }));
 }
 

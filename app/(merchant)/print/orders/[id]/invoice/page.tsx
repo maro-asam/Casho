@@ -30,6 +30,8 @@ const FEATURE_LABELS: Record<string, string> = {
   get playerId() { return tr("معرّف اللاعب"); },
   get playerName() { return tr("اسم اللاعب"); },
   get grind() { return tr("الطحنة"); },
+  get brandName() { return tr("اسم البراند"); },
+  get brief() { return tr("فكرة التصميم"); },
 };
 
 function MetaRow({ label, children }: { label: string; children: ReactNode }) {

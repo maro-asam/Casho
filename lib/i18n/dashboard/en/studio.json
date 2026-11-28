@@ -200,5 +200,12 @@
  "خريطة بمناشئ قهوتك من خاصية «المنشأ» في المنتجات، والعميل يدوس على البلد ويشوف قهوتها.": "A map of your coffees' origins from the products' «origin» detail; shoppers tap a country to see its coffees.",
  "اقفلها لو بتبيع البن مطحون جاهز: صفحة البن هتطلب من غير الطحنة.": "Turn it off if you sell coffee already ground: coffee pages order without a grind.",
  "اختيار الطحنة": "Grind choice",
- "البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب.": "Whole-bean coffee asks the shopper to pick a grind (whole bean, espresso, Turkish, filter…), and it shows on the order."
+ "البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب.": "Whole-bean coffee asks the shopper to pick a grind (whole bean, espresso, Turkish, filter…), and it shows on the order.",
+ "خطوات الشغل": "How we work",
+ "أربع خطوات على مسار قلم: من الفكرة للملف النهائي في الخدمات، أو من الطلب لحد الباب في المنتجات.": "Four steps on a pen path: from idea to final file for services, or from order to door for products.",
+ "مقارنة الباقات": "Package comparison",
+ "باقات من نفس القسم جنب بعض: مدة التسليم والتعديلات والملفات واللي بتشمله كل باقة، من خصائص المنتجات.": "Packages from one category side by side: delivery time, revisions, files and what each includes, from the products' details.",
+ "بيظهر في الخدمات بس: المنتجات اللي في خصائصها «مدة التسليم» أو «التعديلات» أو «المقترحات».": "Shown on services only: products whose details include “Delivery time”, “Revisions” or “Concepts”.",
+ "البريف مع الطلب": "Brief with the order",
+ "العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.": "Customers type their brand name and idea when ordering a service (optional), and you see them on the order."
 }

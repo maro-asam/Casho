@@ -21,6 +21,7 @@ const THEME_TOKENS: Record<string, { bg: string; fg: string; primary: string; ac
   qirat: { bg: "#fbf9f5", fg: "#1f1a14", primary: "#1f1a14", accent: "#b08d57", serif: true },
   arena: { bg: "#080512", fg: "#f6f1ff", primary: "#a855f7", accent: "#e879f9" },
   bunn: { bg: "#f6f1e8", fg: "#22160f", primary: "#2b1a12", accent: "#c4813e" },
+  marsam: { bg: "#f2f1ed", fg: "#111113", primary: "#111113", accent: "#2f5bff" },
 };
 
 export default function ThemesRail() {

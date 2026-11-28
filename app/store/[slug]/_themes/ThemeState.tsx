@@ -124,6 +124,15 @@ import {
   BunnPageSkeleton,
   BunnProductSkeleton,
 } from "./bunn/states";
+import {
+  MarsamCategoriesSkeleton,
+  MarsamGridPageSkeleton,
+  MarsamHomeSkeleton,
+  MarsamListingSkeleton,
+  MarsamNotFound,
+  MarsamPageSkeleton,
+  MarsamProductSkeleton,
+} from "./marsam/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -245,6 +254,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: BunnCategoriesSkeleton,
     grid: BunnGridPageSkeleton,
     "not-found": BunnNotFound,
+  },
+  marsam: {
+    home: MarsamHomeSkeleton,
+    listing: MarsamListingSkeleton,
+    product: MarsamProductSkeleton,
+    page: MarsamPageSkeleton,
+    categories: MarsamCategoriesSkeleton,
+    grid: MarsamGridPageSkeleton,
+    "not-found": MarsamNotFound,
   },
 };
 

@@ -1023,6 +1023,9 @@
   "أرامكس": [
    "lib/shipping/carriers.ts"
   ],
+  "أربع خطوات على مسار قلم: من الفكرة للملف النهائي في الخدمات، أو من الطلب لحد الباب في المنتجات.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "أرسل رابط دعوة للمستخدم عبر البريد الإلكتروني أو أي وسيلة أخرى.": [
    "app/(merchant)/dashboard/settings/_components/StoreMembers.tsx"
   ],
@@ -2960,6 +2963,10 @@
   "اسحب عشان ترتّب {0}": [
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
+  "اسم البراند": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
   "اسم البنك، اسم الحساب، رقم الحساب والـ IBAN.": [
    "app/(merchant)/dashboard/payment-methods/_components/method-meta.ts"
   ],
@@ -3787,6 +3794,9 @@
   ],
   "البريد المصري": [
    "lib/shipping/carriers.ts"
+  ],
+  "البريف مع الطلب": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
   "البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب.": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
@@ -4962,6 +4972,9 @@
   "العميل بيختار منها في صفحة الدفع.": [
    "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx"
   ],
+  "العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "العميل بيكتبه في السلة — أو يدخل من لينك الكود وبيتطبق لوحده.": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"
   ],
@@ -6068,6 +6081,9 @@
   "بارز": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "باقات من نفس القسم جنب بعض: مدة التسليم والتعديلات والملفات واللي بتشمله كل باقة، من خصائص المنتجات.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "باقة": [
    "app/(merchant)/dashboard/products/_components/BundleItemsInput.tsx"
   ],
@@ -6583,6 +6599,9 @@
   ],
   "بيظهر في أماكن المنتجات المميزة في واجهة المتجر.": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
+  ],
+  "بيظهر في الخدمات بس: المنتجات اللي في خصائصها «مدة التسليم» أو «التعديلات» أو «المقترحات».": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
   "بيظهر في الفوتر وصفحة «من نحن». سطرين عن متجرك بيبنوا ثقة.": [
    "app/(merchant)/(builder)/builder/_components/panels/IdentityPanel.tsx"
@@ -7724,6 +7743,9 @@
   "ثيم للمتاجر الكبيرة: بحث بالتصنيف، قائمة تصنيفات كبيرة، شبكة عروض، منتجات كثيفة بفلاتر، نظرة سريعة، وسلة جانبية.": [
    "constants/store-themes.ts"
   ],
+  "ثيم للمصممين والاستوديوهات والمنتجات الرقمية، وينفع لأي متجر: المتجر كأنه ملف تصميم — كانفاس منقّط ومساطر، كل منتج فريم باسمه وسعره في بادج المقاس، تحديد بمقابض ومؤشرات متعاونين. صفحة المنتج لوحة خصائص فيها مدة التسليم والتعديلات والملفات من خصائص المنتج، والخدمات بتطلب البريف مع الطلب. مقارنة باقات، وخطوات شغل بمسار قلم. فاتح وغامق.": [
+   "constants/store-themes.ts"
+  ],
   "ثيم متكامل بأقسام مرنة، قائمة كبيرة، سلة جانبية، ونظرة سريعة على المنتجات.": [
    "constants/store-themes.ts"
   ],
@@ -8466,6 +8488,9 @@
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx",
    "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx",
    "app/(merchant)/dashboard/apps/confirm-it/_components/ConfirmItClient.tsx"
+  ],
+  "خطوات الشغل": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "خطوات الطلب": [
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
@@ -10793,6 +10818,10 @@
   "فعّل طريقة دفع واحدة على الأقل.": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
+  "فكرة التصميم": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
   "فلكستوك": [
    "lib/shipping/carriers.ts"
   ],
@@ -11158,6 +11187,9 @@
    "constants/store-themes.ts"
   ],
   "كاشو ماركت": [
+   "constants/store-themes.ts"
+  ],
+  "كاشو مَرسم": [
    "constants/store-themes.ts"
   ],
   "كاشو ميديكال": [
@@ -13192,6 +13224,9 @@
   ],
   "مفيش ولا منتج من اللي اتباعوا ({0} منتج) ليه سعر تكلفة، فمش هنقدر نحسب ربحك. ضيف سعر التكلفة من صفحة المنتج.": [
    "app/(merchant)/dashboard/reports/_lib/reports-data.ts"
+  ],
+  "مقارنة الباقات": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "مقارنةً بالسابق": [
    "app/(merchant)/dashboard/crm/page.tsx"
@@ -16884,6 +16919,9 @@
   ],
   "سلتك جاهزة": [
    "actions/store/cart-recovery.actions.ts"
+  ],
+  "سلتك فاضية. ضيف المنتجات تاني وكمّل طلبك.": [
+   "actions/store/orders.actions.ts"
   ],
   "سوهاج": [
    "lib/integrations/woocommerce/mappers.ts"

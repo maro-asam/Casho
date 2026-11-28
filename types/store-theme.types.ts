@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -91,6 +91,11 @@ export type ThemeLayout = {
    *  espresso, Turkish, filter…) and sends it with the order as the cart
    *  line's `grind` feature. Off = beans go as they are. Missing = on. */
   grind?: boolean;
+  /** Casho Marsam only: a service (a product whose details give a delivery
+   *  time, revisions or concepts) asks for the brand name and the idea and
+   *  sends them with the order as the cart line's `brandName` / `brief`
+   *  features (lib/orders/account-fields). Off = no questions. Missing = on. */
+  brief?: boolean;
 };
 
 // ─── Section Content Types ────────────────────────────────────────────────────
@@ -260,7 +265,9 @@ export type SectionKey =
   | "showSpotlight"
   | "showGiftFinder"
   | "showBrewGuide"
-  | "showOrigins";
+  | "showOrigins"
+  | "showProcess"
+  | "showPackages";
 
 /**
  * Recommended default section order for new stores.
@@ -288,6 +295,8 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showGiftFinder",
   "showBrewGuide",
   "showOrigins",
+  "showProcess",
+  "showPackages",
 ];
 
 export type HomePageSections = {
@@ -316,6 +325,8 @@ export type HomePageSections = {
   showGiftFinder: boolean;
   showBrewGuide: boolean;
   showOrigins: boolean;
+  showProcess: boolean;
+  showPackages: boolean;
   /** Render order — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: SectionKey[];
 };

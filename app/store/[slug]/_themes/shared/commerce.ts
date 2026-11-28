@@ -29,6 +29,8 @@ export const FEATURE_LABEL: Record<string, string> = {
   get playerName() { return st("اسم اللاعب"); },
   // How coffee beans are ground (Casho Bunn asks for it on coffee, see bunn/lib/coffee).
   get grind() { return st("الطحنة"); },
+  get brandName() { return st("اسم البراند"); },
+  get brief() { return st("فكرة التصميم"); },
 };
 
 export const SORT_OPTIONS: { value: ProductsQuery["sort"]; label: string }[] = [

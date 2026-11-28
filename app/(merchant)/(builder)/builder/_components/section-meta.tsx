@@ -1,5 +1,7 @@
 import {
   AlignLeft,
+  Columns3,
+  PenTool,
   Coffee,
   Globe2,
   Calculator,
@@ -198,6 +200,22 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("خريطة بمناشئ قهوتك من خاصية «المنشأ» في المنتجات، والعميل يدوس على البلد ويشوف قهوتها."); },
     group: "story",
     themes: ["bunn"],
+  },
+  showProcess: {
+    icon: PenTool,
+    tint: "bg-(--sys-indigo)",
+    get label() { return tr("خطوات الشغل"); },
+    get description() { return tr("أربع خطوات على مسار قلم: من الفكرة للملف النهائي في الخدمات، أو من الطلب لحد الباب في المنتجات."); },
+    group: "story",
+    themes: ["marsam"],
+  },
+  showPackages: {
+    icon: Columns3,
+    tint: "bg-(--sys-blue)",
+    get label() { return tr("مقارنة الباقات"); },
+    get description() { return tr("باقات من نفس القسم جنب بعض: مدة التسليم والتعديلات والملفات واللي بتشمله كل باقة، من خصائص المنتجات."); },
+    group: "sales",
+    themes: ["marsam"],
   },
 };
 
@@ -446,6 +464,30 @@ function thumb(id: SectionKey) {
           <div className="absolute inset-0 bg-[radial-gradient(circle,#f2e9dd55_1px,transparent_1.2px)] bg-[length:5px_5px]" />
           {[[22, 46], [48, 38], [56, 30], [78, 52]].map(([x, y], i) => (
             <div key={i} className="absolute size-1.5 rounded-full bg-[#e3b17b] ring-2 ring-[#e3b17b]/30" style={{ insetInlineStart: `${x}%`, top: `${y}%` }} />
+          ))}
+        </div>
+      );
+    case "showProcess":
+      return (
+        <div className="relative h-full overflow-hidden rounded-[6px] bg-[#f2f1ed]">
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            <path d="M10 14 C 22 14, 28 28, 38 28 S 54 14, 62 14 S 80 28, 90 28" fill="none" stroke="#2f5bff" strokeWidth="1.2" />
+          </svg>
+          {[[10, 14], [38, 28], [62, 14], [90, 28]].map(([x, y], i) => (
+            <div key={i} className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 border border-[#2f5bff] bg-white" style={{ left: `${x}%`, top: `${(y / 40) * 100}%` }} />
+          ))}
+        </div>
+      );
+    case "showPackages":
+      return (
+        <div className="grid h-full grid-cols-3 gap-1 rounded-[6px] bg-[#e7e6e1] p-1">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className={cn("flex flex-col gap-0.5 rounded-[3px] bg-white p-1", i === 2 && "ring-1 ring-[#2f5bff]")}>
+              <div className="h-1 w-3/4 rounded-full bg-[#111113]" />
+              <div className="h-0.5 w-1/2 rounded-full bg-[#111113]/30" />
+              <div className="h-0.5 w-2/3 rounded-full bg-[#111113]/30" />
+              <div className={cn("mt-auto h-1.5 rounded-[2px]", i === 2 ? "bg-[#2f5bff]" : "bg-[#111113]/15")} />
+            </div>
           ))}
         </div>
       );

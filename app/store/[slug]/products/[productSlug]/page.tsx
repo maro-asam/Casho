@@ -222,6 +222,7 @@ export default async function ProductDetailsRoute({ params }: ProductDetailsRout
           bundleItems: Array.isArray(product.bundleItems) ? (product.bundleItems as BundleItem[]) : null,
           category: product.category,
           attributes: readProductAttributes(product.attributes),
+          isDigital: product.isDigital,
         }}
         reviews={reviews}
         related={await toProductCards(relatedRows)}
