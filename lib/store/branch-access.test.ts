@@ -84,8 +84,15 @@ describe("branch scope (reports)", () => {
     expect(scope).toMatchObject({ kind: "branch", branchIds: ["nasr"] });
   });
 
-  it("single-branch stores never get an 'all' scope", () => {
-    const scope = resolveBranchScope(owner, [downtown], ALL_BRANCHES);
+  it("a single-branch store is the whole store for the owner (online orders and visits included)", () => {
+    for (const requested of [ALL_BRANCHES, "downtown", null]) {
+      expect(resolveBranchScope(owner, [downtown], requested)).toMatchObject({ kind: "all", branch: null, branchIds: null });
+      expect(resolveBranchScope(legacyMember, [downtown], requested)).toMatchObject({ kind: "all", branchIds: null });
+    }
+  });
+
+  it("a member restricted to one branch still sees only that branch", () => {
+    const scope = resolveBranchScope(ahmed, accessibleBranches(ahmed, all), ALL_BRANCHES);
     expect(scope).toMatchObject({ kind: "branch", branchIds: ["downtown"] });
   });
 

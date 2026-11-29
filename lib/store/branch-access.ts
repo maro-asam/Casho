@@ -52,8 +52,10 @@ export type BranchScope<T extends BranchLike> =
   | { kind: "all"; branch: null; branchIds: string[] | null };
 
 /**
- * Scope for read-only screens (reports, lists). "all" is only offered when the user
- * can see more than one branch; restricted members get their own branches only.
+ * Scope for read-only screens (reports, lists). Restricted members get their own
+ * branches only. In a single-branch store, a user who may see every branch gets
+ * the whole store: online orders and storefront visits belong to no branch, so
+ * filtering by the only branch would leave an online store's reports at zero.
  */
 export function resolveBranchScope<T extends BranchLike>(
   access: BranchAccess,
@@ -61,6 +63,7 @@ export function resolveBranchScope<T extends BranchLike>(
   requested: string | null | undefined,
 ): BranchScope<T> | null {
   if (!allowed.length) return null;
+  if (allowed.length === 1 && hasAllBranchAccess(access)) return { kind: "all", branch: null, branchIds: null };
   const wantsAll = requested === ALL_BRANCHES || (!requested && allowed.length > 1);
   if (wantsAll && allowed.length > 1) {
     return { kind: "all", branch: null, branchIds: hasAllBranchAccess(access) ? null : allowed.map((b) => b.id) };

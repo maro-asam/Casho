@@ -8,6 +8,7 @@ import { parseRange } from "@/app/(merchant)/dashboard/reports/_lib/range";
 import { getReportsData } from "@/app/(merchant)/dashboard/reports/_lib/reports-data";
 import { prisma } from "@/lib/prisma";
 import { requireBranchScope } from "@/lib/store/branch-context";
+import { ALL_BRANCHES } from "@/lib/store/branch-access";
 
 type Cell = string | number | null;
 
@@ -39,7 +40,7 @@ export async function GET(request: NextRequest) {
       to: sp.get("to") ?? undefined,
     });
     // Same branch scope as the reports page (re-validated server side).
-    const { scope } = await requireBranchScope("view_analytics", sp.get("branch"));
+    const { scope } = await requireBranchScope("view_analytics", sp.get("branch") ?? ALL_BRANCHES);
     const d = await getReportsData(store.id, range, scope.branchIds);
     const { kpis, pnl } = d;
 

@@ -7,6 +7,7 @@ import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { LargeTitle, Segmented, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { BranchSwitcher } from "@/components/branch/BranchSwitcher";
 import { requireBranchScope } from "@/lib/store/branch-context";
+import { ALL_BRANCHES } from "@/lib/store/branch-access";
 import { prisma } from "@/lib/prisma";
 import { cairoDayKey, parseRange } from "./_lib/range";
 import { getReportsData } from "./_lib/reports-data";
@@ -47,7 +48,9 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
     to: readParam(params, "to"),
     period: readParam(params, "period"),
   });
-  const { scope, branches } = await requireBranchScope("view_analytics");
+  // The branch comes from the link, never from the branch remembered for the
+  // POS: reports always open on every branch (online orders included).
+  const { scope, branches } = await requireBranchScope("view_analytics", readParam(params, "branch") ?? ALL_BRANCHES);
   const data = await getReportsData(store.id, range, scope.branchIds);
   const multiBranch = branches.length > 1;
 
@@ -80,6 +83,7 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
               branches={branches}
               value={scope.branch?.id ?? "all"}
               allowAll
+              param="branch"
               className="h-11 rounded-full border-0 bg-card px-4 text-[15px] font-normal shadow-none"
             />
             {data.hasEverSold && (

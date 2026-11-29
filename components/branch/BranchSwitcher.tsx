@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Lock, Store } from "lucide-react";
 import { SwitchBranchAction } from "@/actions/inventory/branches.actions";
@@ -21,6 +21,12 @@ type Props = {
   lockedReason?: string;
   /** Which store context to validate against (POS follows the picked store). */
   surface?: "pos" | "dashboard";
+  /**
+   * Keep the choice in this search param instead of the remembered branch
+   * (reports: always open on every branch, whatever was picked in the POS).
+   * "all" removes the param.
+   */
+  param?: string;
   className?: string;
 };
 
@@ -28,8 +34,10 @@ type Props = {
  * Picks the branch the user works in / looks at. Hidden for single-branch stores,
  * so they see the app exactly as before branches existed.
  */
-export function BranchSwitcher({ branches, value, allowAll = false, lockedReason, surface = "dashboard", className }: Props) {
+export function BranchSwitcher({ branches, value, allowAll = false, lockedReason, surface = "dashboard", param, className }: Props) {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [pending, startTransition] = useTransition();
 
   if (branches.length <= 1) return null;
@@ -50,6 +58,15 @@ export function BranchSwitcher({ branches, value, allowAll = false, lockedReason
 
   const onChange = (next: string) => {
     if (next === value) return;
+    if (param) {
+      const query = new URLSearchParams(searchParams.toString());
+      if (next === ALL) query.delete(param);
+      else query.set(param, next);
+      query.delete("page");
+      const qs = query.toString();
+      startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+      return;
+    }
     startTransition(async () => {
       try {
         await SwitchBranchAction(next, surface);
