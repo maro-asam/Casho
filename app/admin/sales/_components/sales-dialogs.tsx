@@ -245,24 +245,45 @@ export function RepStatusDialog({ salesRepId, status }: { salesRepId: string; st
 
 type RepOption = { id: string; label: string };
 
+/** Super admins only: the start days they can credit a rep from (YYYY-MM-DD, Cairo). */
+export type CreditChoices = { thisMonth: string; lastMonth: string; today: string };
+type CreditPick = "thisMonth" | "lastMonth" | "custom" | "none";
+
+const dayLabel = (key: string) =>
+  new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
+
 export function AssignCustomerDialog({
   reps,
   customerUserId,
+  customerLabel,
   currentRepId,
   triggerLabel,
   trigger = "inline",
+  credit,
+  defaultCredit = "none",
 }: {
   reps: RepOption[];
   customerUserId?: string;
+  /** Who is being assigned, shown in the dialog (rows that open it for one customer). */
+  customerLabel?: string;
   currentRepId?: string;
   triggerLabel: string;
   /** `page`: a gray capsule on the grouped background; `row`: a compact capsule in a list row; `inline`: inside a card. */
   trigger?: "page" | "row" | "inline";
+  /** Set for super admins: they may credit the rep for payments already made. */
+  credit?: CreditChoices;
+  defaultCredit?: CreditPick;
 }) {
   const [open, setOpen] = useState(false);
   const [repId, setRepId] = useState("");
+  const [pick, setPick] = useState<CreditPick>(credit ? defaultCredit : "none");
+  const [customDay, setCustomDay] = useState(credit?.thisMonth ?? "");
   const { submit, pending, errors } = useSalesForm(assignCustomerToSalesRepAction, () => setOpen(false));
-  const choices = reps.filter((r) => r.id !== currentRepId);
+  // A super admin may pick the current rep too, to credit them for earlier payments.
+  const choices = credit ? reps : reps.filter((r) => r.id !== currentRepId);
+  const creditFrom =
+    !credit || pick === "none" ? "" : pick === "custom" ? customDay : pick === "thisMonth" ? credit.thisMonth : credit.lastMonth;
+  const moving = !!currentRepId;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -277,24 +298,33 @@ export function AssignCustomerDialog({
                 : cn(appleButton.tinted, "text-primary")
           }
         >
-          {trigger === "page" ? <UserPlus className="size-4" /> : <ArrowLeftRight className="size-3.5" />}
+          {trigger === "page" ? (
+            <UserPlus className="size-4" />
+          ) : moving ? (
+            <ArrowLeftRight className="size-3.5" />
+          ) : (
+            <UserPlus className="size-3.5" />
+          )}
           {triggerLabel}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{customerUserId ? "نقل العميل لمندوب تاني" : "نسب عميل لمندوب"}</DialogTitle>
+          <DialogTitle>{moving ? "نقل العميل لمندوب تاني" : "نسب عميل لمندوب"}</DialogTitle>
           <DialogDescription>
-            العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب.
+            {credit
+              ? "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب."
+              : "العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب."}
           </DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
           onSubmit={(e) => {
             const v = formValues(e);
-            submit({ ...v, toSalesRepId: repId, ...(customerUserId ? { customerUserId } : { customerEmail: v.customerEmail }) });
+            submit({ ...v, toSalesRepId: repId, creditFrom, ...(customerUserId ? { customerUserId } : { customerEmail: v.customerEmail }) });
           }}
         >
+          {customerLabel && <p className="rounded-xl bg-(--fill-3) px-3.5 py-2.5 text-[15px] font-medium">{customerLabel}</p>}
           {!customerUserId && (
             <Field label="بريد التاجر" name="customerEmail" error={errors.customerEmail}>
               <Input id="customerEmail" name="customerEmail" type="email" dir="ltr" required />
@@ -309,15 +339,43 @@ export function AssignCustomerDialog({
                 {choices.map((r) => (
                   <SelectItem key={r.id} value={r.id}>
                     {r.label}
+                    {r.id === currentRepId ? " (الحالي)" : ""}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </Field>
+          {credit && (
+            <Field label="الدفعات تتحسب له من" name="creditFrom" error={errors.creditFrom}>
+              <Select value={pick} onValueChange={(v) => setPick(v as CreditPick)} dir="rtl">
+                <SelectTrigger id="creditFrom" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="thisMonth">من أول الشهر ده ({dayLabel(credit.thisMonth)})</SelectItem>
+                  <SelectItem value="lastMonth">من أول الشهر اللي فات ({dayLabel(credit.lastMonth)})</SelectItem>
+                  <SelectItem value="custom">من تاريخ تاني</SelectItem>
+                  <SelectItem value="none">الدفعات الجاية بس</SelectItem>
+                </SelectContent>
+              </Select>
+              {pick === "custom" && (
+                <Input
+                  type="date"
+                  dir="ltr"
+                  aria-label="تاريخ بداية الحساب"
+                  value={customDay}
+                  max={credit.today}
+                  onChange={(e) => setCustomDay(e.target.value)}
+                  required
+                  className="mt-2"
+                />
+              )}
+            </Field>
+          )}
           <Field label="سبب القرار" name="reason" error={errors.reason}>
             <Textarea id="reason" name="reason" rows={3} required minLength={5} />
           </Field>
-          <SubmitRow pending={pending} label={customerUserId ? "نقل العميل" : "نسب العميل"} />
+          <SubmitRow pending={pending} label={moving ? "نقل العميل" : "نسب العميل"} />
         </form>
       </DialogContent>
     </Dialog>

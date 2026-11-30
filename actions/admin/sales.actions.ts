@@ -22,7 +22,7 @@ import {
   signedRepAdjustment,
   validateAdjustment,
 } from "@/lib/sales/workflow";
-import { SALES_CURRENCY } from "@/lib/sales/rules";
+import { SALES_CURRENCY, cairoDayFromKey } from "@/lib/sales/rules";
 import { queuePayoutNotice, queueWithdrawalRejectedNotice } from "@/lib/sales/notify";
 import {
   assignCustomerSchema,
@@ -263,12 +263,28 @@ export async function setSalesRepStatusAction(input: unknown): Promise<SalesActi
 /**
  * Assigns or re-assigns a merchant to a rep. Earned commissions stay with the
  * rep who earned them; only charges after this moment go to the new rep.
+ *
+ * A super admin may backdate it (`creditFrom`, a Cairo day): payments since then
+ * that no rep was paid for go to this rep — for a customer who paid without
+ * using the rep's link. Payments another rep already earned stay theirs.
  */
 export async function assignCustomerToSalesRepAction(input: unknown): Promise<SalesActionResult> {
   const admin = await requireAdmin();
   const parsed = assignCustomerSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   const { customerUserId, customerEmail, toSalesRepId, reason } = parsed.data;
+
+  let creditFrom: Date | null = null;
+  if (parsed.data.creditFrom) {
+    if (admin.role !== UserRole.SUPER_ADMIN) {
+      return { success: false, message: "حساب الدفعات اللي فاتت للسوبر أدمن بس", fieldErrors: { creditFrom: "للسوبر أدمن بس" } };
+    }
+    creditFrom = cairoDayFromKey(parsed.data.creditFrom);
+    if (!creditFrom) return { success: false, message: "التاريخ غير صحيح", fieldErrors: { creditFrom: "التاريخ غير صحيح" } };
+    if (creditFrom.getTime() > Date.now()) {
+      return { success: false, message: "التاريخ لازم يكون النهارده أو قبله", fieldErrors: { creditFrom: "التاريخ لازم يكون النهارده أو قبله" } };
+    }
+  }
 
   const customer = await prisma.user.findFirst({
     where: customerUserId ? { id: customerUserId } : { email: customerEmail },
@@ -288,7 +304,8 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
       ? await tx.salesAttribution.findUniqueOrThrow({ where: { id: existing.id }, select: { id: true, salesRepId: true } })
       : null;
 
-    if (current?.salesRepId === target.id) return "same" as const;
+    // Same rep: only a backdate changes anything (credit them for earlier payments).
+    if (current?.salesRepId === target.id && !creditFrom) return "same" as const;
 
     const attribution =
       current ??
@@ -303,7 +320,9 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
         select: { id: true, salesRepId: true },
       }));
 
-    if (current) await tx.salesAttribution.update({ where: { id: current.id }, data: { salesRepId: target.id } });
+    if (current && current.salesRepId !== target.id) {
+      await tx.salesAttribution.update({ where: { id: current.id }, data: { salesRepId: target.id } });
+    }
 
     await tx.salesAttributionChange.create({
       data: {
@@ -312,27 +331,43 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
         toSalesRepId: target.id,
         actorUserId: admin.id,
         reason,
+        effectiveFrom: creditFrom,
       },
     });
+    const kind = !current ? "assigned" : current.salesRepId === target.id ? "backdated" : "reassigned";
     await audit(tx, {
       actorUserId: admin.id,
-      action: current ? "attribution_reassigned" : "attribution_assigned",
+      action: `attribution_${kind}`,
       entityType: "SalesAttribution",
       entityId: attribution.id,
       salesRepId: target.id,
       before: { salesRepId: current?.salesRepId ?? null },
-      after: { salesRepId: target.id, customerUserId: customer.id },
+      after: { salesRepId: target.id, customerUserId: customer.id, creditFrom: creditFrom?.toISOString() ?? null },
       reason,
     });
-    return current ? ("reassigned" as const) : ("assigned" as const);
+    return kind;
   });
 
   if (outcome === "same") return { success: false, message: "العميل منسوب للمندوب ده بالفعل" };
 
-  // Fills acquisition dates for a customer who already paid (no retroactive commissions).
-  await syncSalesCommissionsForCustomer(customer.id).catch((e) => console.error("[sales] assign sync", e));
+  // Fills acquisition dates for a customer who already paid, and — when
+  // backdated — creates the commissions for the payments it now covers.
+  const synced = await syncSalesCommissionsForCustomer(customer.id).catch((e) => {
+    console.error("[sales] assign sync", e);
+    return null;
+  });
   revalidateSales();
-  return { success: true, message: outcome === "reassigned" ? "تم نقل العميل للمندوب الجديد" : "تم نسب العميل للمندوب" };
+
+  const base =
+    outcome === "reassigned" ? "تم نقل العميل للمندوب الجديد" : outcome === "backdated" ? "تم تعديل بداية النسب" : "تم نسب العميل للمندوب";
+  if (!creditFrom) return { success: true, message: base };
+  if (!synced) return { success: true, message: `${base} — العمولات هتتسجل مع المراجعة الجاية` };
+  return {
+    success: true,
+    message: synced.commissions
+      ? `${base} — اتسجل للمندوب ${synced.commissions} عمولة على دفعات فاتت`
+      : `${base} — مفيش دفعات من التاريخ ده من غير عمولة`,
+  };
 }
 
 // ─── Commission review ──────────────────────────────────────────────────────

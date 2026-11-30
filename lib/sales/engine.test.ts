@@ -16,7 +16,7 @@ type Attribution = {
   acquisitionTxId: string | null;
   cohortMonth: string | null;
   eligibleUntil: Date | null;
-  changes: { toSalesRepId: string; createdAt: Date }[];
+  changes: { toSalesRepId: string; createdAt: Date; effectiveFrom?: Date | null }[];
 };
 type Commission = {
   id: string;
@@ -470,6 +470,35 @@ describe("attribution changes", () => {
     a.changes.push({ toSalesRepId: "B", createdAt: new Date("2026-04-20Z") });
     await syncSalesCommissionsForCustomer("u1");
     expect(commissionsOf("u1")[0]).toMatchObject({ kind: "ACQUISITION", salesRepId: "A" });
+  });
+
+  it("a super admin's backdated attribution credits the payment the customer already made", async () => {
+    rep("A");
+    charge("u1", 29_900, "2026-11-10T10:00:00Z"); // paid without the rep's link
+    const a = attribute("u1", "A", new Date("2026-11-29T12:00:00Z"));
+    a.changes.push({ toSalesRepId: "A", createdAt: new Date("2026-11-29T12:00:00Z"), effectiveFrom: new Date("2026-10-31T22:00:00Z") });
+    await syncSalesCommissionsForCustomer("u1");
+    expect(commissionsOf("u1").map((c) => [c.kind, c.salesRepId, c.paymentAt.toISOString()])).toEqual([
+      ["ACQUISITION", "A", "2026-11-10T10:00:00.000Z"],
+    ]);
+  });
+
+  it("a backdate never moves a commission another rep already earned", async () => {
+    rep("A");
+    rep("B");
+    const a = attribute("u1", "A", new Date("2026-11-01Z"));
+    charge("u1", 29_900, "2026-11-10T10:00:00Z");
+    await syncSalesCommissionsForCustomer("u1");
+
+    a.salesRepId = "B";
+    a.changes.push({ toSalesRepId: "B", createdAt: new Date("2026-11-25Z"), effectiveFrom: new Date("2026-11-01Z") });
+    charge("u1", 29_900, "2026-12-10T10:00:00Z");
+    await syncSalesCommissionsForCustomer("u1");
+
+    expect(commissionsOf("u1").map((c) => [c.kind, c.salesRepId])).toEqual([
+      ["ACQUISITION", "A"],
+      ["RENEWAL", "B"],
+    ]);
   });
 });
 

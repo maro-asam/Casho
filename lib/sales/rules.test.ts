@@ -11,6 +11,8 @@ import {
   normalizeReferralCode,
   refundClawback,
   salesRepAt,
+  cairoDayFromKey,
+  creditStartChoices,
   tierForPosition,
   type CommissionRuleSet,
 } from "./rules";
@@ -179,6 +181,60 @@ describe("salesRepAt — attribution history replay", () => {
     expect(salesRepAt(new Date("2026-02-15Z"), attribution)).toBe("repA");
     expect(salesRepAt(new Date("2026-03-01Z"), attribution)).toBe("repB");
     expect(salesRepAt(new Date("2026-06-01Z"), attribution)).toBe("repB");
+  });
+
+  it("a backdated admin attribution credits payments from its start date", () => {
+    // Assigned on Nov 29, credited from Nov 1: the Nov 10 payment is the rep's, Oct 20 isn't.
+    const admin = {
+      originalSalesRepId: "repA",
+      createdAt: new Date("2026-11-29T10:00Z"),
+      changes: [{ toSalesRepId: "repA", createdAt: new Date("2026-11-29T10:00Z"), effectiveFrom: new Date("2026-10-31T22:00Z") }],
+    };
+    expect(salesRepAt(new Date("2026-10-20Z"), admin)).toBeNull();
+    expect(salesRepAt(new Date("2026-11-10Z"), admin)).toBe("repA");
+    expect(salesRepAt(new Date("2026-12-10Z"), admin)).toBe("repA");
+  });
+
+  it("the latest decision wins over an older one for the time it covers", () => {
+    const history = {
+      originalSalesRepId: "repA",
+      createdAt: new Date("2026-11-20Z"),
+      changes: [
+        { toSalesRepId: "repA", createdAt: new Date("2026-11-20Z") },
+        // Five days later a super admin gives the customer to repB from Nov 1.
+        { toSalesRepId: "repB", createdAt: new Date("2026-11-25Z"), effectiveFrom: new Date("2026-11-01Z") },
+      ],
+    };
+    expect(salesRepAt(new Date("2026-10-31Z"), history)).toBeNull();
+    expect(salesRepAt(new Date("2026-11-03Z"), history)).toBe("repB");
+    expect(salesRepAt(new Date("2026-11-22Z"), history)).toBe("repB");
+    expect(salesRepAt(new Date("2026-12-01Z"), history)).toBe("repB");
+  });
+
+  it("a later decision without a backdate leaves the time before it alone", () => {
+    const history = {
+      originalSalesRepId: "repA",
+      createdAt: new Date("2026-11-20Z"),
+      changes: [
+        { toSalesRepId: "repA", createdAt: new Date("2026-11-20Z"), effectiveFrom: new Date("2026-11-01Z") },
+        { toSalesRepId: "repB", createdAt: new Date("2026-11-25Z") },
+      ],
+    };
+    expect(salesRepAt(new Date("2026-11-03Z"), history)).toBe("repA");
+    expect(salesRepAt(new Date("2026-11-26Z"), history)).toBe("repB");
+  });
+});
+
+describe("credit start days (Cairo)", () => {
+  it("1st of this month and last month, across a year boundary", () => {
+    expect(creditStartChoices(new Date("2026-11-29T21:30:00Z"))).toEqual({ thisMonth: "2026-11-01", lastMonth: "2026-10-01", today: "2026-11-29" });
+    // 00:30 Cairo on Jan 1 is still Dec 31 in UTC.
+    expect(creditStartChoices(new Date("2026-12-31T22:30:00Z"))).toEqual({ thisMonth: "2027-01-01", lastMonth: "2026-12-01", today: "2027-01-01" });
+  });
+  it("a day key → Cairo midnight; impossible dates are rejected", () => {
+    expect(cairoDayFromKey("2026-11-01")?.toISOString()).toBe("2026-10-31T22:00:00.000Z");
+    expect(cairoDayFromKey("2026-02-30")).toBeNull();
+    expect(cairoDayFromKey("2026-1-01")).toBeNull();
   });
 });
 

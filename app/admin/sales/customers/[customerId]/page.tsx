@@ -4,10 +4,11 @@ import { BackLink } from "@/app/admin/_components/admin-ui";
 import { CustomerDetail } from "@/components/sales/customer-detail";
 import { prisma } from "@/lib/prisma";
 import { getAttributedCustomer } from "@/lib/sales/queries";
+import { creditStartChoices } from "@/lib/sales/rules";
 import { AssignCustomerDialog } from "../../_components/sales-dialogs";
 
 export default async function AdminSalesCustomerPage({ params }: { params: Promise<{ customerId: string }> }) {
-  await requireAdminPage();
+  const admin = await requireAdminPage();
   const { customerId } = await params;
 
   const detail = await getAttributedCustomer({ all: true }, customerId);
@@ -31,7 +32,13 @@ export default async function AdminSalesCustomerPage({ params }: { params: Promi
         detail={detail}
         repNames={names}
         headerActions={
-          <AssignCustomerDialog reps={activeReps} customerUserId={customerId} currentRepId={detail.attribution.salesRepId} triggerLabel="نقل لمندوب تاني" />
+          <AssignCustomerDialog
+            reps={activeReps}
+            customerUserId={customerId}
+            currentRepId={detail.attribution.salesRepId}
+            triggerLabel="نقل لمندوب تاني"
+            credit={admin.role === "SUPER_ADMIN" ? creditStartChoices() : undefined}
+          />
         }
       />
     </div>

@@ -96,7 +96,7 @@ export async function syncSalesCommissionsForCustomer(customerUserId: string): P
           acquiredAt: true,
           cohortMonth: true,
           eligibleUntil: true,
-          changes: { select: { toSalesRepId: true, createdAt: true } },
+          changes: { select: { toSalesRepId: true, createdAt: true, effectiveFrom: true } },
         },
       });
 

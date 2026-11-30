@@ -44,6 +44,73 @@ export async function getAttributedRevenueByRep(scope: SalesScope): Promise<Map<
 }
 
 /**
+ * Merchants who paid a subscription since `since` and belong to no rep — the
+ * ones who signed up without a rep's link. Newest payment first (admin only).
+ */
+export async function listUnattributedPayers({ since, q, take = 50 }: { since: Date; q?: string; take?: number }) {
+  const search = q?.trim();
+  const charges = await prisma.balanceTransaction.findMany({
+    where: {
+      type: BalanceTransactionType.SUBSCRIPTION_CHARGE,
+      amount: { lt: 0 },
+      createdAt: { gte: since },
+      store: {
+        user: {
+          role: "USER",
+          salesAttribution: { is: null },
+          ...(search && {
+            OR: [
+              { email: { contains: search, mode: "insensitive" as const } },
+              { name: { contains: search, mode: "insensitive" as const } },
+              { phone_number: { contains: search } },
+              { stores: { some: { OR: [{ name: { contains: search, mode: "insensitive" as const } }, { slug: { contains: search.toLowerCase() } }] } } },
+            ],
+          }),
+        },
+      },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 1000,
+    select: {
+      amount: true,
+      createdAt: true,
+      store: { select: { id: true, name: true, slug: true, user: { select: { id: true, name: true, email: true, phone_number: true } } } },
+    },
+  });
+
+  const byCustomer = new Map<
+    string,
+    {
+      customer: { id: string; name: string | null; email: string; phone_number: string | null };
+      store: { id: string; name: string; slug: string };
+      firstPaidAt: Date;
+      lastPaidAt: Date;
+      paid: number;
+      payments: number;
+    }
+  >();
+  for (const c of charges) {
+    const row = byCustomer.get(c.store.user.id);
+    if (row) {
+      row.paid += -c.amount;
+      row.payments += 1;
+      row.firstPaidAt = c.createdAt; // newest first, so each later row is earlier
+      continue;
+    }
+    byCustomer.set(c.store.user.id, {
+      customer: c.store.user,
+      store: { id: c.store.id, name: c.store.name, slug: c.store.slug },
+      firstPaidAt: c.createdAt,
+      lastPaidAt: c.createdAt,
+      paid: -c.amount,
+      payments: 1,
+    });
+  }
+  const rows = [...byCustomer.values()];
+  return { total: rows.length, rows: rows.slice(0, take) };
+}
+
+/**
  * Items a payout would settle: approved unpaid commissions + unpaid adjustments
  * on approved/paid commissions + the rep's unsettled bonuses and deductions.
  */

@@ -48,6 +48,13 @@ export const assignCustomerSchema = z
     customerEmail: z.string().trim().toLowerCase().email("البريد الإلكتروني غير صحيح").optional(),
     toSalesRepId: z.string().uuid("اختار المندوب"),
     reason,
+    /** Super admins only: credit the rep for payments from this Cairo day (YYYY-MM-DD). Empty = from now on. */
+    creditFrom: z
+      .string()
+      .trim()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "التاريخ غير صحيح")
+      .optional()
+      .or(z.literal("")),
   })
   .refine((d) => d.customerUserId || d.customerEmail, { message: "حدد العميل", path: ["customerEmail"] });
 

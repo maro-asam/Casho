@@ -106,6 +106,32 @@ export function cairoDayStart(year: number, month1: number, day: number): Date {
   return new Date(guess);
 }
 
+/** "YYYY-MM-DD" of the instant in Cairo. */
+export function cairoDateKey(date: Date): string {
+  const p = cairoParts(date);
+  return `${p.year}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;
+}
+
+/** 00:00 Cairo on a "YYYY-MM-DD" day, or null when it isn't a real date. */
+export function cairoDayFromKey(key: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const check = new Date(Date.UTC(y, mo - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== mo - 1 || check.getUTCDate() !== d) return null;
+  return cairoDayStart(y, mo, d);
+}
+
+/** Start days a super admin can credit a rep from: the 1st of this month and of last month (Cairo). */
+export function creditStartChoices(now: Date = new Date()) {
+  const p = cairoParts(now);
+  const key = (y: number, mo: number) => {
+    const first = new Date(Date.UTC(y, mo - 1, 1));
+    return `${first.getUTCFullYear()}-${String(first.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  };
+  return { thisMonth: key(p.year, p.month), lastMonth: key(p.year, p.month - 1), today: cairoDateKey(now) };
+}
+
 /** "YYYY-MM" of the instant in Cairo. */
 export function cohortMonthOf(date: Date): string {
   const p = cairoParts(date);
@@ -168,17 +194,27 @@ export function refundClawback(input: { refundAmount: number; commissionRateBps:
   return Math.min(commissionAmount(input.refundAmount, input.commissionRateBps), input.commissionNet);
 }
 
-/** Which rep owned the customer at `at`, replaying the attribution history. null = not attributed yet. */
+/**
+ * Which rep owned the customer at `at`, replaying the attribution history. null = not attributed yet.
+ *
+ * Each change counts from its `effectiveFrom` (a super admin's backdate) or else
+ * from when it was made. The latest decision wins: the newest change already in
+ * effect at `at`; with none, the original rep once the attribution existed.
+ */
 export function salesRepAt(
   at: Date,
-  attribution: { originalSalesRepId: string; createdAt: Date; changes: { toSalesRepId: string; createdAt: Date }[] },
+  attribution: {
+    originalSalesRepId: string;
+    createdAt: Date;
+    changes: { toSalesRepId: string; createdAt: Date; effectiveFrom?: Date | null }[];
+  },
 ): string | null {
-  if (at.getTime() < attribution.createdAt.getTime()) return null;
-  let rep = attribution.originalSalesRepId;
-  for (const change of [...attribution.changes].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())) {
-    if (change.createdAt.getTime() <= at.getTime()) rep = change.toSalesRepId;
-  }
-  return rep;
+  const t = at.getTime();
+  const decided = [...attribution.changes]
+    .filter((c) => (c.effectiveFrom ?? c.createdAt).getTime() <= t)
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())[0];
+  if (decided) return decided.toSalesRepId;
+  return t >= attribution.createdAt.getTime() ? attribution.originalSalesRepId : null;
 }
 
 const REFERRAL_CODE_RE = /^[A-Z0-9]{4,32}$/;

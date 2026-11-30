@@ -6,6 +6,7 @@ export const AUDIT_LABELS: Record<string, string> = {
   sales_rep_enabled: "إعادة تفعيل مندوب",
   attribution_assigned: "نسب عميل لمندوب",
   attribution_reassigned: "نقل عميل لمندوب تاني",
+  attribution_backdated: "تعديل بداية نسب عميل",
   commission_created: "تسجيل عمولة تلقائيًا",
   commission_approve: "اعتماد عمولة",
   commission_hold: "تعليق عمولة",

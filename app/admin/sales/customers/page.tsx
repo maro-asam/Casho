@@ -15,15 +15,28 @@ import {
 } from "@/components/saas-page";
 import { CustomersTable } from "@/components/sales/customers-table";
 import { prisma } from "@/lib/prisma";
-import { PAGE_SIZE, countCustomersByState, listAttributedCustomers, type CustomerFilter, type SalesScope } from "@/lib/sales/queries";
+import {
+  PAGE_SIZE,
+  countCustomersByState,
+  listAttributedCustomers,
+  listUnattributedPayers,
+  type CustomerFilter,
+  type SalesScope,
+} from "@/lib/sales/queries";
+import { cairoDayFromKey, creditStartChoices } from "@/lib/sales/rules";
 import { AssignCustomerDialog } from "../_components/sales-dialogs";
+import { UnattributedPayers } from "../_components/unattributed-payers";
 
 const BASE_PATH = "/admin/sales/customers";
 const FILTERS: CustomerFilter[] = ["signup", "eligible", "expired"];
 
 export default async function AdminSalesCustomersPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
-  await requireAdminPage();
+  const admin = await requireAdminPage();
   const params = await searchParams;
+  // Super admins may credit a rep for payments already made (from the 1st of this or last month).
+  const choices = creditStartChoices();
+  const credit = admin.role === "SUPER_ADMIN" ? choices : undefined;
+  const thisMonthStart = cairoDayFromKey(choices.thisMonth)!;
   const q = readParam(params, "q");
   const rawState = readParam(params, "state");
   const state = FILTERS.find((f) => f === rawState);
@@ -36,9 +49,11 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
   const repId = reps.some((r) => r.id === repParam) ? repParam : undefined;
   const scope: SalesScope = repId ? { salesRepId: repId } : { all: true };
 
-  const [counts, list] = await Promise.all([
+  const [counts, list, payers] = await Promise.all([
     countCustomersByState(scope, q),
     listAttributedCustomers(scope, { q, filter: state, page: readPage(params) }),
+    // Only on the plain list: a rep or state filter is about attributed customers.
+    repId || state ? null : listUnattributedPayers({ since: cairoDayFromKey(choices.lastMonth)!, q }),
   ]);
 
   const repOptions = reps.map((r) => ({ id: r.id, label: `${r.user.name ?? r.user.email}${r.status === "DISABLED" ? " (موقوف)" : ""}` }));
@@ -60,8 +75,10 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
             { label: "انتهت الأهلية", value: "expired", count: counts.expired },
           ]}
         />
-        <AssignCustomerDialog reps={activeReps} triggerLabel="نسب عميل بالبريد" trigger="page" />
+        <AssignCustomerDialog reps={activeReps} triggerLabel="نسب عميل بالبريد" trigger="page" credit={credit} defaultCredit={credit ? "thisMonth" : "none"} />
       </div>
+
+      {payers && <UnattributedPayers payers={payers} reps={activeReps} credit={credit} thisMonthStart={thisMonthStart} />}
 
       <ListCard
         toolbar={
@@ -93,7 +110,14 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
             showRep
             className="border-t-[0.5px] border-border"
             actions={(row) => (
-              <AssignCustomerDialog reps={activeReps} customerUserId={row.customer.id} currentRepId={row.salesRepId} triggerLabel="نقل" trigger="row" />
+              <AssignCustomerDialog
+                reps={activeReps}
+                customerUserId={row.customer.id}
+                currentRepId={row.salesRepId}
+                triggerLabel="نقل"
+                trigger="row"
+                credit={credit}
+              />
             )}
           />
         )}

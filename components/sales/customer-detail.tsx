@@ -188,6 +188,9 @@ export function CustomerDetail({
                 <span className="ms-2 text-[13px] text-muted-foreground">
                   {repNames.get(ch.actorUserId) ?? "أدمن"} · {fmtDateTime(ch.createdAt)}
                 </span>
+                {ch.effectiveFrom && (
+                  <p className="text-[13px] text-muted-foreground">الدفعات محسوبة له من {fmtDate(ch.effectiveFrom)}</p>
+                )}
                 <p className="text-[13px] text-muted-foreground">السبب: {ch.reason}</p>
               </li>
             ))}

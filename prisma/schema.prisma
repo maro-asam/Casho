@@ -2993,6 +2993,9 @@ model SalesAttributionChange {
   toSalesRepId   String
   actorUserId    String
   reason         String
+  /// When the change counts from, if a super admin backdated it so the rep is
+  /// credited for payments already made. Null = from createdAt (the usual case).
+  effectiveFrom  DateTime?
   createdAt      DateTime         @default(now())
 
   @@index([attributionId, createdAt])
