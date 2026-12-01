@@ -15,6 +15,7 @@ import { StatusMenu } from "../../_components/status-menu";
 import { DangerDelete } from "../../_components/danger-delete";
 import { adminDeleteUserAction } from "@/actions/admin/admin-delete.actions";
 import { getUserDeletionCheck } from "@/lib/admin/deletion";
+import { SetPasswordDialog } from "./_components/set-password-dialog";
 import { ROLE_META, SUBSCRIPTION_META, deviceLabel, fmtDate, fmtDateTime, fmtMoney, fmtRelative, securityEventMeta } from "../../_lib/format";
 
 type PageProps = { params: Promise<{ userId: string }> };
@@ -68,6 +69,9 @@ export default async function AdminUserPage({ params }: PageProps) {
   const activeSessions = user.sessions.filter((s) => s.expiresAt > now);
   const isSelf = viewer.id === user.id;
   const canEditRole = viewer.role === UserRole.SUPER_ADMIN && !isSelf && user.role !== UserRole.SALES;
+  // Mirrors setUserPasswordAction: super admin, never yourself or another admin.
+  const canSetPassword =
+    viewer.role === UserRole.SUPER_ADMIN && !isSelf && user.role !== UserRole.ADMIN && user.role !== UserRole.SUPER_ADMIN;
   const signIn = [user.password && "كلمة مرور", user.googleId && "Google"].filter(Boolean).join(" + ") || "—";
   // Stores they work in as a team member (not owner).
   const memberships = user.storeMembers.filter((m) => !user.stores.some((s) => s.slug === m.store.slug));
@@ -92,6 +96,7 @@ export default async function AdminUserPage({ params }: PageProps) {
           ) : (
             <StatusText tone={ROLE_META[user.role].tone}>{ROLE_META[user.role].label}</StatusText>
           )}
+          {canSetPassword && <SetPasswordDialog userId={user.id} email={user.email} hasPassword={!!user.password} />}
           {!isSelf && (
             <ActionButton
               action={revokeUserSessionsAction.bind(null, user.id)}

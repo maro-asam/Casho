@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const passwordSchema = z
+export const passwordSchema = z
   .string()
   .min(8, "كلمة المرور لازم تكون 8 أحرف على الأقل")
   .max(100, "كلمة المرور طويلة جدًا")

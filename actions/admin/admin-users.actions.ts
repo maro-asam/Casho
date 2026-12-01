@@ -5,6 +5,8 @@ import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, requireSuperAdmin } from "@/actions/admin/admin-guard.actions";
 import { logSecurityEvent } from "@/lib/auth/security-log";
+import { hashPassword } from "@/lib/auth/password";
+import { passwordSchema } from "@/validations/auth.schema";
 
 type ActionResult = { success: boolean; message: string };
 
@@ -86,5 +88,52 @@ export async function markUserEmailVerifiedAction(userId: string): Promise<Actio
   } catch (error) {
     console.error("markUserEmailVerifiedAction Error:", error);
     return { success: false, message: "حصل خطأ" };
+  }
+}
+
+/**
+ * Super-admin only. Gives an account a password the owner asked for through
+ * support — e.g. a Google signup that wants to log in with email + password too.
+ * Google sign-in keeps working. Every session and pending reset link is dropped,
+ * so the owner signs in again with the new password. Never for admins or yourself.
+ */
+export async function setUserPasswordAction(userId: string, password: string): Promise<ActionResult> {
+  let admin;
+  try {
+    admin = await requireSuperAdmin();
+  } catch {
+    return { success: false, message: "تعيين كلمة المرور للسوبر أدمن بس" };
+  }
+
+  const parsed = passwordSchema.safeParse(password);
+  if (!parsed.success) return { success: false, message: parsed.error.issues[0]?.message ?? "كلمة المرور مش صالحة" };
+
+  try {
+    if (admin.id === userId) {
+      return { success: false, message: "غيّر كلمة مرورك إنت من إعدادات حسابك" };
+    }
+    const target = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, role: true, password: true } });
+    if (!target) return { success: false, message: "المستخدم مش موجود" };
+    if (target.role === UserRole.ADMIN || target.role === UserRole.SUPER_ADMIN) {
+      return { success: false, message: "مينفعش تعيّن كلمة مرور لأدمن" };
+    }
+
+    const hashed = await hashPassword(parsed.data);
+    const [, sessions] = await prisma.$transaction([
+      prisma.user.update({ where: { id: userId }, data: { password: hashed, passwordAlgo: "argon2id" } }),
+      prisma.session.deleteMany({ where: { userId } }),
+      prisma.passwordResetToken.deleteMany({ where: { userId } }),
+    ]);
+    logSecurityEvent({
+      event: "PASSWORD_CHANGED",
+      userId,
+      metadata: { byAdminId: admin.id, hadPassword: !!target.password, sessionsRevoked: sessions.count },
+    });
+
+    revalidatePath(`/admin/users/${userId}`);
+    return { success: true, message: "اتحفظت كلمة المرور، والمستخدم يقدر يدخل بيها دلوقتي" };
+  } catch (error) {
+    console.error("setUserPasswordAction Error:", error);
+    return { success: false, message: "حصل خطأ أثناء حفظ كلمة المرور" };
   }
 }
