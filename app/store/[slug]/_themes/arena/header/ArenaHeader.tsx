@@ -14,6 +14,7 @@ import { isActivePath, storeHref, useStorePath } from "../../shared/store-path";
 import { whatsappHref } from "../../shared/social";
 import { num } from "../ui";
 import { st } from "@/lib/i18n/storefront";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 
 type NavItem = { href: string; label: string; Icon: ComponentType<{ className?: string }>; count?: number };
 
@@ -179,6 +180,7 @@ export default function ArenaHeader({ shell }: { shell: StoreShell }) {
             </nav>
           )}
           <div className="flex shrink-0 items-center gap-2">
+            <AppearanceToggle className="an-iconbtn" />
             <button type="button" onClick={() => setSearching(true)} className="an-iconbtn" aria-label={st("ابحث")}>
               <Search />
             </button>

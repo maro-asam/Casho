@@ -15,11 +15,13 @@ import { openWishlist } from "../lib/events";
 import { Arrow, MD_PORTAL, PlateImage, btn, num } from "../ui";
 import { StoreMark, ThemeToggle } from "./parts";
 import { st } from "@/lib/i18n/storefront";
+import { useAppearance } from "../../shared/appearance";
 
 /** Phones/tablets: a start-side drawer — search entry, category tiles,
  *  shopping paths, a promo card and ways to reach the store. */
 export default function MobileDrawer({ shell, path, onSearch }: { shell: StoreShell; path: string; onSearch: () => void }) {
   const [open, setOpen] = useState(false);
+  const { enabled: modeToggle } = useAppearance();
   const url = (p: string) => buildStoreUrl(shell.slug, p === "/" ? "" : p);
   const wa = whatsappHref(shell.contact.whatsapp);
   const socials = getSocialLinks(shell.contact);
@@ -180,10 +182,12 @@ export default function MobileDrawer({ shell, path, onSearch }: { shell: StoreSh
             )}
           </div>
 
-          <div className="flex shrink-0 items-center justify-between border-t border-(--md-line) px-4 py-2" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
-            <span className="text-xs text-(--md-quiet)">{st("الوضع الليلي")}</span>
-            <ThemeToggle />
-          </div>
+          {modeToggle && (
+            <div className="flex shrink-0 items-center justify-between border-t border-(--md-line) px-4 py-2" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
+              <span className="text-xs text-(--md-quiet)">{st("الوضع الليلي")}</span>
+              <ThemeToggle />
+            </div>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

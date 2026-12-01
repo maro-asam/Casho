@@ -151,7 +151,7 @@ export async function settleTopupPayment(input: {
   });
   if (!credited) return "already";
 
-  await renewIfDue(topup.storeId, { includeInactive: true }).catch((e) => console.error("[topup] renewal", e));
+  await renewIfDue(topup.storeId, { includeInactive: true, payTrial: true }).catch((e) => console.error("[topup] renewal", e));
 
   await createNotification({
     storeId: topup.storeId,

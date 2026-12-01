@@ -18,7 +18,7 @@ import { openSearch } from "../lib/events";
 import QuickView from "../product/QuickView";
 import { Arrow, MS_PORTAL, CategoryArt, num, num2, stagger } from "../ui";
 import Announcement from "./Announcement";
-import { AppearanceScript, AppearanceSegments, AppearanceToggle } from "./AppearanceToggle";
+import { AppearanceSegments, AppearanceToggle } from "./AppearanceToggle";
 import SearchSheet from "./SearchSheet";
 import StoreMark from "./StoreMark";
 import { st } from "@/lib/i18n/storefront";
@@ -128,7 +128,6 @@ export default function MarsamHeader({ shell }: { shell: StoreShell }) {
 
   return (
     <>
-      <AppearanceScript />
       <Announcement text={shell.announcementText} />
       <header
         className="ms-header"

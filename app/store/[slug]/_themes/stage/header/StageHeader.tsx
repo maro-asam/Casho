@@ -15,7 +15,7 @@ import { openSearch } from "../lib/events";
 import QuickView from "../product/QuickView";
 import { num, stagger } from "../ui";
 import Announcement from "./Announcement";
-import { AppearanceScript, AppearanceSegments } from "./AppearanceToggle";
+import { AppearanceSegments } from "./AppearanceToggle";
 import SearchSheet from "./SearchSheet";
 import StoreMark from "./StoreMark";
 import { st } from "@/lib/i18n/storefront";
@@ -123,7 +123,6 @@ export default function StageHeader({ shell }: { shell: StoreShell }) {
 
   return (
     <>
-      <AppearanceScript />
       <header
         className="sg-gnav"
         data-variant={variant}

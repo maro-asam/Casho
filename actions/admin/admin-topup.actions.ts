@@ -96,7 +96,7 @@ export async function approveTopupRequestAction(
       return { success: false, message: "الطلب ده اتراجع بالفعل" };
     }
 
-    await renewIfDue(topupRequest.storeId, { includeInactive: true }).catch((e) => console.error("[topup] renewal", e));
+    await renewIfDue(topupRequest.storeId, { includeInactive: true, payTrial: true }).catch((e) => console.error("[topup] renewal", e));
 
     await createNotification({
       storeId: topupRequest.storeId,

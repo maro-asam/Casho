@@ -10,6 +10,7 @@ import { contrastRatio, hexToRgb, readableOn, rgbToHex } from "@/lib/theme/contr
 import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
 import { Group, PanelBody, Row } from "../studio-ui";
+import { AppearanceGroup } from "./AppearanceGroup";
 import { tr } from "@/lib/i18n/dashboard";
 
 const PALETTES = [
@@ -136,7 +137,13 @@ function Contrast({ label, ratio, good, ok }: { label: string; ratio: number; go
   );
 }
 
+/** Remounts when the main appearance changes, so the fields show that appearance's colors. */
 export default function ColorsPanel() {
+  const { theme } = useBuilder();
+  return <ColorsPanelBody key={theme.colorScheme} />;
+}
+
+function ColorsPanelBody() {
   const { storeId, appearance, theme, save, sendThemeUpdate } = useBuilder();
   const [primary, setPrimary] = useState(theme.tokens.primary);
   const [secondary, setSecondary] = useState(theme.tokens.secondary);
@@ -228,6 +235,8 @@ export default function ColorsPanel() {
 
   return (
     <PanelBody>
+      <AppearanceGroup />
+
       <Group title={tr("من اللوجو")} footer={!appearance.logo ? tr("ارفع اللوجو الأول من «الهوية واللوجو».") : undefined}>
         <div className="flex items-center gap-3 px-4 py-3">
           <div className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-(--fill-3)">

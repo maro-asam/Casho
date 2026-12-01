@@ -2,13 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
 
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { StoreShell } from "../../types";
 import { st } from "@/lib/i18n/storefront";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 
 export function StoreMark({ shell, className }: { shell: StoreShell; className?: string }) {
   const height = Math.max(28, Math.min(shell.logoSize, 44));
@@ -31,17 +30,7 @@ export function StoreMark({ shell, className }: { shell: StoreShell; className?:
   );
 }
 
+/** One-tap light/dark switch for shoppers (hidden when the merchant turned it off). */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-  return (
-    <button
-      type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label={st("تبديل الوضع الليلي")}
-      className={cn("md-btn md-btn--ghost md-btn--icon", className)}
-    >
-      <Sun className="dark:hidden" />
-      <Moon className="hidden dark:block" />
-    </button>
-  );
+  return <AppearanceToggle className={cn("md-btn md-btn--ghost md-btn--icon", className)} />;
 }

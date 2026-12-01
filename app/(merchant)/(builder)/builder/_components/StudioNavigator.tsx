@@ -34,7 +34,7 @@ const PANELS: Record<PanelId, React.ComponentType> = {
 export const PANEL_TITLES: Record<PanelId, string> = {
   get home() { return tr("تخصيص المتجر"); },
   get theme() { return tr("الثيم"); },
-  get colors() { return tr("الألوان"); },
+  get colors() { return tr("الألوان والمظهر"); },
   get fonts() { return tr("الخط واللغة"); },
   get layout() { return tr("شكل العرض"); },
   get identity() { return tr("الهوية واللوجو"); },

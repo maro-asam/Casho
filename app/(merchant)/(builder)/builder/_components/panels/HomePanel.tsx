@@ -145,7 +145,7 @@ export default function HomePanel() {
 
       <Group title={tr("المظهر")}>
         <NavRow icon={Palette} tint="bg-(--sys-indigo)" label={tr("الثيم")} value={theme.presetName} onClick={() => navigate("theme")} />
-        <NavRow icon={Droplets} tint="bg-primary" label={tr("الألوان")} onClick={() => navigate("colors")} />
+        <NavRow icon={Droplets} tint="bg-primary" label={tr("الألوان والمظهر")} onClick={() => navigate("colors")} />
         <NavRow icon={Type} tint="bg-(--sys-orange)" label={tr("الخط واللغة")} value={theme.fontName} onClick={() => navigate("fonts")} />
         <NavRow icon={LayoutGrid} tint="bg-(--sys-teal)" label={tr("شكل العرض")} onClick={() => navigate("layout")} />
       </Group>

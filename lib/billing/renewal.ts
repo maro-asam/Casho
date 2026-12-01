@@ -1,4 +1,4 @@
-import { BalanceTransactionType, NotificationType, SubscriptionStatus, type BillingCycle } from "@prisma/client";
+import { BalanceTransactionType, NotificationType, SubscriptionStatus, type BillingCycle, type Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
 import { prisma } from "@/lib/prisma";
@@ -7,7 +7,7 @@ import { createStoreNotification, formatPiastersAsEgp } from "@/lib/notification
 import { grantReferralRewardIfEligible, trackPaidReferralLevel } from "@/lib/referral";
 import { recordSalesCommissionsForStore } from "@/lib/sales/engine";
 import { recordLeadConversionForStore } from "@/lib/leads/conversion";
-import { nextPeriodEnd, resolveRenewal, type RenewalPlan } from "./plan-quote";
+import { nextPeriodEnd, paysTrialEarly, resolveRenewal, type RenewalPlan } from "./plan-quote";
 
 export type RenewalOutcome = "none" | "renewed" | "past_due";
 
@@ -26,6 +26,8 @@ const STORE_SELECT = {
   subscriptionStatus: true,
   subscriptionEndsAt: true,
   gracePeriodEndsAt: true,
+  trialEndDate: true,
+  planId: true,
   plan: { select: PLAN_SELECT },
 } as const;
 
@@ -126,6 +128,30 @@ async function chargePeriod(store: BillingStore, anchor: Date, now: Date, note: 
   return { ok: true as const, price, newEnd, plan };
 }
 
+const cairoDate = (d: Date) => d.toLocaleDateString("ar-EG", { timeZone: "Africa/Cairo" });
+
+/**
+ * The merchant topped up during the free trial: pay the first period now (see
+ * `paysTrialEarly`). It starts when the trial ends, so no trial day is lost.
+ */
+async function payTrialNow(store: Prisma.StoreGetPayload<{ select: typeof STORE_SELECT }>, now: Date): Promise<RenewalOutcome> {
+  const { price } = await getRenewalQuote(store);
+  if (!paysTrialEarly(store, price, now) || !store.subscriptionEndsAt) return "none";
+
+  const trialEnd = store.subscriptionEndsAt;
+  const result = await chargePeriod(store, trialEnd, now, (what) => `أول اشتراك — ${what}`);
+  if (!result.ok) return "none";
+
+  await createStoreNotification({
+    storeId: store.id,
+    type: NotificationType.STORE_ACTIVATED,
+    title: "اشتراكك اتفعّل",
+    message: `اتخصم ${formatPiastersAsEgp(result.price)} من رصيدك. التجربة المجانية مكمّلة لحد ${cairoDate(trialEnd)}، وبعدها اشتراكك شغال لحد ${cairoDate(result.newEnd)}.`,
+    href: "/change-plan",
+  });
+  return "renewed";
+}
+
 /**
  * The one renewal engine. Charges the period price from the balance when the
  * period is over, otherwise closes the store (ACTIVE → PAST_DUE) right away —
@@ -133,9 +159,10 @@ async function chargePeriod(store: BillingStore, anchor: Date, now: Date, note: 
  * top-up callbacks) and concurrently.
  *
  * `includeInactive` lets a fresh top-up activate a store that never started a
- * paid period (INACTIVE) — only from merchant-initiated money events.
+ * paid period (INACTIVE), and `payTrial` lets it pay the first period of a
+ * running trial (`paysTrialEarly`) — only from merchant-initiated money events.
  */
-export async function renewIfDue(storeId: string, opts: { includeInactive?: boolean; now?: Date } = {}): Promise<RenewalOutcome> {
+export async function renewIfDue(storeId: string, opts: { includeInactive?: boolean; payTrial?: boolean; now?: Date } = {}): Promise<RenewalOutcome> {
   const now = opts.now ?? new Date();
   const store = await prisma.store.findUnique({ where: { id: storeId }, select: STORE_SELECT });
   if (!store) return "none";
@@ -146,7 +173,7 @@ export async function renewIfDue(storeId: string, opts: { includeInactive?: bool
 
   const endsAt = store.subscriptionEndsAt;
   const due = !endsAt || endsAt.getTime() <= now.getTime();
-  if (!due) return "none";
+  if (!due) return opts.payTrial ? payTrialNow(store, now) : "none";
 
   const { price } = await getRenewalQuote(store);
   if (store.autoRenew && price > 0 && store.balance >= price) {

@@ -132,5 +132,19 @@
   "واسع": "Wide",
   "وسط": "Center",
   "يسار": "Left",
-  "يظهر في شريط الإعلان في أعلى المتجر": "Shown in the announcement bar at the top of the store"
+  "يظهر في شريط الإعلان في أعلى المتجر": "Shown in the announcement bar at the top of the store",
+  "الألوان والمظهر": "Colors & appearance",
+  "الوضع الأساسي": "Main appearance",
+  "فاتح": "Light",
+  "غامق": "Dark",
+  "حسب الجهاز": "Matches the device",
+  "الفاتح": "light",
+  "الغامق": "dark",
+  "زرار فاتح / غامق للعميل": "Light / dark switch for shoppers",
+  "العميل يقدر يبدّل بنفسه، واختياره بيتحفظ على جهازه.": "Shoppers can switch themselves, and their choice is saved on their device.",
+  "مقفول: المتجر دايمًا بالوضع الأساسي.": "Off: the store always shows its main appearance.",
+  "المتجر بيفتح فاتح أو غامق زي موبايل العميل. ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": "The store opens light or dark to match the shopper's phone. The background and text colors below are for the {0} appearance; the other one takes only your brand colors.",
+  "ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": "The background and text colors below are for the {0} appearance; the other one takes only your brand colors.",
+  "الوضع غير صالح": "Invalid appearance",
+  "تلقائي": "Automatic"
 }

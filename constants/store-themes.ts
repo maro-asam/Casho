@@ -6,6 +6,7 @@
 
 import { hexToRgb, inkOn, mixHex, readableOn } from "@/lib/theme/contrast";
 import type {
+  ColorMode,
   ThemePreset,
   ThemePresetId,
   ThemeCustomization,
@@ -13,7 +14,7 @@ import type {
   ThemeTokens,
   ThemeCategoryId,
 } from "@/types/store-theme.types";
-import { THEME_PRESET_IDS, THEME_CATEGORY_IDS, isThemePresetId } from "@/types/store-theme.types";
+import { THEME_PRESET_IDS, THEME_CATEGORY_IDS, isColorMode, isThemePresetId } from "@/types/store-theme.types";
 import type { StoreNavbarVariant } from "@/constants/store-navbar";
 import { tr } from "@/lib/i18n/dashboard";
 
@@ -144,6 +145,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       animations: "subtle",
       buttonStyle: "rounded",
       imageAspectRatio: "square",
+      modeToggle: true, // shoppers have had a light / dark button here from the start
     },
     sections: { home: { ...DEFAULT_HOME_SECTIONS } },
   },
@@ -209,6 +211,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       animations: "subtle",
       buttonStyle: "sharp",
       imageAspectRatio: "portrait",
+      modeToggle: true, // shoppers have had a light / dark button here from the start
     },
     sections: { home: { ...DEFAULT_HOME_SECTIONS } },
   },
@@ -274,6 +277,7 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       animations: "subtle",
       buttonStyle: "pill",
       imageAspectRatio: "portrait",
+      modeToggle: true, // shoppers have had a light / dark button here from the start
     },
     sections: {
       home: {
@@ -567,8 +571,9 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
   },
 
   // ── 8. Casho Gym (gyms & supplements, fits any store · iron, chalk & red) ─
-  // Dark by default. gym.css mixes every surface from background / foreground /
-  // primary, so these tokens only seed the look; the Studio repaints all of it.
+  // Dark by default, with a light day (lightTokens). gym.css mixes every surface
+  // from background / foreground / primary, so these tokens only seed the look;
+  // the Studio repaints all of it.
   gym: {
     id: "gym",
     get name() { return tr("كاشو جيم"); },
@@ -597,6 +602,25 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       shadowMd: "0 12px 30px -14px rgba(0,0,0,0.7)",
       shadowLg: "0 24px 56px -24px rgba(0,0,0,0.75)",
       glowPrimary: "0 22px 50px -24px rgba(225,6,0,0.7)",
+    },
+    // Chalk day: gym.css mixes every surface from these, so only the page,
+    // ink and red tints change (the product plate stays light either way).
+    lightTokens: {
+      background: "#f6f5f2",
+      foreground: "#141416",
+      surface: "#ffffff",
+      surfaceForeground: "#141416",
+      card: "#ffffff",
+      cardForeground: "#141416",
+      muted: "#ebe9e4",
+      mutedForeground: "#5c5b57",
+      border: "#dcd9d2",
+      accent: "#fde7e5",
+      accentForeground: "#b00500",
+      shadowSm: "0 2px 10px -4px rgba(0,0,0,0.12)",
+      shadowMd: "0 12px 30px -14px rgba(0,0,0,0.18)",
+      shadowLg: "0 24px 56px -24px rgba(0,0,0,0.22)",
+      glowPrimary: "0 22px 50px -24px rgba(225,6,0,0.45)",
     },
     layout: {
       navbar: "default",
@@ -920,9 +944,10 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
     },
   },
   // ── 12. Casho Arena (game & app top-ups · a top-up app in the browser) ──
-  // Dark only like Gym: arena.css paints every surface from background /
-  // primary / secondary (the violet → orchid glow). Game pages ask for the
-  // player's ID (layout.playerId). See arena/DESIGN.md.
+  // Dark first like Gym, with a lavender light day (lightTokens + arena.css's
+  // `.light` block): every surface is painted from background / primary /
+  // secondary (the violet → orchid glow). Game pages ask for the player's ID
+  // (layout.playerId). See arena/DESIGN.md.
   arena: {
     id: "arena",
     get name() { return tr("كاشو أرينا"); },
@@ -951,6 +976,25 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       shadowMd: "0 12px 30px -14px rgba(0,0,0,0.75)",
       shadowLg: "0 24px 56px -24px rgba(0,0,0,0.8)",
       glowPrimary: "0 0 0 1px rgba(168,85,247,0.35), 0 12px 40px -12px rgba(168,85,247,0.65)",
+    },
+    // Lavender daylight: arena.css's `.light` block turns the white text to ink;
+    // the hero and the join band stay a violet night.
+    lightTokens: {
+      background: "#f7f4fe",
+      foreground: "#1a0b2e",
+      surface: "#ffffff",
+      surfaceForeground: "#1a0b2e",
+      card: "#ffffff",
+      cardForeground: "#1a0b2e",
+      muted: "#efe9fb",
+      mutedForeground: "#5d4a80",
+      border: "#e3d9f6",
+      accent: "#f3e8ff",
+      accentForeground: "#7e22ce",
+      shadowSm: "0 2px 10px -4px rgba(60,20,120,0.12)",
+      shadowMd: "0 12px 30px -14px rgba(60,20,120,0.2)",
+      shadowLg: "0 24px 56px -24px rgba(60,20,120,0.24)",
+      glowPrimary: "0 0 0 1px rgba(168,85,247,0.25), 0 12px 40px -16px rgba(168,85,247,0.45)",
     },
     layout: {
       navbar: "default",
@@ -1264,7 +1308,8 @@ export function getStoreTheme(themeId?: string | null): StoreTheme {
  * longer be readable on them (e.g. white on yellow). Pick a readable one —
  * unless the merchant set the foreground explicitly.
  */
-const SURFACE_TOKENS = ["background", "foreground", "surface", "surfaceForeground", "card", "cardForeground", "muted", "mutedForeground", "border"] as const;
+/** Page colors (vs brand colors): the merchant's apply to one appearance only — see `surfaceScheme`. */
+export const SURFACE_TOKENS = ["background", "foreground", "surface", "surfaceForeground", "card", "cardForeground", "muted", "mutedForeground", "border"] as const;
 
 function withReadableForegrounds(
   tokens: ThemeTokens,
@@ -1295,6 +1340,45 @@ function withBrandAccent<T extends Partial<ThemeTokens>>(tokens: T, background: 
   return accent && accentForeground ? { ...tokens, accent, accentForeground } : tokens;
 }
 
+type Scheme = "light" | "dark";
+
+/** The preset's complete tokens for one appearance — null when it isn't built for that one. */
+export function presetTokensFor(preset: ThemePreset, scheme: Scheme): ThemeTokens | null {
+  if (scheme === preset.colorScheme) return preset.tokens;
+  const other = preset.colorScheme === "light" ? preset.darkTokens : preset.lightTokens;
+  return other ? { ...preset.tokens, ...other } : null;
+}
+
+/** The preset's own appearance settings: adaptive presets follow the device with a switch. */
+export function presetAppearance(preset: ThemePreset): { colorMode: ColorMode; modeToggle: boolean } {
+  return {
+    colorMode: preset.layout.colorMode ?? (preset.adaptive ? "system" : preset.colorScheme),
+    modeToggle: preset.layout.modeToggle ?? !!preset.adaptive,
+  };
+}
+
+/**
+ * The merchant's color edits merged into their theme config. Page colors are
+ * kept for one appearance (`surfaceScheme`): editing them while the store's
+ * main appearance is the other one starts that appearance's page colors fresh.
+ */
+export function mergeTokenOverrides(
+  config: ThemeCustomization,
+  edits: Partial<ThemeTokens>,
+  mainScheme: Scheme,
+): ThemeCustomization {
+  const preset = getThemePreset(config.presetId);
+  const touchesSurface = SURFACE_TOKENS.some((key) => key in edits);
+  const current = config.surfaceScheme ?? preset.colorScheme;
+  const tokenOverrides = { ...(config.tokenOverrides ?? {}) };
+  if (touchesSurface && current !== mainScheme) for (const key of SURFACE_TOKENS) delete tokenOverrides[key];
+  return {
+    ...config,
+    tokenOverrides: { ...tokenOverrides, ...edits },
+    ...(touchesSurface ? { surfaceScheme: mainScheme } : {}),
+  };
+}
+
 export function resolveStoreTheme(
   presetId: string | null | undefined,
   customization: ThemeCustomization | null | undefined,
@@ -1302,26 +1386,43 @@ export function resolveStoreTheme(
   secondaryColorOverride?: string | null,
 ): ResolvedTheme {
   const preset = getThemePreset(presetId);
+  const merged = { ...preset.layout, ...(customization?.layoutOverrides ?? {}) };
 
-  const tokens = withReadableForegrounds(
-    {
-      ...preset.tokens,
-      ...(primaryColorOverride ? { primary: primaryColorOverride } : {}),
-      ...(secondaryColorOverride ? { secondary: secondaryColorOverride } : {}),
-      ...(customization?.tokenOverrides ?? {}),
-    },
-    preset.tokens,
-    customization?.tokenOverrides,
-  );
+  // Appearance. A preset built for one appearance only always shows that one.
+  const native = preset.colorScheme;
+  const otherScheme: Scheme = native === "light" ? "dark" : "light";
+  const bothModes = !!presetTokensFor(preset, otherScheme);
+  const own = presetAppearance(preset);
+  const colorMode: ColorMode = !bothModes ? native : isColorMode(merged.colorMode) ? merged.colorMode : own.colorMode;
+  const modeToggle = bothModes && (typeof merged.modeToggle === "boolean" ? merged.modeToggle : own.modeToggle);
+  const layout = { ...merged, colorMode, modeToggle };
 
-  const deriveAccent =
-    preset.brandAccent && tokens.primary !== preset.tokens.primary && !customization?.tokenOverrides?.accent;
-  const finalTokens = deriveAccent ? withBrandAccent(tokens, tokens.background) : tokens;
-
-  const layout = {
-    ...preset.layout,
-    ...(customization?.layoutOverrides ?? {}),
+  // `tokens` are the main appearance's (the preset's own when it follows the
+  // device). The merchant's brand colors apply to both appearances; their page
+  // colors only to the one they were picked in, so a light background never
+  // lands in dark mode.
+  const scheme: Scheme = colorMode === "system" ? native : colorMode;
+  const altScheme: Scheme = scheme === "light" ? "dark" : "light";
+  const surfaceScheme: Scheme = customization?.surfaceScheme ?? native;
+  const overrides = customization?.tokenOverrides ?? {};
+  const brandOverrides = { ...overrides };
+  for (const key of SURFACE_TOKENS) delete brandOverrides[key];
+  const legacy = {
+    ...(primaryColorOverride ? { primary: primaryColorOverride } : {}),
+    ...(secondaryColorOverride ? { secondary: secondaryColorOverride } : {}),
   };
+  const merchantPrimary = overrides.primary ?? legacy.primary;
+  const deriveAccent =
+    !!preset.brandAccent && !!merchantPrimary && merchantPrimary !== preset.tokens.primary && !overrides.accent;
+
+  const build = (base: ThemeTokens, mine: Partial<ThemeTokens>) => {
+    const tokens = withReadableForegrounds({ ...base, ...legacy, ...mine }, base, overrides);
+    return deriveAccent ? withBrandAccent(tokens, tokens.background) : tokens;
+  };
+  const mine = (target: Scheme) => (target === surfaceScheme ? overrides : brandOverrides);
+  const tokens = build(presetTokensFor(preset, scheme)!, mine(scheme));
+  const altBase = presetTokensFor(preset, altScheme);
+  const altTokens = altBase ? build(altBase, mine(altScheme)) : undefined;
 
   const sections = {
     home: {
@@ -1330,31 +1431,12 @@ export function resolveStoreTheme(
     },
   };
 
-  // Merge dark token overrides from the preset, plus any merchant token
-  // overrides that were also passed in customization.
-  const darkOverrides = { ...(customization?.tokenOverrides ?? {}) };
-  if (preset.adaptive) for (const key of SURFACE_TOKENS) delete darkOverrides[key];
-  const mergedDark = preset.darkTokens
-    ? {
-        ...preset.darkTokens,
-        ...(primaryColorOverride ? { primary: primaryColorOverride } : {}),
-        ...(secondaryColorOverride ? { secondary: secondaryColorOverride } : {}),
-        ...darkOverrides,
-      }
-    : undefined;
-  const darkTokens =
-    mergedDark && preset.adaptive
-      ? withReadableForegrounds({ ...preset.tokens, ...mergedDark }, { ...preset.tokens, ...preset.darkTokens }, customization?.tokenOverrides)
-      : mergedDark;
-
   return {
     id: preset.id,
-    colorScheme: preset.colorScheme,
-    tokens: finalTokens,
-    darkTokens:
-      deriveAccent && darkTokens
-        ? withBrandAccent(darkTokens, darkTokens.background ?? preset.darkTokens?.background)
-        : darkTokens,
+    colorScheme: scheme,
+    tokens,
+    darkTokens: altScheme === "dark" ? altTokens : undefined,
+    lightTokens: altScheme === "light" ? altTokens : undefined,
     layout,
     sections,
     sectionContent: customization?.sectionContent ?? {},

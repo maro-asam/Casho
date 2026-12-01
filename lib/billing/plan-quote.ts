@@ -84,6 +84,16 @@ export function isInTrial(store: PlanQuoteStore, now: Date) {
   return subscriptionEndsAt.getTime() <= trialEndDate.getTime() + 60_000 && subscriptionEndsAt.getTime() > now.getTime();
 }
 
+/**
+ * A top-up during the free trial that covers the first period pays it right
+ * away (the period still starts when the trial ends), so the payment counts as
+ * subscription revenue the day it's made. Needs auto-renew on — the same
+ * consent the trial-end charge relies on.
+ */
+export function paysTrialEarly(store: PlanQuoteStore & { autoRenew: boolean }, price: number, now: Date) {
+  return isInTrial(store, now) && store.autoRenew && price > 0 && store.balance >= price;
+}
+
 export function hasRunningPaidPeriod(store: PlanQuoteStore, now: Date) {
   return (
     store.subscriptionStatus === "ACTIVE" &&

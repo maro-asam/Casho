@@ -10,6 +10,7 @@ import type { StoreShell } from "../../types";
 import { openCart } from "../../shared/cart-events";
 import { isActivePath, useStorePath } from "../../shared/store-path";
 import { useCartCount } from "../../shared/use-cart-count";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 import CartDrawer from "../cart/CartDrawer";
 import QuickView from "../product/QuickView";
 import { num } from "../ui";
@@ -154,6 +155,7 @@ export default function DuneHeader({ shell }: { shell: StoreShell }) {
 
           {/* End: actions */}
           <div className={cn("flex items-center justify-self-end gap-0.5", variant === "centered" && "lg:order-3")}>
+            <AppearanceToggle className="dn-icon" />
             <button
               type="button"
               onClick={() => setSearch(true)}

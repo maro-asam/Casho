@@ -7,6 +7,8 @@ import {
   getThemePreset,
   isStoreThemeId,
   isThemePresetId,
+  mergeTokenOverrides,
+  resolveStoreTheme,
   type StoreThemeId,
   type ThemePresetId,
 } from "@/constants/store-themes";
@@ -23,7 +25,7 @@ import type {
   SectionKey,
   SectionContentMap,
 } from "@/types/store-theme.types";
-import { DEFAULT_SECTION_ORDER } from "@/types/store-theme.types";
+import { DEFAULT_SECTION_ORDER, isColorMode } from "@/types/store-theme.types";
 
 type ActionResult = { success: boolean; message: string };
 
@@ -126,11 +128,16 @@ export async function UpdateThemeTokensAction({
     await guard(storeId);
     await mutateAppearance(
       storeId,
-      (a) => ({
-        ...withConfig(a, { tokenOverrides: { ...(a.themeConfig.tokenOverrides ?? {}), ...overrides } }),
-        ...(overrides.primary ? { primaryColor: overrides.primary } : {}),
-        ...(overrides.secondary ? { secondaryColor: overrides.secondary } : {}),
-      }),
+      (a) => {
+        // Page colors belong to the appearance the store shows first (see mergeTokenOverrides).
+        const { colorScheme } = resolveStoreTheme(a.themeConfig.presetId, a.themeConfig, a.primaryColor, a.secondaryColor);
+        return {
+          ...a,
+          themeConfig: mergeTokenOverrides(a.themeConfig, overrides, colorScheme),
+          ...(overrides.primary ? { primaryColor: overrides.primary } : {}),
+          ...(overrides.secondary ? { secondaryColor: overrides.secondary } : {}),
+        };
+      },
       target,
     );
     return { success: true, message: "تم حفظ الألوان بنجاح" };
@@ -149,6 +156,7 @@ export async function ResetThemeColorsAction({ storeId, target }: { storeId: str
       (a) => {
         const themeConfig = { ...a.themeConfig };
         delete themeConfig.tokenOverrides;
+        delete themeConfig.surfaceScheme;
         return { ...a, themeConfig, primaryColor: null, secondaryColor: null };
       },
       target,
@@ -200,6 +208,8 @@ export async function UpdateThemeLayoutAction({
   target,
 }: { storeId: string; overrides: Partial<ThemeLayout> } & Target): Promise<ActionResult> {
   try {
+    if ("colorMode" in overrides && !isColorMode(overrides.colorMode)) return { success: false, message: "الوضع غير صالح" };
+    if ("modeToggle" in overrides && typeof overrides.modeToggle !== "boolean") return { success: false, message: "الوضع غير صالح" };
     await guard(storeId);
     await mutateAppearance(
       storeId,

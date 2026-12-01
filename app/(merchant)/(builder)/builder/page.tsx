@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { getStoreFont } from "@/constants/arabic-fonts";
-import { getThemePreset, resolveStoreTheme } from "@/constants/store-themes";
+import { getThemePreset, presetTokensFor, resolveStoreTheme } from "@/constants/store-themes";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { readConversionConfig } from "@/lib/conversion/conversion-config";
 import { POPUP_TEMPLATES, isPopupType, readPopupConfig } from "@/lib/popups/popup-config";
@@ -185,6 +185,8 @@ export default async function BuilderPage({ searchParams }: BuilderPageProps) {
           presetName: preset.name,
           presetTokens: { primary: preset.tokens.primary, secondary: preset.tokens.secondary },
           tokens: theme.tokens,
+          colorScheme: theme.colorScheme,
+          bothModes: !!presetTokensFor(preset, preset.colorScheme === "light" ? "dark" : "light"),
           layout: { ...theme.layout, navbar: working.navbarVariant as typeof theme.layout.navbar },
           sections: theme.sections,
           sectionContent: theme.sectionContent,

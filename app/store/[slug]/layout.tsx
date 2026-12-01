@@ -4,14 +4,16 @@ import { notFound } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
 import { tagStorefrontPage } from "@/lib/store/storefront-cache";
-import { withStudioDraft } from "@/lib/studio/storefront-draft";
+import { isStudioPreview, withStudioDraft } from "@/lib/studio/storefront-draft";
 import { resolveStoreTheme } from "@/constants/store-themes";
 import { buildThemeCSSString } from "@/lib/theme/build-css-vars";
+import { storeAppearanceConfig } from "@/lib/theme/appearance";
 import { StoreThemeProvider } from "./_context/StoreThemeContext";
 import { getStoreFont } from "@/constants/arabic-fonts";
 import type { StoreNavbarVariant } from "@/constants/store-navbar";
 import type { ThemeCustomization } from "@/types/store-theme.types";
 import { StoreBuilderBridge } from "./_components/StoreBuilderBridge";
+import { StoreAppearance } from "./_components/StoreAppearance";
 import { CustomDomainLinks } from "./_components/CustomDomainLinks";
 import { CouponLinkCapture } from "./_components/CouponLinkCapture";
 import { Suspense } from "react";
@@ -228,7 +230,12 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
   };
 
   // ── CSS custom properties ──────────────────────────────────────────────
-  const themeCSS = buildThemeCSSString(resolvedTheme, font.family, resolvedTheme.darkTokens);
+  const themeCSS = buildThemeCSSString(resolvedTheme, font.family);
+  const appearance = storeAppearanceConfig({
+    colorMode: resolvedTheme.layout.colorMode,
+    modeToggle: resolvedTheme.layout.modeToggle,
+    studio: await isStudioPreview(store.id),
+  });
 
   // ── Theme components + shared chrome data ───────────────────────────────
   const theme = getStorefrontTheme(resolvedTheme.id);
@@ -266,9 +273,9 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
 
       {/*
         Inject theme CSS vars + grid rules as a stylesheet rule instead of inline
-        styles. Using a <style> block allows the `.dark .store-theme-root` selector
-        to override the base `.store-theme-root` vars when next-themes adds the
-        `.dark` class, which inline styles cannot do (inline specificity is highest).
+        styles. Using a <style> block lets the other appearance's block (`.dark` or
+        `.light .store-theme-root`) override the base vars when StoreAppearance puts
+        that class on <html>, which inline styles cannot do (inline specificity is highest).
       */}
       <style>{themeCSS}</style>
 
@@ -283,6 +290,7 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
         // (the provider keeps it in sync after hydration).
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dir="ltr";document.documentElement.lang="en"' }} />
       )}
+      <StoreAppearance config={appearance}>
       <StorefrontI18nProvider locale={storeLanguage} currency={storeCurrency}>
       <StoreThemeProvider theme={resolvedTheme}>
         <StoreBuilderBridge />
@@ -332,6 +340,7 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
         </div>
       </StoreThemeProvider>
       </StorefrontI18nProvider>
+      </StoreAppearance>
     </>
   );
 }

@@ -15,7 +15,7 @@ import { openSearch } from "../lib/events";
 import QuickView from "../product/QuickView";
 import { num } from "../ui";
 import Announcement from "./Announcement";
-import { AppearanceScript, AppearanceToggle } from "./AppearanceToggle";
+import { AppearanceToggle } from "./AppearanceToggle";
 import MegaMenu from "./MegaMenu";
 import SearchSheet from "./SearchSheet";
 import StoreMark from "./StoreMark";
@@ -127,7 +127,6 @@ export default function MarketHeader({ shell }: { shell: StoreShell }) {
 
   return (
     <>
-      <AppearanceScript />
       <Announcement text={shell.announcementText} />
 
       <header

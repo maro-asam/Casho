@@ -5,8 +5,9 @@
    the main action, Baloo Bhaijaan 2 for display type. A side menu on wide
    screens, a tab bar on phones. Scoped to `.theme-arena` (and `.an-portal`).
 
-   Dark only (like Gym): every surface is mixed from background / primary /
-   secondary, so the merchant's colors repaint the whole thing. See DESIGN.md.
+   Dark first, with a lavender light day (`.light`, the Studio's appearance
+   setting): every surface is mixed from background / primary / secondary, so
+   the merchant's colors repaint the whole thing. See DESIGN.md.
    ───────────────────────────────────────────────────────────────────────── */
 
 .theme-arena,
@@ -39,6 +40,14 @@
   --an-gold: #fcd34d;
   --an-ok: #6ee7b7;
   --an-bad: #fda4af;
+  /* Brightest text on the page, glass, package rows — the light day swaps them. */
+  --an-strong: #fff;
+  --an-glow-mix: #fff;
+  --an-glass-line: rgb(255 255 255 / 0.22);
+  --an-glass: rgb(255 255 255 / 0.08);
+  --an-glass-hover: rgb(255 255 255 / 0.14);
+  --an-pkg-bg: rgb(0 0 0 / 0.25);
+  --an-ghostnum: rgb(255 255 255 / 0.06);
 
   --an-r: var(--radius, 1.5rem);
   --an-r-md: calc(var(--an-r) * 0.667);
@@ -72,6 +81,51 @@
 }
 .theme-arena[data-motion="none"] {
   --an-dur: 0ms;
+}
+
+/* ─── Light day (Studio → الألوان والمظهر) ─────────────────────────────────
+   Same app in lavender daylight: the page, cards and glass follow the light
+   tokens; text that was white on the night turns to ink, the violet tints that
+   were text get deep enough to read. The hero and the join band stay a violet
+   night, so the brand moment reads the same in both. */
+.light .theme-arena,
+.light .an-portal {
+  --an-strong: var(--foreground);
+  /* Quiet text: deeper than the night's, or it fades into the lavender page. */
+  --an-ink-3: color-mix(in srgb, var(--foreground) 55%, var(--background));
+  --an-muted: color-mix(in srgb, var(--foreground) 62%, var(--background));
+  --an-soft: color-mix(in srgb, var(--primary) 78%, #000);
+  --an-lilac: color-mix(in srgb, var(--secondary) 72%, #000);
+  --an-glow-mix: #000;
+  --an-fill: rgb(0 0 0 / 0.04);
+  --an-fill-2: rgb(0 0 0 / 0.08);
+  --an-field: #fff;
+  --an-glass-line: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --an-glass: color-mix(in srgb, var(--foreground) 4%, transparent);
+  --an-glass-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --an-pkg-bg: #fff;
+  --an-ghostnum: rgb(0 0 0 / 0.05);
+  --an-gold: #b45309;
+  --an-ok: #047857;
+  --an-bad: #be123c;
+}
+.light .an-footer-line {
+  color: var(--an-ink-3);
+}
+.light .an-hero,
+.light .an-join {
+  --an-ink: #fff;
+  --an-ink-2: rgb(255 255 255 / 0.76);
+  --an-ink-3: rgb(255 255 255 / 0.5);
+  --an-strong: #fff;
+  --an-soft: color-mix(in srgb, var(--primary) 45%, #fff);
+  --an-lilac: color-mix(in srgb, var(--secondary) 62%, #fff);
+  --an-muted: color-mix(in srgb, var(--an-soft) 62%, var(--an-hero-1));
+  --an-glow-mix: #fff;
+  --an-glass-line: rgb(255 255 255 / 0.22);
+  --an-glass: rgb(255 255 255 / 0.08);
+  --an-glass-hover: rgb(255 255 255 / 0.14);
+  color: #fff;
 }
 
 @layer base {
@@ -187,7 +241,7 @@
   color: var(--an-muted);
 }
 .an-glowtext {
-  background: linear-gradient(100deg, var(--an-lilac), color-mix(in srgb, var(--secondary) 80%, #fff) 60%, var(--an-soft));
+  background: linear-gradient(100deg, var(--an-lilac), color-mix(in srgb, var(--secondary) 80%, var(--an-glow-mix)) 60%, var(--an-soft));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -397,12 +451,12 @@
   background: color-mix(in srgb, #fff 88%, var(--secondary));
 }
 .an-btn--glass {
-  border: 1px solid rgb(255 255 255 / 0.22);
-  background: rgb(255 255 255 / 0.08);
-  color: #fff;
+  border: 1px solid var(--an-glass-line);
+  background: var(--an-glass);
+  color: var(--an-strong);
 }
 .an-btn--glass:hover {
-  background: rgb(255 255 255 / 0.14);
+  background: var(--an-glass-hover);
 }
 .an-btn--ghost {
   color: var(--an-soft);
@@ -439,7 +493,7 @@
     background-color var(--an-dur);
 }
 .an-iconbtn:hover {
-  color: #fff;
+  color: var(--an-strong);
   background: color-mix(in srgb, var(--primary) 30%, transparent);
 }
 .an-iconbtn svg {
@@ -465,7 +519,7 @@
   background: color-mix(in srgb, var(--primary) 10%, transparent);
   font-size: 0.78125rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-pill:hover {
   background: color-mix(in srgb, var(--primary) 22%, transparent);
@@ -507,12 +561,12 @@
 }
 .an-chip:hover {
   border-color: var(--an-line-2);
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-chip[data-on] {
   border-color: color-mix(in srgb, var(--secondary) 70%, transparent);
   background: color-mix(in srgb, var(--secondary) 15%, transparent);
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-chip--sm {
   min-height: 1.875rem;
@@ -525,7 +579,7 @@
   color: var(--an-lilac);
 }
 .an-linkbtn:hover {
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-field {
   width: 100%;
@@ -535,7 +589,7 @@
   border-radius: var(--an-r-md);
   background: var(--an-field);
   font-size: 0.875rem;
-  color: #fff;
+  color: var(--an-strong);
   outline: none;
   transition:
     border-color var(--an-dur),
@@ -613,7 +667,7 @@
 }
 .an-price--lg .an-price-amount {
   font-size: 1.25rem;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-was {
   font-size: 0.6875rem;
@@ -629,7 +683,7 @@
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--secondary) 35%, #fff);
+  color: color-mix(in srgb, var(--secondary) 35%, var(--an-strong));
 }
 .an-badge--quiet {
   border-color: var(--an-line-2);
@@ -722,7 +776,7 @@
   line-height: 1.2;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-brand-tag {
   display: block;
@@ -784,11 +838,11 @@
     background-color var(--an-dur);
 }
 .an-navitem:hover {
-  color: #fff;
+  color: var(--an-strong);
   background: var(--an-fill);
 }
 .an-navitem[data-on] {
-  color: #fff;
+  color: var(--an-strong);
   background: color-mix(in srgb, var(--primary) 14%, transparent);
 }
 .an-navicon {
@@ -804,11 +858,11 @@
   transition: color var(--an-dur);
 }
 .an-navitem:hover .an-navicon {
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-navitem[data-on] .an-navicon {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-side[data-nav="rail"] .an-navitem {
   justify-content: center;
@@ -867,7 +921,7 @@
   font-weight: 800;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-topnav {
   display: flex;
@@ -882,11 +936,11 @@
   color: var(--an-muted);
 }
 .an-topnav-link:hover {
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-topnav-link[data-on] {
   background: color-mix(in srgb, var(--primary) 16%, transparent);
-  color: #fff;
+  color: var(--an-strong);
 }
 
 .an-tabs {
@@ -964,7 +1018,7 @@
   min-height: 2.75rem;
   background: transparent;
   font-size: 1rem;
-  color: #fff;
+  color: var(--an-strong);
   outline: none;
 }
 .an-searchrow {
@@ -1002,7 +1056,7 @@
   color: var(--an-muted);
 }
 .an-footer-links a:hover {
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-footer-line {
   margin-top: 1rem;
@@ -1299,7 +1353,7 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-game-sub {
   margin-top: 0.125rem;
@@ -1449,7 +1503,7 @@
   padding: 0.875rem;
   border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent);
   border-radius: var(--an-r-md);
-  background: rgb(0 0 0 / 0.25);
+  background: var(--an-pkg-bg);
   text-align: start;
   cursor: pointer;
   transition:
@@ -1478,7 +1532,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.4;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-pkg-flag {
   position: absolute;
@@ -1579,7 +1633,7 @@
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-pkgcard-game {
   display: block;
@@ -1648,7 +1702,7 @@
   font-family: var(--an-display);
   font-size: 1.375rem;
   font-weight: 900;
-  color: rgb(255 255 255 / 0.06);
+  color: var(--an-ghostnum);
 }
 .an-stats {
   display: grid;
@@ -1786,7 +1840,7 @@
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.2;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-count small {
   font-family: var(--store-font, system-ui);
@@ -1809,7 +1863,7 @@
   display: block;
   font-size: 0.875rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--an-strong);
 }
 .an-line-detail {
   margin-top: 0.25rem;
@@ -1833,7 +1887,7 @@
   color: var(--an-soft);
 }
 .an-qty-btn:hover:not(:disabled) {
-  color: #fff;
+  color: var(--an-strong);
   background: var(--an-fill);
 }
 .an-qty-btn:disabled {
@@ -1860,7 +1914,7 @@
   padding-top: 0.625rem !important;
   border-top: 1px solid var(--an-line);
   font-weight: 700;
-  color: #fff !important;
+  color: var(--an-strong) !important;
 }
 /* The shared CheckoutForm reads the shadcn tokens; give its fields the app's shape. */
 .an-checkout :where(input, textarea, select, [role="combobox"]) {

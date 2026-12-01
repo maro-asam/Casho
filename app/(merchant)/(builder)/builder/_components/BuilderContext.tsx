@@ -45,6 +45,10 @@ export type StudioTheme = {
   presetId: ThemePresetId;
   presetName: string;
   presetTokens: { primary: string; secondary: string };
+  /** The appearance `tokens` (and the Colors panel) are for — the store's main one. */
+  colorScheme: "light" | "dark";
+  /** The theme has a light and a dark version (the Colors panel's «المظهر»). */
+  bothModes: boolean;
   tokens: ThemeTokens;
   layout: ThemeLayout;
   sections: ThemeSections;

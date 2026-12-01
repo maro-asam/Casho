@@ -8,6 +8,7 @@ import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { StoreShell } from "../../types";
 import { openCart } from "../../shared/cart-events";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 import { whatsappHref } from "../../shared/social";
 import { isActivePath, useStorePath } from "../../shared/store-path";
 import { useCartCount } from "../../shared/use-cart-count";
@@ -141,6 +142,7 @@ export default function CelloHeader({ shell }: { shell: StoreShell }) {
             <StoreMark shell={shell} className={cn("shrink-0", variant === "centered" && "lg:justify-self-center")} />
             {variant !== "centered" && <SearchBar shell={shell} className="hidden min-w-0 flex-1 lg:block" />}
             <div className="ms-auto flex shrink-0 items-center gap-2 lg:ms-0 lg:gap-5 lg:justify-self-end">
+              <AppearanceToggle className="ce-icon text-(--ce-ink) hover:text-(--ce-btn) [&_svg]:size-6 [&_svg]:stroke-[1.5]" />
               {wa && (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2.5 text-(--ce-ink) hover:text-(--ce-btn)" aria-label={st("كلّمنا على واتساب")}>
                   <MessageCircle className="size-6" strokeWidth={1.5} />

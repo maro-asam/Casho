@@ -28,8 +28,9 @@ describe("adaptive presets", () => {
     expect(theme.darkTokens?.primaryForeground).toBe("#1f1000");
   });
 
-  it("doesn't change other themes", () => {
+  it("keeps page colors out of dark mode in every theme", () => {
     const theme = resolveStoreTheme("default", { presetId: "default", tokenOverrides: { background: "#fff8f0" } });
-    expect(theme.darkTokens?.background).toBe("#fff8f0");
+    expect(theme.tokens.background).toBe("#fff8f0");
+    expect(theme.darkTokens?.background).toBe(getThemePreset("default").darkTokens?.background);
   });
 });

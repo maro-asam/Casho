@@ -9,7 +9,7 @@ import { Cairo, Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import NextTopLoader from "nextjs-toploader";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/theme/theme-provider";
+import { SiteThemeProvider } from "@/theme/theme-provider";
 import { MetaPixel } from "@/components/meta/meta-pixel";
 import { Analytics } from "@vercel/analytics/next";
 import { CashoAnalytics } from "@/components/analytics/CashoAnalytics";
@@ -128,19 +128,14 @@ export default function RootLayout({
         {/* First-party analytics (lib/analytics) — Casho site + dashboard; storefronts mount their own. */}
         <CashoAnalytics rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
 
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <SiteThemeProvider>
           <main>
             <NextTopLoader />
 
             {children}
             <Toaster theme="light" dir="rtl" richColors position="top-center" />
           </main>
-        </ThemeProvider>
+        </SiteThemeProvider>
       </body>
     </html>
   );

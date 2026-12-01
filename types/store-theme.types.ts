@@ -67,6 +67,10 @@ export type ButtonStyle = "sharp" | "rounded" | "pill";
 export type ImageAspectRatio = "square" | "portrait" | "landscape";
 export type AnimationStyle = "none" | "subtle" | "dynamic";
 export type GridDensity = "compact" | "default" | "spacious";
+/** The store's main appearance; "system" follows the shopper's device. */
+export type ColorMode = "light" | "dark" | "system";
+export const COLOR_MODES: readonly ColorMode[] = ["light", "dark", "system"];
+export const isColorMode = (value: unknown): value is ColorMode => COLOR_MODES.includes(value as ColorMode);
 
 export type ThemeLayout = {
   navbar: NavbarVariant;
@@ -78,6 +82,13 @@ export type ThemeLayout = {
   animations: AnimationStyle;
   buttonStyle: ButtonStyle;
   imageAspectRatio: ImageAspectRatio;
+  /** The store's main appearance (Studio → الألوان → المظهر). The merchant's
+   *  colors are for this one; the other appearance uses the preset's own
+   *  surfaces with the merchant's brand colors. Missing = the preset's. */
+  colorMode?: ColorMode;
+  /** Shoppers get a light / dark switch. Off = the store always shows
+   *  `colorMode`. Missing = the preset's. */
+  modeToggle?: boolean;
   /** Casho Medical only: the pharmacy features (prescription and
    *  ask-the-pharmacist WhatsApp hand-offs, the medical care note, clinical
    *  category icons). Off = the same theme for a store that isn't medical.
@@ -345,10 +356,12 @@ export type ThemePreset = {
   /** Business types this theme suits — a theme can belong to several. */
   categories: ThemeCategoryId[];
   tokens: ThemeTokens;
-  /** Tokens to apply when the user activates dark mode (overrides `tokens`). */
+  /** A light preset's dark appearance (over `tokens`). */
   darkTokens?: Partial<ThemeTokens>;
-  /** Built for both appearances: shoppers switch light/dark, so the merchant's
-   *  brand colors apply to both while their surface colors stay in light mode. */
+  /** A dark preset's light appearance (over `tokens`). */
+  lightTokens?: Partial<ThemeTokens>;
+  /** Built around both appearances: opens on the shopper's device setting,
+   *  with a light / dark switch (the preset's default `colorMode` / `modeToggle`). */
   adaptive?: boolean;
   /** The accent is a tint of the primary (soft panels, deep links). When the
    *  merchant picks another primary and no accent of their own, the accent and
@@ -363,6 +376,10 @@ export type ThemePreset = {
 export type ThemeCustomization = {
   presetId: ThemePresetId;
   tokenOverrides?: Partial<ThemeTokens>;
+  /** The appearance the page colors in `tokenOverrides` (background, text,
+   *  cards…) were picked for; the other appearance keeps the preset's.
+   *  Missing = the preset's own appearance. */
+  surfaceScheme?: "light" | "dark";
   layoutOverrides?: Partial<ThemeLayout>;
   sectionOverrides?: DeepPartial<ThemeSections>;
   /** Per-section configurable content */
@@ -373,11 +390,15 @@ export type ThemeCustomization = {
 
 export type ResolvedTheme = {
   id: ThemePresetId;
+  /** The appearance `tokens` are for: the store's main one (the preset's own when it follows the device). */
   colorScheme: "light" | "dark";
   tokens: ThemeTokens;
-  /** Dark-mode token overrides (applied when `.dark` class is active). */
+  /** The other appearance, when `colorScheme` is light (applied under `.dark`). */
   darkTokens?: Partial<ThemeTokens>;
-  layout: ThemeLayout;
+  /** The other appearance, when `colorScheme` is dark (applied under `.light`). */
+  lightTokens?: Partial<ThemeTokens>;
+  /** `colorMode` and `modeToggle` are always set (the preset's when the merchant left them). */
+  layout: ThemeLayout & { colorMode: ColorMode; modeToggle: boolean };
   sections: ThemeSections;
   /** Resolved section content (passed to section components) */
   sectionContent: SectionContentMap;

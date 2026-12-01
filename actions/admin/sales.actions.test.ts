@@ -231,7 +231,7 @@ describe("assignCustomerToSalesRepAction — disputes", () => {
     expect(res.success).toBe(true);
     expect(tx.salesAttribution.update).toHaveBeenCalledWith({ where: { id: "att1" }, data: { salesRepId: REP_B } });
     expect(tx.salesAttributionChange.create).toHaveBeenCalledWith({
-      data: { attributionId: "att1", fromSalesRepId: REP_A, toSalesRepId: REP_B, actorUserId: "admin1", reason: "customer confirmed rep B" },
+      data: { attributionId: "att1", fromSalesRepId: REP_A, toSalesRepId: REP_B, actorUserId: "admin1", reason: "customer confirmed rep B", effectiveFrom: null },
     });
     expect(tx.salesCommission.updateMany).not.toHaveBeenCalled();
   });

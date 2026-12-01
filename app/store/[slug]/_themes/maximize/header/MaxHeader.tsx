@@ -8,6 +8,7 @@ import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { StoreShell } from "../../types";
 import { openCart } from "../../shared/cart-events";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 import { whatsappHref } from "../../shared/social";
 import { isActivePath, useStorePath } from "../../shared/store-path";
 import { useCartCount } from "../../shared/use-cart-count";
@@ -137,6 +138,7 @@ export default function MaxHeader({ shell }: { shell: StoreShell }) {
             <StoreMark shell={shell} className={cn("justify-self-center", variant !== "centered" && "lg:hidden")} />
             {variant !== "centered" && <SearchBar shell={shell} className="hidden w-full max-w-[40rem] justify-self-center lg:block" />}
             <div className="flex items-center justify-end gap-1">
+              <AppearanceToggle className="mx-icon" />
               {wa && (
                 <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={st("كلّمنا على واتساب")} className="mx-icon hidden lg:grid">
                   <MessageCircle />

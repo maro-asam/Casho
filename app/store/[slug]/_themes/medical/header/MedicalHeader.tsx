@@ -8,6 +8,7 @@ import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { StoreShell } from "../../types";
 import { openCart } from "../../shared/cart-events";
+import { AppearanceToggle } from "../../shared/appearance-controls";
 import { whatsappHref } from "../../shared/social";
 import { isActivePath, useStorePath } from "../../shared/store-path";
 import { useCartCount } from "../../shared/use-cart-count";
@@ -206,6 +207,7 @@ export default function MedicalHeader({ shell }: { shell: StoreShell }) {
               </div>
               <StoreMark shell={shell} className="justify-center" />
               <div className="flex items-center justify-end gap-1 lg:gap-3">
+                <AppearanceToggle className="rx-icon text-(--rx-ink)" />
                 {rxHref && <RxButton href={rxHref} />}
                 {rxHref && (
                   <span className="lg:hidden">
@@ -239,6 +241,7 @@ export default function MedicalHeader({ shell }: { shell: StoreShell }) {
               )}
               <div className="ms-auto flex shrink-0 items-center gap-1 lg:ms-0 lg:gap-3">
                 {variant === "default" && <div className="max-lg:hidden">{searchToggle}</div>}
+                <AppearanceToggle className="rx-icon text-(--rx-ink)" />
                 {rxHref && <RxButton href={rxHref} />}
                 {rxHref && (
                   <span className="lg:hidden">

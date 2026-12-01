@@ -165,11 +165,7 @@ function tokensToVars(tokens: Partial<import("@/types/store-theme.types").ThemeT
     .join("\n");
 }
 
-export function buildThemeCSSString(
-  theme: ResolvedTheme,
-  fontFamily?: string,
-  darkTokens?: Partial<import("@/types/store-theme.types").ThemeTokens>,
-): string {
+export function buildThemeCSSString(theme: ResolvedTheme, fontFamily?: string): string {
   const { tokens, colorScheme, layout } = theme;
 
   const gridColsSm = Math.min(layout.desktopGridCols, 3);
@@ -204,15 +200,17 @@ export function buildThemeCSSString(
   const baseVars = tokensToVars(tokens);
   const baseColorScheme = colorScheme === "dark" ? "dark" : "light";
 
-  const darkOverrideVars = darkTokens ? tokensToVars(darkTokens) : "";
-
-  const darkBlock = darkOverrideVars
-    ? `.dark .store-theme-root {\n${darkOverrideVars}\n  color-scheme: dark;\n}`
+  // The other appearance, under the class next-themes puts on <html> (the store
+  // layout's StoreAppearance decides which one shows).
+  const altScheme = baseColorScheme === "dark" ? "light" : "dark";
+  const altTokens = altScheme === "dark" ? theme.darkTokens : theme.lightTokens;
+  const altBlock = altTokens
+    ? `.${altScheme} .store-theme-root {\n${tokensToVars(altTokens)}\n  color-scheme: ${altScheme};\n}`
     : "";
 
   return [
     `.store-theme-root {\n${baseVars}\n${layoutVars}\n  color-scheme: ${baseColorScheme};\n}`,
-    darkBlock,
+    altBlock,
     `@media (min-width: 640px) { .store-product-grid { grid-template-columns: repeat(${gridColsSm}, minmax(0, 1fr)) !important; } }`,
     `@media (min-width: 1024px) { .store-product-grid { grid-template-columns: repeat(${gridColsLg}, minmax(0, 1fr)) !important; } }`,
   ].filter(Boolean).join("\n\n");
