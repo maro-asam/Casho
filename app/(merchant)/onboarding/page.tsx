@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import OnboardingWizard from "./_components/OnboardingWizard";
 import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
-import { DEMO_CUSTOMERS, demoKitFor } from "@/lib/demo-data/kits";
+import { DEMO_CUSTOMERS, demoKitFor, demoThumb } from "@/lib/demo-data/kits";
 import { isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
 import { DEMO_ORDER_COUNT } from "@/lib/demo-data/seed";
 import { storeFamilyOf } from "@/lib/store-family/rules";
@@ -76,7 +76,7 @@ export default async function OnboardingPage() {
         products: kit.products.length,
         orders: DEMO_ORDER_COUNT,
         customers: DEMO_CUSTOMERS.length,
-        preview: kit.products.slice(0, 4).map((p) => ({ name: p.name, image: p.image, price: p.price })),
+        preview: kit.products.slice(0, 4).map((p) => ({ name: p.name, image: demoThumb(p.image), price: p.price })),
       }}
     />
   );

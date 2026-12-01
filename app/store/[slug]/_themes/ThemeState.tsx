@@ -133,6 +133,15 @@ import {
   MarsamPageSkeleton,
   MarsamProductSkeleton,
 } from "./marsam/states";
+import {
+  HendamCategoriesSkeleton,
+  HendamGridPageSkeleton,
+  HendamHomeSkeleton,
+  HendamListingSkeleton,
+  HendamNotFound,
+  HendamPageSkeleton,
+  HendamProductSkeleton,
+} from "./hendam/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -263,6 +272,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: MarsamCategoriesSkeleton,
     grid: MarsamGridPageSkeleton,
     "not-found": MarsamNotFound,
+  },
+  hendam: {
+    home: HendamHomeSkeleton,
+    listing: HendamListingSkeleton,
+    product: HendamProductSkeleton,
+    page: HendamPageSkeleton,
+    categories: HendamCategoriesSkeleton,
+    grid: HendamGridPageSkeleton,
+    "not-found": HendamNotFound,
   },
 };
 

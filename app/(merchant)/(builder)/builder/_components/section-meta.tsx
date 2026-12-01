@@ -2,6 +2,7 @@ import {
   AlignLeft,
   Columns3,
   PenTool,
+  Ruler,
   Coffee,
   Globe2,
   Calculator,
@@ -216,6 +217,14 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("باقات من نفس القسم جنب بعض: مدة التسليم والتعديلات والملفات واللي بتشمله كل باقة، من خصائص المنتجات."); },
     group: "sales",
     themes: ["marsam"],
+  },
+  showSizeFinder: {
+    icon: Ruler,
+    tint: "bg-(--sys-teal)",
+    get label() { return tr("اعرف مقاسك"); },
+    get description() { return tr("العميل يكتب طوله ووزنه ويعرف مقاسه التقريبي، ويدخل على القطع المتاحة بمقاسه. بيقرا المقاسات من منتجاتك."); },
+    group: "sales",
+    themes: ["hendam"],
   },
 };
 
@@ -489,6 +498,22 @@ function thumb(id: SectionKey) {
               <div className={cn("mt-auto h-1.5 rounded-[2px]", i === 2 ? "bg-[#2f5bff]" : "bg-[#111113]/15")} />
             </div>
           ))}
+        </div>
+      );
+    case "showSizeFinder":
+      return (
+        <div className="flex h-full items-center gap-1.5 rounded-[6px] bg-[#f4f3f0] px-2">
+          <div className="flex w-1/3 flex-col gap-1">
+            <div className="h-2 rounded-full border border-[#26313b]/30 bg-white" />
+            <div className="h-2 rounded-full border border-[#26313b]/30 bg-white" />
+          </div>
+          <div className="flex flex-1 justify-center gap-1">
+            {["S", "M", "L", "XL"].map((sz) => (
+              <div key={sz} className={cn("grid size-4 place-items-center rounded-full border text-[5px] font-semibold", sz === "M" ? "border-[#26313b] bg-[#26313b] text-white" : "border-[#26313b]/30 text-[#26313b]")}>
+                {sz}
+              </div>
+            ))}
+          </div>
         </div>
       );
     case "showRichText":

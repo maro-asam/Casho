@@ -382,5 +382,8 @@
  "تم إزالة العضو": "Member removed",
  "تم إزالة الكوبون": "Coupon removed",
  "تم إضافة {0} ج.م للمحفظة": "EGP {0} added to the wallet",
- "تم إضافة المنتج بنجاح 🎉": "Product added 🎉"
+ "تم إضافة المنتج بنجاح 🎉": "Product added 🎉",
+ "أول اشتراك — {0}": "First subscription — {0}",
+ "اتخصم {0} من رصيدك. التجربة المجانية مكمّلة لحد {1}، وبعدها اشتراكك شغال لحد {2}.": "{0} was charged from your balance. Your free trial continues until {1}, then your subscription runs until {2}.",
+ "اشتراكك اتفعّل": "Your subscription is active"
 }

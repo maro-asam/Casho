@@ -51,6 +51,11 @@ describe("extractCloudinaryAssets", () => {
     expect(extractCloudinaryAssets(text, CLOUD)).toEqual([{ resourceType: "image", publicId: "casho/uploads/banners/d" }]);
   });
 
+  it("never lists the sample catalogs' shared photos", () => {
+    const text = `${base}/image/upload/f_auto,q_auto/v1/casho/uploads/demo-kit/fashion/hoodie-set-1-ab12.jpg ${base}/image/upload/v1/casho/uploads/products/mine.jpg`;
+    expect(extractCloudinaryAssets(text, CLOUD)).toEqual([{ resourceType: "image", publicId: "casho/uploads/products/mine" }]);
+  });
+
   it("treats the same id in image and raw as two files", () => {
     const text = `${base}/image/upload/v1/casho/uploads/x/f.pdf ${base}/raw/upload/v1/casho/uploads/x/f.pdf`;
     expect(extractCloudinaryAssets(text, CLOUD)).toHaveLength(2);

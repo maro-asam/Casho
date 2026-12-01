@@ -854,7 +854,7 @@ function StartStep({
                       {demo.preview.map((p) => (
                         <div key={p.name} className="min-w-0 space-y-1">
                           {/* eslint-disable-next-line @next/next/no-img-element -- remote sample image */}
-                          <img src={p.image.replace("w=800", "w=240")} alt="" className="aspect-square w-full rounded-[12px] bg-muted object-cover" />
+                          <img src={p.image} alt="" className="aspect-square w-full rounded-[12px] bg-muted object-cover" />
                           <p className="truncate text-[11px] text-muted-foreground">{p.name}</p>
                         </div>
                       ))}

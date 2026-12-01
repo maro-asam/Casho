@@ -1,7 +1,7 @@
 import { isInTrial, resolveRenewal } from "@/lib/billing/plan-quote";
 import { getEntryPlan } from "@/lib/billing/renewal";
 import { hasDemoData } from "@/lib/demo-data/seed";
-import { REAL_CATEGORIES, REAL_ORDERS, REAL_PRODUCTS } from "@/lib/demo-data/where";
+import { REAL_BANNERS, REAL_CATEGORIES, REAL_ORDERS, REAL_PRODUCTS } from "@/lib/demo-data/where";
 import { activeCustomDomain } from "@/helpers/BuildStoreURL";
 import { prisma } from "@/lib/prisma";
 import { buildSetupSteps, hasPaymentSetup, hasShippingSetup, subscriptionSetup, type SetupFacts, type SubscriptionSetup } from "./checklist";
@@ -53,7 +53,7 @@ export async function loadStoreSetup(storeId: string, now = new Date()): Promise
         select: {
           products: { where: { isActive: true, ...REAL_PRODUCTS } },
           categories: { where: REAL_CATEGORIES },
-          banners: { where: { isActive: true } },
+          banners: { where: { isActive: true, ...REAL_BANNERS } },
           shippingMethods: { where: { isActive: true } },
           orders: { where: REAL_ORDERS },
         },

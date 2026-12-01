@@ -240,6 +240,7 @@ const ar = {
       { id: "arena", name: "كاشو أرينا", note: "بنفسجي متوهج. شحن ألعاب وتطبيقات." },
       { id: "bunn", name: "كاشو بُن", note: "كرافت وإسبريسو. قهوة ومحامص." },
       { id: "marsam", name: "كاشو مَرسم", note: "ملف تصميم. مصممين وخدمات رقمية." },
+      { id: "hendam", name: "كاشو هِندام", note: "صور حملات ومقاسات. براندات الملابس." },
     ],
   },
   showcase: {
@@ -565,6 +566,7 @@ const en: LandingCopy = {
       { id: "arena", name: "Casho Arena", note: "Glowing violet. Game and app top-ups." },
       { id: "bunn", name: "Casho Bunn", note: "Kraft and espresso. Coffee and roasters." },
       { id: "marsam", name: "Casho Marsam", note: "A design file. Designers and digital services." },
+      { id: "hendam", name: "Casho Hendam", note: "Campaign photos and sizing. Clothing brands." },
     ],
   },
   showcase: {

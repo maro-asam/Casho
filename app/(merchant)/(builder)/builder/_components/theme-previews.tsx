@@ -458,6 +458,48 @@ function MarsamThemePreview() {
   );
 }
 
+// ─── 15. Casho Hendam ─────────────────────────────────────────────
+function HendamThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-white">
+      <div className="h-2 bg-[#efece7]" />
+      <div className="relative h-16 bg-gradient-to-br from-[#d9d3ca] via-[#b9aa98] to-[#7c6d5f]">
+        <div className="absolute inset-x-2.5 top-1.5 flex items-center justify-between">
+          <div className="h-1 w-6 rounded-full bg-white/70" />
+          <div className="h-1.5 w-9 rounded-full bg-white" />
+          <div className="h-1 w-6 rounded-full bg-white/70" />
+        </div>
+        <div className="absolute bottom-2 start-2.5 space-y-1">
+          <div className="h-1.5 w-12 rounded-full bg-white" />
+          <div className="h-2.5 w-8 rounded-full bg-white/90" />
+        </div>
+        <div className="absolute bottom-2 end-2 w-7 space-y-0.5 rounded-[2px] bg-white p-0.5">
+          <div className="aspect-[3/4] bg-[#e9e4dc]" />
+          <div className="h-0.5 w-3/4 rounded-full bg-[#26313b]/40" />
+        </div>
+      </div>
+      <div className="grid grid-cols-4 gap-1 px-2 pt-2">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="space-y-0.5">
+            <div className="aspect-[3/4] bg-[#ebe7e1]" />
+            <div className="h-0.5 w-2/3 rounded-full bg-[#26313b]/40" />
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-1.5 p-2">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="relative space-y-0.5">
+            <div className="aspect-[3/4] bg-[#f3f2ef]" />
+            {i !== 1 && <div className={`absolute end-0.5 top-0.5 h-1.5 w-3 ${i === 0 ? "bg-[#f3d9cf]" : "bg-[#26313b]"}`} />}
+            <div className="h-1 w-3/4 rounded-full bg-[#26313b]/45" />
+            <div className="h-1 w-1/3 rounded-full bg-[#b4553a]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -475,4 +517,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   arena: ArenaThemePreview,
   bunn: BunnThemePreview,
   marsam: MarsamThemePreview,
+  hendam: HendamThemePreview,
 };

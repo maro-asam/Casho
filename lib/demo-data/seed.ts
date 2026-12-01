@@ -4,13 +4,14 @@
 // itself (that would expose these functions as public endpoints).
 
 import { randomUUID } from "crypto";
-import { OrderSource, OrderStatus, type Prisma } from "@prisma/client";
+import { BannerLinkType, OrderSource, OrderStatus, type Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
 import { DIGITAL_ADDRESS } from "@/lib/products/digital";
 import {
   DEMO_CUSTOMER_NOTE,
   DEMO_CUSTOMERS,
+  DEMO_MEDIA_MARK,
   DEMO_SESSION_PREFIX,
   DEMO_SKU_PREFIX,
   demoKitFor,
@@ -58,22 +59,26 @@ export async function hasDemoData(storeId: string) {
   return Boolean(found);
 }
 
-export type SeedResult = { products: number; orders: number; customers: number };
+export type SeedResult = { products: number; orders: number; customers: number; banners: number; reviews: number };
 
 /** Idempotent: a store that already has the sample catalog is left alone. */
 export async function seedDemoData(storeId: string, businessType: string | null | undefined): Promise<SeedResult> {
   const kit = demoKitFor(businessType);
-  if (await hasDemoData(storeId)) return { products: 0, orders: 0, customers: 0 };
+  if (await hasDemoData(storeId)) return { products: 0, orders: 0, customers: 0, banners: 0, reviews: 0 };
 
   const now = new Date();
   const tag = randomUUID().slice(0, 6);
 
-  const categories = kit.categories.map((name, i) => ({
+  const categories = kit.categories.map((c, i) => ({
     id: randomUUID(),
     storeId,
-    name,
+    name: c.name,
     slug: `demo-${i + 1}-${tag}`,
+    image: c.image ?? null,
   }));
+
+  // Kits that pick their featured products say so; older ones feature their first two.
+  const picksFeatured = kit.products.some((p) => p.featured);
 
   const products = kit.products.map((p, i) => ({
     id: randomUUID(),
@@ -90,13 +95,45 @@ export async function seedDemoData(storeId: string, businessType: string | null 
     stock: p.digital ? 0 : p.stock,
     isDigital: Boolean(p.digital),
     image: p.image,
-    images: [p.image],
+    images: p.images ?? [p.image],
     sizes: p.sizes ?? [],
     colors: p.colors ?? [],
     isActive: true,
-    isFeatured: i < 2,
+    isFeatured: picksFeatured ? Boolean(p.featured) : i < 2,
+    // A minute apart, kit order first: "newest" sorts show the kit as written.
+    createdAt: new Date(now.getTime() - 12 * DAY - i * 60_000),
+  }));
+
+  const banners: Prisma.BannerCreateManyInput[] = (kit.banners ?? []).map((b, i) => ({
+    storeId,
+    title: b.title,
+    subtitle: b.subtitle ?? null,
+    ctaLabel: b.cta ?? null,
+    image: b.image,
+    mobileImage: b.mobileImage ?? null,
+    position: i,
+    linkType: b.category === undefined ? BannerLinkType.PRODUCTS : BannerLinkType.CATEGORY,
+    linkCategoryId: b.category === undefined ? null : categories[b.category].id,
     createdAt: new Date(now.getTime() - 12 * DAY),
   }));
+
+  // Reviews by the sample customers count as verified purchases.
+  const buyers = new Set(DEMO_CUSTOMERS.map((c) => c.name));
+  const reviews: Prisma.ProductReviewCreateManyInput[] = kit.products.flatMap((p, i) =>
+    (p.reviews ?? []).map((r) => {
+      const reviewDate = new Date(now.getTime() - r.daysAgo * DAY);
+      return {
+        productId: products[i].id,
+        storeId,
+        customerName: r.name,
+        rating: r.rating,
+        content: r.content,
+        verifiedPurchase: buyers.has(r.name),
+        reviewDate,
+        createdAt: reviewDate,
+      };
+    }),
+  );
 
   const customers = DEMO_CUSTOMERS.map((c, i) => ({
     id: randomUUID(),
@@ -170,23 +207,29 @@ export async function seedDemoData(storeId: string, businessType: string | null 
     prisma.customer.createMany({ data: customers }),
     prisma.order.createMany({ data: orders }),
     prisma.orderItem.createMany({ data: items }),
+    prisma.banner.createMany({ data: banners }),
+    prisma.productReview.createMany({ data: reviews }),
   ]);
 
-  return { products: products.length, orders: orders.length, customers: customers.length };
+  return { products: products.length, orders: orders.length, customers: customers.length, banners: banners.length, reviews: reviews.length };
 }
 
-export type ClearResult = { products: number; orders: number; customers: number; kept: number };
+export type ClearResult = { products: number; orders: number; customers: number; banners: number; kept: number };
 
 /**
  * Removes the sample catalog. Products the merchant has since sold for real (or
- * tied to offers, banners…) can't be deleted; those are hidden instead.
+ * tied to offers, banners…) can't be deleted; those are hidden instead. Their
+ * reviews go with them (cascade); the sample banners are the ones showing a
+ * sample-catalog photo.
  */
 export async function clearDemoData(storeId: string): Promise<ClearResult> {
   const demoOrders = { storeId, guestSessionId: { startsWith: DEMO_SESSION_PREFIX } };
 
-  const [, removedOrders] = await prisma.$transaction([
+  // Banners first: a category a banner links to is never deleted below.
+  const [, removedOrders, removedBanners] = await prisma.$transaction([
     prisma.orderItem.deleteMany({ where: { order: demoOrders } }),
     prisma.order.deleteMany({ where: demoOrders }),
+    prisma.banner.deleteMany({ where: { storeId, image: { contains: DEMO_MEDIA_MARK } } }),
   ]);
 
   const products = await prisma.product.findMany({
@@ -219,5 +262,5 @@ export async function clearDemoData(storeId: string): Promise<ClearResult> {
     })
     .catch(() => {});
 
-  return { products: removed, orders: removedOrders.count, customers, kept };
+  return { products: removed, orders: removedOrders.count, customers, banners: removedBanners.count, kept };
 }

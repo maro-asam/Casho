@@ -15,12 +15,14 @@ vi.mock("@/lib/prisma", () => ({
     customer: record("customer"),
     order: record("order"),
     orderItem: record("orderItem"),
+    banner: record("banner"),
+    productReview: record("productReview"),
     $transaction: vi.fn(async (ops: unknown[]) => ops),
   },
 }));
 
 const { seedDemoData, DEMO_ORDER_COUNT } = await import("./seed");
-const { demoKitFor, DEMO_SKU_PREFIX, DEMO_SESSION_PREFIX } = await import("./kits");
+const { demoKitFor, DEMO_MEDIA_MARK, DEMO_SKU_PREFIX, DEMO_SESSION_PREFIX } = await import("./kits");
 
 type Row = Record<string, unknown>;
 
@@ -37,7 +39,7 @@ describe("seedDemoData", () => {
     const orders = calls.order as Row[];
     const items = calls.orderItem as Row[];
 
-    expect(result).toEqual({ products: kit.products.length, orders: DEMO_ORDER_COUNT, customers: (calls.customer as Row[]).length });
+    expect(result).toMatchObject({ products: kit.products.length, orders: DEMO_ORDER_COUNT, customers: (calls.customer as Row[]).length });
     expect(products.every((p) => String(p.sku).startsWith(DEMO_SKU_PREFIX))).toBe(true);
     expect(new Set(products.map((p) => p.slug)).size).toBe(products.length);
     expect(products.every((p) => categories.some((c) => c.id === p.categoryId))).toBe(true);
@@ -82,5 +84,36 @@ describe("seedDemoData", () => {
       expect(order.paymentMethod).not.toBe("cash_on_delivery");
       expect(order.shipping).toBe(0);
     }
+  });
+
+  it("dresses the fashion store like a real one: category photos, banners, galleries, reviews", async () => {
+    const result = await seedDemoData("store-1", "ملابس وأزياء");
+    const products = calls.product as Row[];
+    const categories = calls.category as Row[];
+    const banners = calls.banner as Row[];
+    const reviews = calls.productReview as Row[];
+
+    expect(result.banners).toBeGreaterThanOrEqual(2);
+    expect(categories.every((c) => String(c.image).includes(DEMO_MEDIA_MARK))).toBe(true);
+    for (const banner of banners) {
+      expect(String(banner.image)).toContain(DEMO_MEDIA_MARK); // how clearDemoData finds them again
+      expect(String(banner.mobileImage)).toContain(DEMO_MEDIA_MARK);
+      expect(categories.some((c) => c.id === banner.linkCategoryId)).toBe(true);
+    }
+    for (const product of products) {
+      const images = product.images as string[];
+      expect(images[0]).toBe(product.image);
+      expect(images.every((url) => url.includes(DEMO_MEDIA_MARK))).toBe(true);
+    }
+    expect(products.filter((p) => p.isFeatured).length).toBeGreaterThan(2);
+    expect(reviews.length).toBeGreaterThan(0);
+    expect(reviews.every((r) => products.some((p) => p.id === r.productId) && Number(r.rating) >= 1 && Number(r.rating) <= 5)).toBe(true);
+    expect(reviews.some((r) => r.verifiedPurchase)).toBe(true);
+  });
+
+  it("leaves banners and reviews out of kits that have none", async () => {
+    const result = await seedDemoData("store-1", "كتب وتعليم");
+    expect(result).toMatchObject({ banners: 0, reviews: 0 });
+    expect(calls.product as Row[]).toHaveLength(demoKitFor("كتب وتعليم").products.length);
   });
 });

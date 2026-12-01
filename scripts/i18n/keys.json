@@ -1284,6 +1284,9 @@
   "ألوان": [
    "app/(merchant)/_components/main/QuickCustomizeSheet.tsx"
   ],
+  "ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
   "ألوان جاهزة": [
    "app/(merchant)/dashboard/products/_components/ColorInput.tsx"
   ],
@@ -3182,6 +3185,9 @@
   "اعرف الرقم النصاب قبل ما تشحن، أكّد الطلبات بكود، واحظر الأرقام اللي بترفض الاستلام.": [
    "app/(merchant)/dashboard/fraud/page.tsx"
   ],
+  "اعرف مقاسك": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "اعمل أكواد للعروض والمؤثرين وحملات الواتساب — وكل كود ليه لينك بيطبّقه لوحده في السلة.": [
    "app/(merchant)/dashboard/coupons/page.tsx"
   ],
@@ -3529,7 +3535,6 @@
   ],
   "الألوان": [
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx",
-   "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
@@ -3539,6 +3544,10 @@
   ],
   "الألوان واضحة — الكود هيتقري بسهولة": [
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+  ],
+  "الألوان والمظهر": [
+   "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
   ],
   "الأنواع (Variants)، الصور، المخزون، الأسعار وسعر التكلفة، الوسوم، المقاسات والألوان": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
@@ -5053,7 +5062,13 @@
   "العميل يقدر يأكد الطلب من غير أي إثبات — هتحتاج تتأكد من التحويل بنفسك.": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
+  "العميل يقدر يبدّل بنفسه، واختياره بيتحفظ على جهازه.": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
   "العميل يكتب طلباته زي الورقة ويبعتها للمتجر على واتساب.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
+  "العميل يكتب طوله ووزنه ويعرف مقاسه التقريبي، ويدخل على القطع المتاحة بمقاسه. بيقرا المقاسات من منتجاتك.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "العميل يمسح ← يدخل المتجر ← الكود يتطبق لوحده في السلة.": [
@@ -5091,6 +5106,12 @@
   ],
   "العنوان والوصف اللي بيظهروا للناس لما يدوّروا على متجرك.": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
+  ],
+  "الغامق": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
+  "الفاتح": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "الفاتورة": [
    "app/(merchant)/pos/_components/PosTerminal.tsx",
@@ -5422,6 +5443,9 @@
    "app/(merchant)/dashboard/_components/overview/ChannelBreakdown.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
+  "المتاجر": [
+   "app/(merchant)/_components/main/WorkspaceMenu.tsx"
+  ],
   "المتاح": [
    "app/(merchant)/dashboard/inventory/transfers/_components/NewTransferForm.tsx"
   ],
@@ -5441,6 +5465,9 @@
   ],
   "المتجر الأونلاين": [
    "app/(merchant)/dashboard/_components/overview/format.ts"
+  ],
+  "المتجر بيفتح فاتح أو غامق زي موبايل العميل. ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "المتجر داخل فترة السماح حاليًا": [
    "app/(merchant)/dashboard/balance/_components/RenewSubscriptionModal.tsx"
@@ -5914,6 +5941,9 @@
   ],
   "الوصف {0} حرف — الأفضل بين ٧٠ و١٦٠.": [
    "app/(merchant)/dashboard/seo/page.tsx"
+  ],
+  "الوضع الأساسي": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "الوضع الحالي": [
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
@@ -7382,6 +7412,7 @@
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "تلقائي": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx",
    "app/(merchant)/dashboard/crm/segments/_components/SegmentsClient.tsx"
   ],
   "تم": [
@@ -7738,6 +7769,9 @@
    "constants/store-themes.ts"
   ],
   "ثيم قوي بالأسود والأحمر، معمول للجيم والمكملات وينفع لأي متجر: هيرو ضخم، ترتيب الأكثر مبيعًا، عروض بعدّاد، وحاسبة بروتين بتظهر لمتاجر المكملات بس.": [
+   "constants/store-themes.ts"
+  ],
+  "ثيم لبراندات الملابس: صور كبيرة بروح الحملات، هيدر شفاف فوق صورة الموسم وجنبها قطعه، مجموعات بصور طولية، حملتين جنب بعض، تاج الخصم والجديد من بياناتك الحقيقية، ألوان القطعة دواير من أسماء ألوانها، الصورة التانية بتظهر مع الماوس، دليل مقاسات ومساعد «اعرف مقاسك» بالطول والوزن. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
   "ثيم للمتاجر الكبيرة: بحث بالتصنيف، قائمة تصنيفات كبيرة، شبكة عروض، منتجات كثيفة بفلاتر، نظرة سريعة، وسلة جانبية.": [
@@ -8231,6 +8265,9 @@
   ],
   "حسب الاتفاق": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "حسب الجهاز": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "حسب عدد المنتجات": [
    "app/(merchant)/dashboard/services/page.tsx"
@@ -9185,6 +9222,9 @@
    "app/(merchant)/(builder)/builder/page.tsx",
    "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
+  ],
+  "زرار فاتح / غامق للعميل": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "زوايا إعلان": [
    "app/(merchant)/dashboard/products/_components/MarketingAssistantModal.tsx"
@@ -10593,6 +10633,9 @@
   "عيد الفطر": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
   ],
+  "غامق": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
   "غيّر": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
@@ -10649,6 +10692,9 @@
   ],
   "غيّره": [
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
+  ],
+  "فاتح": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "فاتورة": [
    "app/(merchant)/print/orders/[id]/invoice/page.tsx"
@@ -10731,6 +10777,9 @@
   ],
   "فروع {0}": [
    "app/(merchant)/dashboard/settings/_components/MemberBranchesDialog.tsx"
+  ],
+  "فريق": [
+   "app/(merchant)/_components/main/WorkspaceMenu.tsx"
   ],
   "فريق الدعم جاهز للرد في أي وقت": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
@@ -11193,6 +11242,9 @@
    "constants/store-themes.ts"
   ],
   "كاشو ميديكال": [
+   "constants/store-themes.ts"
+  ],
+  "كاشو هِندام": [
    "constants/store-themes.ts"
   ],
   "كاشو هيعمل البوليصة على حسابك في {0} ويجيب حالة الشحنة منهم لوحده.": [
@@ -13285,6 +13337,9 @@
    "app/(merchant)/dashboard/orders/_components/order-status-select.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx"
   ],
+  "مقدرناش نفتح المتجر ده": [
+   "app/(merchant)/_components/main/WorkspaceMenu.tsx"
+  ],
   "مقدرناش نفحص دلوقتي.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
@@ -13318,6 +13373,9 @@
   ],
   "مقفول — أي حد يفتحه بيتحوّل لـ {0} على نفس الصفحة، فاللينكات القديمة مش هتبوظ.": [
    "app/(merchant)/dashboard/domain/_components/subdomain-switch.tsx"
+  ],
+  "مقفول: المتجر دايمًا بالوضع الأساسي.": [
+   "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "مقفولة": [
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
@@ -14844,6 +14902,9 @@
   "أنت عضو بالفعل في هذا المتجر": [
    "actions/store/members.actions.ts"
   ],
+  "أول اشتراك — {0}": [
+   "lib/billing/renewal.ts"
+  ],
   "أول اشتراك بعد التجربة من غير اختيار باقة — الباقة الأساسية": [
    "lib/billing/renewal.ts"
   ],
@@ -14905,6 +14966,9 @@
    "lib/domains/purchase.ts"
   ],
   "اتخصم {0} من رصيدك والاشتراك شغال لحد {1}.": [
+   "lib/billing/renewal.ts"
+  ],
+  "اتخصم {0} من رصيدك. التجربة المجانية مكمّلة لحد {1}، وبعدها اشتراكك شغال لحد {2}.": [
    "lib/billing/renewal.ts"
   ],
   "اتربط في وضع التجربة — لما تجهز حط مفاتيح الـ live": [
@@ -15146,6 +15210,9 @@
   ],
   "اشتراكك اتغيّر في نفس اللحظة من مكان تاني. حدّث الصفحة وجرّب تاني.": [
    "actions/subscription/change-plan.actions.ts"
+  ],
+  "اشتراكك اتفعّل": [
+   "lib/billing/renewal.ts"
   ],
   "اشتراكك خلص ورصيدك مش مكفي للتجديد. اشحن رصيدك وجدّد عشان المتجر يرجع يستقبل طلبات.": [
    "lib/billing/renewal.ts"
@@ -15389,6 +15456,9 @@
   ],
   "التاجر طلب حذف حسابه ({0}).": [
    "actions/auth/account-deletion.actions.ts"
+  ],
+  "التاريخ غير صحيح": [
+   "validations/sales.schema.ts"
   ],
   "التاريخ مش صحيح.": [
    "actions/coupons/coupons.actions.ts",
@@ -16078,6 +16148,9 @@
   ],
   "الوزن غير صالح": [
    "actions/products/products.actions.ts"
+  ],
+  "الوضع غير صالح": [
+   "actions/settings/theme.actions.ts"
   ],
   "انتهت الفترة المجانية، من فضلك اشحن الرصيد لتجديد الاشتراك": [
    "actions/store/stores.actions.ts"
@@ -17370,6 +17443,9 @@
   "مش مسموح لك تعمل ده": [
    "actions/leads/admin-leads.actions.ts",
    "actions/leads/shared.ts"
+  ],
+  "مش مسموحلك تعمل ده في المتجر ده": [
+   "lib/store/store-guard.ts"
   ],
   "مش هنقدر نكمل الطلب ده بالدفع عند الاستلام. اختار الدفع أونلاين، أو تواصل مع المتجر.": [
    "actions/store/orders.actions.ts"

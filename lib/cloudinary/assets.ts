@@ -9,6 +9,13 @@ export type CloudinaryAsset = { resourceType: CloudinaryResourceType; publicId: 
 /** Every upload lands under casho/… (GetCloudinaryUploadAuthAction only signs casho/uploads/<name>). */
 const OWN_ROOT = "casho";
 
+/**
+ * The onboarding sample catalogs' photos (scripts/demo-kits): every store that
+ * starts from a sample catalog points at the same files, and the kit itself is
+ * code, not a row — so no store "owns" them and deleting one must never take them.
+ */
+const SHARED_ROOTS = ["casho/uploads/demo-kit/"];
+
 // …/<cloud>/<image|video|raw>/upload/[transformations/][v123/]casho/…/<name>[.ext]
 // Commas stay inside (transformations use them); array columns must be joined by spaces, not ::text.
 const URL_RE = /https?:\/\/res\.cloudinary\.com\/([^/\s"'<>\\]+)\/(image|video|raw)\/upload\/([^\s"'<>\\()?#]+)/g;
@@ -37,14 +44,14 @@ export function publicIdFromPath(resourceType: CloudinaryResourceType, path: str
   return publicId;
 }
 
-/** Every distinct file of `cloudName` under casho/ mentioned in `text`. */
+/** Every distinct file of `cloudName` under casho/ mentioned in `text`, shared sample-catalog photos left out. */
 export function extractCloudinaryAssets(text: string, cloudName: string): CloudinaryAsset[] {
   const found = new Map<string, CloudinaryAsset>();
   for (const [, cloud, type, path] of text.matchAll(URL_RE)) {
     if (cloud !== cloudName) continue;
     const resourceType = type as CloudinaryResourceType;
     const publicId = publicIdFromPath(resourceType, path);
-    if (!publicId) continue;
+    if (!publicId || SHARED_ROOTS.some((root) => publicId.startsWith(root))) continue;
     const asset = { resourceType, publicId };
     found.set(assetKey(asset), asset);
   }

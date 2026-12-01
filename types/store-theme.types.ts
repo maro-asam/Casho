@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -278,7 +278,8 @@ export type SectionKey =
   | "showBrewGuide"
   | "showOrigins"
   | "showProcess"
-  | "showPackages";
+  | "showPackages"
+  | "showSizeFinder";
 
 /**
  * Recommended default section order for new stores.
@@ -308,6 +309,7 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showOrigins",
   "showProcess",
   "showPackages",
+  "showSizeFinder",
 ];
 
 export type HomePageSections = {
@@ -338,6 +340,7 @@ export type HomePageSections = {
   showOrigins: boolean;
   showProcess: boolean;
   showPackages: boolean;
+  showSizeFinder: boolean;
   /** Render order — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: SectionKey[];
 };
