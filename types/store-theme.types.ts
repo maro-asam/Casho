@@ -214,6 +214,56 @@ export type RichTextSettings = {
   backgroundColor?: string;
 };
 
+// ─── Home blocks (images and banners the merchant places between sections) ────
+//
+// As many as the merchant wants, each anywhere on the home page: the block's
+// content lives in `sectionContent.blocks[id]` and its place is a
+// `block:<id>` entry in `sectionOrder`. Rules in lib/home-blocks/blocks.ts.
+
+export type HomeBlockKind = "image" | "banner";
+
+/** Where a block goes when clicked — the same destinations as a store banner
+ *  (lib/banners/banner-link.ts), stored by id so renames don't break it. */
+export type HomeBlockLinkType = "NONE" | "PRODUCTS" | "FEATURED" | "CATEGORY" | "PRODUCT" | "SEARCH" | "PAGE" | "WHATSAPP" | "URL";
+
+export type HomeBlockLink = {
+  type: HomeBlockLinkType;
+  categoryId?: string;
+  productId?: string;
+  /** Search words, page key, WhatsApp message or URL — by `type`. */
+  value?: string;
+  newTab?: boolean;
+  /** What the Studio shows for the picked product (never read by the store). */
+  label?: string;
+  thumb?: string;
+};
+
+export type HomeBlock = {
+  kind: HomeBlockKind;
+  /** The image (wide screens, and phones when there's no `mobileImage`). */
+  image?: string;
+  /** Optional art for phones — e.g. a tall version of a banner with words in it. */
+  mobileImage?: string;
+  /** Width ÷ height of each image, read when it was picked (no layout jump). */
+  ratio?: number;
+  mobileRatio?: number;
+  /** "image": edge to edge, or inside the page margins. */
+  width?: "full" | "contained";
+  alt?: string;
+  link?: HomeBlockLink;
+  /** "banner": words over the photo, drawn by the theme's own banner. */
+  headline?: string;
+  subheadline?: string;
+  buttonText?: string;
+  textAlign?: "left" | "center" | "right";
+  overlayOpacity?: number;
+};
+
+/** A block's place in the home order. */
+export type BlockSlot = `block:${string}`;
+/** One entry of the home order: a section or a block. */
+export type HomeSlot = SectionKey | BlockSlot;
+
 // ─── Page Section (generic JSON-array unit used by the visual builder) ────────
 
 export type PageSectionType = "hero-banner" | "rich-text";
@@ -243,6 +293,8 @@ export type SectionContentMap = {
   // ── Visual Builder sections ───────────────────────────────────────────────
   heroBanner?: HeroBannerSettings;
   richText?: RichTextSettings;
+  /** Images and banners placed between sections, by id (see HomeBlock). */
+  blocks?: Record<string, HomeBlock>;
 };
 
 // ─── Section Visibility ────────────────────────────────────────────────────────
@@ -341,8 +393,8 @@ export type HomePageSections = {
   showProcess: boolean;
   showPackages: boolean;
   showSizeFinder: boolean;
-  /** Render order — falls back to DEFAULT_SECTION_ORDER */
-  sectionOrder?: SectionKey[];
+  /** Render order (sections and `block:<id>` slots) — falls back to DEFAULT_SECTION_ORDER */
+  sectionOrder?: HomeSlot[];
 };
 
 export type ThemeSections = {

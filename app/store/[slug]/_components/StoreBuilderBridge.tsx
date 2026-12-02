@@ -153,10 +153,15 @@ export function StoreBuilderBridge() {
       schedule();
     }
 
-    function focus(id: string) {
+    function focus(id: string, tries = 12) {
       const anchor = document.querySelector(`template[data-studio-anchor="${CSS.escape(id)}"]`);
       const target = anchor?.nextElementSibling;
-      if (!anchor || !target) return;
+      // Nothing to scroll to yet (e.g. an empty image block, whose placeholder
+      // mounts after hydration): try again shortly.
+      if (!anchor || !target || target.hasAttribute("data-studio-anchor")) {
+        if (tries > 0) window.setTimeout(() => focus(id, tries - 1), 150);
+        return;
+      }
       target.scrollIntoView({ behavior: "smooth", block: "center" });
       if (!overlay) overlay = makeOverlay("#0088ff");
       // Paint once the smooth scroll has settled.

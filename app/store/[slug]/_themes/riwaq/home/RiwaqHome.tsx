@@ -3,8 +3,11 @@ import { Fragment, type ReactNode } from "react";
 import { ShoppingBag } from "lucide-react";
 
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
-import { DEFAULT_SECTION_ORDER, type SectionKey } from "@/types/store-theme.types";
+import { blockIdOf, isBlockSlot } from "@/lib/home-blocks/blocks";
+import type { SectionKey } from "@/types/store-theme.types";
 import SectionRenderer from "../../../_components/sections/SectionRenderer";
+import { renderHomeBlock } from "../../shared/home-block";
+import { resolveSectionOrder } from "../../shared/sections";
 import { StudioAnchor } from "../../shared/studio-anchor";
 import type { HomeViewProps } from "../../types";
 import { RuledGrid } from "../product/ProductCard";
@@ -26,15 +29,12 @@ export default function RiwaqHome({
   sections,
   sectionContent,
   layout,
+  blocks,
 }: HomeViewProps) {
   const url = (p: string) => buildStoreUrl(store.slug, p);
 
-  // Saved order first, then any enabled section that isn't in it yet.
-  const baseOrder: SectionKey[] = sections.sectionOrder ?? DEFAULT_SECTION_ORDER;
-  const order: SectionKey[] = [
-    ...baseOrder,
-    ...DEFAULT_SECTION_ORDER.filter((k) => !baseOrder.includes(k) && sections[k as keyof typeof sections] === true),
-  ];
+  // Saved order first (with the merchant's images and banners), then any enabled section that isn't in it yet.
+  const order = resolveSectionOrder(sections);
 
   // Product sections are numbered in the order they appear: ٠١, ٠٢, …
   let chapter = 0;
@@ -142,7 +142,13 @@ export default function RiwaqHome({
   return (
     <div className="pb-4">
       {order.map((key) => {
-        const node = renderSection(key);
+        const node = isBlockSlot(key)
+          ? renderHomeBlock(blocks[blockIdOf(key)], store.slug, (heroBanner) => (
+              <Wrap className="rq-section">
+                <SectionRenderer sectionKey="showHeroBanner" store={store} sectionContent={{ ...sectionContent, heroBanner }} categories={categories} />
+              </Wrap>
+            ))
+          : renderSection(key);
         return node ? (
           <Fragment key={key}>
             <StudioAnchor id={key} />

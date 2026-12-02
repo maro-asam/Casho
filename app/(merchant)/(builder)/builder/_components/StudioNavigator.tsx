@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import { useBuilder, type PanelId } from "./BuilderContext";
 import { SECTION_META, isSectionKey } from "./section-meta";
+import { isBlockSlot } from "@/lib/home-blocks/blocks";
 import HomePanel from "./panels/HomePanel";
 import ThemePanel from "./panels/ThemePanel";
 import ColorsPanel from "./panels/ColorsPanel";
@@ -45,8 +46,9 @@ export const PANEL_TITLES: Record<PanelId, string> = {
 };
 
 function screenTitle(panel: PanelId, section: string | null) {
-  if (panel === "sections" && section === "library") return tr("إضافة قسم");
+  if (panel === "sections" && section === "library") return tr("إضافة قسم أو صورة");
   if (panel === "sections" && isSectionKey(section)) return SECTION_META[section].label;
+  if (panel === "sections" && isBlockSlot(section)) return tr("صورة أو بانر");
   return PANEL_TITLES[panel];
 }
 

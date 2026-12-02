@@ -44,7 +44,7 @@ export default async function BuilderPage({ searchParams }: BuilderPageProps) {
   const storeUrl = storePublicUrl(store);
 
   // Sales tools + readiness signals. Guarded: never block the editor.
-  const [conversionRow, popupRows, sampleProduct, activeBanners, categories, categoriesWithImage] = await Promise.all([
+  const [conversionRow, popupRows, sampleProduct, activeBanners, categories, categoriesWithImage, categoryOptions] = await Promise.all([
     (async () => prisma.storeSettings.findUnique({ where: { storeId: store.id }, select: { conversionConfig: true } }))().catch(
       () => null,
     ),
@@ -57,6 +57,9 @@ export default async function BuilderPage({ searchParams }: BuilderPageProps) {
     prisma.banner.count({ where: { storeId: store.id, isActive: true } }).catch(() => 0),
     prisma.category.count({ where: { storeId: store.id } }).catch(() => 0),
     prisma.category.count({ where: { storeId: store.id, image: { not: null } } }).catch(() => 0),
+    prisma.category
+      .findMany({ where: { storeId: store.id }, orderBy: { createdAt: "asc" }, take: 300, select: { id: true, name: true } })
+      .catch(() => []),
   ]);
   const conversion = readConversionConfig(conversionRow?.conversionConfig);
   const now = new Date();
@@ -207,6 +210,7 @@ export default async function BuilderPage({ searchParams }: BuilderPageProps) {
           expiresAt: c.expiresAt?.toISOString() ?? null,
           label: c.type === "PERCENTAGE" ? tr("{0}٪", c.value) : tr("{0} ج.م", c.value),
         }))}
+        categoryOptions={categoryOptions}
         initialDevice={device}
       >
         <BuilderShell />

@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { SectionKey, ThemePresetId } from "@/types/store-theme.types";
+import { isBlockSlot } from "@/lib/home-blocks/blocks";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/i18n/dashboard";
 import type { PanelId } from "./BuilderContext";
@@ -244,13 +245,14 @@ export const isSectionKey = (v: unknown): v is SectionKey => typeof v === "strin
 export function regionLabel(id: string) {
   if (id === "header") return tr("الهيدر · اللوجو والإعلان");
   if (id === "footer") return tr("الفوتر · وصف المتجر");
+  if (isBlockSlot(id)) return tr("صورة أو بانر");
   return isSectionKey(id) ? SECTION_META[id].label : "";
 }
 
 /** Which settings a click on a canvas region opens. */
 export function regionTarget(id: string): { panel: PanelId; section: string | null } | null {
   if (id === "header" || id === "footer") return { panel: "identity", section: null };
-  if (isSectionKey(id)) return { panel: "sections", section: id };
+  if (isSectionKey(id) || isBlockSlot(id)) return { panel: "sections", section: id };
   return null;
 }
 

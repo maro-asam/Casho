@@ -108,6 +108,26 @@ export type BannerData = {
   link: BannerLink | null;
 };
 
+/** A merchant image or banner placed between home sections, its link resolved
+ *  on the server (lib/home-blocks). Rendered for every theme by
+ *  `renderSections` (shared/sections.tsx) — themes don't handle it. */
+export type HomeBlockView = {
+  id: string;
+  kind: "image" | "banner";
+  image?: string;
+  mobileImage?: string;
+  ratio?: number;
+  mobileRatio?: number;
+  width: "full" | "contained";
+  alt: string;
+  link: BannerLink | null;
+  headline?: string;
+  subheadline?: string;
+  buttonText?: string;
+  textAlign?: "left" | "center" | "right";
+  overlayOpacity?: number;
+};
+
 export type HomeViewProps = {
   store: { id: string; name: string; slug: string; description: string | null };
   dir: "rtl" | "ltr";
@@ -121,6 +141,8 @@ export type HomeViewProps = {
   layout: ThemeLayout;
   /** Store WhatsApp (raw) — for chat hand-offs such as sending a prescription. */
   whatsapp: string | null;
+  /** Images and banners placed between sections, by block id (order is in `sections.sectionOrder`). */
+  blocks: Record<string, HomeBlockView>;
 };
 
 export type ListingViewProps = {

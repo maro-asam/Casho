@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { SubscriptionStatus } from "@prisma/client";
 import { getStorefrontTheme } from "./_themes";
 import { PRODUCT_CARD_SELECT, getStoreCategoryLinks, liveBannersQuery, toBannerData, toProductCards, getStorefrontClosure } from "./_lib/storefront";
+import { loadHomeBlocks } from "./_lib/home-blocks";
+import { resolveSectionOrder } from "./_themes/shared/sections";
 import { resolveStoreTheme } from "@/constants/store-themes";
 import type { ThemeCustomization } from "@/types/store-theme.types";
 import { loadStoreLocale } from "@/lib/i18n/storefront/server";
@@ -155,10 +157,17 @@ export default async function StoreHomeRoute({ params }: StoreHomeRouteProps) {
   const freshRows = latestRows.filter((p) => !featuredIds.has(p.id));
   const latestShown = (freshRows.length >= 4 ? freshRows : latestRows).slice(0, 8);
 
-  const [featured, latest, bestSellers] = await Promise.all([
+  const [featured, latest, bestSellers, blocks] = await Promise.all([
     toProductCards(featuredRows),
     toProductCards(latestShown),
     toProductCards(bestSellerRows),
+    loadHomeBlocks({
+      storeId: store.id,
+      order: resolveSectionOrder(sections),
+      content: sectionContent,
+      categories,
+      whatsapp: store.settings?.whatsappNumber ?? null,
+    }),
   ]);
 
   return (
@@ -176,6 +185,7 @@ export default async function StoreHomeRoute({ params }: StoreHomeRouteProps) {
         sectionContent={sectionContent}
         layout={resolvedTheme.layout}
         whatsapp={store.settings?.whatsappNumber ?? null}
+        blocks={blocks}
       />
     </>
   );

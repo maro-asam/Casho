@@ -24,7 +24,22 @@ import type {
   ThemeSections,
   SectionKey,
   SectionContentMap,
+  HomeBlock,
+  HomeBlockKind,
+  HomeSlot,
 } from "@/types/store-theme.types";
+import {
+  MAX_HOME_BLOCKS,
+  blockSlot,
+  blockSlotsIn,
+  carryBlocks,
+  cleanHomeBlock,
+  isBlockId,
+  isBlockSlot,
+  newBlockId,
+  sanitizeHomeOrder,
+  starterBlock,
+} from "@/lib/home-blocks/blocks";
 import { DEFAULT_SECTION_ORDER, isColorMode } from "@/types/store-theme.types";
 
 type ActionResult = { success: boolean; message: string };
@@ -47,11 +62,21 @@ const withConfig = (a: Appearance, config: Partial<ThemeCustomization>): Appeara
 
 // ─── Theme preset ─────────────────────────────────────────────────────────────
 
-/** Switching theme resets its look (colors, layout, sections) but keeps the merchant's own text. */
+/** Switching theme resets its look (colors, layout, sections) but keeps the
+ *  merchant's own text, and their images and banners where they were. */
 function applyPreset(a: Appearance, presetId: ThemePresetId): Appearance {
+  const content = a.themeConfig.sectionContent;
+  const previous = orderOf(a);
+  const order = blockSlotsIn(previous, content?.blocks).length
+    ? carryBlocks(previous, getThemePreset(presetId).sections.home.sectionOrder ?? DEFAULT_SECTION_ORDER, content?.blocks)
+    : null;
   return {
     ...a,
-    themeConfig: { presetId, ...(a.themeConfig.sectionContent ? { sectionContent: a.themeConfig.sectionContent } : {}) },
+    themeConfig: {
+      presetId,
+      ...(content ? { sectionContent: content } : {}),
+      ...(order ? { sectionOverrides: { home: { sectionOrder: order } } } : {}),
+    },
     // The flat columns override the preset when resolving, so they reset too.
     primaryColor: null,
     secondaryColor: null,
@@ -307,10 +332,12 @@ export async function UpdateStoreLanguageAction(
 
 // ─── Sections visibility ──────────────────────────────────────────────────────
 
-type HomeOverrides = { sectionOrder?: SectionKey[] } & Partial<Record<SectionKey, boolean>>;
+type HomeOverrides = { sectionOrder?: HomeSlot[] } & Partial<Record<SectionKey, boolean>>;
 const homeOf = (a: Appearance) => (a.themeConfig.sectionOverrides?.home ?? {}) as HomeOverrides;
 /** The order the store renders: saved, else the theme's own, else the default. */
-const orderOf = (a: Appearance) => homeOf(a).sectionOrder ?? getThemePreset(a.themeConfig.presetId).sections.home.sectionOrder ?? DEFAULT_SECTION_ORDER;
+const orderOf = (a: Appearance): HomeSlot[] =>
+  homeOf(a).sectionOrder ?? getThemePreset(a.themeConfig.presetId).sections.home.sectionOrder ?? DEFAULT_SECTION_ORDER;
+const blocksOf = (a: Appearance) => a.themeConfig.sectionContent?.blocks ?? {};
 
 export async function UpdateThemeSectionsAction({
   storeId,
@@ -355,15 +382,20 @@ export async function UpdateSectionOrderAction({
   storeId,
   order,
   target,
-}: { storeId: string; order: SectionKey[] } & Target): Promise<ActionResult> {
+}: { storeId: string; order: HomeSlot[] } & Target): Promise<ActionResult> {
   try {
     await guard(storeId);
     await mutateAppearance(
       storeId,
-      (a) =>
-        withConfig(a, {
-          sectionOverrides: { ...(a.themeConfig.sectionOverrides ?? {}), home: { ...homeOf(a), sectionOrder: order } },
-        }),
+      (a) => {
+        // Known sections and existing blocks only; a block the Studio didn't
+        // know about yet keeps its place (blocks leave only by being deleted).
+        const blocks = blocksOf(a);
+        const next = carryBlocks(orderOf(a), sanitizeHomeOrder(order, blocks), blocks);
+        return withConfig(a, {
+          sectionOverrides: { ...(a.themeConfig.sectionOverrides ?? {}), home: { ...homeOf(a), sectionOrder: next } },
+        });
+      },
       target,
     );
     return { success: true, message: "تم حفظ ترتيب الأقسام" };
@@ -413,14 +445,119 @@ export async function UpdateSectionContentAction({
 }: { storeId: string; updates: Partial<SectionContentMap> } & Target): Promise<ActionResult> {
   try {
     await guard(storeId);
+    // Blocks change only through the block actions below (validated there).
+    const { blocks: _ignored, ...rest } = updates;
+    void _ignored;
     await mutateAppearance(
       storeId,
-      (a) => withConfig(a, { sectionContent: { ...(a.themeConfig.sectionContent ?? {}), ...updates } }),
+      (a) => withConfig(a, { sectionContent: { ...(a.themeConfig.sectionContent ?? {}), ...rest } }),
       target,
     );
     return { success: true, message: "تم حفظ محتوى القسم بنجاح" };
   } catch (error) {
     console.error("UpdateSectionContentAction:", error);
     return { success: false, message: "حصل خطأ أثناء حفظ المحتوى" };
+  }
+}
+
+// ─── Home blocks (images and banners between sections) ───────────────────────
+
+class BlockLimitError extends Error {}
+class MissingBlockError extends Error {}
+
+/** A new image or banner right after `after` in the home order (first when
+ *  `after` is null, last when it isn't on the page). Returns its id. */
+export async function AddHomeBlockAction({
+  storeId,
+  kind,
+  after,
+  target,
+}: { storeId: string; kind: HomeBlockKind; after: HomeSlot | null } & Target): Promise<ActionResult & { id?: string }> {
+  try {
+    await guard(storeId);
+    if (kind !== "image" && kind !== "banner") return { success: false, message: "نوع غير صالح" };
+    const id = newBlockId();
+    await mutateAppearance(
+      storeId,
+      (a) => {
+        const blocks = blocksOf(a);
+        if (Object.keys(blocks).length >= MAX_HOME_BLOCKS) throw new BlockLimitError();
+        const order = orderOf(a);
+        const at = after === null ? 0 : order.includes(after) ? order.indexOf(after) + 1 : order.length;
+        return withConfig(a, {
+          sectionContent: { ...(a.themeConfig.sectionContent ?? {}), blocks: { ...blocks, [id]: starterBlock(kind) } },
+          sectionOverrides: {
+            ...(a.themeConfig.sectionOverrides ?? {}),
+            home: { ...homeOf(a), sectionOrder: [...order.slice(0, at), blockSlot(id), ...order.slice(at)] },
+          },
+        });
+      },
+      target,
+    );
+    return { success: true, message: kind === "image" ? "اتضافت الصورة" : "اتضاف البانر", id };
+  } catch (error) {
+    if (error instanceof BlockLimitError) return { success: false, message: `وصلت للحد الأقصى (${MAX_HOME_BLOCKS} صورة وبانر) — امسح واحد الأول.` };
+    console.error("AddHomeBlockAction:", error);
+    return { success: false, message: "حصل خطأ أثناء الإضافة" };
+  }
+}
+
+/** Saves an image or banner's content (cleaned: https images, safe links, capped text). */
+export async function UpdateHomeBlockAction({
+  storeId,
+  id,
+  block,
+  target,
+}: { storeId: string; id: string; block: HomeBlock } & Target): Promise<ActionResult> {
+  try {
+    await guard(storeId);
+    const clean = cleanHomeBlock(block);
+    if (!isBlockId(id) || !clean) return { success: false, message: "البيانات غير صالحة" };
+    await mutateAppearance(
+      storeId,
+      (a) => {
+        const blocks = blocksOf(a);
+        if (!blocks[id]) throw new MissingBlockError();
+        return withConfig(a, { sectionContent: { ...(a.themeConfig.sectionContent ?? {}), blocks: { ...blocks, [id]: clean } } });
+      },
+      target,
+    );
+    return { success: true, message: "تم الحفظ" };
+  } catch (error) {
+    if (error instanceof MissingBlockError) return { success: false, message: "الصورة دي اتمسحت من الصفحة." };
+    console.error("UpdateHomeBlockAction:", error);
+    return { success: false, message: "حصل خطأ أثناء الحفظ" };
+  }
+}
+
+/** Removes an image or banner from the page and deletes its content. */
+export async function DeleteHomeBlockAction({ storeId, id, target }: { storeId: string; id: string } & Target): Promise<ActionResult> {
+  try {
+    await guard(storeId);
+    if (!isBlockId(id)) return { success: false, message: "البيانات غير صالحة" };
+    await mutateAppearance(
+      storeId,
+      (a) => {
+        const { [id]: _removed, ...blocks } = blocksOf(a);
+        void _removed;
+        const home = homeOf(a);
+        return withConfig(a, {
+          sectionContent: { ...(a.themeConfig.sectionContent ?? {}), blocks },
+          ...(home.sectionOrder
+            ? {
+                sectionOverrides: {
+                  ...(a.themeConfig.sectionOverrides ?? {}),
+                  home: { ...home, sectionOrder: home.sectionOrder.filter((slot) => !(isBlockSlot(slot) && slot === blockSlot(id))) },
+                },
+              }
+            : {}),
+        });
+      },
+      target,
+    );
+    return { success: true, message: "اتمسحت" };
+  } catch (error) {
+    console.error("DeleteHomeBlockAction:", error);
+    return { success: false, message: "حصل خطأ أثناء المسح" };
   }
 }

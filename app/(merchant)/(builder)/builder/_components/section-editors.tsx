@@ -103,7 +103,7 @@ function AddButton({ onClick, children }: { onClick: () => void; children: React
   );
 }
 
-function AlignControl({ value, onChange }: { value: "left" | "center" | "right"; onChange: (v: "left" | "center" | "right") => void }) {
+export function AlignControl({ value, onChange }: { value: "left" | "center" | "right"; onChange: (v: "left" | "center" | "right") => void }) {
   return (
     <SegmentedButtons
       label={tr("محاذاة الكلام")}
@@ -118,7 +118,20 @@ function AlignControl({ value, onChange }: { value: "left" | "center" | "right";
   );
 }
 
-function ImageInput({ value, onChange, label }: { value: string; onChange: (url: string) => void; label: string }) {
+/** Width ÷ height of a picked image file (undefined when the browser can't tell). */
+async function fileRatio(file: Blob) {
+  try {
+    const bitmap = await createImageBitmap(file);
+    const ratio = bitmap.width / bitmap.height;
+    bitmap.close();
+    return Number.isFinite(ratio) && ratio > 0 ? ratio : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Upload one image; `onChange` also gets its width ÷ height. */
+export function ImageInput({ value, onChange, label, hint }: { value: string; onChange: (url: string, ratio?: number) => void; label: string; hint?: string }) {
   const [uploading, setUploading] = useState(false);
   async function pick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -126,7 +139,8 @@ function ImageInput({ value, onChange, label }: { value: string; onChange: (url:
     if (!file) return;
     setUploading(true);
     try {
-      onChange(await uploadImageToCloudinary(file, "casho/uploads/sections", 10));
+      const [url, ratio] = await Promise.all([uploadImageToCloudinary(file, "casho/uploads/sections", 10), fileRatio(file)]);
+      onChange(url, ratio);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {
@@ -149,6 +163,7 @@ function ImageInput({ value, onChange, label }: { value: string; onChange: (url:
         </label>
         <div className="flex flex-col items-start gap-1">
           <span className="text-[12px] text-muted-foreground">{value ? tr("اضغط على الصورة عشان تغيّرها") : tr("اضغط عشان ترفع صورة")}</span>
+          {hint && <span className="text-[12px] leading-4 text-muted-foreground">{hint}</span>}
           {value && (
             <button type="button" className="text-[13px] text-(--sys-red)" onClick={() => onChange("")}>
               {tr("شيل الصورة")}

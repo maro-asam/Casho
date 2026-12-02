@@ -625,6 +625,7 @@
    "app/(merchant)/(builder)/builder/page.tsx",
    "app/(merchant)/dashboard/abandoned-carts/page.tsx",
    "app/(merchant)/dashboard/offers/page.tsx",
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/_components/overview/format.ts",
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx",
@@ -808,6 +809,7 @@
    "app/(merchant)/pos/_components/HeldOrdersDialog.tsx"
   ],
   "https://… أو /products?sort=price-asc": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "InstaPay مش ضمن Paymob لسه — فعّله من «تحويلات مباشرة» والعميل يحوّل عليك على طول.": [
@@ -1816,7 +1818,7 @@
   "إضافة فرع جديد": [
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
   ],
-  "إضافة قسم": [
+  "إضافة قسم أو صورة": [
    "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
@@ -2142,7 +2144,7 @@
    "app/(merchant)/dashboard/reviews/page.tsx"
   ],
   "ابحث باسم المنتج أو الـ SKU": [
-   "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "ابحث باسم المنتج أو امسح الباركود": [
@@ -2569,6 +2571,7 @@
    "app/(merchant)/dashboard/reports/_components/range-picker.tsx"
   ],
   "اختار القسم": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "اختار اللغة اللي تشوف بيها لوحة التحكم. الاختيار ده ليك إنت بس، ومش بيغيّر لغة متجرك.": [
@@ -3238,6 +3241,7 @@
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
   "افتح الرابط في تبويب جديد": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "افتح الطلب": [
@@ -3358,6 +3362,9 @@
   ],
   "اكتب رابط موقعك وهتوافق على الربط من لوحة ووردبريس بتاعتك. بعدها منتجاتك وعملائك وطلباتك هيتنقلوا لـ Casho في الخلفية.": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
+  ],
+  "اكتب رابط يبدأ بـ https:// أو مسار في متجرك يبدأ بـ /": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "اكتب رقم الطلب واختار اللي راجع.": [
    "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
@@ -4373,6 +4380,7 @@
   ],
   "الرابط": [
    "app/(merchant)/dashboard/api-keys/page.tsx",
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/categories/_components/categories-table.tsx",
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx",
    "app/(merchant)/dashboard/integrations/_import/ShopCard.tsx"
@@ -4431,6 +4439,9 @@
    "app/(merchant)/dashboard/abandoned-carts/_components/recover-dialog.tsx",
    "app/(merchant)/dashboard/orders/_components/whatsapp-confirm-button.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
+  ],
+  "الرسالة الجاهزة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "الرسالة اللي هتتكتب للعميل جاهزة، مثال: عايز أعرف تفاصيل عرض الصيف": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
@@ -4535,6 +4546,7 @@
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
   "الزرار": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "الزرار يودّي على": [
@@ -4651,6 +4663,9 @@
    "app/(merchant)/dashboard/policies/page.tsx",
    "app/(merchant)/dashboard/settings/page.tsx"
   ],
+  "الشاشة كلها": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "الشحن": [
    "app/(merchant)/dashboard/page.tsx",
    "app/(merchant)/_components/main/dashboard-nav.ts",
@@ -4701,6 +4716,7 @@
    "app/(merchant)/dashboard/policies/_components/PoliciesEditor.tsx"
   ],
   "الشكل": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
@@ -4727,6 +4743,9 @@
   ],
   "الصفحات والمقالات": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
+  ],
+  "الصفحة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "الصفحة الرئيسية": [
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx"
@@ -4765,6 +4784,7 @@
    "app/(merchant)/(builder)/builder/_components/media/UnsplashPickerModal.tsx"
   ],
   "الصورة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx"
   ],
@@ -4779,6 +4799,12 @@
   ],
   "الصورة الكبيرة أول الصفحة — بتتملي من البانرز.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
+  "الصورة بتظهر كاملة بشكلها، من غير قص — صمّمها في كانفا أو أي برنامج وارفعها.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
+  "الصورة دي مش موجودة — يمكن اتمسحت.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "الصورة والكلام اللي عليها، زي ما هتظهر تقريبًا في المتجر.": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
@@ -4879,6 +4905,7 @@
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
   ],
   "العرض": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -5084,6 +5111,7 @@
    "app/(merchant)/dashboard/integrations/_import/ResultPanel.tsx"
   ],
   "العنوان": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/crm/_components/CreateCustomerDialog.tsx",
@@ -5199,6 +5227,9 @@
   "القاهرة، مصر": [
    "app/(merchant)/dashboard/crm/_components/CreateCustomerDialog.tsx",
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
+  ],
+  "القسم": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "القسم اتمسح — بيودّي على كل المنتجات": [
    "app/(merchant)/dashboard/banners/page.tsx"
@@ -5495,6 +5526,7 @@
    "app/(merchant)/dashboard/instagram/[id]/page.tsx"
   ],
   "المحاذاة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "المحافظ (Mobile Wallet)": [
@@ -5660,6 +5692,7 @@
   ],
   "المنتج": [
    "app/(merchant)/dashboard/reviews/page.tsx",
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/dashboard/products/_components/products-table.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-products.tsx",
@@ -5690,7 +5723,7 @@
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
   "المنتج ده مخفي — البانر هيودّي على كل المنتجات لحد ما تظهره.": [
-   "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx"
   ],
   "المنتج ده مخفي — العرض مش هيظهر لحد ما تظهره.": [
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
@@ -5715,7 +5748,7 @@
    "app/(merchant)/pos/_components/PosTerminal.tsx",
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx",
    "app/(merchant)/dashboard/api-keys/_lib/scopes.ts",
-   "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/categories/_components/categories-table.tsx",
    "app/(merchant)/dashboard/integrations/_import/import-meta.ts",
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
@@ -5837,6 +5870,7 @@
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "النص": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "النص الجاهز": [
@@ -5883,6 +5917,7 @@
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
   ],
   "النوع": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx",
    "app/(merchant)/dashboard/balance/history/export/route.ts"
@@ -5933,6 +5968,7 @@
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
   "الوصف": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx",
@@ -5960,6 +5996,9 @@
   "امسح": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
+  "امسح {0}": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "امسح أي سجل A أو CNAME قديم لنفس الأسماء.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
@@ -5969,6 +6008,9 @@
   "امسح الباركود في أي وقت": [
    "app/(merchant)/pos/_components/PosTerminal.tsx"
   ],
+  "امسح البانر": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "امسح البيانات التجريبية": [
    "app/(merchant)/dashboard/_components/overview/DemoDataBanner.tsx"
   ],
@@ -5977,6 +6019,9 @@
   ],
   "امسح التوكن المحفوظ": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
+  ],
+  "امسح الصورة": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "امسح المنتجات التجريبية": [
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
@@ -6155,10 +6200,23 @@
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
   ],
   "بانر": [
-   "app/(merchant)/dashboard/banners/page.tsx"
+   "app/(merchant)/dashboard/banners/page.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "بانر بصورة": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "بانر بصورتك وكلامك وزرارك.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
+  "بانر بعنوان وزرار بتحطه بين أي قسمين في صفحتك.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "بانر بكلام": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "بانر بكلام تحته": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "بانر جديد": [
    "app/(merchant)/dashboard/banners/page.tsx",
@@ -6374,6 +6432,9 @@
   ],
   "بعد وقت": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
+  ],
+  "بعرض الشاشة كلها": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "بقى من المنتجات المميزة": [
    "app/(merchant)/dashboard/products/_components/product-row-actions.tsx"
@@ -6673,10 +6734,14 @@
   "بيفتح تاني {0}": [
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
   ],
+  "بيقراه جوجل وقارئ الشاشة — مثال: خصم ٣٠٪ على الفساتين.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "بيكسل المتصفح": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
   "بيودّي على": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/banners/_components/banners-table.tsx"
   ],
@@ -6861,6 +6926,9 @@
   ],
   "تجميل وعطور": [
    "constants/store-themes.ts"
+  ],
+  "تحت القسم ده": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "تحتاج إلى فرعين على الأقل لإنشاء تحويل.": [
    "app/(merchant)/dashboard/inventory/transfers/new/page.tsx"
@@ -7067,6 +7135,9 @@
    "app/(merchant)/_components/main/QuickCustomizeSheet.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
+  "تسوّق دلوقتي": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "تسويات المخزون": [
    "app/(merchant)/dashboard/inventory/adjustments/page.tsx"
   ],
@@ -7267,10 +7338,12 @@
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx"
   ],
   "تغميق الصورة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "تغيير": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "تغيير إلى": [
@@ -8075,6 +8148,12 @@
   "جهّز متجري": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "جوه الهوامش": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
+  "جوه هوامش الصفحة": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "جي آند تي إكسبريس": [
    "lib/shipping/carriers.ts"
   ],
@@ -8665,7 +8744,7 @@
   "ده اللي عميلك هيشوفه في صفحة الدفع.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
-  "ده ترتيب صفحتك الرئيسية من فوق لتحت. اسحب عشان ترتّب، أو اضغط على قسم في المعاينة عشان تفتحه.": [
+  "ده ترتيب صفحتك الرئيسية من فوق لتحت. اسحب عشان ترتّب، أو اضغط على قسم في المعاينة عشان تفتحه. علامة + بتضيف صورة أو بانر تحت أي قسم.": [
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "ده للعلم بس، ومش طلب تمويل. Casho Investment مسار مستقبلي، وكاشو مفيهاش تمويل أو استثمار متاح دلوقتي.": [
@@ -8951,6 +9030,9 @@
   ],
   "رجوع لطريقة واحدة": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx"
+  ],
+  "رجوع للأقسام": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "رجوع للطلب": [
    "app/(merchant)/print/orders/[id]/invoice/page.tsx"
@@ -9873,6 +9955,9 @@
   "صور المنتجات": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "صور وبانرات": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "صورة": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
@@ -9881,6 +9966,10 @@
   ],
   "صورة أو أكتر مترفعتش": [
    "app/(merchant)/dashboard/products/_components/product-form/media-input.tsx"
+  ],
+  "صورة أو بانر": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx",
+   "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx"
   ],
   "صورة الإيصال": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
@@ -9895,6 +9984,7 @@
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx"
   ],
   "صورة الخلفية": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "صورة العميل (اختياري)": [
@@ -9912,14 +10002,35 @@
   "صورة النافذة": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
+  "صورة بتحطها بين أي قسمين في صفحتك.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "صورة بس": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "صورة تانية": [
    "app/(merchant)/(builder)/builder/_components/panels/IdentityPanel.tsx"
+  ],
+  "صورة عرضية": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "صورة عرضية تحته": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "صورة عليها عنوان وزرار بشكل الثيم.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "صورة عليها كلام": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "صورة غلاف": [
    "app/(merchant)/(builder)/builder/page.tsx"
   ],
   "صورة للمشاركة": [
    "app/(merchant)/dashboard/seo/page.tsx"
+  ],
+  "صورة للموبايل (اختياري)": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "صورة مخصصة": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
@@ -9942,8 +10053,14 @@
   "صورة وسعر ووصف — ومتجرك يبقى جاهز يبيع.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "صورة وعليها عنوان وزرار، بشكل الثيم بتاعك.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "صورة وكلام": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
+  "صورتك كاملة بعرض الصفحة، ولو حبيت بلينك.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "صياغة مناسبة للبيع": [
    "app/(merchant)/dashboard/services/page.tsx"
@@ -9984,6 +10101,7 @@
    "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "ضيف الرقم": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
   ],
@@ -9995,6 +10113,9 @@
   ],
   "ضيف العنوان": [
    "app/(merchant)/dashboard/api-keys/_components/create-key-form.tsx"
+  ],
+  "ضيف بانر": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "ضيف بانر لعرض أو خصم، وهيظهر أول حاجة في الصفحة الرئيسية لمتجرك.": [
    "app/(merchant)/dashboard/banners/page.tsx"
@@ -10009,10 +10130,20 @@
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/media-input.tsx"
   ],
+  "ضيف صورة": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "ضيف صورة أو بانر تحت {0}": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "ضيف صورة أو بانر تحته": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "ضيف صورة للبانر.": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "ضيف قسم": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "ضيف لوجو براندك": [
@@ -10027,6 +10158,9 @@
   ],
   "ضيف منتجاتك الأول، وبعدها تقدر تسجّل آراء العملاء عليها.": [
    "app/(merchant)/dashboard/reviews/page.tsx"
+  ],
+  "ضيف منهم قد ما تحب، وحط كل واحدة بين أي قسمين.": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "ضيفها في لوحة تحكم الشركة اللي اشتريت منها الدومين.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
@@ -11304,9 +11438,6 @@
   "كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
   ],
-  "كل الأقسام موجودة في صفحتك بالفعل 👌": [
-   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
-  ],
   "كل الأنواع": [
    "app/(merchant)/dashboard/coupons/page.tsx"
   ],
@@ -11489,6 +11620,9 @@
   ],
   "كلمات سر العملاء (مش متاح نقلها)": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
+  ],
+  "كلمة البحث": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "كلمة المرور": [
    "lib/shipping/carriers.ts"
@@ -11768,6 +11902,12 @@
   "لسه شغّال — أي لينك قديم مش هيبوظ.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
+  "لسه فاضي — اضغط وحط صورتك وكلامك": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
+  "لسه فاضية — اضغط وارفع صورتك": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "لسه ما اتستخدمش": [
    "app/(merchant)/dashboard/api-keys/_components/api-keys-list.tsx"
   ],
@@ -11821,6 +11961,7 @@
    "app/(merchant)/dashboard/shipping/shipments/page.tsx"
   ],
   "لسه مفيش أقسام في متجرك.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
   "لسه مفيش بانرز": [
@@ -11925,6 +12066,9 @@
   "لما العميل يدوس على البانر أو الزرار.": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
+  "لما العميل يدوس على الصورة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "لما العميل يضيف": [
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
@@ -11966,6 +12110,9 @@
   ],
   "لو الدومين على Cloudflare: خلّي السحابة رمادي (DNS only).": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
+  ],
+  "لو الصورة عريضة وفيها كلام، ارفع نسخة طولية عشان تتقري على الموبايل.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "لو العميل رفض الترقية، نعرض عليه حاجة أرخص يضيفها بدل ما يمشي من غيرها.": [
    "app/(merchant)/dashboard/offers/_components/offer-meta.ts"
@@ -12415,8 +12562,14 @@
   "مثال: شحن مجاني للطلبات فوق 500 جنيه": [
    "app/(merchant)/(builder)/builder/_components/panels/IdentityPanel.tsx"
   ],
+  "مثال: صيفي": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "مثال: صيفي — هيفتح كل المنتجات اللي فيها الكلمة دي": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
+  ],
+  "مثال: عايز أعرف تفاصيل عرض الصيف": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "مثال: عملاء VIP": [
    "app/(merchant)/dashboard/crm/segments/_components/SegmentsClient.tsx"
@@ -12618,8 +12771,8 @@
   ],
   "مخفي": [
    "app/(merchant)/dashboard/products/page.tsx",
-   "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/banners/_components/banners-table.tsx",
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx",
    "app/(merchant)/dashboard/products/_components/products-table.tsx"
   ],
@@ -13123,6 +13276,9 @@
   "مفيش رقم واتساب في إعدادات متجرك — البانر هيودّي على المنتجات لحد ما تضيفه.": [
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx"
   ],
+  "مفيش رقم واتساب في إعدادات متجرك — هيودّي على المنتجات لحد ما تضيفه.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "مفيش رقم واتساب في الإعدادات — اكتبه هنا.": [
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
   ],
@@ -13223,7 +13379,7 @@
    "app/(merchant)/pos/_components/ProductGrid.tsx"
   ],
   "مفيش منتجات بالاسم ده.": [
-   "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
+   "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "مفيش منتجات بالفلاتر دي": [
@@ -13656,6 +13812,7 @@
   ],
   "منتج": [
    "app/(merchant)/dashboard/products/page.tsx",
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/dashboard/integrations/_import/import-meta.ts",
    "app/(merchant)/dashboard/integrations/_import/PreviewPanel.tsx",
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
@@ -14347,6 +14504,9 @@
   "هيظهر للعميل خصم {0}٪": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
+  "هيفتح كل المنتجات اللي فيها الكلمة دي.": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
+  ],
   "هيوصلك إشعار أول ما الرصيد يتضاف.": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
@@ -14422,6 +14582,9 @@
   "وريني مكانه": [
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
+  "وريني مكانها": [
+   "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
+  ],
   "وزن وهدف، والعميل يعرف احتياجه ويدخل على قسم البروتين. بتظهر لمتاجر المكملات بس.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
@@ -14436,6 +14599,9 @@
   ],
   "وسط": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
+  ],
+  "وصف الصورة": [
+   "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
   "وصف المتجر": [
    "app/(merchant)/(builder)/builder/page.tsx",
@@ -14989,6 +15155,9 @@
   "اتشال تسجيل الاستلام": [
    "actions/store/shipments.actions.ts"
   ],
+  "اتضاف البانر": [
+   "actions/settings/theme.actions.ts"
+  ],
   "اتضاف القسم": [
    "actions/settings/theme.actions.ts"
   ],
@@ -14997,6 +15166,9 @@
   ],
   "اتضاف للسلة": [
    "actions/store/offers.actions.ts"
+  ],
+  "اتضافت الصورة": [
+   "actions/settings/theme.actions.ts"
   ],
   "اتطوّر اختيارك": [
    "actions/store/offers.actions.ts"
@@ -15018,6 +15190,9 @@
   ],
   "اتلغى تلقائي — العميل ماأكدش الكود": [
    "lib/inventory/order-stock.ts"
+  ],
+  "اتمسحت": [
+   "actions/settings/theme.actions.ts"
   ],
   "اتمسحت البيانات التجريبية — {0} منتج اتخفى بدل ما يتمسح لأنه مستخدم في طلبات حقيقية": [
    "actions/onboarding/onboarding.actions.ts"
@@ -15447,6 +15622,9 @@
   "البلد مطلوب": [
    "validations/auth.schema.ts"
   ],
+  "البيانات غير صالحة": [
+   "actions/settings/theme.actions.ts"
+  ],
   "البيانات غير صحيحة": [
    "actions/store/policies.actions.ts",
    "actions/store/store-pause.actions.ts"
@@ -15719,6 +15897,9 @@
   ],
   "الصق الـ Secret Key": [
    "actions/payment-methods/payment-methods.actions.ts"
+  ],
+  "الصورة دي اتمسحت من الصفحة.": [
+   "actions/settings/theme.actions.ts"
   ],
   "الطلب المعلق غير موجود": [
    "actions/pos/pos.actions.ts"
@@ -16441,6 +16622,9 @@
   "تم التحويل لـ {0} ورجعنالك {1} في رصيدك": [
    "actions/subscription/change-plan.actions.ts"
   ],
+  "تم الحفظ": [
+   "actions/settings/theme.actions.ts"
+  ],
   "تم تثبيت Confirm It على متجرك 🎉": [
    "actions/apps/confirm-it.actions.ts"
   ],
@@ -16698,6 +16882,15 @@
    "actions/services/services.actions.ts"
   ],
   "حصل خطأ أثناء إضافة القسم": [
+   "actions/settings/theme.actions.ts"
+  ],
+  "حصل خطأ أثناء الإضافة": [
+   "actions/settings/theme.actions.ts"
+  ],
+  "حصل خطأ أثناء الحفظ": [
+   "actions/settings/theme.actions.ts"
+  ],
+  "حصل خطأ أثناء المسح": [
    "actions/settings/theme.actions.ts"
   ],
   "حصل خطأ أثناء النشر": [
@@ -17673,6 +17866,9 @@
   "نوع النشاط مطلوب": [
    "validations/auth.schema.ts"
   ],
+  "نوع غير صالح": [
+   "actions/settings/theme.actions.ts"
+  ],
   "هذا البريد مستخدم بالفعل": [
    "actions/auth/register.actions.ts"
   ],
@@ -17715,6 +17911,9 @@
   ],
   "وصلت لأقصى عدد مرات إرسال. تواصل مع المتجر لتأكيد طلبك.": [
    "actions/store/order-confirmation.actions.ts"
+  ],
+  "وصلت للحد الأقصى ({0} صورة وبانر) — امسح واحد الأول.": [
+   "actions/settings/theme.actions.ts"
   ],
   "وصلت للحد الأقصى ({0} مراجعة) للمنتج ده.": [
    "actions/products/reviews.actions.ts"

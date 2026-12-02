@@ -74,6 +74,8 @@ type StudioData = {
   socialProof: { sample: RecentPurchase[]; recentCount: Record<number, number> } | null;
   editingPopup: EditorPopup | null;
   coupons: EditorCoupon[];
+  /** The store's categories, for image and banner links. */
+  categoryOptions: { id: string; name: string }[];
 };
 
 type ActionResult = { success: boolean; message: string } | { ok: boolean; message?: string };
@@ -248,6 +250,7 @@ export function BuilderProvider({ children, initialDevice = "desktop", ...data }
     [post],
   );
   const regionsRef = useRef<string[]>([]);
+  const pendingFocus = useRef<string | null>(null);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -257,6 +260,12 @@ export function BuilderProvider({ children, initialDevice = "desktop", ...data }
       if (data?.type === "CASHO_STUDIO_READY") {
         regionsRef.current = Array.isArray(data.regions) ? data.regions : [];
         sendMode(editModeRef.current, regionsRef.current);
+        // A section opened while the canvas was (re)loading — e.g. an image just
+        // added, which reloads it — gets scrolled to once the store is there.
+        if (pendingFocus.current) {
+          post({ type: "CASHO_STUDIO_FOCUS", id: pendingFocus.current });
+          pendingFocus.current = null;
+        }
       } else if (data?.type === "CASHO_STUDIO_SELECT" && typeof data.id === "string") {
         const target = regionTarget(data.id);
         if (target) navigate(target.panel, target.section);
@@ -264,16 +273,19 @@ export function BuilderProvider({ children, initialDevice = "desktop", ...data }
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [navigate, sendMode]);
+  }, [navigate, sendMode, post]);
 
   useEffect(() => {
     sendMode(editMode, regionsRef.current);
   }, [editMode, sendMode]);
 
-  // Opening a section's settings scrolls the canvas to it.
+  // Opening a section's settings scrolls the canvas to it (again once the
+  // canvas reports ready, in case it was reloading).
   useEffect(() => {
-    if (panel === "sections" && section && section.startsWith("show")) focusRegion(section);
-    if (panel === "identity") focusRegion("header");
+    const id =
+      panel === "sections" && section && (section.startsWith("show") || section.startsWith("block:")) ? section : panel === "identity" ? "header" : null;
+    pendingFocus.current = id;
+    if (id) focusRegion(id);
   }, [panel, section, focusRegion]);
 
   const value = useMemo<BuilderContextType>(
