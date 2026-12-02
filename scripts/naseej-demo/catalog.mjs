@@ -194,7 +194,7 @@ export const PRODUCTS = [
     description: "جينز خفيف بوسط عالي وربطة من نفس القماش. مريح زي البنطلون الكتان وشكله جينز.",
   },
   {
-    slug: "pinstripe-wide-trousers", cat: "bottoms", age: 30, stock: 10, kg: 0.35,
+    slug: "pinstripe-wide-trousers", cat: "bottoms", age: 13, stock: 10, kg: 0.35,
     name: "بنطلون أبيض مقلّم بوسط عالي", price: 990, compareAt: 1250,
     photos: [["1789110854083-e4752bded644", [0.5, 0.5]], ["1789110854083-e4752bded644", [0.5, 0.3], 2.2]],
     colors: ["أبيض"], sizes: W,
@@ -202,7 +202,7 @@ export const PRODUCTS = [
     description: "بنطلون أبيض بخطوط سودا رفيعة بيطوّل الرجل، وسطه عالي وواسع لتحت.",
   },
   {
-    slug: "mustard-linen-pants", cat: "bottoms", age: 33, stock: 2, kg: 0.3,
+    slug: "mustard-linen-pants", cat: "bottoms", age: 12, stock: 2, kg: 0.3,
     name: "بنطلون كتان مستردة", price: 850, compareAt: 1050,
     photos: [["1789110520143-9f54f069b43f", [0.5, 0.5]], ["1789110520143-9f54f069b43f", [0.5, 0.3], 2.2]],
     colors: ["مستردة"], sizes: W,
@@ -244,7 +244,7 @@ export const PRODUCTS = [
     description: "ترينش كلاسيكي بصفين زراير وحزام، بيقفل مع أي لبس من الخريف لأول الصيف.",
   },
   {
-    slug: "black-belted-trench", cat: "outer", age: 44, stock: 6, kg: 0.9,
+    slug: "black-belted-trench", cat: "outer", featured: true, age: 44, stock: 6, kg: 0.9,
     name: "بالطو أسود بحزام", price: 2650, compareAt: 2990,
     photos: [["1760551937537-a29dbbfab30b", [0.5, 0.45]], ["1760551937537-a29dbbfab30b", [0.5, 0.55], 2]],
     colors: ["أسود"], sizes: W,
@@ -296,7 +296,7 @@ export const PRODUCTS = [
   {
     slug: "men-denim-jacket", cat: "men", age: 62, stock: 7, kg: 0.9,
     name: "جاكت جينز رجالي", price: 1650, compareAt: 1950,
-    photos: [["1614693348454-1e0710d21c60", [0.5, 0.45]], ["1614693348454-1e0710d21c60", [0.5, 0.5], 2]],
+    photos: [["1527016021513-b09758b777bd", [0.45, 0.5]], ["1527016021513-b09758b777bd", [0.3, 0.45], 1.8]],
     colors: ["أزرق"], sizes: M,
     attributes: details({ fabric: "دنيم قطن ١٠٠٪", fit: "مريحة (Regular)", care: "غسيل على ٣٠ درجة بالمقلوب مع الألوان الغامقة" }),
     description: "جاكت جينز كلاسيكي بجيبين على الصدر، بيعيش معاك وبيحلى مع الوقت.",
@@ -334,8 +334,8 @@ export const BANNERS = [
 export const STORE_PHOTOS = {
   /** Campaign halves (Collections section). */
   collectionWomen: ["1764298493197-a1c1cce57800", [0.5, 0.45]],
-  collectionMen: ["1792433498481-b1df3adb8f17", [0.5, 0.4]],
-  /** The custom banner (heroBanner). */
+  collectionMen: ["1792007195216-c4b6e8bd8d3d", [0.5, 0.4]],
+  /** The custom banner (heroBanner) — the denim jacket's own photo. */
   heroBanner: ["1527016021513-b09758b777bd", [0.5, 0.45]],
   /** The story's arched photo. */
   about: ["1784048089795-0bf17c9d8913", [0.5, 0.4]],

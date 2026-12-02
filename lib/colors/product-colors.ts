@@ -58,7 +58,7 @@ const ALIASES: Record<string, string> = {
   salmon: "#f4a38c", "سلمون": "#f4a38c", coral: "#f2786b", "كورال": "#f2786b", "مرجاني": "#f2786b",
   fuchsia: "#d61f8c", magenta: "#d61f8c", "ماجنتا": "#d61f8c",
   // oranges / yellows
-  orange: "#ea7a1f", "اورانج": "#ea7a1f", "طوبي": "#b5523b", "قرميدي": "#b5523b", brick: "#b5523b", "نحاسي": "#b87333", copper: "#b87333",
+  orange: "#ea7a1f", "اورانج": "#ea7a1f", "طوبي": "#b5523b", "قرميدي": "#b5523b", brick: "#b5523b", "تيراكوتا": "#c0603f", "تراكوتا": "#c0603f", terracotta: "#c0603f", "نحاسي": "#b87333", copper: "#b87333",
   apricot: "#f6b26b", peach: "#f8c3a0", "خوخي": "#f8c3a0",
   yellow: "#f2c94c", "ليموني": "#e8e337", mustard: "#d4a017", "مسترده": "#d4a017", "مستارد": "#d4a017",
   gold: "#c9a227", "دهبي": "#c9a227", "روز جولد": "#b76e79", "rose gold": "#b76e79", "rose-gold": "#b76e79",
