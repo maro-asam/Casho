@@ -8,6 +8,7 @@ import _classic from "./classic.json";
 import _common from "./common.json";
 import _dune from "./dune.json";
 import _emails from "./emails.json";
+import _farha from "./farha.json";
 import _gym from "./gym.json";
 import _hendam from "./hendam.json";
 import _mada from "./mada.json";
@@ -21,5 +22,5 @@ import _qirat from "./qirat.json";
 import _riwaq from "./riwaq.json";
 import _stage from "./stage.json";
 
-const english: Dictionary = Object.assign({}, _arena, _bunn, _cello, _classic, _common, _dune, _emails, _gym, _hendam, _mada, _market, _marsam, _maximize, _medical, _messages, _pages, _qirat, _riwaq, _stage);
+const english: Dictionary = Object.assign({}, _arena, _bunn, _cello, _classic, _common, _dune, _emails, _farha, _gym, _hendam, _mada, _market, _marsam, _maximize, _medical, _messages, _pages, _qirat, _riwaq, _stage);
 export default english;

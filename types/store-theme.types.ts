@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -27,6 +27,7 @@ export const THEME_CATEGORY_IDS = [
   "grocery",
   "jewelry",
   "digital",
+  "gifts",
 ] as const;
 
 export type ThemeCategoryId = (typeof THEME_CATEGORY_IDS)[number];
@@ -107,6 +108,11 @@ export type ThemeLayout = {
    *  sends them with the order as the cart line's `brandName` / `brief`
    *  features (lib/orders/account-fields). Off = no questions. Missing = on. */
   brief?: boolean;
+  /** Casho Farha only: a gift's page offers a card — who it's to, a message and
+   *  who it's from — sent with the order as the cart line's `giftTo` /
+   *  `giftMessage` / `giftFrom` features (lib/orders/account-fields). Off = no
+   *  card. Missing = on. */
+  giftNote?: boolean;
 };
 
 // ─── Section Content Types ────────────────────────────────────────────────────
@@ -331,7 +337,8 @@ export type SectionKey =
   | "showOrigins"
   | "showProcess"
   | "showPackages"
-  | "showSizeFinder";
+  | "showSizeFinder"
+  | "showOccasions";
 
 /**
  * Recommended default section order for new stores.
@@ -362,6 +369,7 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showProcess",
   "showPackages",
   "showSizeFinder",
+  "showOccasions",
 ];
 
 export type HomePageSections = {
@@ -393,6 +401,7 @@ export type HomePageSections = {
   showProcess: boolean;
   showPackages: boolean;
   showSizeFinder: boolean;
+  showOccasions: boolean;
   /** Render order (sections and `block:<id>` slots) — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: HomeSlot[];
 };

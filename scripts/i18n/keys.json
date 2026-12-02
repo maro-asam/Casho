@@ -1183,6 +1183,9 @@
   "أقدر أوقف الاشتراك؟": [
    "app/(merchant)/dashboard/change-plan/page.tsx"
   ],
+  "أقرب ٤ مناسبات بمواعيدها الحقيقية وفاضل عليها كام يوم، وكل مناسبة بتودّي على قسمها لو عندك قسم باسمها.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "أقسام الإعدادات": [
    "app/(merchant)/dashboard/settings/page.tsx"
   ],
@@ -5011,6 +5014,9 @@
   "العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "العميل بيكتبه في السلة — أو يدخل من لينك الكود وبيتطبق لوحده.": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"
   ],
@@ -5258,6 +5264,14 @@
   ],
   "القيمة (30%)": [
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
+  ],
+  "الكارت إلى": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
+  "الكارت من": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
   ],
   "الكاشير": [
    "app/(merchant)/dashboard/reports/page.tsx",
@@ -5689,6 +5703,9 @@
    "app/(merchant)/_components/shared/footer/index.tsx",
    "app/(merchant)/_components/shared/header/index.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
+  ],
+  "المناسبات الجاية": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "المنتج": [
    "app/(merchant)/dashboard/reviews/page.tsx",
@@ -6595,6 +6612,9 @@
   ],
   "بوسطة": [
    "lib/shipping/carriers.ts"
+  ],
+  "بوكسات هدايا، ورد، شوكولاتة، وهدايا المناسبات": [
+   "constants/store-themes.ts"
   ],
   "بوليصة تلقائية": [
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx",
@@ -7853,6 +7873,9 @@
   "ثيم للمصممين والاستوديوهات والمنتجات الرقمية، وينفع لأي متجر: المتجر كأنه ملف تصميم — كانفاس منقّط ومساطر، كل منتج فريم باسمه وسعره في بادج المقاس، تحديد بمقابض ومؤشرات متعاونين. صفحة المنتج لوحة خصائص فيها مدة التسليم والتعديلات والملفات من خصائص المنتج، والخدمات بتطلب البريف مع الطلب. مقارنة باقات، وخطوات شغل بمسار قلم. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
+  "ثيم لمحلات الهدايا: ورق تغليف وشريطة ستان بلون براندك بتربط الصفحة، الواجهة علبة هدية متغلفة بفيونكة، السعر على تيكيت هدية، المناسبات الجاية بمواعيدها الحقيقية، مساعد يختار الهدية بالميزانية والنوع، كارت إهداء برسالة مع كل هدية، وقايمة أمنيات تتبعت لحد يهاديك. فاتح وغامق.": [
+   "constants/store-themes.ts"
+  ],
   "ثيم متكامل بأقسام مرنة، قائمة كبيرة، سلة جانبية، ونظرة سريعة على المنتجات.": [
    "constants/store-themes.ts"
   ],
@@ -8498,6 +8521,9 @@
    "app/(merchant)/dashboard/crm/_components/CustomerHealthBadge.tsx",
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
   ],
+  "خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "خدمات إضافية": [
    "app/(merchant)/_components/main/dashboard-nav.ts"
   ],
@@ -9056,6 +9082,10 @@
   ],
   "رسالة الاسترجاع": [
    "app/(merchant)/dashboard/abandoned-carts/_components/cart-row-actions.tsx"
+  ],
+  "رسالة الكارت": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
   ],
   "رسالة بعد النجاح": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
@@ -11316,6 +11346,9 @@
   "كارت أو محفظة إلكترونية": [
    "constants/welcome/payment-methods.ts"
   ],
+  "كارت إهداء مع الهدية": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "كارت المنتج": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
@@ -11364,6 +11397,9 @@
    "constants/store-themes.ts"
   ],
   "كاشو ستيدج": [
+   "constants/store-themes.ts"
+  ],
+  "كاشو فَرحة": [
    "constants/store-themes.ts"
   ],
   "كاشو قيراط": [
@@ -14403,6 +14439,9 @@
   ],
   "هدايا وتغليف — اعرض باقات.": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
+  ],
+  "هدايا ومناسبات": [
+   "constants/store-themes.ts"
   ],
   "هذا إجراء لا يمكن التراجع عنه. سيصبح": [
    "app/(merchant)/dashboard/settings/_components/StoreMembers.tsx"

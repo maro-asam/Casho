@@ -33,6 +33,9 @@ const FEATURE_LABELS: Record<string, string> = {
   get grind() { return tr("الطحنة"); },
   get brandName() { return tr("اسم البراند"); },
   get brief() { return tr("فكرة التصميم"); },
+  get giftTo() { return tr("الكارت إلى"); },
+  get giftMessage() { return tr("رسالة الكارت"); },
+  get giftFrom() { return tr("الكارت من"); },
 };
 
 function MetaRow({ label, children }: { label: string; children: ReactNode }) {

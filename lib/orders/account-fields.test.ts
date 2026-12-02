@@ -29,6 +29,12 @@ describe("cleanSelectedFeatures", () => {
     expect(cleaned?.brief).toHaveLength(400);
   });
 
+  it("lets a gift card's message run a few lines", () => {
+    const cleaned = cleanSelectedFeatures({ giftTo: "نور", giftMessage: "كل سنة وانتي طيبة ".repeat(30), giftFrom: "أحمد" });
+    expect(cleaned?.giftMessage).toHaveLength(240);
+    expect(cleaned?.giftTo).toBe("نور");
+  });
+
   it("keeps at most six options", () => {
     const many = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`k${i}`, "v"]));
     expect(Object.keys(cleanSelectedFeatures(many) ?? {})).toHaveLength(6);

@@ -35,6 +35,7 @@ export const THEME_CATEGORIES: Record<ThemeCategoryId, { label: string; descript
   grocery: { get label() { return tr("سوبر ماركت وأكشاك"); }, get description() { return tr("سوبر ماركت، بقالة، أكشاك، خضار وفاكهة، ومنتجات يومية"); } },
   jewelry: { get label() { return tr("مجوهرات وإكسسوارات"); }, get description() { return tr("دهب، فضة، إكسسوارات، ساعات، وهدايا"); } },
   digital: { get label() { return tr("ألعاب وشحن رقمي"); }, get description() { return tr("شحن ألعاب، بطاقات رقمية، اشتراكات، وخدمات أونلاين"); } },
+  gifts: { get label() { return tr("هدايا ومناسبات"); }, get description() { return tr("بوكسات هدايا، ورد، شوكولاتة، وهدايا المناسبات"); } },
 };
 
 export const THEME_CATEGORY_LIST = THEME_CATEGORY_IDS.map((id) => ({ id, ...THEME_CATEGORIES[id] }));
@@ -77,6 +78,7 @@ const DEFAULT_HOME_SECTIONS = {
   showProcess: false,
   showPackages: false,
   showSizeFinder: false,
+  showOccasions: false,
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1327,6 +1329,109 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
           "showHeroBanner",
           "showLatestProducts",
           "showSizeFinder",
+          "showSocialProof",
+          "showTestimonials",
+          "showAboutBrand",
+          "showWhyChooseUs",
+          "showRichText",
+          "showNewsletter",
+        ],
+      },
+    },
+  },
+  // ── 16. Casho Farha (gift shops · the gift-wrapping counter) ───────────
+  // A gift boutique: warm paper and blush bands, a satin ribbon in the
+  // merchant's accent tying the page together (the hero is a wrapped box with
+  // a bow), gift-tag price cards, the coming occasions on a real calendar
+  // (showOccasions), a gift finder by budget and kind (showGiftFinder), a gift
+  // card with every gift (layout.giftNote) and a wishlist to hint with.
+  // Adaptive: farha.css mixes the surfaces from background / foreground; the
+  // ribbon and the sale ink are the accent. See farha/DESIGN.md.
+  farha: {
+    id: "farha",
+    get name() { return tr("كاشو فَرحة"); },
+    get description() { return tr("ثيم لمحلات الهدايا: ورق تغليف وشريطة ستان بلون براندك بتربط الصفحة، الواجهة علبة هدية متغلفة بفيونكة، السعر على تيكيت هدية، المناسبات الجاية بمواعيدها الحقيقية، مساعد يختار الهدية بالميزانية والنوع، كارت إهداء برسالة مع كل هدية، وقايمة أمنيات تتبعت لحد يهاديك. فاتح وغامق."); },
+    colorScheme: "light",
+    adaptive: true,
+    categories: ["gifts", "beauty", "food", "home", "general"],
+    tokens: {
+      primary: "#3b1426",
+      primaryForeground: "#fff7f4",
+      secondary: "#f8e4e1",
+      secondaryForeground: "#3b1426",
+      background: "#fffaf6",
+      foreground: "#2e1520",
+      surface: "#ffffff",
+      surfaceForeground: "#2e1520",
+      card: "#fbf0ec",
+      cardForeground: "#2e1520",
+      muted: "#f8eeea",
+      mutedForeground: "#7a6069",
+      border: "#efdcd6",
+      accent: "#b81f43",
+      accentForeground: "#ffffff",
+      heroOverlay: "linear-gradient(to top, rgba(46,21,32,.55), rgba(46,21,32,.1) 50%, rgba(46,21,32,0) 72%)",
+      radius: "1rem",
+      shadowSm: "0 1px 2px rgba(59,20,38,0.06)",
+      shadowMd: "0 14px 34px -16px rgba(59,20,38,0.22)",
+      shadowLg: "0 34px 70px -30px rgba(59,20,38,0.32)",
+      glowPrimary: "0 16px 34px -16px rgba(184,31,67,0.45)",
+    },
+    darkTokens: {
+      primary: "#f7e3e8",
+      primaryForeground: "#2a0f1b",
+      secondary: "#2b1620",
+      secondaryForeground: "#f7e3e8",
+      background: "#170c11",
+      foreground: "#f7e9ed",
+      surface: "#1f1117",
+      surfaceForeground: "#f7e9ed",
+      card: "#221318",
+      cardForeground: "#f7e9ed",
+      muted: "#24141b",
+      mutedForeground: "#b79ea8",
+      border: "#3a2129",
+      accent: "#ff5c7c",
+      accentForeground: "#2a0f1b",
+      shadowSm: "0 1px 2px rgba(0,0,0,0.5)",
+      shadowMd: "0 14px 34px -16px rgba(0,0,0,0.7)",
+      shadowLg: "0 34px 70px -30px rgba(0,0,0,0.85)",
+      glowPrimary: "0 16px 34px -16px rgba(255,92,124,0.4)",
+    },
+    layout: {
+      navbar: "default",
+      heroStyle: "split",
+      productCardStyle: "default",
+      categoryCardStyle: "square",
+      desktopGridCols: 4,
+      density: "default",
+      animations: "subtle",
+      buttonStyle: "pill",
+      imageAspectRatio: "square",
+      // The Studio's "gift card" switch (Layout panel) turns this off.
+      giftNote: true,
+    },
+    sections: {
+      home: {
+        ...DEFAULT_HOME_SECTIONS,
+        showOccasions: true,
+        showGiftFinder: true,
+        showBestSellers: true,
+        showWhyChooseUs: true,
+        showTestimonials: true,
+        showNewsletter: true,
+        sectionOrder: [
+          "showHero",
+          "showOfferStrip",
+          "showCategories",
+          "showOccasions",
+          "showFeaturedProducts",
+          "showGiftFinder",
+          "showBestSellers",
+          "showCollections",
+          "showUrgency",
+          "showHeroBanner",
+          "showLatestProducts",
           "showSocialProof",
           "showTestimonials",
           "showAboutBrand",

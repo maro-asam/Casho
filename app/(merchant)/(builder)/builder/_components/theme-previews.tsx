@@ -500,6 +500,41 @@ function HendamThemePreview() {
   );
 }
 
+// ─── 16. Casho Farha ──────────────────────────────────────────────
+function FarhaThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#fffaf6]">
+      <div className="h-2 bg-[#b81f43]" />
+      <div className="flex items-center justify-between px-2.5 pt-1.5">
+        <div className="h-1.5 w-8 rounded-full bg-[#3b1426]" />
+        <div className="h-1 w-10 rounded-full bg-[#3b1426]/25" />
+      </div>
+      <div className="grid grid-cols-2 items-center gap-2 px-2.5 py-2">
+        <div className="space-y-1">
+          <div className="h-1 w-6 rounded-full bg-[#b81f43]/70" />
+          <div className="h-2 w-14 rounded-full bg-[#3b1426]" />
+          <div className="h-2 w-10 rounded-full bg-[#3b1426]" />
+          <div className="mt-1 h-2.5 w-9 rounded-full bg-[#3b1426]" />
+        </div>
+        <div className="relative h-14 overflow-hidden rounded-md bg-gradient-to-br from-[#f6d9d6] to-[#e9b9bf]">
+          <div className="absolute inset-y-0 start-[22%] w-1.5 bg-[#b81f43]" />
+          <div className="absolute inset-x-0 top-[26%] h-1.5 bg-[#b81f43]" />
+          <div className="absolute start-[12%] top-[14%] h-2.5 w-4 rounded-full border-2 border-[#b81f43]" />
+        </div>
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="relative">
+            <div className="aspect-square rounded-[4px] bg-[#fbf0ec]" />
+            <div className="absolute end-0.5 top-0.5 h-1.5 w-3 rounded-[2px] border border-[#3b1426]/20 bg-white" />
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#3b1426]/40" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -518,4 +553,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   bunn: BunnThemePreview,
   marsam: MarsamThemePreview,
   hendam: HendamThemePreview,
+  farha: FarhaThemePreview,
 };

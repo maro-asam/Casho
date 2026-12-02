@@ -16,10 +16,18 @@ export const PLAYER_NAME_KEY = "playerName";
 export const BRAND_NAME_KEY = "brandName";
 export const BRIEF_KEY = "brief";
 
+// A gift (the Farha theme) can carry a card: who it's to, the message and who
+// it's from. Same ride, same labels everywhere; the message runs longer.
+export const GIFT_TO_KEY = "giftTo";
+export const GIFT_FROM_KEY = "giftFrom";
+export const GIFT_MESSAGE_KEY = "giftMessage";
+
 const MAX_KEYS = 6;
 const MAX_VALUE = 80;
 /** The idea gets a few sentences; every other option stays short. */
 export const MAX_BRIEF = 400;
+/** A gift card's message: a few lines. */
+export const MAX_GIFT_MESSAGE = 240;
 const KEY_PATTERN = /^[A-Za-z][\w-]{0,31}$/;
 // Control characters and bidi overrides would garble the merchant's order page.
 const UNPRINTABLE = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/g;
@@ -38,7 +46,7 @@ export function cleanSelectedFeatures(input: unknown): Record<string, string> | 
       .replace(UNPRINTABLE, "")
       .replace(/\s+/g, " ")
       .trim()
-      .slice(0, key === BRIEF_KEY ? MAX_BRIEF : MAX_VALUE);
+      .slice(0, key === BRIEF_KEY ? MAX_BRIEF : key === GIFT_MESSAGE_KEY ? MAX_GIFT_MESSAGE : MAX_VALUE);
     if (value) out[key] = value;
   }
   return Object.keys(out).length > 0 ? out : null;

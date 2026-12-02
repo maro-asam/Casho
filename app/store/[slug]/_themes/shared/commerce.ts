@@ -31,6 +31,10 @@ export const FEATURE_LABEL: Record<string, string> = {
   get grind() { return st("الطحنة"); },
   get brandName() { return st("اسم البراند"); },
   get brief() { return st("فكرة التصميم"); },
+  // A gift card (Casho Farha asks for it on gifts, see lib/orders/account-fields).
+  get giftTo() { return st("الكارت إلى"); },
+  get giftMessage() { return st("رسالة الكارت"); },
+  get giftFrom() { return st("الكارت من"); },
 };
 
 export const SORT_OPTIONS: { value: ProductsQuery["sort"]; label: string }[] = [

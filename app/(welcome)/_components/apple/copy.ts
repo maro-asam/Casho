@@ -241,6 +241,7 @@ const ar = {
       { id: "bunn", name: "كاشو بُن", note: "كرافت وإسبريسو. قهوة ومحامص." },
       { id: "marsam", name: "كاشو مَرسم", note: "ملف تصميم. مصممين وخدمات رقمية." },
       { id: "hendam", name: "كاشو هِندام", note: "صور حملات ومقاسات. براندات الملابس." },
+      { id: "farha", name: "كاشو فَرحة", note: "علب هدايا وكارت إهداء. محلات الهدايا." },
     ],
   },
   showcase: {
@@ -567,6 +568,7 @@ const en: LandingCopy = {
       { id: "bunn", name: "Casho Bunn", note: "Kraft and espresso. Coffee and roasters." },
       { id: "marsam", name: "Casho Marsam", note: "A design file. Designers and digital services." },
       { id: "hendam", name: "Casho Hendam", note: "Campaign photos and sizing. Clothing brands." },
+      { id: "farha", name: "Casho Farha", note: "Wrapped boxes and gift cards. Gift shops." },
     ],
   },
   showcase: {

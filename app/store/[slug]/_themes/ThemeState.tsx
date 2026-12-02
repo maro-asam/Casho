@@ -142,6 +142,15 @@ import {
   HendamPageSkeleton,
   HendamProductSkeleton,
 } from "./hendam/states";
+import {
+  FarhaCategoriesSkeleton,
+  FarhaGridPageSkeleton,
+  FarhaHomeSkeleton,
+  FarhaListingSkeleton,
+  FarhaNotFound,
+  FarhaPageSkeleton,
+  FarhaProductSkeleton,
+} from "./farha/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -281,6 +290,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: HendamCategoriesSkeleton,
     grid: HendamGridPageSkeleton,
     "not-found": HendamNotFound,
+  },
+  farha: {
+    home: FarhaHomeSkeleton,
+    listing: FarhaListingSkeleton,
+    product: FarhaProductSkeleton,
+    page: FarhaPageSkeleton,
+    categories: FarhaCategoriesSkeleton,
+    grid: FarhaGridPageSkeleton,
+    "not-found": FarhaNotFound,
   },
 };
 

@@ -6,6 +6,7 @@ import {
   Coffee,
   Globe2,
   Calculator,
+  CalendarHeart,
   ListChecks,
   Clock,
   Focus,
@@ -185,7 +186,7 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get label() { return tr("مساعد الهدايا"); },
     get description() { return tr("العميل يختار الميزانية ونوع القطعة ويوصل للهدية المناسبة، أو يسألك على واتساب."); },
     group: "sales",
-    themes: ["qirat"],
+    themes: ["qirat", "farha"],
   },
   showBrewGuide: {
     icon: Coffee,
@@ -226,6 +227,14 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("العميل يكتب طوله ووزنه ويعرف مقاسه التقريبي، ويدخل على القطع المتاحة بمقاسه. بيقرا المقاسات من منتجاتك."); },
     group: "sales",
     themes: ["hendam"],
+  },
+  showOccasions: {
+    icon: CalendarHeart,
+    tint: "bg-(--sys-red)",
+    get label() { return tr("المناسبات الجاية"); },
+    get description() { return tr("أقرب ٤ مناسبات بمواعيدها الحقيقية وفاضل عليها كام يوم، وكل مناسبة بتودّي على قسمها لو عندك قسم باسمها."); },
+    group: "sales",
+    themes: ["farha"],
   },
 };
 
@@ -516,6 +525,17 @@ function thumb(id: SectionKey) {
               </div>
             ))}
           </div>
+        </div>
+      );
+    case "showOccasions":
+      return (
+        <div className="grid h-full grid-cols-3 gap-1 rounded-[6px] bg-[#f8eeea] p-1.5">
+          {[14, 21, 6].map((d, i) => (
+            <div key={i} className="flex flex-col overflow-hidden rounded-[3px] bg-white">
+              <div className={cn("h-1.5", i === 0 ? "bg-[#b81f43]" : "bg-[#3b1426]/25")} />
+              <div className="grid flex-1 place-items-center text-[7px] font-bold text-[#3b1426]">{d}</div>
+            </div>
+          ))}
         </div>
       );
     case "showRichText":

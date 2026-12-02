@@ -274,5 +274,10 @@
  "هيفتح كل المنتجات اللي فيها الكلمة دي.": "Opens every product with these words.",
  "وريني مكانها": "Show me where",
  "وصف الصورة": "Image description",
- "وصلت للحد الأقصى ({0} صورة وبانر) — امسح واحد الأول.": "You've reached the limit ({0} images and banners) — delete one first."
+ "وصلت للحد الأقصى ({0} صورة وبانر) — امسح واحد الأول.": "You've reached the limit ({0} images and banners) — delete one first.",
+ "المناسبات الجاية": "Upcoming occasions",
+ "أقرب ٤ مناسبات بمواعيدها الحقيقية وفاضل عليها كام يوم، وكل مناسبة بتودّي على قسمها لو عندك قسم باسمها.": "The next 4 occasions with their real dates and how many days are left; each one links to its section if you have one by that name.",
+ "العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.": "Shoppers write who the gift is for, the message and who it's from; you see it on the order so you can write the card.",
+ "كارت إهداء مع الهدية": "Gift card with the gift",
+ "خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).": "A field on the product page where shoppers write the card's message (optional)."
 }

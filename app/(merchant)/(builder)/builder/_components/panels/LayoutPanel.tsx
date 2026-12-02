@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardPlus, Coffee, Gamepad2, PenLine } from "lucide-react";
+import { ClipboardPlus, Coffee, Gamepad2, Gift, PenLine } from "lucide-react";
 import { UpdateThemeLayoutAction } from "@/actions/settings/theme.actions";
 import { SegmentedButtons } from "@/components/saas-page";
 import type { ThemeLayout } from "@/types/store-theme.types";
@@ -192,6 +192,19 @@ export default function LayoutPanel() {
             description={tr("العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.")}
             checked={layout.brief !== false}
             onCheckedChange={(v) => set("brief", v)}
+          />
+        </Group>
+      )}
+
+      {theme.presetId === "farha" && (
+        <Group title={tr("خاص بالثيم")} footer={tr("العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.")}>
+          <SwitchRow
+            icon={Gift}
+            tint="bg-(--sys-red)"
+            label={tr("كارت إهداء مع الهدية")}
+            description={tr("خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).")}
+            checked={layout.giftNote !== false}
+            onCheckedChange={(v) => set("giftNote", v)}
           />
         </Group>
       )}
