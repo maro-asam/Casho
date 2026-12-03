@@ -32,7 +32,7 @@ import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/app/store/[slug]/_the
 import { SegmentedButtons, appleButton } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { STORE_THEMES, THEME_PRESET_IDS, type ThemePresetId } from "@/constants/store-themes";
+import { STORE_THEMES, THEME_PRESET_IDS, isPresetOpenTo, type ThemePresetId } from "@/constants/store-themes";
 import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
 import { compressImage, ONE_MB } from "@/lib/image-compress";
 import { cn } from "@/lib/utils";
@@ -449,7 +449,8 @@ function LookStep({
 }) {
   const [uploading, setUploading] = useState(false);
   // Suggested theme first, the rest in registry order.
-  const ids = [suggested, ...THEME_PRESET_IDS.filter((id) => id !== suggested)];
+  // Themes made for particular stores never show here.
+  const ids = [suggested, ...THEME_PRESET_IDS.filter((id) => id !== suggested && isPresetOpenTo(id))];
 
   async function upload(file: File | undefined) {
     if (!file) return;

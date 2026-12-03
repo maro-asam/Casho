@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-import { STORE_THEMES, type StoreThemeId } from "@/constants/store-themes";
+import { themesOpenTo, type StoreThemeId } from "@/constants/store-themes";
 import { ARABIC_FONT_LIST, type ArabicFontId } from "@/constants/arabic-fonts";
 import { STORE_NAVBAR_VARIANTS, type StoreNavbarVariant } from "@/constants/store-navbar";
 
@@ -142,7 +142,7 @@ function ThemeSection({ storeId, currentThemeId }: { storeId: string; currentThe
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {Object.values(STORE_THEMES).map((theme) => {
+      {themesOpenTo(null, activeId).map((theme) => {
         const active = activeId === theme.id;
         const vars = {
           "--tp": theme.tokens.primaryColor,

@@ -14,6 +14,7 @@ import _hendam from "./hendam.json";
 import _mada from "./mada.json";
 import _market from "./market.json";
 import _marsam from "./marsam.json";
+import _mawj from "./mawj.json";
 import _maximize from "./maximize.json";
 import _medical from "./medical.json";
 import _messages from "./messages.json";
@@ -23,5 +24,5 @@ import _qirat from "./qirat.json";
 import _riwaq from "./riwaq.json";
 import _stage from "./stage.json";
 
-const english: Dictionary = Object.assign({}, _arena, _bunn, _cello, _classic, _common, _dune, _emails, _farha, _gym, _hendam, _mada, _market, _marsam, _maximize, _medical, _messages, _nesma, _pages, _qirat, _riwaq, _stage);
+const english: Dictionary = Object.assign({}, _arena, _bunn, _cello, _classic, _common, _dune, _emails, _farha, _gym, _hendam, _mada, _market, _marsam, _mawj, _maximize, _medical, _messages, _nesma, _pages, _qirat, _riwaq, _stage);
 export default english;

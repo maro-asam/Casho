@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { UpdateThemeAction } from "@/actions/settings/theme.actions";
-import { STORE_THEMES, THEME_CATEGORY_LIST, type StoreThemeId } from "@/constants/store-themes";
+import { STORE_THEMES, THEME_CATEGORY_LIST, themesOpenTo, type StoreThemeId } from "@/constants/store-themes";
 import { filterThemesByCategory, type ThemeCategoryFilterValue } from "@/components/common/ThemeCategoryFilter";
 import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
@@ -13,11 +13,12 @@ import { THEME_PREVIEWS } from "../theme-previews";
 import { tr } from "@/lib/i18n/dashboard";
 
 export default function ThemePanel() {
-  const { storeId, theme, save, undo } = useBuilder();
+  const { storeId, storeSlug, theme, save, undo } = useBuilder();
   const [category, setCategory] = useState<ThemeCategoryFilterValue>("all");
   const [applying, setApplying] = useState<StoreThemeId | null>(null);
   const active = theme.presetId as StoreThemeId;
-  const all = Object.values(STORE_THEMES);
+  // A theme made for particular stores is listed only for them.
+  const all = themesOpenTo(storeSlug, active);
   const categories = THEME_CATEGORY_LIST.filter((c) => filterThemesByCategory(all, c.id).length > 0);
   const themes = filterThemesByCategory(all, category);
 

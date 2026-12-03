@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -431,6 +431,10 @@ export type ThemePreset = {
    *  merchant picks another primary and no accent of their own, the accent and
    *  its text color are derived from their primary, so no preset hue lingers. */
   brandAccent?: boolean;
+  /** Made for particular stores (their slugs): listed and selectable only for
+   *  them — hidden from every other store's theme pickers and onboarding, and
+   *  refused by the theme actions. Missing = open to every store. */
+  onlyForStores?: readonly string[];
   layout: ThemeLayout;
   sections: ThemeSections;
 };

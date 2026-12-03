@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { getThemePreset, isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
+import { getThemePreset, isPresetOpenTo, isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
 import { mutateAppearance } from "@/lib/studio/mutate";
 import { clearDemoData, seedDemoData } from "@/lib/demo-data/seed";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
@@ -14,7 +14,7 @@ import { readMainVisit, recordServerEvent } from "@/lib/analytics/server-events"
 const handle = z.string().trim().max(255).optional().default("");
 
 const onboardingSchema = z.object({
-  themeId: z.string().refine(isThemePresetId, "الثيم غير صالح"),
+  themeId: z.string().refine((id) => isThemePresetId(id) && isPresetOpenTo(id), "الثيم غير صالح"),
   logo: z
     .string()
     .trim()

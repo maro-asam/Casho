@@ -17,19 +17,20 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { appleButton } from "@/components/saas-page";
-import { STORE_THEMES, THEME_CATEGORY_LIST, type StoreTheme, type StoreThemeId } from "@/constants/store-themes";
+import { THEME_CATEGORY_LIST, themesOpenTo, type StoreTheme, type StoreThemeId } from "@/constants/store-themes";
 import { filterThemesByCategory, type ThemeCategoryFilterValue } from "@/components/common/ThemeCategoryFilter";
 import { THEME_PREVIEWS } from "@/app/(merchant)/(builder)/builder/_components/theme-previews";
 import { cn } from "@/lib/utils";
 import { tdir, tr, trv } from "@/lib/i18n/dashboard";
 
-export default function ThemesAppClient({ storeId, activeId }: { storeId: string; activeId: string }) {
+export default function ThemesAppClient({ storeId, storeSlug, activeId }: { storeId: string; storeSlug: string; activeId: string }) {
   const router = useRouter();
   const [category, setCategory] = useState<ThemeCategoryFilterValue>("all");
   const [confirming, setConfirming] = useState<StoreTheme | null>(null);
   const [pending, startTransition] = useTransition();
 
-  const all = Object.values(STORE_THEMES);
+  // A theme made for particular stores is listed only for them.
+  const all = themesOpenTo(storeSlug, activeId);
   const categories = THEME_CATEGORY_LIST.filter((c) => filterThemesByCategory(all, c.id).length > 0);
   // The installed theme first.
   const themes = filterThemesByCategory(all, category).sort((a, b) => Number(b.id === activeId) - Number(a.id === activeId));

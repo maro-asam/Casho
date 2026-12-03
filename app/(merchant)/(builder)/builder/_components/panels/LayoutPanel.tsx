@@ -196,7 +196,7 @@ export default function LayoutPanel() {
         </Group>
       )}
 
-      {theme.presetId === "farha" && (
+      {(theme.presetId === "farha" || theme.presetId === "mawj") && (
         <Group title={tr("خاص بالثيم")} footer={tr("العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.")}>
           <SwitchRow
             icon={Gift}
@@ -239,7 +239,7 @@ export default function LayoutPanel() {
       <Group
         title={tr("البانر الرئيسي")}
         plain
-        footer={theme.presetId === "nesma" ? tr("«كامل الشاشة» بيعرض البانر زي ما صممته بالظبط، من غير قص ولا كلام فوقه. لو صورتك من غير كلام، اختار «صورة وكلام» وهيتكتب عنوان البانر جنبها.") : undefined}
+        footer={(theme.presetId === "nesma" || theme.presetId === "mawj") ? tr("«كامل الشاشة» بيعرض البانر زي ما صممته بالظبط، من غير قص ولا كلام فوقه. لو صورتك من غير كلام، اختار «صورة وكلام» وهيتكتب عنوان البانر جنبها.") : undefined}
       >
         <ChoiceTiles
           label={tr("البانر الرئيسي")}
@@ -295,7 +295,7 @@ export default function LayoutPanel() {
       <Group
         title={tr("شكل التصنيفات")}
         plain
-        footer={theme.presetId === "nesma" ? tr("«مربع» بيعرض صورة كل قسم كاملة واسمه تحتها، فينفع تصمم صور أقسامك بكلامها.") : undefined}
+        footer={(theme.presetId === "nesma" || theme.presetId === "mawj") ? tr("«مربع» بيعرض صورة كل قسم كاملة واسمه تحتها، فينفع تصمم صور أقسامك بكلامها.") : undefined}
       >
         <ChoiceTiles
           label={tr("شكل التصنيفات")}

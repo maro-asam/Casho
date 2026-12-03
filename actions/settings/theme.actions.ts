@@ -5,6 +5,7 @@ import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { MustOwnStore } from "@/actions/auth/auth-helpers.actions";
 import {
   getThemePreset,
+  isPresetOpenTo,
   isStoreThemeId,
   isThemePresetId,
   mergeTokenOverrides,
@@ -90,8 +91,8 @@ export async function SelectThemePresetAction({
   target,
 }: { storeId: string; presetId: ThemePresetId } & Target): Promise<ActionResult> {
   try {
-    await guard(storeId);
-    if (!isThemePresetId(presetId)) return { success: false, message: "الثيم غير صالح" };
+    const store = await guard(storeId);
+    if (!isPresetOpenTo(presetId, store.slug)) return { success: false, message: "الثيم غير صالح" };
     await mutateAppearance(storeId, (a) => applyPreset(a, presetId), target);
     return { success: true, message: "تم تحديث ثيم المتجر بنجاح" };
   } catch (error) {
@@ -108,7 +109,8 @@ export async function UpdateStoreThemeAction({
   try {
     if (!storeId) return { success: false, message: "معرف المتجر غير موجود" };
     if (!isStoreThemeId(themeId) || !isThemePresetId(themeId)) return { success: false, message: "الثيم غير صالح" };
-    await guard(storeId);
+    const store = await guard(storeId);
+    if (!isPresetOpenTo(themeId, store.slug)) return { success: false, message: "الثيم غير صالح" };
     // Through the theme config: it takes precedence over the legacy themeId column.
     await mutateAppearance(storeId, (a) => applyPreset(a, themeId), target);
     return { success: true, message: "تم تحديث الثيم بنجاح" };

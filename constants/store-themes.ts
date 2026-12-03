@@ -1541,6 +1541,107 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       },
     },
   },
+
+  // ── 18. Casho Mawj (one store: mawj.casho.store) ─────────────────────
+  // Made for mawj — accessories and mugs with a sea brand, whose banners,
+  // category art and product photos are designed with the words inside. The
+  // page is the shore: a sea-foam hero holding each banner whole above layered
+  // waves, category postcards, product pictures whole on white shell cards,
+  // a deep-sea deals band, a gift card on the product page and a sea-floor
+  // footer. Only mawj sees or picks it (`onlyForStores`). See mawj/DESIGN.md.
+  mawj: {
+    id: "mawj",
+    get name() { return tr("كاشو موج"); },
+    get description() { return tr("ثيم معمول مخصوص لمتجر موج: البحر والشط بالكحلي والرملي، بانراتك وصور أقسامك ومنتجاتك كاملة زي ما صممتها، أقسام زي الكروت البوستال، عروض على موج البحر، وكارت إهداء مع كل طلب. فاتح وغامق."); },
+    colorScheme: "light",
+    adaptive: true,
+    onlyForStores: ["mawj"],
+    categories: ["jewelry", "gifts", "home"],
+    tokens: {
+      primary: "#234a6e",
+      primaryForeground: "#ffffff",
+      secondary: "#e2eef4",
+      secondaryForeground: "#16324d",
+      background: "#fdf9f3",
+      foreground: "#16324d",
+      surface: "#ffffff",
+      surfaceForeground: "#16324d",
+      card: "#ffffff",
+      cardForeground: "#16324d",
+      muted: "#f4ece0",
+      mutedForeground: "#5d7088",
+      border: "#e9e0d3",
+      accent: "#4f9bc3",
+      accentForeground: "#0d2238",
+      heroOverlay: "linear-gradient(to top, rgba(22,50,77,.5), rgba(22,50,77,0) 70%)",
+      radius: "1.25rem",
+      shadowSm: "0 1px 2px rgba(22,50,77,0.06)",
+      shadowMd: "0 16px 36px -18px rgba(22,50,77,0.22)",
+      shadowLg: "0 36px 72px -30px rgba(22,50,77,0.32)",
+      glowPrimary: "0 16px 34px -16px rgba(35,74,110,0.5)",
+    },
+    darkTokens: {
+      primary: "#f3e5cd",
+      primaryForeground: "#0b1a29",
+      secondary: "#11263a",
+      secondaryForeground: "#edf3f8",
+      background: "#0a1725",
+      foreground: "#edf3f8",
+      surface: "#102133",
+      surfaceForeground: "#edf3f8",
+      card: "#102133",
+      cardForeground: "#edf3f8",
+      muted: "#0f1f30",
+      mutedForeground: "#9db2c6",
+      border: "#21374d",
+      accent: "#7cc4e4",
+      accentForeground: "#0a1725",
+      shadowSm: "0 1px 2px rgba(0,0,0,0.5)",
+      shadowMd: "0 16px 36px -18px rgba(0,0,0,0.7)",
+      shadowLg: "0 36px 72px -30px rgba(0,0,0,0.85)",
+      glowPrimary: "0 16px 34px -16px rgba(124,196,228,0.35)",
+    },
+    layout: {
+      navbar: "default",
+      // The shore: each banner whole above the waves, exactly as designed.
+      heroStyle: "fullscreen",
+      productCardStyle: "default",
+      categoryCardStyle: "square",
+      desktopGridCols: 4,
+      density: "default",
+      animations: "subtle",
+      buttonStyle: "pill",
+      imageAspectRatio: "square",
+      giftNote: true,
+    },
+    sections: {
+      home: {
+        ...DEFAULT_HOME_SECTIONS,
+        showOfferStrip: true,
+        showBestSellers: true,
+        showUrgency: true,
+        showWhyChooseUs: true,
+        showNewsletter: true,
+        sectionOrder: [
+          "showHero",
+          "showOfferStrip",
+          "showCategories",
+          "showFeaturedProducts",
+          "showUrgency",
+          "showLatestProducts",
+          "showBestSellers",
+          "showHeroBanner",
+          "showCollections",
+          "showWhyChooseUs",
+          "showSocialProof",
+          "showTestimonials",
+          "showAboutBrand",
+          "showRichText",
+          "showNewsletter",
+        ],
+      },
+    },
+  },
 };
 
 // ─── Backward-Compat: Legacy StoreTheme shape ─────────────────────────────
@@ -1599,6 +1700,21 @@ export const STORE_THEMES: Record<StoreThemeId, StoreTheme> = Object.fromEntries
 export function getThemePreset(id?: string | null): ThemePreset {
   if (id && isThemePresetId(id)) return THEME_PRESETS[id];
   return THEME_PRESETS.default;
+}
+
+/** Whether a store may see and pick a preset: every preset is open to every
+ *  store, except one made for particular stores (`onlyForStores`) — open only
+ *  to them, and always listed for the store already using it. */
+export function isPresetOpenTo(id: string, storeSlug?: string | null, activeId?: string | null): boolean {
+  if (!isThemePresetId(id)) return false;
+  const only = THEME_PRESETS[id].onlyForStores;
+  return !only || id === activeId || (!!storeSlug && only.includes(storeSlug));
+}
+
+/** The themes a store's pickers list (see `isPresetOpenTo`). With no store
+ *  (onboarding, a new store), only the themes open to every store. */
+export function themesOpenTo(storeSlug?: string | null, activeId?: string | null): StoreTheme[] {
+  return Object.values(STORE_THEMES).filter((t) => isPresetOpenTo(t.id, storeSlug, activeId));
 }
 
 /** Legacy helper — still works everywhere */

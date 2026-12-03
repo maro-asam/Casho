@@ -23,7 +23,7 @@ export default async function ThemesAppPage() {
   const userId = await requireUserId();
   const store = await prisma.store.findFirst({
     where: { userId },
-    select: { id: true, settings: { select: APPEARANCE_SELECT } },
+    select: { id: true, slug: true, settings: { select: APPEARANCE_SELECT } },
   });
   if (!store) redirect("/dashboard");
 
@@ -41,7 +41,7 @@ export default async function ThemesAppPage() {
           </Link>
         }
       />
-      <ThemesAppClient storeId={store.id} activeId={appearance.themeConfig.presetId ?? "default"} />
+      <ThemesAppClient storeId={store.id} storeSlug={store.slug} activeId={appearance.themeConfig.presetId ?? "default"} />
     </div>
   );
 }

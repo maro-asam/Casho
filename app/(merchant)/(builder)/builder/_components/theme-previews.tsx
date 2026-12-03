@@ -573,6 +573,49 @@ function NesmaThemePreview() {
   );
 }
 
+// ─── 18. Casho Mawj ───────────────────────────────────────────────
+function MawjThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#fdf9f3]">
+      <div className="flex items-center justify-between px-2.5 pt-2">
+        <div className="flex items-center gap-1">
+          <div className="size-2.5 rounded-full bg-[#e2eef4] ring-1 ring-[#234a6e]/30" />
+          <div className="h-1.5 w-6 rounded-full bg-[#234a6e]" />
+        </div>
+        <div className="flex gap-1">
+          <div className="h-1 w-4 rounded-full bg-[#16324d]/25" />
+          <div className="h-1 w-4 rounded-full bg-[#16324d]/25" />
+        </div>
+      </div>
+      <div className="relative mt-1.5 bg-gradient-to-b from-[#e2eef4] to-[#d3e6f0] px-2.5 pt-1.5 pb-3">
+        <div className="relative h-10 overflow-hidden rounded-md bg-gradient-to-l from-[#9cc2d8] via-[#cfe1ea] to-[#f4e3cf]">
+          <div className="absolute start-2 top-2 h-1.5 w-9 rounded-full bg-[#234a6e]" />
+          <div className="absolute start-2 bottom-1.5 h-2 w-6 rounded-full bg-[#234a6e]" />
+        </div>
+        <svg viewBox="0 0 100 8" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-2 w-full fill-[#fdf9f3]">
+          <path d="M0 5 C 12 1, 25 1, 37 4 S 62 8, 75 4 S 92 1, 100 3 V8 H0 Z" />
+        </svg>
+      </div>
+      <div className="grid grid-cols-3 gap-1.5 px-2.5 pt-1">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="rounded-[3px] bg-white p-0.5 shadow-sm ring-1 ring-[#e9e0d3]">
+            <div className="aspect-[3/2] rounded-[2px] bg-[#e2eef4]" />
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-1.5 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-[4px] bg-white p-0.5 ring-1 ring-[#e9e0d3]">
+            <div className="aspect-square rounded-[3px] bg-[#f4ece0]" />
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#16324d]/40" />
+            <div className="mt-0.5 h-1.5 rounded-full bg-[#234a6e]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -593,4 +636,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   hendam: HendamThemePreview,
   farha: FarhaThemePreview,
   nesma: NesmaThemePreview,
+  mawj: MawjThemePreview,
 };

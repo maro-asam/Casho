@@ -160,6 +160,15 @@ import {
   NesmaPageSkeleton,
   NesmaProductSkeleton,
 } from "./nesma/states";
+import {
+  MawjCategoriesSkeleton,
+  MawjGridPageSkeleton,
+  MawjHomeSkeleton,
+  MawjListingSkeleton,
+  MawjNotFound,
+  MawjPageSkeleton,
+  MawjProductSkeleton,
+} from "./mawj/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -317,6 +326,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: NesmaCategoriesSkeleton,
     grid: NesmaGridPageSkeleton,
     "not-found": NesmaNotFound,
+  },
+  mawj: {
+    home: MawjHomeSkeleton,
+    listing: MawjListingSkeleton,
+    product: MawjProductSkeleton,
+    page: MawjPageSkeleton,
+    categories: MawjCategoriesSkeleton,
+    grid: MawjGridPageSkeleton,
+    "not-found": MawjNotFound,
   },
 };
 
