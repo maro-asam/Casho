@@ -242,6 +242,7 @@ const ar = {
       { id: "marsam", name: "كاشو مَرسم", note: "ملف تصميم. مصممين وخدمات رقمية." },
       { id: "hendam", name: "كاشو هِندام", note: "صور حملات ومقاسات. براندات الملابس." },
       { id: "farha", name: "كاشو فَرحة", note: "علب هدايا وكارت إهداء. محلات الهدايا." },
+      { id: "nesma", name: "كاشو نَسمة", note: "بانراتك زي ما صممتها. لأي مجال." },
     ],
   },
   showcase: {
@@ -569,6 +570,7 @@ const en: LandingCopy = {
       { id: "marsam", name: "Casho Marsam", note: "A design file. Designers and digital services." },
       { id: "hendam", name: "Casho Hendam", note: "Campaign photos and sizing. Clothing brands." },
       { id: "farha", name: "Casho Farha", note: "Wrapped boxes and gift cards. Gift shops." },
+      { id: "nesma", name: "Casho Nesma", note: "Your banners exactly as designed. Any field." },
     ],
   },
   showcase: {

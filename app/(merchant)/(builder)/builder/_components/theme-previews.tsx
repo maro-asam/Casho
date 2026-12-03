@@ -535,6 +535,44 @@ function FarhaThemePreview() {
   );
 }
 
+// ─── 17. Casho Nesma ──────────────────────────────────────────────
+function NesmaThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#fbf8f3]">
+      <div className="flex items-center justify-between px-2.5 pt-2">
+        <div className="h-1.5 w-8 rounded-full bg-[#1f4568]" />
+        <div className="flex gap-1">
+          <div className="h-1 w-5 rounded-full bg-[#1c3550]/25" />
+          <div className="h-1 w-5 rounded-full bg-[#1c3550]/25" />
+        </div>
+      </div>
+      <div className="px-2.5 pt-1.5">
+        <div className="relative h-11 overflow-hidden rounded-md bg-gradient-to-l from-[#cfe0ea] to-[#eef4f7]">
+          <div className="absolute start-2 top-2 h-1.5 w-10 rounded-full bg-[#1f4568]" />
+          <div className="absolute start-2 top-[1.15rem] h-1 w-7 rounded-full bg-[#1f4568]/50" />
+          <div className="absolute start-2 bottom-1.5 h-2 w-6 rounded-full bg-[#1f4568]" />
+          <div className="absolute end-2 bottom-0 h-7 w-6 rounded-t-md bg-white/80" />
+        </div>
+      </div>
+      <div className="px-2.5 pt-1.5">
+        <div className="h-1.5 w-8 rounded-full bg-[#1c3550]" />
+        <svg viewBox="0 0 24 6" className="mt-0.5 h-1.5 w-5 fill-none stroke-[#d29a3a]" strokeWidth={1.5} strokeLinecap="round">
+          <path d="M1 4 C 5 1, 8 1, 12 3 S 19 5, 23 2" />
+        </svg>
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-1.5 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i}>
+            <div className="aspect-square rounded-[4px] bg-[#f4eee5] ring-1 ring-[#e6dfd3]" />
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#1c3550]/40" />
+            <div className="mt-0.5 h-1.5 rounded-full border border-[#1c3550]/30" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -554,4 +592,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   marsam: MarsamThemePreview,
   hendam: HendamThemePreview,
   farha: FarhaThemePreview,
+  nesma: NesmaThemePreview,
 };

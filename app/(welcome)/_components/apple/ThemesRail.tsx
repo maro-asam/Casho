@@ -24,6 +24,7 @@ const THEME_TOKENS: Record<string, { bg: string; fg: string; primary: string; ac
   marsam: { bg: "#f2f1ed", fg: "#111113", primary: "#111113", accent: "#2f5bff" },
   hendam: { bg: "#ffffff", fg: "#26313b", primary: "#26313b", accent: "#b4553a" },
   farha: { bg: "#fffaf6", fg: "#2e1520", primary: "#3b1426", accent: "#b81f43" },
+  nesma: { bg: "#fbf8f3", fg: "#1c3550", primary: "#1f4568", accent: "#d29a3a" },
 };
 
 export default function ThemesRail() {

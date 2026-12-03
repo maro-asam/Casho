@@ -146,5 +146,7 @@
   "المتجر بيفتح فاتح أو غامق زي موبايل العميل. ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": "The store opens light or dark to match the shopper's phone. The background and text colors below are for the {0} appearance; the other one takes only your brand colors.",
   "ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": "The background and text colors below are for the {0} appearance; the other one takes only your brand colors.",
   "الوضع غير صالح": "Invalid appearance",
-  "تلقائي": "Automatic"
+  "تلقائي": "Automatic",
+  "«كامل الشاشة» بيعرض البانر زي ما صممته بالظبط، من غير قص ولا كلام فوقه. لو صورتك من غير كلام، اختار «صورة وكلام» وهيتكتب عنوان البانر جنبها.": "\"Full screen\" shows your banner exactly as you designed it, never cropped or written over. If your picture has no words on it, pick \"Image & text\" and the banner's title will sit beside it.",
+  "«مربع» بيعرض صورة كل قسم كاملة واسمه تحتها، فينفع تصمم صور أقسامك بكلامها.": "\"Square\" shows each category's whole picture with its name under it, so you can design your category pictures with their own words."
 }

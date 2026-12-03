@@ -236,7 +236,11 @@ export default function LayoutPanel() {
         />
       </Group>
 
-      <Group title={tr("البانر الرئيسي")} plain>
+      <Group
+        title={tr("البانر الرئيسي")}
+        plain
+        footer={theme.presetId === "nesma" ? tr("«كامل الشاشة» بيعرض البانر زي ما صممته بالظبط، من غير قص ولا كلام فوقه. لو صورتك من غير كلام، اختار «صورة وكلام» وهيتكتب عنوان البانر جنبها.") : undefined}
+      >
         <ChoiceTiles
           label={tr("البانر الرئيسي")}
           value={layout.heroStyle}
@@ -288,7 +292,11 @@ export default function LayoutPanel() {
         />
       </Group>
 
-      <Group title={tr("شكل التصنيفات")} plain>
+      <Group
+        title={tr("شكل التصنيفات")}
+        plain
+        footer={theme.presetId === "nesma" ? tr("«مربع» بيعرض صورة كل قسم كاملة واسمه تحتها، فينفع تصمم صور أقسامك بكلامها.") : undefined}
+      >
         <ChoiceTiles
           label={tr("شكل التصنيفات")}
           columns={3}

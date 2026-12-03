@@ -151,6 +151,15 @@ import {
   FarhaPageSkeleton,
   FarhaProductSkeleton,
 } from "./farha/states";
+import {
+  NesmaCategoriesSkeleton,
+  NesmaGridPageSkeleton,
+  NesmaHomeSkeleton,
+  NesmaListingSkeleton,
+  NesmaNotFound,
+  NesmaPageSkeleton,
+  NesmaProductSkeleton,
+} from "./nesma/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -299,6 +308,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: FarhaCategoriesSkeleton,
     grid: FarhaGridPageSkeleton,
     "not-found": FarhaNotFound,
+  },
+  nesma: {
+    home: NesmaHomeSkeleton,
+    listing: NesmaListingSkeleton,
+    product: NesmaProductSkeleton,
+    page: NesmaPageSkeleton,
+    categories: NesmaCategoriesSkeleton,
+    grid: NesmaGridPageSkeleton,
+    "not-found": NesmaNotFound,
   },
 };
 
