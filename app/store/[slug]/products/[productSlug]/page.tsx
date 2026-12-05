@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { storePageMetadata } from "@/lib/seo/page-meta";
 import { absoluteUrl, isPlaceholderImage, jsonLd, metaText, storeBaseUrl } from "@/lib/seo/store-seo";
+import { isSampleProduct } from "@/lib/seo/indexing";
 
 import { getStorefrontTheme } from "../../_themes";
 import type { BundleItem, WholesaleTier } from "../../_themes/types";
@@ -39,11 +40,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: true,
       image: true,
       price: true,
+      sku: true,
       category: { select: { name: true } },
       store: { select: { name: true } },
     },
   });
   if (!product) return {};
+  // The onboarding sample catalog is the same in many stores: never indexed.
+  if (isSampleProduct(product.sku)) return storePageMetadata({ title: product.name, path: `/products/${productSlug}`, noindex: true });
 
   const price = new Intl.NumberFormat(storeIntlLocale(), { maximumFractionDigits: 2 }).format(product.price);
   // No description? Build a useful one instead of falling back to the store's.

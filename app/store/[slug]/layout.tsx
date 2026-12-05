@@ -30,6 +30,8 @@ import StorefrontI18nProvider from "@/lib/i18n/storefront/provider";
 import { applyStoreCurrency, applyStoreLocale, loadStoreLocale } from "@/lib/i18n/storefront/server";
 import { toStoreCurrency } from "@/lib/store/currency";
 import { st, toStoreLocale } from "@/lib/i18n/storefront";
+import { defaultStoreTitle, storeIndexBlock } from "@/lib/seo/indexing";
+import { loadStoreSeoFacts, metaText } from "@/lib/seo/store-seo";
 
 type LayoutProps = {
   children: ReactNode;
@@ -73,12 +75,15 @@ export async function generateMetadata({
   const store = await prisma.store.findUnique({
     where: { slug },
     select: {
+      id: true,
       name: true,
       slug: true,
       customDomain: true,
       customDomainStatus: true,
+      subscriptionStatus: true,
       settings: {
         select: {
+          description: true,
           seoTitle: true,
           seoDescription: true,
           seoKeywords: true,
@@ -95,10 +100,17 @@ export async function generateMetadata({
 
   if (!store) return {};
 
-  const title = store.settings?.seoTitle || store.name;
+  // What the store sells names its default title and description, so a search
+  // engine knows more than the name; the merchant's own SEO text always wins.
+  const facts = await loadStoreSeoFacts(store.id);
+  const sep = locale === "en" ? ", " : "، ";
+  const title = store.settings?.seoTitle || defaultStoreTitle(store.name, facts.items, sep);
   const description =
     store.settings?.seoDescription ||
-    st("تصفح منتجات {0} واطلب بسهولة من خلال المتجر الإلكتروني.", store.name);
+    metaText(store.settings?.description) ||
+    (facts.items.length
+      ? st("تسوّق {0} من {1} — {2} منتج متاح، اطلب أونلاين بسهولة.", facts.items.slice(0, 3).join(sep), store.name, facts.realProducts)
+      : st("تصفح منتجات {0} واطلب بسهولة من خلال المتجر الإلكتروني.", store.name));
 
   // A live custom domain is the store's real address — tell search engines so.
   const url =
@@ -107,7 +119,13 @@ export async function generateMetadata({
     getAbsoluteImageUrl(store.settings?.ogImage) ||
     getAbsoluteImageUrl(store.settings?.logo);
 
-  const isIndexed = store.settings?.isIndexed ?? true;
+  // Off by the merchant, closed, or only the onboarding sample catalog (the same
+  // in many stores) → out of search results until that changes.
+  const indexBlock = storeIndexBlock({
+    isIndexed: store.settings?.isIndexed,
+    subscriptionStatus: store.subscriptionStatus,
+    realProducts: facts.realProducts,
+  });
 
   const logo = getAbsoluteImageUrl(store.settings?.logo);
 
@@ -122,9 +140,11 @@ export async function generateMetadata({
     keywords: store.settings?.seoKeywords ?? [],
     // No canonical here: it would be inherited by every page and point them all at the home page.
     ...(store.settings?.googleSiteVerification && { verification: { google: store.settings.googleSiteVerification } }),
-    robots: isIndexed
+    robots: !indexBlock
       ? { index: true, follow: true }
-      : { index: false, follow: false, nocache: true },
+      : indexBlock === "off"
+        ? { index: false, follow: false, nocache: true }
+        : { index: false, follow: true },
     openGraph: {
       title: store.settings?.ogTitle || title,
       description: store.settings?.ogDescription || description,

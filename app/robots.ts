@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
-import { storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
+import { ROBOTS_STORE_SITEMAPS, indexableStoreSitemaps, storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
 
 const BASE_URL = process.env.APP_URL || "https://casho.store";
 
@@ -26,10 +26,15 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         host: base,
       };
     }
+    // A store that's gone: its pages answer 404, nothing to point at.
+    return { rules: [{ userAgent: "*", allow: "/" }] };
   }
 
+  // Every store is its own host, and a search engine only reads a store's
+  // robots.txt once it already knows the store exists. Listing their sitemaps
+  // here is how a new store gets found (a robots.txt sitemap may sit on any host).
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/dashboard/", "/admin/", "/api/", "/store/"] }],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    sitemap: [`${BASE_URL}/sitemap.xml`, `${BASE_URL}/stores-sitemap.xml`, ...(await indexableStoreSitemaps(ROBOTS_STORE_SITEMAPS))],
   };
 }

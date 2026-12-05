@@ -5850,6 +5850,9 @@
    "app/store/[slug]/_themes/maximize/header/MegaMenu.tsx",
    "app/store/[slug]/_themes/maximize/sections/PromotionGrid.tsx"
   ],
+  "تسوّق {0} من {1} — {2} منتج متاح، اطلب أونلاين بسهولة.": [
+   "app/store/[slug]/layout.tsx"
+  ],
   "تسوّق {0} من {1} — {2} منتج، اطلب أونلاين بسهولة.": [
    "app/store/[slug]/categories/[categoryId]/page.tsx"
   ],

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "سياسة الاسترداد | كاشو",
   description: "سياسة الاسترداد واسترجاع المبالغ لمنصة كاشو للتجارة الإلكترونية",
+  alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {

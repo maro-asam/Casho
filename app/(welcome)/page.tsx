@@ -16,6 +16,7 @@ import { ComingSoon } from "./_components/ComingSoon";
 /* Original landing page — commented out while "coming soon" is live.  */
 /* ------------------------------------------------------------------ */
 
+import type { Metadata } from "next";
 import { getAllActivePlans } from "@/lib/entitlements";
 import { isDirectPlanCheckoutEnabled } from "@/lib/payments/plan-checkout";
 import { getPublishedShowcase } from "@/lib/showcase/public";
@@ -34,6 +35,9 @@ import SharksTeaser from "./_components/sharks/SharksTeaser";
 // (actions/admin/admin-plans.actions.ts, actions/admin/showcase.actions.ts),
 // this window is only the safety net.
 export const revalidate = 300;
+
+// Title and description come from the root layout; the canonical is the home page's own.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Page() {
   const [allPlans, showcase] = await Promise.all([getAllActivePlans(), getPublishedShowcase()]);

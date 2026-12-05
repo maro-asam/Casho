@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense } from "react";
@@ -13,6 +14,12 @@ import { BlogFilters } from "./_components/blog-filters";
 import { BlogPagination } from "./_components/blog-pagination";
 
 const POSTS_PER_PAGE = 9;
+
+export const metadata: Metadata = {
+  title: "مدونة كاشو | مقالات تساعدك تنجح في البيع أونلاين",
+  description: "نصائح عملية، تسويق، إدارة الطلبات، وأفكار تساعدك تزود مبيعاتك وتكبر متجرك الإلكتروني.",
+  alternates: { canonical: "/blog" },
+};
 
 type BlogRouteProps = {
   searchParams: Promise<{ q?: string; category?: string; page?: string }>;

@@ -3,11 +3,17 @@ import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { policyPath, readStoredPolicies, visiblePolicyTypes } from "@/lib/store-policies";
 import { absoluteUrl, isPlaceholderImage, storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
+import { REAL_CATEGORIES, REAL_PRODUCTS } from "@/lib/demo-data/where";
+import { storeIndexBlock } from "@/lib/seo/indexing";
 
 const BASE_URL = process.env.APP_URL || "https://casho.store";
 
-/** A store's own sitemap: home, listings, every active product and category. */
-async function storeSitemap(slug: string): Promise<MetadataRoute.Sitemap | null> {
+/**
+ * A store's own sitemap: home, listings, every real active product and its
+ * category — never the onboarding sample catalog. Empty while the store may
+ * not be indexed (`storeIndexBlock`: off, closed, or nothing real to sell).
+ */
+async function storeSitemap(slug: string): Promise<MetadataRoute.Sitemap> {
   const store = await prisma.store
     .findUnique({
       where: { slug },
@@ -16,26 +22,32 @@ async function storeSitemap(slug: string): Promise<MetadataRoute.Sitemap | null>
         slug: true,
         customDomain: true,
         customDomainStatus: true,
+        subscriptionStatus: true,
         settings: { select: { isIndexed: true, updatedAt: true, policies: true } },
       },
     })
     .catch(() => null);
-  if (!store) return null;
-  if (store.settings?.isIndexed === false) return [];
+  if (!store || store.settings?.isIndexed === false) return [];
 
   const base = storeBaseUrl(store);
   const [products, categories] = await Promise.all([
     prisma.product.findMany({
-      where: { storeId: store.id, isActive: true },
+      where: { storeId: store.id, isActive: true, ...REAL_PRODUCTS },
       select: { slug: true, updatedAt: true, image: true, images: true },
       orderBy: { updatedAt: "desc" },
       take: 5000,
     }),
     prisma.category.findMany({
-      where: { storeId: store.id, products: { some: { isActive: true } } },
+      where: { storeId: store.id, ...REAL_CATEGORIES, products: { some: { isActive: true, ...REAL_PRODUCTS } } },
       select: { slug: true, createdAt: true },
     }),
   ]);
+  const block = storeIndexBlock({
+    isIndexed: store.settings?.isIndexed,
+    subscriptionStatus: store.subscriptionStatus,
+    realProducts: products.length,
+  });
+  if (block) return [];
 
   const lastProductUpdate = products[0]?.updatedAt ?? store.settings?.updatedAt ?? new Date();
 
@@ -73,10 +85,8 @@ async function storeSitemap(slug: string): Promise<MetadataRoute.Sitemap | null>
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const h = await headers();
   const storeSlug = await storeSlugFromHost(h.get("x-forwarded-host") ?? h.get("host"));
-  if (storeSlug) {
-    const map = await storeSitemap(storeSlug);
-    if (map) return map;
-  }
+  // A store host (even one whose store is gone) never serves the platform's pages.
+  if (storeSlug) return storeSitemap(storeSlug);
 
   const posts = await prisma.blogPost.findMany({
     where: { status: "PUBLISHED" },

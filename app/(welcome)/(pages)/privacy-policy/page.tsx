@@ -3,6 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "سياسة الخصوصية | كاشو",
   description: "سياسة الخصوصية لمنصة كاشو للتجارة الإلكترونية",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {

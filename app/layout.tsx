@@ -53,9 +53,8 @@ export const metadata: Metadata = {
   creator: "Casho",
   publisher: "Casho",
 
-  alternates: {
-    canonical: "https://casho.store",
-  },
+  // No canonical here: every page without its own would inherit it and point
+  // Google at the home page. The home page sets its own.
 
   robots: {
     index: true,

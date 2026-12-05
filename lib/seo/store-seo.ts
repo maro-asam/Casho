@@ -1,5 +1,8 @@
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { storePublicUrl, type StoreAddress } from "@/helpers/BuildStoreURL";
+import { REAL_CATEGORIES, REAL_PRODUCTS } from "@/lib/demo-data/where";
+import { INDEXABLE_STORES } from "@/lib/seo/indexing";
 
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN || process.env.NEXT_PUBLIC_ROOT_DOMAIN || "casho.store";
 const RESERVED = new Set(["www", "app", "casho"]);
@@ -54,6 +57,46 @@ export async function storeSlugFromHost(rawHost: string | null): Promise<string 
     .findFirst({ where: { customDomain: { in: [host, bare, `www.${bare}`] }, customDomainStatus: "ACTIVE" }, select: { slug: true } })
     .catch(() => null);
   return store?.slug ?? null;
+}
+
+/**
+ * What a store really sells, for its default title / description and the
+ * indexing rule: the count of real (non-sample) active products, and up to four
+ * names — its biggest categories, or its newest products when it has none.
+ */
+export const loadStoreSeoFacts = cache(async (storeId: string) => {
+  const real = { storeId, isActive: true, ...REAL_PRODUCTS };
+  const [realProducts, categories] = await Promise.all([
+    prisma.product.count({ where: real }),
+    prisma.category.findMany({
+      where: { storeId, ...REAL_CATEGORIES, products: { some: { isActive: true, ...REAL_PRODUCTS } } },
+      select: { name: true },
+      orderBy: { products: { _count: "desc" } },
+      take: 4,
+    }),
+  ]);
+  let items = categories.map((c) => c.name);
+  if (!items.length && realProducts > 0) {
+    const products = await prisma.product.findMany({ where: real, select: { name: true }, orderBy: { createdAt: "desc" }, take: 3 });
+    items = products.map((p) => p.name);
+  }
+  return { realProducts, items };
+});
+
+/** Robots.txt stays well under Google's 500 KiB cap; the sitemap index takes up to 50,000. */
+export const ROBOTS_STORE_SITEMAPS = 2000;
+
+/** Sitemap URLs of the stores search engines may index (`INDEXABLE_STORES`), newest first. */
+export async function indexableStoreSitemaps(take = 50_000): Promise<string[]> {
+  const stores = await prisma.store
+    .findMany({
+      where: INDEXABLE_STORES,
+      select: { slug: true, customDomain: true, customDomainStatus: true },
+      orderBy: { createdAt: "desc" },
+      take,
+    })
+    .catch(() => []);
+  return stores.map((s) => `${storeBaseUrl(s)}/sitemap.xml`);
 }
 
 /** <script type="application/ld+json"> payload, safe to inline. */

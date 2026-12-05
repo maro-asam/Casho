@@ -3,6 +3,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "الشروط والأحكام | كاشو",
   description: "الشروط والأحكام لاستخدام منصة كاشو للتجارة الإلكترونية",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

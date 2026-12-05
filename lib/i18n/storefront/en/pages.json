@@ -254,5 +254,6 @@
  "ادفع من حساب PayPal بتاعك.": "Pay from your PayPal account.",
  "حوّل من STC Pay على رقم المتجر.": "Transfer from STC Pay to the store's number.",
  "ادفع أونلاين بالكارت أو المحفظة دلوقتي.": "Pay online now by card or wallet.",
- "الاتصال اتقطع قبل ما نتأكد إن طلبك وصل. اتأكد من النت ودوس تاني — لو الطلب كان وصل هنفتحلك صفحته، ومش هيتكرر.": "The connection dropped before we could confirm your order. Check your internet and tap again — if the order went through we'll open it, and it won't be placed twice."
+ "الاتصال اتقطع قبل ما نتأكد إن طلبك وصل. اتأكد من النت ودوس تاني — لو الطلب كان وصل هنفتحلك صفحته، ومش هيتكرر.": "The connection dropped before we could confirm your order. Check your internet and tap again — if the order went through we'll open it, and it won't be placed twice.",
+ "تسوّق {0} من {1} — {2} منتج متاح، اطلب أونلاين بسهولة.": "Shop {0} from {1} — {2} {2|product|products} available, order online easily."
 }
