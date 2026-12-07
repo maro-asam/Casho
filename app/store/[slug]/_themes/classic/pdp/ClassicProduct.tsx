@@ -5,8 +5,9 @@ import { BadgeCheck, ChevronDown, Star, Truck } from "lucide-react";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import ProductRail from "../product/ProductRail";
-import { Breadcrumbs, Container, Price, SectionHeading, Stars, discountPercent } from "../ui";
+import { Breadcrumbs, Container, Price, SectionHeading, Stars, discountPercent, btn } from "../ui";
 import Gallery from "./Gallery";
 import PurchasePanel from "./PurchasePanel";
 import ShareButton from "./ShareButton";
@@ -112,7 +113,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function ClassicProduct({ store, product, reviews, related, shipping }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-medium",
+  field: "h-11 w-full rounded-(--c-radius-sm) border border-border bg-background px-3.5 text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/40 sm:text-sm",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "rounded-(--c-radius-lg) border border-border p-5 sm:p-6",
+  ok: "var(--c-success)",
+  bad: "var(--c-danger)",
+  star: "var(--c-rating)",
+};
+
+export default function ClassicProduct({ store, product, reviews, acceptsReviews, related, shipping }: ProductViewProps) {
   const inStock = product.stock > 0;
   const discount = discountPercent(product.price, product.compareAtPrice);
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -283,6 +296,7 @@ export default function ClassicProduct({ store, product, reviews, related, shipp
               </InfoSection>
               <InfoSection id="reviews" title={st("التقييمات{0}", reviews.length ? ` (${nf.format(reviews.length)})` : "")} defaultOpen={reviews.length > 0}>
                 <Reviews reviews={reviews} />
+                {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-6" />}
               </InfoSection>
             </div>
           </div>

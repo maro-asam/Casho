@@ -14,6 +14,7 @@ import {
 } from "./range";
 import type { Insight, InventoryRow, ProductRow, ReportsData, TopCustomer } from "./types";
 import { lazyList, tr } from "@/lib/i18n/dashboard";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const VELOCITY_DAYS = 90;
@@ -288,8 +289,8 @@ export async function getReportsData(
       where: { storeId },
       select: { code: true, type: true, value: true, isActive: true, expiresAt: true, usageLimit: true, usedCount: true },
     }),
-    prisma.productReview.groupBy({ by: ["rating"], where: { storeId }, _count: { _all: true } }),
-    prisma.productReview.count({ where: { storeId, createdAt: { gte: range.from, lt: range.to } } }),
+    prisma.productReview.groupBy({ by: ["rating"], where: { storeId, ...PUBLISHED_REVIEW }, _count: { _all: true } }),
+    prisma.productReview.count({ where: { storeId, ...PUBLISHED_REVIEW, createdAt: { gte: range.from, lt: range.to } } }),
     prisma.loyaltyTransaction.groupBy({
       by: ["type"],
       where: { customer: { storeId }, createdAt: { gte: range.from, lt: range.to } },

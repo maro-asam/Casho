@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { PRODUCT_CARD_SELECT, toProductCards } from "@/app/store/[slug]/_lib/storefront";
 import { readProductAttributes } from "@/lib/products/attributes";
 import { stockOf } from "@/lib/products/digital";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 
 const MAX_IDS = 24;
 
@@ -61,7 +62,7 @@ export async function GetQuickViewProductAction(storeSlug: string, productSlug: 
       brand: true,
       attributes: true,
       category: { select: { name: true, slug: true } },
-      reviews: { select: { rating: true } },
+      reviews: { where: PUBLISHED_REVIEW, select: { rating: true } },
     },
   });
   if (!p) return null;

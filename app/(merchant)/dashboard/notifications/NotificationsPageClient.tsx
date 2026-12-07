@@ -13,6 +13,7 @@ import {
   PackageCheck,
   ShoppingCart,
   Sparkles,
+  Star,
   Trash2,
   Wrench,
 } from "lucide-react";
@@ -59,6 +60,7 @@ const notificationIcons: Partial<
   OUT_OF_STOCK: AlertTriangle,
   SHIFT_OPENED: Clock,
   SHIFT_CLOSED: Clock,
+  REVIEW_SUBMITTED: Star,
 };
 
 const notificationIconColors: Partial<Record<NotificationDTO["type"], string>> = {
@@ -81,6 +83,7 @@ const notificationIconColors: Partial<Record<NotificationDTO["type"], string>> =
   OUT_OF_STOCK: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   SHIFT_OPENED: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   SHIFT_CLOSED: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+  REVIEW_SUBMITTED: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
 };
 
 function formatDate(dateIso: string) {

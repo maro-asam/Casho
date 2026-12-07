@@ -10,6 +10,7 @@ import type { ThemeCustomization } from "@/types/store-theme.types";
 import type { BannerData, ProductCardData } from "../_themes/types";
 import { stockOf } from "@/lib/products/digital";
 import { readProductAttributes } from "@/lib/products/attributes";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 import { manualTransferDetail, needsPaymentProof, proofRules, type ProofRules } from "@/lib/payments/manual-proof";
 import { st, storeIntlLocale } from "@/lib/i18n/storefront";
 
@@ -82,7 +83,7 @@ async function getRatings(productIds: string[]) {
   if (productIds.length === 0) return new Map<string, { average: number; count: number }>();
   const rows = await prisma.productReview.groupBy({
     by: ["productId"],
-    where: { productId: { in: productIds } },
+    where: { productId: { in: productIds }, ...PUBLISHED_REVIEW },
     _avg: { rating: true },
     _count: { _all: true },
   });

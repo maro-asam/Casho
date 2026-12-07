@@ -228,7 +228,10 @@ export type ShippingOption = {
 export type ProductViewProps = {
   store: { id: string; name: string; slug: string };
   product: ProductDetailData;
+  /** Approved reviews only. */
   reviews: ReviewData[];
+  /** The merchant lets shoppers write a review here (each one waits for approval) — themes render `WriteReview`. */
+  acceptsReviews: boolean;
   related: ProductCardData[];
   shipping: ShippingOption[];
   /** Store WhatsApp (raw) — for "ask about this product". */

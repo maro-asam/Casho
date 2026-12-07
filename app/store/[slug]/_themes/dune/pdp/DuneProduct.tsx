@@ -5,10 +5,11 @@ import { BadgeCheck, Package, ShieldCheck, Truck } from "lucide-react";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import BuyForm from "../product/BuyForm";
 import { ProductGrid } from "../product/ProductCard";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Crumbs, Price, Rating, SectionHeader, Wrap, discountPercent, num } from "../ui";
+import { Crumbs, Price, Rating, SectionHeader, Wrap, discountPercent, num, btn } from "../ui";
 import Gallery from "./Gallery";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
 
@@ -77,7 +78,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function DuneProduct({ store, product, reviews, related, shipping }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "dn-label",
+  field: "dn-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "bg-(--dn-plate) p-6 sm:p-8",
+  ok: "var(--dn-success)",
+  bad: "var(--dn-sale)",
+  star: "var(--dn-star)",
+};
+
+export default function DuneProduct({ store, product, reviews, acceptsReviews, related, shipping }: ProductViewProps) {
   const discount = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -246,6 +259,7 @@ export default function DuneProduct({ store, product, reviews, related, shipping
           ) : (
             <p className="border-y border-(--dn-line) py-8 text-[0.9375rem] text-(--dn-quiet)">{st("لسه مفيش تقييمات للمنتج ده.")}</p>
           )}
+          {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-5" />}
         </section>
 
         {related.length > 0 && (

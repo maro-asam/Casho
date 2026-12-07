@@ -5,13 +5,14 @@ import { BadgeCheck, MessageCircle, PackageCheck, Timer, Truck } from "lucide-re
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { whatsappHref } from "../../shared/social";
 import { askAboutMessage, waWith } from "../lib/stage";
 import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Band, Crumbs, Eyebrow, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, days, discountPercent, isVariety, num } from "../ui";
+import { Band, Crumbs, Eyebrow, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, days, discountPercent, isVariety, num, btn } from "../ui";
 import Gallery from "./Gallery";
 import LocalNav from "./LocalNav";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -67,7 +68,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function StageProduct({ store, product, reviews, related, shipping, whatsapp }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-semibold text-(--sg-ink)",
+  field: "sg-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "gray" }),
+  panel: "sg-panel p-5 sm:p-6",
+  ok: "var(--sg-ok)",
+  bad: "var(--sg-sale)",
+  star: "var(--sg-ink)",
+};
+
+export default function StageProduct({ store, product, reviews, acceptsReviews, related, shipping, whatsapp }: ProductViewProps) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -245,11 +258,12 @@ export default function StageProduct({ store, product, reviews, related, shippin
         </Wrap>
       </Band>
 
-      {reviews.length > 0 && (
+      {(reviews.length > 0 || acceptsReviews) && (
         <Band tone="alt" id="reviews" className="sg-section scroll-mt-28">
           <Wrap>
             <SectionHeader title={st("التقييمات.")} tagline={st("من ناس جرّبته.")} />
-            <Reviews reviews={reviews} />
+            {reviews.length > 0 && <Reviews reviews={reviews} />}
+            {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} first={reviews.length === 0} className={reviews.length > 0 ? "mt-10" : undefined} />}
           </Wrap>
         </Band>
       )}

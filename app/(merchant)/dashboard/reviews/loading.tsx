@@ -14,6 +14,15 @@ export default async function ReviewsLoading() {
         <Skeleton className="h-11 w-36 rounded-full bg-card" />
       </div>
 
+      <div className="apple-card flex items-center gap-4 p-4 sm:px-5">
+        <Skeleton className="size-10 shrink-0 rounded-[10px]" />
+        <div className="flex-1 space-y-2">
+          <Skeleton className="h-4 w-44 rounded-md" />
+          <Skeleton className="h-3 w-full max-w-md rounded-md" />
+        </div>
+        <Skeleton className="h-[18px] w-8 rounded-full" />
+      </div>
+
       <div className="apple-card grid gap-6 p-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10">
         <div className="flex flex-col items-center gap-2 md:items-start">
           <Skeleton className="h-16 w-24 rounded-xl" />

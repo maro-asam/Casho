@@ -5,11 +5,12 @@ import { BadgeCheck, ChevronDown, Clock, PackageCheck, ShieldCheck, Truck } from
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Crumbs, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num } from "../ui";
+import { Crumbs, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num, btn } from "../ui";
 import Gallery from "./Gallery";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
 
@@ -78,7 +79,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function MaxProduct({ store, product, reviews, related, shipping }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-semibold text-(--mx-ink)",
+  field: "mx-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "rounded-(--mx-r-lg) border border-(--mx-line) p-5 sm:p-6",
+  ok: "var(--mx-success)",
+  bad: "var(--mx-sale)",
+  star: "var(--mx-star)",
+};
+
+export default function MaxProduct({ store, product, reviews, acceptsReviews, related, shipping }: ProductViewProps) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -211,6 +224,7 @@ export default function MaxProduct({ store, product, reviews, related, shipping 
         <section id="reviews" className="mx-section mt-6 scroll-mt-28">
           <SectionHeader title={st("تقييمات العملاء")} />
           {reviews.length > 0 ? <Reviews reviews={reviews} /> : <p className="rounded-(--mx-r-lg) bg-(--mx-band) px-5 py-8 text-center text-[0.9375rem]">{st("لسه مفيش تقييمات للمنتج ده.")}</p>}
+          {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-5" />}
         </section>
 
         {related.length > 0 && (

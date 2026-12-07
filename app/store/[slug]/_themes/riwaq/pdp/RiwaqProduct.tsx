@@ -6,8 +6,9 @@ import { BadgeCheck } from "lucide-react";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { RuledGrid } from "../product/ProductCard";
-import { Crumbs, Price, SectionHead, Stars, Wrap, discountPercent, idx, num } from "../ui";
+import { Crumbs, Price, SectionHead, Stars, Wrap, discountPercent, idx, num, btn } from "../ui";
 import Gallery from "./Gallery";
 import Purchase from "./Purchase";
 import ShareButton from "./ShareButton";
@@ -90,7 +91,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function RiwaqProduct({ store, product, reviews, related, shipping }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "rq-label",
+  field: "rq-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "line" }),
+  panel: "border-t border-(--rq-rule-strong) pt-6",
+  ok: "var(--rq-success)",
+  bad: "var(--rq-sale)",
+  star: "var(--rq-star)",
+};
+
+export default function RiwaqProduct({ store, product, reviews, acceptsReviews, related, shipping }: ProductViewProps) {
   const inStock = product.stock > 0;
   const discount = discountPercent(product.price, product.compareAtPrice);
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -257,6 +270,7 @@ export default function RiwaqProduct({ store, product, reviews, related, shippin
 
           <Chapter id="reviews" index={next()} title={st("التقييمات")}>
             <Reviews reviews={reviews} />
+            {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-8" />}
           </Chapter>
         </div>
 

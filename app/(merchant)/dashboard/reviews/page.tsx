@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
-import { BadgeCheck, MessageSquareText, Plus, SearchX, Store } from "lucide-react";
+import { BadgeCheck, CheckCheck, MessageSquareText, Plus, SearchX, Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
@@ -20,6 +20,11 @@ import {
 } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
+import { orderNumber } from "@/lib/orders/tracking";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
+import { findReviewerOrders } from "@/lib/reviews/server";
+import { CustomerReviewsSwitch } from "./_components/customer-reviews-switch";
+import { REVIEW_STATUSES, readReviewStatus } from "./_components/review-meta";
 import { UrlReviewDialog, type EditableReview } from "./_components/review-form-dialog";
 import { ReviewsTable, type ReviewRow } from "./_components/reviews-table";
 import { Stars } from "./_components/stars";
@@ -51,7 +56,7 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
 
   const store = await prisma.store.findFirst({
     where: await dashboardStoreWhere("manage_products"),
-    select: { id: true, slug: true, customDomain: true, customDomainStatus: true },
+    select: { id: true, slug: true, customDomain: true, customDomainStatus: true, settings: { select: { customerReviews: true } } },
   });
 
   if (!store) {
@@ -71,19 +76,30 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
   const productParam = readParam(params, "product");
   const editId = readParam(params, "edit");
   const dialogMode = editId ? "edit" : readParam(params, "new") ? "new" : null;
+  const customerReviews = store.settings?.customerReviews ?? false;
 
-  const [products, reviewedProducts, summary, distribution, verifiedCount] = await Promise.all([
+  // The summary is what shoppers see: published reviews only.
+  const published = { storeId: store.id, ...PUBLISHED_REVIEW };
+  const [products, reviewedProducts, summary, distribution, verifiedCount, storeStatusCounts, publishedProducts] = await Promise.all([
     prisma.product.findMany({
       where: { storeId: store.id },
       orderBy: { name: "asc" },
       select: { id: true, name: true },
     }),
     prisma.productReview.groupBy({ by: ["productId"], where: { storeId: store.id }, _count: { _all: true } }),
-    prisma.productReview.aggregate({ where: { storeId: store.id }, _avg: { rating: true }, _count: { _all: true } }),
-    prisma.productReview.groupBy({ by: ["rating"], where: { storeId: store.id }, _count: { _all: true } }),
-    prisma.productReview.count({ where: { storeId: store.id, verifiedPurchase: true } }),
+    prisma.productReview.aggregate({ where: published, _avg: { rating: true }, _count: { _all: true } }),
+    prisma.productReview.groupBy({ by: ["rating"], where: published, _count: { _all: true } }),
+    prisma.productReview.count({ where: { ...published, verifiedPurchase: true } }),
+    prisma.productReview.groupBy({ by: ["status"], where: { storeId: store.id }, _count: { _all: true } }),
+    prisma.productReview.groupBy({ by: ["productId"], where: published, _count: { _all: true } }),
   ]);
   const product = productParam && products.some((p) => p.id === productParam) ? productParam : undefined;
+  const storeCountOf = (status: string) => storeStatusCounts.find((c) => c.status === status)?._count._all ?? 0;
+  const storeReviewCount = storeStatusCounts.reduce((sum, c) => sum + c._count._all, 0);
+  const publishedCount = summary._count._all;
+  // Approval tabs once shoppers can write reviews (or some still wait / were rejected); otherwise rating tabs, as before.
+  const moderation = customerReviews || storeCountOf("PENDING") + storeCountOf("REJECTED") > 0;
+  const statusTab = moderation ? readReviewStatus(readParam(params, "status")) : undefined;
 
   const baseWhere: Prisma.ProductReviewWhereInput = {
     storeId: store.id,
@@ -100,11 +116,16 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
   };
 
   // Tab counts share search + facets with the list, so each number matches its tab.
-  const [ratingCounts, editRow] = await Promise.all([
-    prisma.productReview.groupBy({ by: ["rating"], where: baseWhere, _count: { _all: true } }),
+  // With approval tabs, rating is a facet (in the counts' where); without them it's the tab.
+  const tabWhere: Prisma.ProductReviewWhereInput = moderation ? { ...baseWhere, ...(rating && { rating }) } : baseWhere;
+  const [tabCounts, editRow] = await Promise.all([
+    moderation
+      ? prisma.productReview.groupBy({ by: ["status"], where: tabWhere, _count: { _all: true } })
+      : prisma.productReview.groupBy({ by: ["rating"], where: tabWhere, _count: { _all: true } }),
     editId
       ? prisma.productReview.findFirst({
-          where: { id: editId, storeId: store.id },
+          // A shopper's own review never opens in the editor.
+          where: { id: editId, storeId: store.id, source: "MERCHANT" },
           select: {
             id: true,
             productId: true,
@@ -120,15 +141,16 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
         })
       : Promise.resolve(null),
   ]);
-  const countFor = (r: number) => ratingCounts.find((c) => c.rating === r)?._count._all ?? 0;
-  const allCount = ratingCounts.reduce((s, c) => s + c._count._all, 0);
-  const total = rating ? countFor(rating) : allCount;
+  const countFor = (key: string | number) =>
+    tabCounts.find((c) => ("status" in c ? c.status : c.rating) === key)?._count._all ?? 0;
+  const allCount = tabCounts.reduce((s, c) => s + c._count._all, 0);
+  const total = moderation ? (statusTab ? countFor(statusTab.status) : allCount) : rating ? countFor(rating) : allCount;
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(readPage(params), totalPages);
 
   const reviews = await prisma.productReview.findMany({
-    where: { ...baseWhere, ...(rating && { rating }) },
+    where: { ...baseWhere, ...(rating && { rating }), ...(statusTab && { status: statusTab.status }) },
     orderBy: [{ reviewDate: "desc" }, { id: "asc" }],
     skip: (page - 1) * PAGE_SIZE,
     take: PAGE_SIZE,
@@ -140,13 +162,38 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
       content: true,
       verifiedPurchase: true,
       reviewDate: true,
+      status: true,
+      source: true,
+      customerPhone: true,
+      productId: true,
+      createdAt: true,
       product: { select: { id: true, name: true, slug: true, image: true } },
     },
   });
 
-  const rows: ReviewRow[] = reviews;
-  const storeReviewCount = summary._count._all;
-  const hasFilters = Boolean(q || rating || verified !== undefined || product);
+  // A shopper's phone that matches an order of the product (placed before the review) — approving marks it verified.
+  const orderMatches = await findReviewerOrders(
+    store.id,
+    reviews.filter((r) => r.source === "CUSTOMER" && !r.verifiedPurchase),
+  );
+  const rows: ReviewRow[] = reviews.map((r) => {
+    const order = orderMatches.get(r.id);
+    return {
+      id: r.id,
+      customerName: r.customerName,
+      rating: r.rating,
+      title: r.title,
+      content: r.content,
+      verifiedPurchase: r.verifiedPurchase,
+      reviewDate: r.reviewDate,
+      status: r.status,
+      source: r.source,
+      customerPhone: r.customerPhone,
+      product: r.product,
+      matchedOrder: order && order.createdAt <= r.createdAt ? { id: order.id, number: orderNumber(order.id), fullName: order.fullName } : null,
+    };
+  });
+  const hasFilters = Boolean(q || rating || verified !== undefined || product || statusTab);
   const currentPage = readParam(params, "page");
   const newHref = hrefWith(BASE_PATH, params, { new: 1, edit: null, page: currentPage });
   const editHref = (id: string) => hrefWith(BASE_PATH, params, { edit: id, new: null, page: currentPage });
@@ -189,15 +236,19 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
         }
       />
 
+      {products.length > 0 && <CustomerReviewsSwitch enabled={customerReviews} />}
+
       {storeReviewCount === 0 ? (
         <div className="apple-card">
           <Unavailable
             icon={MessageSquareText}
             title={tr("لسه مفيش مراجعات")}
             description={
-              products.length
-                ? tr("لو عميل بعتلك رأيه على الواتساب أو الإنستجرام، سجّله هنا — ولو ربطته بطلبه هيظهر بعلامة \"مشتري موثق\".")
-                : tr("ضيف منتجاتك الأول، وبعدها تقدر تسجّل آراء العملاء عليها.")
+              !products.length
+                ? tr("ضيف منتجاتك الأول، وبعدها تقدر تسجّل آراء العملاء عليها.")
+                : customerReviews
+                  ? tr("زرار \"اكتب تقييم\" ظاهر في صفحات منتجاتك — أول ما عميل يكتب تقييم هيوصلك هنا تراجعه قبل ما يظهر.")
+                  : tr("لو عميل بعتلك رأيه على الواتساب أو الإنستجرام، سجّله هنا — ولو ربطته بطلبه هيظهر بعلامة \"مشتري موثق\".")
             }
             action={
               products.length ? (
@@ -215,7 +266,8 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
         </div>
       ) : (
         <>
-          {/* Ratings & Reviews — App Store summary. */}
+          {/* Ratings & Reviews — App Store summary, of what shoppers see. */}
+          {publishedCount > 0 && (
           <section className="apple-card grid gap-6 p-6 md:grid-cols-[auto_minmax(0,1fr)] md:gap-10" aria-label={tr("ملخص التقييمات")}>
             <div className="flex flex-col items-center justify-center text-center md:items-start md:text-start">
               <p className="text-[64px] leading-none font-bold tabular-nums ltr:tracking-[-0.03em]">{avgFormat.format(average)}</p>
@@ -226,11 +278,11 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
               <ul className="space-y-1.5" aria-label={tr("توزيع التقييمات")}>
                 {RATINGS.map((r) => {
                   const count = storeCountFor(r);
-                  const share = storeReviewCount ? count / storeReviewCount : 0;
+                  const share = count / publishedCount;
                   return (
                     <li key={r}>
                       <Link
-                        href={hrefWith(BASE_PATH, params, { rating: r, page: null })}
+                        href={hrefWith(BASE_PATH, params, { rating: r, page: null, ...(moderation && { status: "approved" }) })}
                         scroll={false}
                         className="group flex items-center gap-3 rounded-full"
                         aria-label={tr("{0} نجوم: {1} مراجعة", r, nf.format(count))}
@@ -251,23 +303,41 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
                 })}
               </ul>
               <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
-                <span>{tr("{0} مراجعة على {1} منتج", nf.format(storeReviewCount), nf.format(reviewedProducts.length))}</span>
+                <span>
+                  {moderation
+                    ? tr("{0} مراجعة منشورة على {1} منتج", nf.format(publishedCount), nf.format(publishedProducts.length))
+                    : tr("{0} مراجعة على {1} منتج", nf.format(publishedCount), nf.format(publishedProducts.length))}
+                </span>
                 <span className="inline-flex items-center gap-1">
                   <BadgeCheck className="size-3.5 text-(--sys-green)" />
-                  {tr("{0} من مشترين موثقين", pct.format(verifiedCount / storeReviewCount))}
+                  {tr("{0} من مشترين موثقين", pct.format(verifiedCount / publishedCount))}
                 </span>
               </p>
             </div>
           </section>
+          )}
 
           <div className="space-y-4">
-            <Segmented
-              label={tr("التقييم")}
-              param="rating"
-              basePath={BASE_PATH}
-              searchParams={params}
-              segments={[{ label: tr("الكل"), count: allCount }, ...RATINGS.map((r) => ({ label: `${nf.format(r)} ★`, value: String(r), count: countFor(r) }))]}
-            />
+            {moderation ? (
+              <Segmented
+                label={tr("الحالة")}
+                param="status"
+                basePath={BASE_PATH}
+                searchParams={params}
+                segments={[
+                  { label: tr("الكل"), count: allCount },
+                  ...REVIEW_STATUSES.map((s) => ({ label: s.label, value: s.value, count: countFor(s.status) })),
+                ]}
+              />
+            ) : (
+              <Segmented
+                label={tr("التقييم")}
+                param="rating"
+                basePath={BASE_PATH}
+                searchParams={params}
+                segments={[{ label: tr("الكل"), count: allCount }, ...RATINGS.map((r) => ({ label: `${nf.format(r)} ★`, value: String(r), count: countFor(r) }))]}
+              />
+            )}
 
             <section className="apple-card overflow-hidden">
               <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:px-5">
@@ -276,7 +346,16 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
                   className="sm:max-w-sm sm:flex-1"
                   inputClassName="h-9 rounded-[10px] border-0 bg-muted text-[15px] focus-visible:ring-primary/40"
                 />
-                <div className="flex gap-2 sm:ms-auto">
+                <div className="flex flex-wrap gap-2 sm:ms-auto sm:flex-nowrap">
+                  {moderation && (
+                    <SelectFilter
+                      label={tr("التقييم")}
+                      param="rating"
+                      allLabel={tr("كل التقييمات")}
+                      className={filterClass}
+                      options={RATINGS.map((r) => ({ value: String(r), label: tr("{0} نجوم", nf.format(r)) }))}
+                    />
+                  )}
                   <SelectFilter
                     label={tr("المنتج")}
                     param="product"
@@ -303,9 +382,15 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
                 </div>
               ) : (
                 <Unavailable
-                  icon={SearchX}
-                  title={tr("مفيش مراجعات بالفلاتر دي")}
-                  description={q ? tr("مفيش نتايج لـ \"{0}\". جرّب كلمة تانية.", q) : tr("جرّب تقييم أو منتج تاني.")}
+                  icon={statusTab?.value === "pending" && !q ? CheckCheck : SearchX}
+                  title={statusTab?.value === "pending" && !q ? tr("مفيش تقييمات مستنية موافقتك") : tr("مفيش مراجعات بالفلاتر دي")}
+                  description={
+                    q
+                      ? tr("مفيش نتايج لـ \"{0}\". جرّب كلمة تانية.", q)
+                      : statusTab?.value === "pending"
+                        ? tr("أول ما عميل يكتب تقييم من صفحة منتج، هيظهر هنا تراجعه.")
+                        : tr("جرّب تقييم أو منتج تاني.")
+                  }
                   className="border-t-[0.5px] border-border"
                   action={
                     hasFilters && (

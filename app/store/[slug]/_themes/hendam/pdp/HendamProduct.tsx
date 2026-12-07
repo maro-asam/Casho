@@ -5,13 +5,14 @@ import { BadgeCheck, ChevronDown, MessageCircle, PackageCheck, Timer, Truck } fr
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { whatsappHref } from "../../shared/social";
 import { askAboutMessage, askSizeMessage, waWith } from "../lib/hendam";
 import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Band, Crumbs, Kicker, Price, Rating, SectionHead, StockLine, Wrap, days, num, optionLabel } from "../ui";
+import { Band, Crumbs, Kicker, Price, Rating, SectionHead, StockLine, Wrap, days, num, optionLabel, btn } from "../ui";
 import Gallery from "./Gallery";
 import { policyPath } from "@/lib/store-policies";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -82,7 +83,19 @@ function Fold({ title, open, children }: { title: string; open?: boolean; childr
   );
 }
 
-export default function HendamProduct({ store, product, reviews, related, shipping, whatsapp }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm text-(--hd-ink)",
+  field: "hd-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "hd-panel p-5 sm:p-7",
+  ok: "var(--hd-ok)",
+  bad: "var(--hd-error)",
+  star: "var(--hd-ink)",
+};
+
+export default function HendamProduct({ store, product, reviews, acceptsReviews, related, shipping, whatsapp }: ProductViewProps) {
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const categoryHref = buildStoreUrl(store.slug, `/categories/${product.category.slug}`);
@@ -265,11 +278,12 @@ export default function HendamProduct({ store, product, reviews, related, shippi
         </div>
       </Wrap>
 
-      {reviews.length > 0 && (
+      {(reviews.length > 0 || acceptsReviews) && (
         <Band tone="alt" id="reviews" className="hd-section mt-(--hd-section) scroll-mt-28">
           <Wrap>
             <SectionHead align="center" title={st("قالوا عنها")} note={st("من عملاء اشتروها ولبسوها.")} />
-            <Reviews reviews={reviews} />
+            {reviews.length > 0 && <Reviews reviews={reviews} />}
+            {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} first={reviews.length === 0} className={reviews.length > 0 ? "mt-10" : undefined} />}
           </Wrap>
         </Band>
       )}

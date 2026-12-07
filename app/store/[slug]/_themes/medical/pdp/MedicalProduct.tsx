@@ -5,6 +5,7 @@ import { BadgeCheck, Clock, Info, MessageCircle, PackageCheck, ShieldCheck, Truc
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { whatsappHref } from "../../shared/social";
 import { PharmacyOnly } from "../lib/pharmacy";
 import { askAboutMessage, waWith } from "../lib/rx";
@@ -12,7 +13,7 @@ import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Crumbs, Note, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num } from "../ui";
+import { Crumbs, Note, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num, btn } from "../ui";
 import DetailTabs from "./DetailTabs";
 import Gallery from "./Gallery";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -70,7 +71,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function MedicalProduct({ store, product, reviews, related, shipping, whatsapp }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-bold text-(--rx-ink)",
+  field: "rx-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "rx-panel p-5 sm:p-6",
+  ok: "var(--rx-ok)",
+  bad: "var(--rx-sale)",
+  star: "var(--rx-star)",
+};
+
+export default function MedicalProduct({ store, product, reviews, acceptsReviews, related, shipping, whatsapp }: ProductViewProps) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -247,6 +260,7 @@ export default function MedicalProduct({ store, product, reviews, related, shipp
               {st("لسه مفيش تقييمات للمنتج ده.")}
             </p>
           )}
+          {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-5" />}
         </section>
 
         {related.length > 0 && (

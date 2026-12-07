@@ -12,6 +12,7 @@ import { PRODUCT_CARD_SELECT, getStoreThemeId, getStorefrontClosure, toProductCa
 import { readProductAttributes } from "@/lib/products/attributes";
 import { PixelEvent } from "../../_components/pixels/PixelEvent";
 import { stockOf } from "@/lib/products/digital";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 import { st, storeCurrency, storeIntlLocale } from "@/lib/i18n/storefront";
 import { loadStoreLocale } from "@/lib/i18n/storefront/server";
 
@@ -84,7 +85,7 @@ export default async function ProductDetailsRoute({ params }: ProductDetailsRout
       subscriptionStatus: true,
       customDomain: true,
       customDomainStatus: true,
-      settings: { select: { whatsappNumber: true } },
+      settings: { select: { whatsappNumber: true, customerReviews: true } },
     },
   });
 
@@ -110,7 +111,7 @@ export default async function ProductDetailsRoute({ params }: ProductDetailsRout
 
   const [reviews, relatedRows, shipping, themeId] = await Promise.all([
     prisma.productReview.findMany({
-      where: { productId: product.id, storeId: store.id },
+      where: { productId: product.id, storeId: store.id, ...PUBLISHED_REVIEW },
       orderBy: { reviewDate: "desc" },
       select: {
         id: true,
@@ -229,6 +230,7 @@ export default async function ProductDetailsRoute({ params }: ProductDetailsRout
           isDigital: product.isDigital,
         }}
         reviews={reviews}
+        acceptsReviews={store.settings?.customerReviews ?? false}
         related={await toProductCards(relatedRows)}
         shipping={shipping}
         whatsapp={store.settings?.whatsappNumber ?? null}

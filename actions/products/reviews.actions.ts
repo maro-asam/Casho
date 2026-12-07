@@ -2,6 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { revalidateStorefront } from "@/lib/store/storefront-cache";
+import { canEditReview, statusFor, type ReviewDecision } from "@/lib/reviews/rules";
+import { findReviewerOrder } from "@/lib/reviews/server";
 import { requireUserId } from "../auth/require-user-id.actions";
 
 export type ReviewMutationResult =
@@ -28,16 +32,19 @@ export type ReviewInput = {
 
 export type ReviewOrderOption = { id: string; fullName: string; createdAt: string };
 
+/** Reviews the merchant types in themselves (shoppers' reviews don't count). */
 const MAX_PER_PRODUCT = 50;
 
+/** The dashboard's store, for anyone who may manage its products — the same rule as the reviews page. */
 async function ownedStore() {
-  const userId = await requireUserId();
-  return prisma.store.findFirst({ where: { userId }, select: { id: true, slug: true } });
+  await requireUserId();
+  return prisma.store.findFirst({ where: await dashboardStoreWhere("manage_products"), select: { id: true, slug: true } });
 }
 
-function revalidateReviews(storeSlug: string, productSlug?: string) {
+/** The page, its sidebar count, and the storefront (product page, cards and ratings are ISR-cached per store). */
+function revalidateReviews(storeSlug: string) {
   revalidatePath("/dashboard/reviews");
-  if (productSlug) revalidatePath(`/store/${storeSlug}/products/${productSlug}`);
+  revalidateStorefront(storeSlug);
 }
 
 function validate(input: ReviewInput) {
@@ -80,10 +87,13 @@ export async function SaveReviewAction(reviewId: string | null, input: ReviewInp
   const existing = reviewId
     ? await prisma.productReview.findFirst({
         where: { id: reviewId, storeId: store.id },
-        select: { id: true, productId: true, verifiedPurchase: true },
+        select: { id: true, productId: true, verifiedPurchase: true, source: true },
       })
     : null;
   if (reviewId && !existing) return { ok: false, code: "NOT_FOUND", message: "المراجعة مش موجودة." };
+  if (existing && !canEditReview(existing.source)) {
+    return { ok: false, code: "INVALID", message: "ده تقييم كتبه العميل بنفسه — تقدر تنشره أو ترفضه أو تمسحه، بس مينفعش تعدّل كلامه." };
+  }
 
   const productId = existing?.productId ?? String(input.productId ?? "");
   const product = await prisma.product.findFirst({ where: { id: productId, storeId: store.id }, select: { id: true, slug: true } });
@@ -103,7 +113,7 @@ export async function SaveReviewAction(reviewId: string | null, input: ReviewInp
   }
 
   if (!existing) {
-    const count = await prisma.productReview.count({ where: { productId: product.id, storeId: store.id } });
+    const count = await prisma.productReview.count({ where: { productId: product.id, storeId: store.id, source: "MERCHANT" } });
     if (count >= MAX_PER_PRODUCT) {
       return { ok: false, code: "LIMIT", message: `وصلت للحد الأقصى (${MAX_PER_PRODUCT} مراجعة) للمنتج ده.` };
     }
@@ -116,7 +126,7 @@ export async function SaveReviewAction(reviewId: string | null, input: ReviewInp
           data: { ...data, verifiedPurchase, productId: product.id, storeId: store.id },
           select: { id: true },
         });
-    revalidateReviews(store.slug, product.slug);
+    revalidateReviews(store.slug);
     return { ok: true, id: saved.id };
   } catch (error) {
     console.error("SaveReviewAction error:", error);
@@ -130,13 +140,61 @@ export async function DeleteReviewAction(reviewId: string): Promise<ReviewMutati
 
   const review = await prisma.productReview.findFirst({
     where: { id: reviewId, storeId: store.id },
-    select: { id: true, product: { select: { slug: true } } },
+    select: { id: true },
   });
   if (!review) return { ok: false, code: "NOT_FOUND", message: "المراجعة مش موجودة." };
 
   await prisma.productReview.delete({ where: { id: review.id } });
-  revalidateReviews(store.slug, review.product.slug);
+  revalidateReviews(store.slug);
   return { ok: true, id: review.id };
+}
+
+/**
+ * Publish or hide a review. Approving a shopper's review whose phone matches a
+ * real order of this product marks it a verified purchase — the dashboard shows
+ * that order on the review before the merchant decides.
+ */
+export async function SetReviewStatusAction(reviewId: string, decision: ReviewDecision): Promise<ReviewMutationResult> {
+  if (typeof reviewId !== "string" || (decision !== "approve" && decision !== "reject")) {
+    return { ok: false, code: "INVALID", message: "البيانات غير صحيحة" };
+  }
+  const store = await ownedStore();
+  if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
+
+  const review = await prisma.productReview.findFirst({
+    where: { id: reviewId, storeId: store.id },
+    select: { id: true, productId: true, source: true, customerPhone: true, verifiedPurchase: true, createdAt: true },
+  });
+  if (!review) return { ok: false, code: "NOT_FOUND", message: "المراجعة مش موجودة." };
+
+  let verifiedPurchase = review.verifiedPurchase;
+  if (decision === "approve" && review.source === "CUSTOMER" && !verifiedPurchase) {
+    const order = await findReviewerOrder({ storeId: store.id, productId: review.productId, phone: review.customerPhone });
+    // Only an order placed before the review counts.
+    verifiedPurchase = Boolean(order && order.createdAt <= review.createdAt);
+  }
+
+  await prisma.productReview.update({
+    where: { id: review.id },
+    data: { status: statusFor(decision), moderatedAt: new Date(), verifiedPurchase },
+  });
+  revalidateReviews(store.slug);
+  return { ok: true, id: review.id };
+}
+
+/** Turns shoppers' reviews on the product page on or off. Reviews already sent stay. */
+export async function SetCustomerReviewsAction(enabled: boolean): Promise<{ ok: boolean; message: string }> {
+  if (typeof enabled !== "boolean") return { ok: false, message: "البيانات غير صحيحة" };
+  const store = await ownedStore();
+  if (!store) return { ok: false, message: "المتجر مش موجود." };
+
+  await prisma.storeSettings.upsert({
+    where: { storeId: store.id },
+    create: { storeId: store.id, customerReviews: enabled },
+    update: { customerReviews: enabled },
+  });
+  revalidateReviews(store.slug);
+  return { ok: true, message: enabled ? "العملاء يقدروا يكتبوا تقييمات دلوقتي" : "اتقفلت تقييمات العملاء" };
 }
 
 /** Recent real orders containing the product — to link a review to its purchase. */

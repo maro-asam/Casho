@@ -5,13 +5,14 @@ import { BadgeCheck, Clock, MessageCircle, PackageCheck, ShieldCheck, Truck } fr
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { whatsappHref } from "../../shared/social";
 import { askAboutMessage, waWith } from "../lib/market";
 import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Crumbs, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, days, discountPercent, isVariety, num } from "../ui";
+import { Crumbs, OPTION_LABEL, Price, Rating, SectionHeader, StockLine, Wrap, days, discountPercent, isVariety, num, btn } from "../ui";
 import DetailTabs from "./DetailTabs";
 import Gallery from "./Gallery";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -69,7 +70,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function MarketProduct({ store, product, reviews, related, shipping, whatsapp }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-bold text-(--mk-ink)",
+  field: "mk-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "mk-panel p-5 sm:p-6",
+  ok: "var(--mk-ok)",
+  bad: "var(--mk-sale)",
+  star: "var(--mk-star)",
+};
+
+export default function MarketProduct({ store, product, reviews, acceptsReviews, related, shipping, whatsapp }: ProductViewProps) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -231,6 +244,7 @@ export default function MarketProduct({ store, product, reviews, related, shippi
               {st("لسه مفيش تقييمات للمنتج ده.")}
             </p>
           )}
+          {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-5" />}
         </section>
 
         {related.length > 0 && (

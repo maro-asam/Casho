@@ -9,6 +9,7 @@ import { SeoForm } from "./_components/seo-form";
 import { SeoHealth, type SeoCheck } from "./_components/seo-health";
 import { lazyIntl, tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 
 export async function generateMetadata(): Promise<Metadata> {
   await loadDashboardLocale();
@@ -73,7 +74,7 @@ export default async function SeoRoute() {
     }),
     prisma.category.count({ where: { storeId: store.id } }),
     prisma.category.count({ where: { storeId: store.id, image: null } }),
-    prisma.productReview.count({ where: { storeId: store.id } }),
+    prisma.productReview.count({ where: { storeId: store.id, ...PUBLISHED_REVIEW } }),
     prisma.category.findMany({
       where: { storeId: store.id, products: { some: { isActive: true } } },
       orderBy: { products: { _count: "desc" } },

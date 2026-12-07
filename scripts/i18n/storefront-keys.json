@@ -414,7 +414,8 @@
   ],
   "{0} من ٥": [
    "app/store/[slug]/_themes/arena/pdp/ArenaProduct.tsx",
-   "app/store/[slug]/_themes/arena/sections/Editorial.tsx"
+   "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "{0} منتج": [
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
@@ -1214,6 +1215,7 @@
    "app/store/[slug]/_themes/riwaq/header/MenuOverlay.tsx",
    "app/store/[slug]/_themes/riwaq/header/SearchOverlay.tsx",
    "app/store/[slug]/_themes/riwaq/listing/MobileFilters.tsx",
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx",
    "app/store/[slug]/_themes/stage/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/stage/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/stage/product/QuickView.tsx"
@@ -1349,6 +1351,9 @@
   "إيميل PayPal اللي دفعت منه": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
+  "إيه اللي عجبك؟ وإيه اللي كان ممكن يبقى أحسن؟": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "إيه المقاس المناسب ليك؟": [
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
@@ -1440,6 +1445,9 @@
   ],
   "ابدأ مشروعك": [
    "app/store/[slug]/_themes/marsam/sections/Process.tsx"
+  ],
+  "ابعت التقييم": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "ابعت الروشتة": [
    "app/store/[slug]/_themes/medical/lib/rx.ts",
@@ -1975,7 +1983,8 @@
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
   ],
   "اختياري": [
-   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
+   "app/store/[slug]/_themes/marsam/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "ادفع أونلاين بالكارت أو المحفظة دلوقتي.": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
@@ -2189,6 +2198,7 @@
    "app/store/[slug]/_themes/nesma/info/ContactForm.tsx",
    "app/store/[slug]/_themes/qirat/info/ContactForm.tsx",
    "app/store/[slug]/_themes/riwaq/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx",
    "app/store/[slug]/_themes/stage/info/ContactForm.tsx"
   ],
   "اشترِ": [
@@ -2522,6 +2532,12 @@
   ],
   "اكتب بياناتك، والمتجر هيتواصل معاك يأكد الطلب.": [
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCheckout.tsx"
+  ],
+  "اكتب تقييم": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
+  "اكتب تقييمك": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "اكتب رقم الطلب والموبايل اللي طلبت بيه، وتابع شحنتك خطوة بخطوة.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx"
@@ -6356,6 +6372,12 @@
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
+  "تقييمك": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
+  "تقييمك وصل للمتجر، وهيظهر هنا بعد ما يراجعه.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "تكبير الصورة {0}": [
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
@@ -6751,6 +6773,9 @@
   "جرّب كلمة تانية أو اختار لعبة من فوق.": [
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx"
   ],
+  "جرّبت المنتج ده؟ قول رأيك للناس.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "جسمك محتاج كام جرام بروتين؟": [
    "app/store/[slug]/_themes/gym/sections/Calculator.tsx"
   ],
@@ -6941,6 +6966,9 @@
    "app/store/[slug]/_themes/nesma/sections/Editorial.tsx",
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx",
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
+  ],
+  "حلو جدًا": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "حمّل فورًا": [
    "app/store/[slug]/_themes/marsam/sections/Process.tsx"
@@ -7252,6 +7280,9 @@
   "رأس السنة": [
    "app/store/[slug]/_themes/farha/lib/farha.ts"
   ],
+  "رأيك في المنتج": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "راجع بيانات الطلب والمنتجات المطلوبة": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
@@ -7385,6 +7416,7 @@
    "app/store/[slug]/_themes/nesma/cart/NesmaCart.tsx",
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "رقم الموبايل — 01xxxxxxxxx": [
@@ -7740,11 +7772,17 @@
   "شكرًا يا {0}، طلبك وصلنا": [
    "lib/notifications/email/order-emails.ts"
   ],
+  "شكرًا يا {0}!": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "شكرًا يا {0}! {1} هيجهّز طلبك ويبعته.": [
    "app/store/[slug]/order/[orderId]/approve/page.tsx"
   ],
   "شكرًا، طلبك وصلنا": [
    "lib/notifications/email/order-emails.ts"
+  ],
+  "شكرًا!": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "شكل الكارت": [
    "app/store/[slug]/_themes/farha/product/GiftNote.tsx",
@@ -9560,6 +9598,9 @@
   "كولومبيا": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
+  "كويس": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "كينيا": [
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
@@ -9641,6 +9682,9 @@
    "app/store/[slug]/_themes/dune/cart/DuneCart.tsx",
    "app/store/[slug]/_themes/mada/cart/MadaCart.tsx",
    "app/store/[slug]/_themes/maximize/cart/MaxCart.tsx"
+  ],
+  "لسه محدش قيّم المنتج ده — كن أول واحد يقول رأيه.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "لسه مفيش باقات للعبة دي. كلّم المتجر يقولك المتاح والأسعار.": [
    "app/store/[slug]/_themes/arena/categories/ArenaCategories.tsx"
@@ -10349,6 +10393,9 @@
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
   ],
+  "مش حلو": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "مش عارف تجيب إيه؟": [
    "app/store/[slug]/_themes/farha/sections/GiftFinder.tsx"
   ],
@@ -10360,6 +10407,9 @@
   ],
   "مش هنبعتلك غير العروض المهمة. ممكن تلغي في أي وقت.": [
    "components/storefront/popup-view.tsx"
+  ],
+  "مش هيظهر لحد. لو طلبت بيه المنتج ده قبل كده، المتجر يقدر يوثّق إنك اشتريته.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "مشاركة": [
    "app/store/[slug]/_themes/classic/pdp/ShareButton.tsx",
@@ -10689,6 +10739,9 @@
   ],
   "مم": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
+  ],
+  "ممتاز": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "ممكن تحتاج كمان": [
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
@@ -11388,6 +11441,12 @@
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/qirat/home/QiratHome.tsx"
   ],
+  "هيظهر جنب تقييمك.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
+  "هيظهر في صفحة المنتج بعد ما المتجر يراجعه.": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
+  ],
   "هيوصلك عليه تأكيد الطلب وتحديثات الشحن.": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
@@ -11425,6 +11484,9 @@
    "app/store/[slug]/_themes/riwaq/header/MenuOverlay.tsx",
    "app/store/[slug]/_themes/riwaq/info/RiwaqInfo.tsx",
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
+  ],
+  "وحش": [
+   "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "وزنك": [
    "app/store/[slug]/_themes/gym/sections/Calculator.tsx"
@@ -11681,6 +11743,9 @@
   "اجمع أرقام الموبايل لعروض الواتساب الحصرية — من غير خصم.": [
    "lib/popups/popup-config.ts"
   ],
+  "اختار تقييمك من نجمة لـ ٥ نجوم.": [
+   "lib/reviews/rules.ts"
+  ],
   "اختار كود الخصم اللي هيظهر للعميل.": [
    "actions/store/popups.actions.ts"
   ],
@@ -11726,8 +11791,14 @@
   "اكتب اسم للنافذة عشان تفرّق بينها وبين غيرها.": [
    "actions/store/popups.actions.ts"
   ],
+  "اكتب اسمك (حرفين على الأقل).": [
+   "lib/reviews/rules.ts"
+  ],
   "اكتب الكود اللي وصلك على الموبايل عشان المتجر يبدأ يجهّزه — الطلب بيتلغي لوحده لو ماتأكدش.": [
    "lib/orders/tracking.ts"
+  ],
+  "اكتب رأيك في المنتج (١٠ حروف على الأقل).": [
+   "lib/reviews/rules.ts"
   ],
   "اكتب رقم الموبايل اللي طلبت بيه.": [
    "actions/store/track-order.actions.ts"
@@ -11756,11 +11827,20 @@
   "الاسم طويل، خليه أقل من ٦٠ حرف.": [
    "actions/store/popups.actions.ts"
   ],
+  "الاسم طويل.": [
+   "lib/reviews/rules.ts"
+  ],
   "الاسم قصير جدًا": [
    "actions/store/orders.actions.ts"
   ],
+  "البيانات غير صحيحة": [
+   "actions/store/product-review.actions.ts"
+  ],
   "التاريخ مش صحيح.": [
    "actions/store/popups.actions.ts"
+  ],
+  "التقييم طويل (٢٠٠٠ حرف بالكتير).": [
+   "lib/reviews/rules.ts"
   ],
   "الحد الأدنى لتفعيل الكوبون هو {0}": [
    "actions/store/cart.actions.ts"
@@ -11914,6 +11994,9 @@
    "actions/store/cart.actions.ts",
    "actions/store/loyalty.actions.ts"
   ],
+  "المتجر مش بيستقبل تقييمات دلوقتي.": [
+   "actions/store/product-review.actions.ts"
+  ],
   "المتجر مش موجود": [
    "actions/store/offers.actions.ts"
   ],
@@ -11932,6 +12015,9 @@
   ],
   "المنتج ده نفد من المخزون": [
    "actions/store/cart.actions.ts"
+  ],
+  "المنتج مش موجود.": [
+   "actions/store/product-review.actions.ts"
   ],
   "المنتجات الرقمية مش بتتدفع عند الاستلام — اختار طريقة دفع تانية.": [
    "actions/store/orders.actions.ts"
@@ -11965,6 +12051,9 @@
   ],
   "بديل أرخص لو رفض الترقية": [
    "lib/offers/offer-pricing.ts"
+  ],
+  "بعت تقييمات كتير في وقت قصير. استنى شوية وجرّب تاني.": [
+   "actions/store/product-review.actions.ts"
   ],
   "بعتنالك كود جديد على واتساب.": [
    "actions/store/order-confirmation.actions.ts"
@@ -12087,7 +12176,8 @@
    "actions/store/track-order.actions.ts"
   ],
   "رقم الموبايل غير صحيح": [
-   "actions/store/orders.actions.ts"
+   "actions/store/orders.actions.ts",
+   "lib/reviews/rules.ts"
   ],
   "سلتك جاهزة": [
    "actions/store/cart-recovery.actions.ts"
@@ -12273,6 +12363,9 @@
   "مقدرناش نبعت الكود دلوقتي. جرّب كمان شوية أو تواصل مع المتجر.": [
    "actions/store/order-confirmation.actions.ts"
   ],
+  "مقدرناش نبعت تقييمك. جرّب تاني.": [
+   "actions/store/product-review.actions.ts"
+  ],
   "مقدرناش نرفع صورة التحويل دلوقتي. جرّب تاني بعد شوية.": [
    "actions/store/orders.actions.ts"
   ],
@@ -12296,6 +12389,9 @@
   ],
   "منتهي": [
    "lib/coupons/coupon-status.ts"
+  ],
+  "مينفعش التقييم يكون فيه لينكات.": [
+   "lib/reviews/rules.ts"
   ],
   "ناس كتير بتشتريهم مع بعض": [
    "lib/offers/offer-pricing.ts"

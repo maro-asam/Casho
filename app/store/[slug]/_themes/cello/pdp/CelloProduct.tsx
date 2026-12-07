@@ -5,11 +5,12 @@ import { ArrowDown, BadgeCheck, Clock, PackageCheck, Truck } from "lucide-react"
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import BuyForm from "../product/BuyForm";
 import ProductCard from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Crumbs, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num } from "../ui";
+import { Crumbs, Price, Rating, SectionHeader, StockLine, Wrap, discountPercent, num, btn } from "../ui";
 import DetailTabs from "./DetailTabs";
 import Gallery from "./Gallery";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -67,7 +68,19 @@ function Reviews({ reviews }: { reviews: ReviewData[] }) {
   );
 }
 
-export default function CelloProduct({ store, product, reviews, related, shipping }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm font-semibold text-(--ce-ink)",
+  field: "ce-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "rounded-(--ce-r-lg) border border-(--ce-line) bg-(--ce-card) p-5 sm:p-6",
+  ok: "var(--ce-success)",
+  bad: "var(--ce-sale)",
+  star: "var(--ce-star)",
+};
+
+export default function CelloProduct({ store, product, reviews, acceptsReviews, related, shipping }: ProductViewProps) {
   const off = discountPercent(product.price, product.compareAtPrice);
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
@@ -212,6 +225,7 @@ export default function CelloProduct({ store, product, reviews, related, shippin
           ) : (
             <p className="rounded-(--ce-r-lg) bg-(--ce-card) px-5 py-8 text-center text-[0.9375rem]">{st("لسه مفيش تقييمات للمنتج ده.")}</p>
           )}
+          {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} className="mt-5" />}
         </section>
 
         {related.length > 0 && (

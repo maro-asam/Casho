@@ -26,6 +26,7 @@ const MESSAGE_SOURCES = [
   "actions/store/popups.actions.ts",
   "actions/store/order-confirmation.actions.ts",
   "actions/store/track-order.actions.ts",
+  "actions/store/product-review.actions.ts",
   "constants/payment-methods.ts",
   "constants/welcome/payment-methods.ts",
   "lib/orders/tracking.ts",
@@ -39,6 +40,7 @@ const MESSAGE_SOURCES = [
   "lib/offers/cart-offers.ts",
   "lib/offers/storefront-offers.ts",
   "lib/products/digital.ts",
+  "lib/reviews/rules.ts",
 ];
 const TR = new Set(["st", "stIn", "stList", "stRich"]);
 

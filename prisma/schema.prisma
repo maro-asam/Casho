@@ -429,6 +429,10 @@ model StoreSettings {
   /// Checkout asks the shopper to tick "I agree to the terms and return policy".
   requireTermsAtCheckout Boolean @default(false)
 
+  /// Shoppers can write a review on the product page. Each one waits for the
+  /// merchant's approval at /dashboard/reviews before it shows (lib/reviews).
+  customerReviews Boolean @default(false)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -1456,6 +1460,7 @@ enum NotificationType {
   SHIFT_CLOSED
   SHARKS_APPLICATION_SUBMITTED
   SHARKS_APPLICATION_UPDATED
+  REVIEW_SUBMITTED
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -1840,12 +1845,38 @@ model ProductReview {
   verifiedPurchase Boolean  @default(false)
   reviewDate       DateTime @default(now())
 
+  /// Only APPROVED reviews reach the storefront (page, cards, ratings, JSON-LD).
+  /// A shopper's review starts PENDING until the merchant approves it (lib/reviews).
+  status      ProductReviewStatus @default(APPROVED)
+  /// MERCHANT = typed in the dashboard; CUSTOMER = written by a shopper on the
+  /// product page — the merchant can publish, reject or delete it, never reword it.
+  source      ProductReviewSource @default(MERCHANT)
+  /// When the merchant last approved or rejected it.
+  moderatedAt DateTime?
+  /// Customer reviews: the phone they typed (canonical), never shown publicly —
+  /// matched to the store's orders so approving can mark a verified purchase.
+  customerPhone String?
+  /// Customer reviews: who sent it, for the submit rate limit. Never shown.
+  ipAddress     String?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([productId, rating])
   @@index([storeId, createdAt])
   @@index([productId, reviewDate])
+  @@index([storeId, status, createdAt])
+}
+
+enum ProductReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ProductReviewSource {
+  MERCHANT
+  CUSTOMER
 }
 
 // ─────────────────────────────────────────────────────────────

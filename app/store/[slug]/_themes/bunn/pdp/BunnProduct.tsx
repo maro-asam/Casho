@@ -4,13 +4,14 @@ import { BadgeCheck, ChevronDown, MessageCircle, PackageCheck, Timer, Truck } fr
 
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import type { ProductViewProps, ReviewData } from "../../types";
+import { WriteReview, type ReviewSkin } from "../../shared/reviews/WriteReview";
 import { whatsappHref } from "../../shared/social";
 import { askAboutMessage, coffeeLine, readProfile, splitDescription, waWith } from "../lib/coffee";
 import BuyForm from "../product/BuyForm";
 import ProductCard, { gramsLabel } from "../product/ProductCard";
 import Rail from "../product/Rail";
 import RecentlyViewed, { TrackView } from "../sections/RecentlyViewed";
-import { Band, Crumbs, Kicker, Notes, Price, Rating, RoastMeter, SectionHead, StockLine, Wrap, days, num, num1, optionLabel } from "../ui";
+import { Band, Crumbs, Kicker, Notes, Price, Rating, RoastMeter, SectionHead, StockLine, Wrap, days, num, num1, optionLabel, btn } from "../ui";
 import Gallery from "./Gallery";
 import Passport from "./Passport";
 import { formatPrice, st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -78,7 +79,19 @@ function Fold({ title, open, children }: { title: string; open?: boolean; childr
   );
 }
 
-export default function BunnProduct({ store, product, reviews, related, shipping, whatsapp }: ProductViewProps) {
+/** The shared "write a review" form, in this theme's fields, buttons and star color. */
+const REVIEW_SKIN: ReviewSkin = {
+  label: "text-sm text-(--bn-ink)",
+  field: "bn-field",
+  button: btn({ size: "lg" }),
+  secondary: btn({ variant: "outline" }),
+  panel: "bn-panel p-5 sm:p-7",
+  ok: "var(--bn-ok)",
+  bad: "var(--bn-error)",
+  star: "var(--bn-crema)",
+};
+
+export default function BunnProduct({ store, product, reviews, acceptsReviews, related, shipping, whatsapp }: ProductViewProps) {
   const inStock = product.stock > 0;
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
   const categoryHref = buildStoreUrl(store.slug, `/categories/${product.category.slug}`);
@@ -276,17 +289,18 @@ export default function BunnProduct({ store, product, reviews, related, shipping
 
       {coffee && <Passport profile={profile} name={product.name} storeSlug={store.slug} storeName={store.name} />}
 
-      {reviews.length > 0 && (
+      {(reviews.length > 0 || acceptsReviews) && (
         <Band id="reviews" className="bn-section scroll-mt-28">
           <Wrap>
             <SectionHead kicker={st("من عملاء جرّبوها")} title={st("التقييمات")} />
-            <Reviews reviews={reviews} />
+            {reviews.length > 0 && <Reviews reviews={reviews} />}
+            {acceptsReviews && <WriteReview storeSlug={store.slug} productId={product.id} skin={REVIEW_SKIN} first={reviews.length === 0} className={reviews.length > 0 ? "mt-10" : undefined} />}
           </Wrap>
         </Band>
       )}
 
       {related.length > 0 && (
-        <Band tone={reviews.length > 0 ? "alt" : "page"} className="bn-section">
+        <Band tone={reviews.length > 0 || acceptsReviews ? "alt" : "page"} className="bn-section">
           <Rail label={st("منتجات مشابهة")} kicker={st("من نفس القسم")} title={st("ممكن تعجبك كمان")} href={categoryHref} linkLabel={st("كل القسم")} listClassName="bn-shelf--cards">
             {related.slice(0, 12).map((p, i) => (
               <li key={p.id} className="min-w-0">

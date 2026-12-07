@@ -474,6 +474,9 @@
   "{0} مراجعة على {1} منتج": [
    "app/(merchant)/dashboard/reviews/page.tsx"
   ],
+  "{0} مراجعة منشورة على {1} منتج": [
+   "app/(merchant)/dashboard/reviews/page.tsx"
+  ],
   "{0} مرتجع · {1} من المبيعات": [
    "app/(merchant)/dashboard/reports/_components/tab-pos.tsx"
   ],
@@ -588,6 +591,7 @@
    "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
   ],
   "{0} نجوم": [
+   "app/(merchant)/dashboard/reviews/page.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx"
   ],
@@ -1490,6 +1494,9 @@
   "أول ما عميل يطلب من متجرك أو تبيع من الكاشير، الطلب هيظهر هنا وتقدر تتابعه لحد ما يتسلّم.": [
    "app/(merchant)/dashboard/orders/page.tsx"
   ],
+  "أول ما عميل يكتب تقييم من صفحة منتج، هيظهر هنا تراجعه.": [
+   "app/(merchant)/dashboard/reviews/page.tsx"
+  ],
   "أول ما يوصلك أوردر جديد أو تحديث مهم، هيظهر هنا فورًا.": [
    "app/(merchant)/_components/notifications/NotificationsBell.tsx"
   ],
@@ -1626,7 +1633,8 @@
   ],
   "إخفاء من المتجر": [
    "app/(merchant)/dashboard/banners/_components/banner-row-actions.tsx",
-   "app/(merchant)/dashboard/products/_components/product-row-actions.tsx"
+   "app/(merchant)/dashboard/products/_components/product-row-actions.tsx",
+   "app/(merchant)/dashboard/reviews/_components/review-row-actions.tsx"
   ],
   "إدارة البانرز": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
@@ -2508,6 +2516,9 @@
   ],
   "اتنشر — العملاء شايفين الشكل الجديد دلوقتي 🎉": [
    "app/(merchant)/(builder)/builder/_components/BuilderContext.tsx"
+  ],
+  "اتنشرت المراجعة في المتجر": [
+   "app/(merchant)/dashboard/reviews/_components/review-moderation.tsx"
   ],
   "اتنفذت": [
    "app/(merchant)/dashboard/services/page.tsx"
@@ -4100,6 +4111,7 @@
   ],
   "الحالة": [
    "app/(merchant)/dashboard/offers/page.tsx",
+   "app/(merchant)/dashboard/reviews/page.tsx",
    "app/(merchant)/dashboard/balance/_components/RenewSubscriptionModal.tsx",
    "app/(merchant)/dashboard/banners/_components/banners-table.tsx",
    "app/(merchant)/dashboard/crm/_components/CreateCustomerDialog.tsx",
@@ -4541,6 +4553,9 @@
   ],
   "الرقم المشبوه بيأكد بكود، والطلب اللي ماتأكدش بيتلغى لوحده.": [
    "app/(merchant)/dashboard/fraud/page.tsx"
+  ],
+  "الرقم ده عليه طلب": [
+   "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
   ],
   "الرقم ده محظور من متجرك": [
    "lib/fraud/reputation.ts"
@@ -5607,6 +5622,9 @@
   "المراجعة": [
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx"
   ],
+  "المراجعة مش هتظهر في المتجر": [
+   "app/(merchant)/dashboard/reviews/_components/review-moderation.tsx"
+  ],
   "المراجعة هتختفي من صفحة المنتج نهائي، ومتوسط التقييم هيتحسب من غيرها.": [
    "app/(merchant)/dashboard/reviews/_components/review-row-actions.tsx"
   ],
@@ -6178,6 +6196,9 @@
   ],
   "بارز": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
+  "باسم {0} فيه المنتج ده": [
+   "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
   ],
   "باقات من نفس القسم جنب بعض: مدة التسليم والتعديلات والملفات واللي بتشمله كل باقة، من خصائص المنتجات.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
@@ -8694,6 +8715,9 @@
   "خلّي Proxy status رمادي (DNS only) — مهم جدًا.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
+  "خلّي العملاء يكتبوا تقييمات": [
+   "app/(merchant)/dashboard/reviews/_components/customer-reviews-switch.tsx"
+  ],
   "خلّي جوجل يعرف متجرك وكل منتجاته بسرعة.": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
   ],
@@ -9171,7 +9195,9 @@
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
   ],
   "رفض": [
-   "app/(merchant)/dashboard/instagram/_components/RejectDialog.tsx"
+   "app/(merchant)/dashboard/instagram/_components/RejectDialog.tsx",
+   "app/(merchant)/dashboard/reviews/_components/review-moderation.tsx",
+   "app/(merchant)/dashboard/reviews/_components/review-row-actions.tsx"
   ],
   "رفض استلام {0} طلب قبل كده على كاشو": [
    "lib/fraud/reputation.ts"
@@ -9346,6 +9372,12 @@
    "app/(merchant)/(builder)/builder/page.tsx",
    "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
+  ],
+  "زرار \"اكتب تقييم\" ظاهر في صفحات منتجاتك — أول ما عميل يكتب تقييم هيوصلك هنا تراجعه قبل ما يظهر.": [
+   "app/(merchant)/dashboard/reviews/page.tsx"
+  ],
+  "زرار \"اكتب تقييم\" ظاهر في صفحة كل منتج. كل تقييم بيوصلك هنا الأول، ومش بيظهر في المتجر غير لما توافق عليه.": [
+   "app/(merchant)/dashboard/reviews/_components/customer-reviews-switch.tsx"
   ],
   "زرار فاتح / غامق للعميل": [
    "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
@@ -11462,6 +11494,9 @@
   "كتابة وصف المنتجات": [
    "app/(merchant)/dashboard/services/page.tsx"
   ],
+  "كتبها من المتجر": [
+   "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
+  ],
   "كحلي": [
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
   ],
@@ -11503,6 +11538,9 @@
   ],
   "كل التطبيقات": [
    "app/(merchant)/dashboard/apps/_components/app-ui.tsx"
+  ],
+  "كل التقييمات": [
+   "app/(merchant)/dashboard/reviews/page.tsx"
   ],
   "كل الحالات": [
    "app/(merchant)/dashboard/offers/page.tsx"
@@ -12955,6 +12993,9 @@
    "app/(merchant)/dashboard/instagram/page.tsx",
    "app/(merchant)/dashboard/instagram/[id]/page.tsx"
   ],
+  "مرفوضة": [
+   "app/(merchant)/dashboard/reviews/_components/review-meta.ts"
+  ],
   "مركز المساعدة": [
    "app/(merchant)/dashboard/error.tsx",
    "app/(merchant)/_components/main/dashboard-nav.ts",
@@ -13025,6 +13066,9 @@
   ],
   "مستنية الاستلام": [
    "app/(merchant)/dashboard/shipping/shipments/_components/shipment-filters.ts"
+  ],
+  "مستنية موافقتك": [
+   "app/(merchant)/dashboard/reviews/_components/review-meta.ts"
   ],
   "مستوى الحماية": [
    "app/(merchant)/dashboard/fraud/page.tsx"
@@ -13317,6 +13361,9 @@
   ],
   "مفيش تصنيفات فيها منتجات.": [
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+  ],
+  "مفيش تقييمات مستنية موافقتك": [
+   "app/(merchant)/dashboard/reviews/page.tsx"
   ],
   "مفيش حركات بالفلاتر دي": [
    "app/(merchant)/dashboard/balance/history/page.tsx"
@@ -14006,6 +14053,9 @@
   "منشور — ده اللي العملاء شايفينه": [
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx"
   ],
+  "منشورة": [
+   "app/(merchant)/dashboard/reviews/_components/review-meta.ts"
+  ],
   "منصة تساعد التجار على إنشاء متجر إلكتروني بسهولة، ومشاركة رابط المتجر مع العملاء، واستقبال الطلبات بشكل بسيط وسريع.": [
    "app/(merchant)/_components/shared/footer/index.tsx"
   ],
@@ -14026,6 +14076,10 @@
   ],
   "موافقة": [
    "app/(merchant)/dashboard/inventory/transfers/[transferId]/_components/TransferActions.tsx"
+  ],
+  "موافقة ونشر": [
+   "app/(merchant)/dashboard/reviews/_components/review-moderation.tsx",
+   "app/(merchant)/dashboard/reviews/_components/review-row-actions.tsx"
   ],
   "موبايل": [
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx",
@@ -14440,6 +14494,9 @@
   "هتشوف المبلغ بالظبط قبل ما تأكد. الأيام اللي فاضلة من باقتك بتتحسبلك.": [
    "app/(merchant)/dashboard/change-plan/_components/plan-picker.tsx"
   ],
+  "هتظهر \"مشتري موثق\" لما توافق.": [
+   "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
+  ],
   "هتعرف العميل بيسأل عن أنهي منتج من غير ما تسأله.": [
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
   ],
@@ -14554,6 +14611,9 @@
   ],
   "هيرجعلك في الرصيد": [
    "app/(merchant)/dashboard/change-plan/_components/plan-change-dialog.tsx"
+  ],
+  "هيظهر زرار \"اكتب تقييم\" في صفحة كل منتج، وكل تقييم بيوصلك هنا الأول — مش بيظهر في المتجر غير لما توافق عليه.": [
+   "app/(merchant)/dashboard/reviews/_components/customer-reviews-switch.tsx"
   ],
   "هيظهر للعميل «شحن مجاني» — ميزة بتشجّع على الشراء.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
@@ -14953,6 +15013,9 @@
   "{0} فتح وردية في فرع {1} برصيد {2}.": [
    "actions/pos/shift.actions.ts"
   ],
+  "{0} قيّم {1} بـ {2} من ٥. مش هيظهر في المتجر غير لما توافق عليه.": [
+   "lib/reviews/server.ts"
+  ],
   "{0} لازم يكون أقل من {1} حرف": [
    "actions/settings/seo.actions.ts"
   ],
@@ -15239,6 +15302,9 @@
   "اتفصل الدومين. متجرك لسه شغّال على رابط كاشو.": [
    "actions/store/custom-domain.actions.ts"
   ],
+  "اتقفلت تقييمات العملاء": [
+   "actions/products/reviews.actions.ts"
+  ],
   "اتلغت الشحنة — تقدر تشحن الطلب تاني": [
    "actions/store/shipments.actions.ts"
   ],
@@ -15283,6 +15349,9 @@
   ],
   "اختار تاريخ": [
    "validations/sales.schema.ts"
+  ],
+  "اختار تقييمك من نجمة لـ ٥ نجوم.": [
+   "lib/reviews/rules.ts"
   ],
   "اختار سبب الخسارة": [
    "validations/leads.schema.ts"
@@ -15476,6 +15545,9 @@
    "actions/store/settings.actions.ts",
    "actions/store/store-family.actions.ts"
   ],
+  "اكتب اسمك (حرفين على الأقل).": [
+   "lib/reviews/rules.ts"
+  ],
   "اكتب الإيميل": [
    "actions/auth/email-verification.actions.ts"
   ],
@@ -15517,6 +15589,9 @@
   ],
   "اكتب بيانات الاستلام كاملة": [
    "validations/sales.schema.ts"
+  ],
+  "اكتب رأيك في المنتج (١٠ حروف على الأقل).": [
+   "lib/reviews/rules.ts"
   ],
   "اكتب ردك": [
    "actions/sharks/apply.actions.ts"
@@ -15625,6 +15700,9 @@
   "الاسم طويل، خليه أقل من ٦٠ حرف.": [
    "actions/store/popups.actions.ts"
   ],
+  "الاسم طويل.": [
+   "lib/reviews/rules.ts"
+  ],
   "الاسم قصير جدًا": [
    "validations/auth.schema.ts",
    "validations/sales.schema.ts",
@@ -15683,7 +15761,9 @@
    "actions/settings/theme.actions.ts"
   ],
   "البيانات غير صحيحة": [
+   "actions/products/reviews.actions.ts",
    "actions/store/policies.actions.ts",
+   "actions/store/product-review.actions.ts",
    "actions/store/store-pause.actions.ts"
   ],
   "البيانات مستخدمة بالفعل، جرّب بريد أو رقم موبايل مختلف": [
@@ -15753,6 +15833,9 @@
   ],
   "التقديم متاح لصاحب المتجر بس": [
    "actions/sharks/apply.actions.ts"
+  ],
+  "التقييم طويل (٢٠٠٠ حرف بالكتير).": [
+   "lib/reviews/rules.ts"
   ],
   "التوكن مش صحيح — انسخه كامل من غير مسافات": [
    "actions/settings/pixels.actions.ts"
@@ -16017,6 +16100,9 @@
   "العلامة غير موجودة": [
    "actions/crm/customer-tags.actions.ts"
   ],
+  "العملاء يقدروا يكتبوا تقييمات دلوقتي": [
+   "actions/products/reviews.actions.ts"
+  ],
   "العملة الأصلية: {0}": [
    "lib/integrations/import/sink.ts"
   ],
@@ -16205,6 +16291,9 @@
   "المتجر غير موجود أو غير مصرح لك": [
    "actions/services/services.actions.ts"
   ],
+  "المتجر مش بيستقبل تقييمات دلوقتي.": [
+   "actions/store/product-review.actions.ts"
+  ],
   "المتجر مش موجود": [
    "actions/store/offers.actions.ts"
   ],
@@ -16313,7 +16402,8 @@
    "actions/pos/pos.actions.ts"
   ],
   "المنتج مش موجود.": [
-   "actions/products/products.actions.ts"
+   "actions/products/products.actions.ts",
+   "actions/store/product-review.actions.ts"
   ],
   "المنتج مكرر في التسوية": [
    "actions/inventory/adjustments.actions.ts"
@@ -16428,6 +16518,9 @@
   ],
   "بطاقة بنكية": [
    "lib/notifications/whatsapp.ts"
+  ],
+  "بعت تقييمات كتير في وقت قصير. استنى شوية وجرّب تاني.": [
+   "actions/store/product-review.actions.ts"
   ],
   "بعتنا أكواد كتير الساعة دي. جرّب تاني بعد شوية.": [
    "actions/auth/email-verification.actions.ts"
@@ -16573,6 +16666,9 @@
   ],
   "تعذّر قراءة الملف — تأكد أنه CSV أو XLSX صالح": [
    "actions/products/import-products.actions.ts"
+  ],
+  "تقييم جديد مستني موافقتك": [
+   "lib/reviews/server.ts"
   ],
   "تم إرسال الطلب للإدارة بنجاح": [
    "actions/services/services.actions.ts"
@@ -17025,6 +17121,9 @@
   "دمياط": [
    "lib/integrations/woocommerce/mappers.ts"
   ],
+  "ده تقييم كتبه العميل بنفسه — تقدر تنشره أو ترفضه أو تمسحه، بس مينفعش تعدّل كلامه.": [
+   "actions/products/reviews.actions.ts"
+  ],
   "ده نفس الإيميل الحالي.": [
    "actions/auth/email-verification.actions.ts"
   ],
@@ -17161,6 +17260,7 @@
    "validations/auth.schema.ts",
    "validations/sales.schema.ts",
    "actions/store/orders.actions.ts",
+   "lib/reviews/rules.ts",
    "lib/store/order-input.ts"
   ],
   "رقم الموبايل مستخدم بالفعل": [
@@ -17787,6 +17887,9 @@
   "مقدرناش نبعت الكود دلوقتي. جرّب كمان شوية أو تواصل مع المتجر.": [
    "actions/store/order-confirmation.actions.ts"
   ],
+  "مقدرناش نبعت تقييمك. جرّب تاني.": [
+   "actions/store/product-review.actions.ts"
+  ],
   "مقدرناش نجدد {0} دلوقتي، فرجّعنا {1} لرصيدك. هنحاول تاني تلقائي.": [
    "lib/domains/purchase.ts"
   ],
@@ -17895,6 +17998,9 @@
   ],
   "مينفعش إعادة المحاولة دلوقتي": [
    "actions/integrations/store-import.actions.ts"
+  ],
+  "مينفعش التقييم يكون فيه لينكات.": [
+   "lib/reviews/rules.ts"
   ],
   "نص المراجعة طويل (٢٠٠٠ حرف بالكتير).": [
    "actions/products/reviews.actions.ts"
