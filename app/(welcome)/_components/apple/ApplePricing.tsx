@@ -10,7 +10,6 @@ import { featureNameLabel, planNameLabel } from "../pricing-labels";
 import type { WelcomePlan, WelcomePlanFeature } from "../Pricing";
 import { useLandingCopy } from "./copy";
 import { FeatureIcon } from "./feature-icons";
-import { PlanCheckoutButton } from "./PlanCheckout";
 import Reveal from "./Reveal";
 import SectionHead from "./SectionHead";
 
@@ -87,14 +86,7 @@ function planList(plans: WelcomePlan[], index: number, specKeys: string[]) {
   return { base: prev, items: own.filter((f) => !prevKeys.includes(f.key)) };
 }
 
-export default function ApplePricing({
-  plans,
-  checkoutEnabled = false,
-}: {
-  plans: WelcomePlan[];
-  /** TEMP: cards pay straight on Paymob instead of going to /register (lib/payments/plan-checkout.ts). */
-  checkoutEnabled?: boolean;
-}) {
+export default function ApplePricing({ plans }: { plans: WelcomePlan[] }) {
   const c = useLandingCopy().pricing;
   const [cycle, setCycle] = useState<Cycle>("MONTHLY");
 
@@ -143,7 +135,6 @@ export default function ApplePricing({
               <PlanCard
                 plan={plan}
                 cycle={cycle}
-                checkoutEnabled={checkoutEnabled}
                 specKeys={specKeys}
                 list={planList(plans, i, specKeys)}
               />
@@ -156,7 +147,7 @@ export default function ApplePricing({
 
         <Compare plans={plans} rows={rows} cycle={cycle} />
 
-        <p className="mt-12 text-center text-[13px] text-(--al-faint)">{checkoutEnabled ? c.footnotePay : c.footnote}</p>
+        <p className="mt-12 text-center text-[13px] text-(--al-faint)">{c.footnote}</p>
       </div>
     </section>
   );
@@ -179,13 +170,11 @@ function FeatureRow({ feature, detail }: { feature: WelcomePlanFeature; detail: 
 function PlanCard({
   plan,
   cycle,
-  checkoutEnabled,
   specKeys,
   list,
 }: {
   plan: WelcomePlan;
   cycle: Cycle;
-  checkoutEnabled: boolean;
   specKeys: string[];
   list: ReturnType<typeof planList>;
 }) {
@@ -243,19 +232,9 @@ function PlanCard({
           )}
         </p>
 
-        {checkoutEnabled && price > 0 ? (
-          <PlanCheckoutButton
-            planId={plan.id}
-            planName={name}
-            cycle={cycle}
-            priceLabel={formatPiasters(price)}
-            className={cn("al-btn plan-cta", highlighted ? "al-btn-filled" : "al-btn-gray")}
-          />
-        ) : (
-          <Link href="/register" className={cn("al-btn plan-cta", highlighted ? "al-btn-filled" : "al-btn-gray")}>
-            {c.cta}
-          </Link>
-        )}
+        <Link href="/register" className={cn("al-btn plan-cta", highlighted ? "al-btn-filled" : "al-btn-gray")}>
+          {c.cta}
+        </Link>
       </div>
 
       <div className="plan-body">

@@ -2,14 +2,16 @@
  * Paymob (Egypt) — Intention API + Unified Checkout, and callback verification.
  * https://developers.paymob.com/paymob-docs/developers/intention-apis/create-intention
  *
- * Used twice:
- *  - Casho's own account (env PAYMOB_*) for merchants topping up their balance.
- *  - Each merchant's own account (StorePaymentSettings.paymob*) for their
- *    storefront orders.
+ * Used for each merchant's own account (StorePaymentSettings.paymob*), for
+ * their storefront orders. Casho's own account (env PAYMOB_*) is retired: no
+ * top-up or plan payment can start on it, and `getPlatformPaymobCredentials`
+ * only lets its callbacks settle payments already in flight.
  *
  * Amounts are integer cents, which is exactly our piasters.
  */
 import crypto from "crypto";
+
+import { dashboardCallbackBase } from "@/lib/payments/callback-base";
 
 export type PaymobCredentials = {
   secretKey: string;
@@ -32,7 +34,7 @@ export function paymobKeyMode(key: string, kind: "secret" | "public"): PaymobMod
   return match ? (match[1] as PaymobMode) : null;
 }
 
-/** Casho's own account, or null when the env isn't set (online top-ups off). */
+/** Casho's own (retired) account, or null when the env isn't set. Only the top-up / plan callbacks read it, to verify payments already in flight. */
 export function getPlatformPaymobCredentials(): PaymobCredentials | null {
   const secretKey = process.env.PAYMOB_SECRET_KEY?.trim();
   const publicKey = process.env.PAYMOB_PUBLIC_KEY?.trim();
@@ -260,20 +262,7 @@ export function verifyPaymobHmac(tx: PaymobTransaction, hmac: string | null, hma
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-/**
- * Base URL Paymob sends the payer back to (and posts webhooks to): the
- * dashboard host — app.casho.store, or app.localhost:3000 in dev — never the
- * bare root domain. The port is kept (dropping it broke local returns).
- */
+/** Base URL Paymob sends the payer back to (and posts webhooks to) — see `dashboardCallbackBase`. */
 export function paymobCallbackBaseUrl() {
-  const raw = (process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL)?.replace(/\/$/, "");
-  if (!raw) throw new Error("APP_URL is required for Paymob payments");
-  const rootDomain = process.env.ROOT_DOMAIN || "casho.store";
-  try {
-    const url = new URL(raw);
-    if (url.hostname === rootDomain) return `${url.protocol}//app.${url.host}`;
-  } catch {
-    // fall through
-  }
-  return raw;
+  return dashboardCallbackBase();
 }

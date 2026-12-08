@@ -16,7 +16,11 @@ import {
   createNotification,
   formatPiastersAsEgp,
 } from "@/lib/notifications/in-app";
-import { createPaymobCheckout, getPlatformPaymobCredentials, paymobCallbackBaseUrl } from "@/lib/paymob";
+import { TOPUP_METHODS } from "@/constants/topup";
+import { createKashierSession, getKashierConfig } from "@/lib/kashier";
+import { dashboardCallbackBase } from "@/lib/payments/callback-base";
+import { KASHIER_SESSION_TTL_MINUTES } from "@/lib/payments/kashier-topup";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
 type CreateTopupRequestInput = {
   storeId: string;
@@ -74,6 +78,10 @@ export async function CreateTopupRequestAction({
         success: false,
         message: "قيمة الشحن غير صحيحة",
       };
+    }
+    // Only the manual transfers; a card / wallet top-up goes through InitiateKashierTopupAction.
+    if (!TOPUP_METHODS.some((m) => m.value === method)) {
+      return { success: false, message: "طريقة الشحن مش متاحة" };
     }
 
     const store = await prisma.store.findUnique({
@@ -144,14 +152,14 @@ export async function CreateTopupRequestAction({
   }
 }
 
+/** Payment pages one store may have open at once — a double click is fine, a loop isn't. */
+const MAX_OPEN_KASHIER_TOPUPS = 5;
+
 /**
- * Opens Paymob's hosted checkout (cards + mobile wallets) for a top-up. The
- * balance is credited by the Paymob callback, never here.
+ * Opens Kashier's hosted payment page (cards + mobile wallets) for a top-up.
+ * The balance is credited by the Kashier callbacks / cron, never here.
  */
-export async function InitiatePaymobTopupAction(
-  storeId: string,
-  amountInPiasters: number,
-): Promise<ActionResult> {
+export async function InitiateKashierTopupAction(storeId: string, amountInPiasters: number): Promise<ActionResult> {
   let checkoutUrl: string;
   try {
     const userId = await requireUserId();
@@ -161,47 +169,62 @@ export async function InitiatePaymobTopupAction(
       return { success: false, message: "قيمة الشحن غير صحيحة" };
     }
 
-    const creds = getPlatformPaymobCredentials();
-    if (!creds) {
+    const config = getKashierConfig();
+    if (!config) {
       return { success: false, message: "الدفع الأونلاين مش متاح دلوقتي — استخدم التحويل اليدوي." };
     }
 
     const store = await prisma.store.findUnique({
       where: { id: storeId },
-      select: { id: true, name: true, user: { select: { name: true, email: true, phone_number: true } } },
+      select: { id: true, user: { select: { email: true } } },
     });
-
     if (!store) {
       return { success: false, message: "المتجر غير موجود" };
     }
 
-    const topupRequest = await prisma.topupRequest.create({
-      data: {
+    const open = await prisma.topupRequest.count({
+      where: {
         storeId,
-        amount: amountInPiasters,
-        method: TopupMethod.PAYMOB,
+        method: TopupMethod.KASHIER,
         status: TopupRequestStatus.PENDING,
+        createdAt: { gte: new Date(Date.now() - KASHIER_SESSION_TTL_MINUTES * 60_000) },
       },
+    });
+    if (open >= MAX_OPEN_KASHIER_TOPUPS) {
+      return { success: false, message: "عندك محاولات دفع كتير مفتوحة. استنى شوية وجرّب تاني." };
+    }
+
+    const topupRequest = await prisma.topupRequest.create({
+      data: { storeId, amount: amountInPiasters, method: TopupMethod.KASHIER, status: TopupRequestStatus.PENDING },
       select: { id: true },
     });
-    await recordPaymentInitiated(storeId, topupRequest.id, amountInPiasters, TopupMethod.PAYMOB);
+    await recordPaymentInitiated(storeId, topupRequest.id, amountInPiasters, TopupMethod.KASHIER);
 
-    const callbackUrl = `${paymobCallbackBaseUrl()}/api/payments/paymob/topup`;
-    ({ url: checkoutUrl } = await createPaymobCheckout(creds, {
-      amountCents: amountInPiasters,
-      items: [{ name: "Casho balance top-up", amountCents: amountInPiasters, quantity: 1 }],
-      billing: {
-        firstName: store.user.name || store.name,
-        phone: store.user.phone_number || "NA",
-        email: store.user.email,
-      },
-      specialReference: topupRequest.id,
-      notificationUrl: callbackUrl,
-      redirectionUrl: callbackUrl,
-      extras: { storeId: store.id, type: "topup" },
-    }));
+    try {
+      const callback = `${dashboardCallbackBase()}/api/payments/kashier/topup/${topupRequest.id}`;
+      const session = await createKashierSession(config, {
+        orderId: topupRequest.id,
+        amountPiasters: amountInPiasters,
+        merchantRedirect: callback,
+        serverWebhook: callback,
+        display: (await loadDashboardLocale()) === "en" ? "en" : "ar",
+        customer: { email: store.user.email, reference: store.id },
+        description: "Casho balance top-up",
+        metaData: { storeId: store.id, type: "topup" },
+        ttlMinutes: KASHIER_SESSION_TTL_MINUTES,
+      });
+      await prisma.topupRequest.update({ where: { id: topupRequest.id }, data: { checkoutId: session.id } });
+      checkoutUrl = session.url;
+    } catch (error) {
+      // Nothing was paid: close it so it doesn't wait in the admin's list.
+      await prisma.topupRequest.updateMany({
+        where: { id: topupRequest.id, status: TopupRequestStatus.PENDING },
+        data: { status: TopupRequestStatus.REJECTED, note: "صفحة دفع Kashier ما اتفتحتش" },
+      });
+      throw error;
+    }
   } catch (error) {
-    console.error("InitiatePaymobTopupAction Error:", error);
+    console.error("InitiateKashierTopupAction Error:", error);
     return { success: false, message: "مقدرناش نفتح صفحة الدفع. جرّب تاني أو استخدم التحويل اليدوي." };
   }
 

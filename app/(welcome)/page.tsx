@@ -18,7 +18,6 @@ import { ComingSoon } from "./_components/ComingSoon";
 
 import type { Metadata } from "next";
 import { getAllActivePlans } from "@/lib/entitlements";
-import { isDirectPlanCheckoutEnabled } from "@/lib/payments/plan-checkout";
 import { getPublishedShowcase } from "@/lib/showcase/public";
 import type { WelcomePlan } from "./_components/Pricing";
 import HeroClaim from "./_components/apple/HeroClaim";
@@ -75,7 +74,7 @@ export default async function Page() {
       <ThemesRail />
       {showcase.length > 0 && <Showcase sites={showcase} />}
       <SharksTeaser />
-      <ApplePricing plans={plans} checkoutEnabled={isDirectPlanCheckoutEnabled()} />
+      <ApplePricing plans={plans} />
       <AppleFAQ />
       <FinalCTA />
     </div>

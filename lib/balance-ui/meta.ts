@@ -18,7 +18,7 @@ export const METHOD_LABELS: Record<TopupMethod, string> = {
   get VODAFONE_CASH() { return tr("فودافون كاش"); },
   get INSTAPAY() { return tr("إنستاباي"); },
   get BANK_TRANSFER() { return tr("تحويل بنكي"); },
-  get KASHIER() { return tr("دفع أونلاين"); },
+  get KASHIER() { return tr("كارت أو محفظة (Kashier)"); },
   get PAYMOB() { return tr("كارت أو محفظة (Paymob)"); },
 };
 

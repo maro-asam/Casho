@@ -1,7 +1,7 @@
 /**
  * What happens once a payment gateway tells us how a payment ended — shared by
- * every provider's callback (Paymob, and the retired Kashier one). Every write
- * is conditional, so replayed or concurrent callbacks change nothing twice.
+ * every provider's callback (Kashier for top-ups, Paymob for storefront orders).
+ * Every write is conditional, so replayed or concurrent callbacks change nothing twice.
  */
 import { BalanceTransactionType, NotificationType, OrderStatus, TopupRequestStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -113,8 +113,10 @@ export async function settleTopupPayment(input: {
   topupRequestId: string;
   paid: boolean;
   paymentReference: string | null;
-  /** Shown to the merchant, e.g. "Paymob". */
+  /** Shown to the merchant, e.g. "Kashier". */
   providerLabel: string;
+  /** Why it was refused, when it isn't a declined payment (e.g. the page expired unpaid). */
+  failureNote?: string;
 }): Promise<"credited" | "already" | "failed" | "missing"> {
   const topup = await prisma.topupRequest.findUnique({
     where: { id: input.topupRequestId },
@@ -126,7 +128,7 @@ export async function settleTopupPayment(input: {
   if (!input.paid) {
     await prisma.topupRequest.updateMany({
       where: { id: topup.id, status: TopupRequestStatus.PENDING },
-      data: { status: TopupRequestStatus.REJECTED, note: `فشل الدفع عبر ${input.providerLabel}`, transferRef: input.paymentReference },
+      data: { status: TopupRequestStatus.REJECTED, note: input.failureNote ?? `فشل الدفع عبر ${input.providerLabel}`, transferRef: input.paymentReference },
     });
     return "failed";
   }

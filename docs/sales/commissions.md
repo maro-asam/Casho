@@ -12,7 +12,7 @@ Engine and rules: `lib/sales/`. Admin mutations: `actions/admin/sales.actions.ts
 | Customer | The merchant `User`. Counted once, even with several stores. |
 | Attribution | `SalesAttribution` (one per customer, unique). Created in the signup transaction. Admin changes are append-only `SalesAttributionChange` rows. |
 | Remembered code | `signupRef` cookie, 30 days, last link wins. The proxy writes it for any `?ref=` on casho.store / app.casho.store (never storefronts). Signup shows it as "هتسجّل بكود الإحالة X" (change/clear allowed) or offers a "معاك كود إحالة؟" field. A typed code that doesn't resolve is a field error. See `lib/sales/ref-cookie.ts`, `readSignupFormReferral`. |
-| Qualifying payment | A `BalanceTransaction` of type `SUBSCRIPTION_CHARGE`. Subscriptions are paid from the store balance, and the balance is funded only by HMAC-verified Paymob callbacks or admin-approved top-ups. Browser redirects are never trusted. |
+| Qualifying payment | A `BalanceTransaction` of type `SUBSCRIPTION_CHARGE`. Subscriptions are paid from the store balance, and the balance is funded only by Kashier top-ups confirmed server-side (a signed callback or Kashier's own answer about the session) or admin-approved transfers (Casho's own Paymob account is retired; its HMAC-verified callbacks only settle payments already in flight). An unsigned browser redirect is never trusted. |
 | Commission | `SalesCommission`: an immutable snapshot (basis, rate, tier, position, rule id, cohort, eligibility end, payment ref). Unique on `(balanceTransactionId, kind)`. |
 | Correction | `SalesCommissionAdjustment` (signed piasters, reason, actor). Refund-credit clawbacks are unique per ledger row. |
 | Bonus / deduction | `SalesRepAdjustment` (kind `BONUS`/`DEDUCTION`, signed piasters, reason the rep sees, actor). On the rep, not on a commission. |
@@ -124,7 +124,7 @@ Duplicate deliveries, retries and concurrent hooks hit the unique keys (P2002) a
    - Also try the Google button: the ref survives in the `signupRef` cookie.
    - The customer appears under العملاء as "سجّل ولم يدفع".
 3. **Payment**:
-   - Approve a top-up for that store (or pay through Paymob with test keys), then activate or choose a plan.
+   - Approve a top-up for that store (or pay through Kashier with test keys), then activate or choose a plan.
    - One acquisition commission appears at 17%, position 1, with the ledger reference.
    - Re-running the cron does not duplicate it.
 4. **Renewal**: renew from the admin store page → a 6% renewal commission appears.

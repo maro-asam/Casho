@@ -1,5 +1,6 @@
 /**
- * Renews due subscriptions from the store balance, moves unpaid ones through
+ * Settles Kashier top-ups whose callback never came (lib/payments/kashier-topup),
+ * renews due subscriptions from the store balance, moves unpaid ones through
  * grace → past due, and warns stores whose balance won't cover the next
  * renewal, then re-syncs sales commissions for recent ledger activity (a safety
  * net for any missed billing hook — lib/sales/engine), alerts reps about trials
@@ -18,6 +19,7 @@ import { sweepDomainRegistrations } from "@/lib/domains/purchase";
 import { sweepAnalytics } from "@/lib/analytics/retention";
 import { sweepLeadConversions } from "@/lib/leads/conversion";
 import { sweepLeadFollowUpReminders } from "@/lib/leads/notify";
+import { sweepKashierTopups } from "@/lib/payments/kashier-topup";
 
 async function handler(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
@@ -25,6 +27,11 @@ async function handler(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // First, so a top-up paid on Kashier counts toward this run's renewals.
+  const kashierTopups = await sweepKashierTopups().catch((error) => {
+    console.error("[cron] kashier top-ups", error);
+    return { error: "kashier top-ups sweep failed" };
+  });
   const subscriptions = await sweepSubscriptions();
   const sales = await sweepSalesCommissions().catch((error) => {
     console.error("[cron] sales commissions", error);
@@ -60,7 +67,7 @@ async function handler(req: NextRequest) {
     console.error("[cron] lead follow-up reminders", error);
     return { error: "lead reminders sweep failed" };
   });
-  return NextResponse.json({ ...subscriptions, sales, salesAlerts, unpaidOrders, domains, analytics, leadConversions, leadReminders });
+  return NextResponse.json({ ...subscriptions, kashierTopups, sales, salesAlerts, unpaidOrders, domains, analytics, leadConversions, leadReminders });
 }
 
 export const GET = handler;

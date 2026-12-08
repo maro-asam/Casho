@@ -1,20 +1,17 @@
 /**
- * TEMP (Nov 2026, Paymob onboarding): the landing page's pricing cards pay for
- * a plan straight on Paymob (Casho's own account), with no account first —
- * Paymob's review wants "pick a product → pay on their page" on the site.
+ * RETIRED (Dec 2026): Casho no longer takes payments on its own Paymob account.
+ * The landing page's pricing cards used to pay for a plan straight on Paymob
+ * (Nov 2026, for Paymob's onboarding review); they go to /register now and no
+ * checkout can start. What's left settles a payment already in flight:
+ * `/api/payments/paymob/plan` → `settlePlanCheckout` → /payment-status.
  *
  * No table of its own: each checkout is a SecurityLog row (PLAN_CHECKOUT_STARTED,
  * details in `metadata`) that flips to PLAN_CHECKOUT_PAID once Paymob confirms.
  * The admin gets a Telegram message and activates the payer's store by hand.
- *
- * To turn it off: set DIRECT_PLAN_CHECKOUT to false — the cards go back to
- * /register and the callback route keeps settling in-flight payments.
  */
 import { prisma } from "@/lib/prisma";
 import { sendTelegramMessage } from "@/lib/notifications/telegram";
 import { getPlatformPaymobCredentials, verifyPaymobHmac, type PaymobTransaction } from "@/lib/paymob";
-
-export const DIRECT_PLAN_CHECKOUT = true;
 
 export const PLAN_CHECKOUT_STARTED = "PLAN_CHECKOUT_STARTED";
 export const PLAN_CHECKOUT_PAID = "PLAN_CHECKOUT_PAID";
@@ -41,46 +38,6 @@ export type PlanCheckoutMeta = {
 };
 
 export type PlanCheckoutOutcome = "success" | "failed" | "pending" | "invalid";
-
-/** On only while the flag is set and Casho's Paymob keys are configured. */
-export function isDirectPlanCheckoutEnabled() {
-  return DIRECT_PLAN_CHECKOUT && getPlatformPaymobCredentials() !== null;
-}
-
-const HOUR = 60 * 60 * 1000;
-const LIMITS = { perIp: 10, perPhone: 5 };
-
-function recentCheckouts(where: object) {
-  return prisma.securityLog.count({
-    where: {
-      event: { in: [PLAN_CHECKOUT_STARTED, PLAN_CHECKOUT_PAID] },
-      createdAt: { gte: new Date(Date.now() - HOUR) },
-      ...where,
-    },
-  });
-}
-
-/** Intentions cost nothing, but a bot shouldn't be able to mint them endlessly. */
-export async function isPlanCheckoutRateLimited(input: { phone: string; ipAddress: string | null }) {
-  const checks = [
-    recentCheckouts({ metadata: { path: ["phone"], equals: input.phone } }).then((n) => n >= LIMITS.perPhone),
-  ];
-  if (input.ipAddress) {
-    checks.push(recentCheckouts({ ipAddress: input.ipAddress }).then((n) => n >= LIMITS.perIp));
-  }
-  return (await Promise.all(checks)).some(Boolean);
-}
-
-export async function recordPlanCheckout(meta: PlanCheckoutMeta, request: { ipAddress: string | null; userAgent: string | null }) {
-  await prisma.securityLog.create({
-    data: {
-      event: PLAN_CHECKOUT_STARTED,
-      ipAddress: request.ipAddress,
-      userAgent: request.userAgent,
-      metadata: meta,
-    },
-  });
-}
 
 const CYCLE_LABEL: Record<PlanCycle, string> = { MONTHLY: "شهري", YEARLY: "سنوي" };
 

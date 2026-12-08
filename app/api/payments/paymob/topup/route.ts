@@ -1,4 +1,7 @@
 /**
+ * RETIRED (Dec 2026): Casho no longer takes top-ups on its own Paymob account,
+ * so none can start. These callbacks stay so a top-up already in flight still
+ * credits the balance; delete them (and PAYMOB_* env) once none can be.
  * Paymob callbacks for balance top-ups on Casho's own account.
  *  - POST: server-to-server "transaction processed" webhook (the source of truth).
  *  - GET:  the merchant's browser coming back from the checkout.

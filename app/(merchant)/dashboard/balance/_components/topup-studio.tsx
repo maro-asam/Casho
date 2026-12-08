@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Check, Copy, CreditCard, ImagePlus, Landmark, Loader2, Smartphone, Wallet, X } from "lucide-react";
+import { Check, Copy, CreditCard, ImagePlus, Landmark, Loader2, Lock, Smartphone, Wallet, X } from "lucide-react";
 import { toast } from "sonner";
 import type { TopupMethod } from "@prisma/client";
 
-import { CreateTopupRequestAction, InitiatePaymobTopupAction } from "@/actions/balance/topup.actions";
-import { PaymobCoverage, PaymobMark } from "@/components/payments/PaymobCoverage";
+import { CreateTopupRequestAction, InitiateKashierTopupAction } from "@/actions/balance/topup.actions";
 import { Card, Row, Rows, SegmentedButtons, appleButton } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +16,7 @@ import { TOPUP_METHODS } from "@/constants/topup";
 import { formatMoney } from "@/lib/balance-ui/meta";
 import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
 import { cn } from "@/lib/utils";
-import { lazyIntl, tr } from "@/lib/i18n/dashboard";
+import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
 const MIN_EGP = 10;
 const nf = lazyIntl.number();
@@ -31,7 +31,7 @@ type Props = {
   cycleWord: string;
   nextRenewal: string | null;
   initialAmount: number | null;
-  /** Casho's Paymob account is configured. */
+  /** Casho's Kashier account is configured (cards + wallets). */
   onlineAvailable: boolean;
 };
 
@@ -89,9 +89,9 @@ export function TopupStudio({ storeId, balance, price, periodDays, cycleWord, ne
     setError(null);
     if (!valid) return setError(tr("أقل مبلغ {0} جنيه.", MIN_EGP));
     startTransition(async () => {
-      // Redirects to Paymob on success; only returns on failure.
-      const result = await InitiatePaymobTopupAction(storeId, piasters);
-      if (result && !result.success) setError(result.message);
+      // Redirects to Kashier on success; only returns on failure.
+      const result = await InitiateKashierTopupAction(storeId, piasters);
+      if (result && !result.success) setError(trv(result.message));
     });
   }
 
@@ -102,7 +102,7 @@ export function TopupStudio({ storeId, balance, price, periodDays, cycleWord, ne
     startTransition(async () => {
       const result = await CreateTopupRequestAction({ storeId, amount: piasters, method, transferRef, receiptImage: receipt, note });
       if (!result.success) {
-        setError(result.message);
+        setError(trv(result.message));
         return;
       }
       toast.success(tr("طلبك وصل — هنضيف الرصيد أول ما نتأكد من التحويل"));
@@ -153,40 +153,57 @@ export function TopupStudio({ storeId, balance, price, periodDays, cycleWord, ne
         <Card
           title={tr("طريقة الدفع")}
           action={
-            <SegmentedButtons
-              label={tr("طريقة الدفع")}
-              value={mode}
-              onChange={setMode}
-              role="tablist"
-              options={[
-                ["online", tr("كارت أو محفظة")],
-                ["manual", tr("تحويل يدوي")],
-              ]}
-            />
+            onlineAvailable && (
+              <SegmentedButtons
+                label={tr("طريقة الدفع")}
+                value={mode}
+                onChange={setMode}
+                role="tablist"
+                options={[
+                  ["online", tr("كارت أو محفظة")],
+                  ["manual", tr("تحويل يدوي")],
+                ]}
+              />
+            )
           }
         >
           {mode === "online" ? (
-            onlineAvailable ? (
-              <div className="space-y-4 px-5 pb-5">
-                <div className="flex items-center gap-3">
-                  <PaymobMark />
-                  <p className="text-[15px] leading-6 text-muted-foreground">
-                    {tr("هتدفع على صفحة Paymob الآمنة وترجع هنا والرصيد مضاف على طول.")}
-                  </p>
-                </div>
-                <PaymobCoverage className="rounded-[14px] bg-(--fill-3)/50 p-4" />
-                <p className="text-[13px] leading-5 text-muted-foreground">
-                  {tr("عايز تدفع بـ InstaPay؟ اختار")}{" "}
-                  <button type="button" onClick={() => { setMode("manual"); setMethod("INSTAPAY"); }} className="font-semibold text-primary hover:underline">
-                    {tr("تحويل يدوي ← إنستاباي")}
-                  </button>
+            <div className="space-y-4 px-5 pb-5">
+              <div className="flex items-center gap-3">
+                {/* Kashier's mark is a wide wordmark: a white plate, not a square tile. */}
+                <span className="grid h-10 shrink-0 place-items-center rounded-[11px] bg-white px-2.5 ring-[0.5px] ring-black/10 ring-inset dark:ring-white/15">
+                  <Image src="/payment-logos/kashier.svg" alt="Kashier" width={72} height={23} />
+                </span>
+                <p className="text-[15px] leading-6 text-muted-foreground">
+                  {tr("هتدفع على صفحة Kashier الآمنة وترجع هنا، والرصيد بيتضاف أول ما الدفع يتأكد.")}
                 </p>
               </div>
-            ) : (
-              <p className="px-5 pb-5 text-[15px] leading-6 text-muted-foreground">
-                {tr("الدفع الأونلاين مش متاح دلوقتي — حوّل يدوي بفودافون كاش أو InstaPay أو تحويل بنكي وهنضيف الرصيد بعد المراجعة.")}
+              <div className="space-y-3 rounded-[14px] bg-(--fill-3)/50 p-4">
+                {ONLINE_COVERAGE().map(({ icon: Icon, tint, title, items }) => (
+                  <div key={title} className="flex items-start gap-3">
+                    <span className={cn("grid size-7 shrink-0 place-items-center rounded-[8px] text-white", tint)}>
+                      <Icon className="size-4" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[13px] font-semibold text-muted-foreground">{title}</p>
+                      <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label={title}>
+                        {items.map((item) => (
+                          <li key={item} className="rounded-full bg-(--fill-3) px-2.5 py-1 text-[13px] leading-4">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[13px] leading-5 text-muted-foreground">
+                {tr("عايز تدفع بـ InstaPay؟ اختار")}{" "}
+                <button type="button" onClick={() => { setMode("manual"); setMethod("INSTAPAY"); }} className="font-semibold text-primary hover:underline">
+                  {tr("تحويل يدوي ← إنستاباي")}
+                </button>
               </p>
-            )
+            </div>
           ) : (
             <div className="space-y-5 px-5 pb-5">
               <div className="grid gap-2 sm:grid-cols-3">
@@ -311,18 +328,24 @@ export function TopupStudio({ storeId, balance, price, periodDays, cycleWord, ne
         <button
           type="button"
           className={cn(appleButton.filled, "h-[50px] w-full text-[17px]")}
-          disabled={pending || uploading || !valid || (mode === "online" && !onlineAvailable)}
+          disabled={pending || uploading || !valid}
           onClick={mode === "online" ? payOnline : submitManual}
         >
-          {pending && <Loader2 className="size-4 animate-spin" />}
+          {pending ? <Loader2 className="size-4 animate-spin" /> : mode === "online" && <Lock className="size-4" />}
           {mode === "online" ? tr("ادفع {0}", valid ? formatMoney(piasters) : "") : tr("ابعت طلب الشحن")}
         </button>
         <p className="px-4 text-center text-[13px] text-muted-foreground">
-          {mode === "online" ? tr("مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Paymob.") : tr("هيوصلك إشعار أول ما الرصيد يتضاف.")}
+          {mode === "online" ? tr("مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Kashier.") : tr("هيوصلك إشعار أول ما الرصيد يتضاف.")}
         </p>
       </aside>
     </div>
   );
 }
+
+/** What a Kashier payment page takes. */
+const ONLINE_COVERAGE = () => [
+  { icon: CreditCard, tint: "bg-primary", title: tr("كروت بنكية"), items: ["Visa", "Mastercard", tr("ميزة")] },
+  { icon: Smartphone, tint: "bg-(--sys-red)", title: tr("محافظ إلكترونية"), items: [tr("فودافون كاش"), tr("أورنج كاش"), tr("اتصالات كاش (e& cash)"), "WE Pay"] },
+];
 
 const TILE = "apple-press rounded-[14px] p-3.5 text-start ring-inset transition-[background-color,box-shadow] duration-200 ease-(--ease-apple) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";

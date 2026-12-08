@@ -10,7 +10,7 @@ export default function TermsPage() {
   return (
     <div className="max-w-3xl mx-auto py-16 px-4" dir="rtl">
       <h1 className="text-3xl font-bold mb-2">الشروط والأحكام</h1>
-      <p className="text-muted-foreground mb-10">آخر تحديث: يونيو 2026</p>
+      <p className="text-muted-foreground mb-10">آخر تحديث: ديسمبر 2026</p>
 
       <section className="space-y-8 text-sm leading-relaxed text-foreground/80">
 
@@ -44,7 +44,7 @@ export default function TermsPage() {
         <div>
           <h2 className="text-lg font-semibold text-foreground mb-2">٤. الرصيد والاشتراك</h2>
           <ul className="list-disc list-inside space-y-1">
-            <li>تعمل المنصة بنظام رصيد مدفوع مسبقًا يُشحن عبر بوابة الدفع Paymob (كروت ومحافظ إلكترونية) أو بالتحويل المباشر.</li>
+            <li>تعمل المنصة بنظام رصيد مدفوع مسبقًا يُشحن عبر بوابة الدفع Kashier (كروت ومحافظ إلكترونية) أو بالتحويل المباشر (فودافون كاش، إنستاباي، أو تحويل بنكي) ويُضاف التحويل بعد مراجعته.</li>
             <li>يُخصم رسم الاشتراك الشهري تلقائيًا من رصيدك عند تجديد الاشتراك.</li>
             <li>في حال عدم كفاية الرصيد عند انتهاء الاشتراك أو الفترة التجريبية، يُعلَّق المتجر فورًا حتى يُشحن الرصيد.</li>
             <li>تخضع عمليات الاسترداد لسياسة الاسترداد المنفصلة المتاحة على المنصة.</li>

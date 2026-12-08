@@ -120,14 +120,17 @@
  "الملخص": "Summary",
  "كارت أو محفظة (Paymob)": "Card or wallet (Paymob)",
  "كارت أو محفظة": "Card or wallet",
- "هتدفع على صفحة Paymob الآمنة وترجع هنا والرصيد مضاف على طول.": "You'll pay on Paymob's secure page and come back here with the balance added right away.",
+ "هتدفع على صفحة Kashier الآمنة وترجع هنا، والرصيد بيتضاف أول ما الدفع يتأكد.": "You'll pay on Kashier's secure page and come back here; the balance is added as soon as the payment is confirmed.",
  "عايز تدفع بـ InstaPay؟ اختار": "Want to pay with InstaPay? Choose",
  "تحويل يدوي ← إنستاباي": "Manual transfer → InstaPay",
  "الدفع الأونلاين مش متاح دلوقتي — حوّل يدوي بفودافون كاش أو InstaPay أو تحويل بنكي وهنضيف الرصيد بعد المراجعة.": "Online payment isn't available right now — transfer manually by Vodafone Cash, InstaPay or bank transfer and we'll add the balance after review.",
- "مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Paymob.": "We never store your card or wallet details — payment happens entirely on Paymob.",
+ "مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Kashier.": "We never store your card or wallet details — payment happens entirely on Kashier.",
  "الدفع الأونلاين مش متاح دلوقتي — استخدم التحويل اليدوي.": "Online payment isn't available right now — use a manual transfer.",
  "مقدرناش نفتح صفحة الدفع. جرّب تاني أو استخدم التحويل اليدوي.": "Couldn't open the payment page. Try again or use a manual transfer.",
  "دومين": "Domain",
  "استرجاع دومين": "Domain refund",
- "شراء / تجديد دومين": "Domain purchase / renewal"
+ "شراء / تجديد دومين": "Domain purchase / renewal",
+ "كارت أو محفظة (Kashier)": "Card or wallet (Kashier)",
+ "بنأكد الدفع مع Kashier — الرصيد هيتضاف أول ما يتأكد، عادةً في دقايق.": "We're confirming the payment with Kashier — the balance is added once it's confirmed, usually within minutes.",
+ "عندك محاولات دفع كتير مفتوحة. استنى شوية وجرّب تاني.": "You have too many payment attempts open. Wait a little and try again."
 }

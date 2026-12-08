@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CreditCard, Smartphone } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -44,14 +43,5 @@ export function PaymobCoverage({ className, compact = false }: { className?: str
         </div>
       ))}
     </div>
-  );
-}
-
-/** Paymob's wordmark on a white squircle. */
-export function PaymobMark() {
-  return (
-    <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-white p-0.5 ring-[0.5px] ring-black/10 ring-inset dark:ring-white/15">
-      <Image src="/payment-logos/paymob.svg" alt="Paymob" width={36} height={36} />
-    </span>
   );
 }

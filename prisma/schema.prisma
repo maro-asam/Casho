@@ -1330,6 +1330,8 @@ model TopupRequest {
   note         String?
   transferRef  String?
   receiptImage String?
+  /// The gateway's hosted checkout for an online top-up (Kashier payment session id), to ask it how the payment ended.
+  checkoutId   String?
 
   storeId String
   store   Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)

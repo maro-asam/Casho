@@ -1432,7 +1432,8 @@
    "app/(merchant)/dashboard/services/page.tsx"
   ],
   "أورنج كاش": [
-   "components/payments/PaymobCoverage.tsx"
+   "components/payments/PaymobCoverage.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "أوسع تغطية في مصر، حتى القرى والمناطق البعيدة.": [
    "lib/shipping/carriers.ts"
@@ -2405,7 +2406,8 @@
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
   "اتصالات كاش (e& cash)": [
-   "components/payments/PaymobCoverage.tsx"
+   "components/payments/PaymobCoverage.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "اتصل بحسابك التجاري على انستجرام بنقرة واحدة": [
    "app/(merchant)/dashboard/instagram/page.tsx"
@@ -4298,9 +4300,6 @@
   ],
   "الدفع الأونلاين بالكارت وأي محفظة (فودافون كاش، أورنج، اتصالات، WE Pay) عن طريق Paymob تقدر تفعّله بعدين من صفحة طرق الدفع.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
-  ],
-  "الدفع الأونلاين مش متاح دلوقتي — حوّل يدوي بفودافون كاش أو InstaPay أو تحويل بنكي وهنضيف الرصيد بعد المراجعة.": [
-   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "الدفع المقسّم في الكاشير محسوب بمبلغ كل طريقة لوحدها": [
    "app/(merchant)/dashboard/reports/_components/tab-sales.tsx"
@@ -6488,6 +6487,9 @@
   ],
   "بمعدل البيع الحالي، المخزون مكفي أكتر من أسبوعين.": [
    "app/(merchant)/dashboard/reports/_components/tab-inventory.tsx"
+  ],
+  "بنأكد الدفع مع Kashier — الرصيد هيتضاف أول ما يتأكد، عادةً في دقايق.": [
+   "app/(merchant)/dashboard/balance/page.tsx"
   ],
   "بنبعتلك تنبيه قبل التجديد بـ ٣ أيام. لو الرصيد مكفاش يوم التجديد، المتجر بيتوقف لحد ما تشحن، ولما تشحن بيرجع يشتغل لوحده.": [
    "app/(merchant)/dashboard/change-plan/page.tsx"
@@ -8778,9 +8780,6 @@
   ],
   "دعوة للانضمام إلى متجر": [
    "app/(merchant)/dashboard/invitation/[invitationId]/page.tsx"
-  ],
-  "دفع أونلاين": [
-   "lib/balance-ui/meta.ts"
   ],
   "دفعات اشتراك مُحالة": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
@@ -11100,6 +11099,7 @@
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
    "app/(merchant)/pos/_components/pos-ui.tsx",
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
    "app/(merchant)/dashboard/orders/_components/order-meta.ts"
   ],
   "فودافون كاش / محفظة الكترونية": [
@@ -11384,6 +11384,9 @@
   "كارت أو محفظة": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
+  "كارت أو محفظة (Kashier)": [
+   "lib/balance-ui/meta.ts"
+  ],
   "كارت أو محفظة (Paymob)": [
    "lib/balance-ui/meta.ts"
   ],
@@ -11494,7 +11497,7 @@
   "كتابة وصف المنتجات": [
    "app/(merchant)/dashboard/services/page.tsx"
   ],
-  "كتبها من المتجر": [
+  "كتبها العميل": [
    "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
   ],
   "كحلي": [
@@ -11522,7 +11525,8 @@
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
   ],
   "كروت بنكية": [
-   "components/payments/PaymobCoverage.tsx"
+   "components/payments/PaymobCoverage.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
@@ -12744,7 +12748,8 @@
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
   "محافظ إلكترونية": [
-   "components/payments/PaymobCoverage.tsx"
+   "components/payments/PaymobCoverage.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "محافظ البنوك": [
    "components/payments/PaymobCoverage.tsx"
@@ -13158,7 +13163,7 @@
   "مش هتقدر تطلب من متجرك": [
    "app/(merchant)/dashboard/fraud/page.tsx"
   ],
-  "مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Paymob.": [
+  "مش هنحفظ بيانات كارتك أو محفظتك — الدفع كله على Kashier.": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "مش هنخترع أي طلب. الإشعارات بتتبني من طلبات الأونلاين الحقيقية (غير الملغية) بس — ده بيحميك ويخلّي الثقة حقيقية.": [
@@ -14121,7 +14126,8 @@
    "app/(merchant)/dashboard/settings/_components/MemberBranchesDialog.tsx"
   ],
   "ميزة": [
-   "components/payments/PaymobCoverage.tsx"
+   "components/payments/PaymobCoverage.tsx",
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "ميعاد المقابلة: {0}": [
    "app/(merchant)/dashboard/sharks/page.tsx"
@@ -14485,7 +14491,7 @@
   "هتخسر": [
    "app/(merchant)/dashboard/change-plan/_components/plan-change-dialog.tsx"
   ],
-  "هتدفع على صفحة Paymob الآمنة وترجع هنا والرصيد مضاف على طول.": [
+  "هتدفع على صفحة Kashier الآمنة وترجع هنا، والرصيد بيتضاف أول ما الدفع يتأكد.": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "هترجع للنسخة المنشورة، والتعديلات اللي مش منشورة هتتمسح ومش هتقدر ترجّعها.": [
@@ -17371,6 +17377,9 @@
   "صفحة الفيسبوك مش صحيحة": [
    "validations/leads.schema.ts"
   ],
+  "صفحة دفع Kashier ما اتفتحتش": [
+   "actions/balance/topup.actions.ts"
+  ],
   "صلاحيتك على الفرع ده اتشالت — اقفل الوردية وكلم صاحب المتجر": [
    "lib/pos/pos-context.ts"
   ],
@@ -17382,6 +17391,9 @@
   ],
   "طريقة الشحن غير موجودة": [
    "actions/store/shipping.actions.ts"
+  ],
+  "طريقة الشحن مش متاحة": [
+   "actions/balance/topup.actions.ts"
   ],
   "طريقة دفع مش معروفة": [
    "actions/payment-methods/payment-methods.actions.ts"
@@ -17488,6 +17500,9 @@
   ],
   "عندك كود بنفس الاسم ده.": [
    "actions/coupons/coupons.actions.ts"
+  ],
+  "عندك محاولات دفع كتير مفتوحة. استنى شوية وجرّب تاني.": [
+   "actions/balance/topup.actions.ts"
   ],
   "عندك وردية مفتوحة بالفعل": [
    "actions/pos/shift.actions.ts"

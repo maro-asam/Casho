@@ -1,6 +1,7 @@
 /**
- * TEMP — Paymob callbacks for plans bought straight from the landing page's
- * pricing cards (Casho's own account). See lib/payments/plan-checkout.ts.
+ * RETIRED (Dec 2026) — Paymob callbacks for plans bought straight from the
+ * landing page's pricing cards (Casho's own account). No checkout can start
+ * any more; this only settles one already in flight. See lib/payments/plan-checkout.ts.
  *  - POST: server-to-server "transaction processed" webhook (the source of truth).
  *  - GET:  the payer's browser coming back from the checkout.
  * Both verify Paymob's HMAC and settle idempotently, whichever lands first.

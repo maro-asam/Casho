@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { AlertTriangle, CheckCircle2, ChevronLeft, Gift, History, Plus, Store, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronLeft, Clock, Gift, History, Plus, Store, XCircle } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { Card, LargeTitle, Row, Rows, StatusText, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
@@ -35,6 +35,7 @@ const STATUS: Record<string, { label: string; tone: "success" | "warning" | "dan
 
 const TOPUP_RESULT = {
   success: { icon: CheckCircle2, tone: "text-(--sys-green)", get text() { return tr("الدفع تم بنجاح والرصيد اتضاف لمحفظتك."); } },
+  pending: { icon: Clock, tone: "text-(--sys-orange)", get text() { return tr("بنأكد الدفع مع Kashier — الرصيد هيتضاف أول ما يتأكد، عادةً في دقايق."); } },
   failed: { icon: XCircle, tone: "text-(--sys-red)", get text() { return tr("الدفع ما تمش ومفيش أي مبلغ اتخصم. جرّب تاني أو استخدم تحويل يدوي."); } },
   invalid: { icon: AlertTriangle, tone: "text-(--sys-orange)", get text() { return tr("مقدرناش نتأكد من عملية الدفع. لو المبلغ اتخصم من حسابك كلّمنا من الدعم."); } },
 } as const;
