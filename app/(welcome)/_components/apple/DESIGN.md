@@ -3,23 +3,33 @@
 The marketing page at `/` (app/(welcome)/page.tsx). Apple-style: full-bleed
 sections alternating light / dark, one idea per section. Tokens and glass
 recipes live in `apple.css` (scoped under `.al`); the hero has its own
-`hero-claim.css`.
+`hero-name.css`.
 
-## Hero — the headline is the drawing (HeroClaim.tsx, `hero-claim.css`)
+## Hero — the visitor's store name is the headline (HeroName.tsx, `hero-name.css`)
 
-Centered, under an announcement pill. "Grow" has a bar chart climbing beside it (ink
-rounded tile, six bars brightening as they rise, in reading order); the brand line carries
-the Casho mark (blue disc) and one gradient that spans the whole line (it's on the line,
-which hugs its words). Objects are sized in `em`. Under it the call to action
-is the "claim your store name" bar: the visitor types a name, the existing
-`checkStoreSlugAvailability` action says whether `name.casho.store` is free,
-and submitting goes to `/register?store=…`, which fills step 1 of sign-up.
-The bar is LTR in both languages (address from the left edge, then button);
-a hidden ghost span sizes the input so `.casho.store` follows the name. The backdrop
-(`.hc-bg`) is a hairline grid that fades out around the headline, one soft blue light under
-the bar, and a fade into `--al-bg` so the hero ends clean on its own white before the black
-POS section (and runs straight into it at night) — no blurred blobs. Facts sit at the foot with check marks. `HeroNumber` (giant sales number) and
-`HeroGrow` / `GrowthBoard` (dot-matrix board) are earlier heroes, kept unused.
+Picked 2026-12-09 from four live directions (field-dressed hero / this / split-flap order
+board / falling order pills) after HeroClaim was called "تقليدي جدا جدا". Centered:
+a muted h1 ("كل متجر كبير بدأ باسم."), then the name itself, huge (Cairo 800) in one
+brand-blue gradient (deep → primary → bright from where it starts, the `.hc-brand` ramp),
+then a pill, the CTA + "شوف الأسعار", and the trial note.
+
+- **The name is the input.** A transparent `<input>` lies over the gradient span
+  (`.hn-show` › `.hn-name`); both share the font, so the real caret lands on the drawn
+  text. The span is shrunk to the width with `--hn-fit` (measured at full size in
+  `fit()`), so a long name never wraps or overflows. The fake blinking caret is
+  `.hn-show::after`, outside the gradient span (background-clip: text would hide it).
+- **Examples type themselves** (`name.examples`) until the line is focused, and again if
+  it's left empty. They never show an address or "available": the pill says
+  "دوس على الاسم واكتب اسم محلك". Only a name the visitor typed goes to
+  `checkStoreSlugAvailability`; the pill then shows checking / available + address /
+  taken + suggestion / invalid. Real slugs are `normalizeStoreSlug` (so «بيت الورد» →
+  `byt-alwrd`). Submitting goes to `/register?store=…` (RegisterForm `initialStoreName`).
+- **Behind it**: three rows of store names (`name.rows`) drift in opposite directions,
+  cleared around the name by a mask. Solid colours, not alpha (joined Arabic letters
+  overlap and alpha marks every join). Paused off screen.
+- Phones: the hero is up to a screen tall, the mask keeps the rows to the edges.
+- `HeroClaim` (claim bar, still uses `claim` copy), `HeroNumber` and `HeroGrow` /
+  `GrowthBoard` are earlier heroes, kept unused for rollback.
 
 ## Tokens
 
@@ -157,6 +167,7 @@ visible tab; `prefers-reduced-motion` gets the finished state.
 
 Split hero with a product-UI mockup and floating glass cards; glossy CG
 (prism, liquid drops); cute literal objects (receipt printer); a thin line
-drawing with lots of white ("تقليدي / فاضي").
+drawing with lots of white ("تقليدي / فاضي"); a centered headline with small
+inline objects over a claim bar (HeroClaim, "تقليدي جدا جدا").
 
-_Last updated: 2026-11-15 — section 2 is the POS stage (till on a tablet + store on a phone)._
+_Last updated: 2026-12-09 — the hero is HeroName (the visitor's store name, huge, in the brand gradient)._

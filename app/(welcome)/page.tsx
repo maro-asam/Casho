@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 import { getAllActivePlans } from "@/lib/entitlements";
 import { getPublishedShowcase } from "@/lib/showcase/public";
 import type { WelcomePlan } from "./_components/Pricing";
-import HeroClaim from "./_components/apple/HeroClaim";
+import HeroName from "./_components/apple/HeroName";
 import PosStage from "./_components/apple/PosStage";
 import Bento from "./_components/apple/Bento";
 import ThemesRail from "./_components/apple/ThemesRail";
@@ -68,7 +68,7 @@ export default async function Page() {
   return (
     <div className="al">
       <LandingPageTracker />
-      <HeroClaim />
+      <HeroName />
       <PosStage />
       <Bento />
       <ThemesRail />

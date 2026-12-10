@@ -56,6 +56,26 @@ const ar = {
     secondary: "شوف الأسعار",
     facts: ["المتجر شغال في 3 دقايق", "فودافون كاش، إنستاباي وكروت", "شحن بوسطة وأرامكس"],
   },
+  // Hero (HeroName.tsx): the visitor's store name, huge, is the headline. Examples type themselves; rows of names drift behind.
+  name: {
+    title: "كل متجر كبير بدأ باسم.",
+    label: "اكتب اسم متجرك",
+    examples: ["بيت الورد", "سارة بوتيك", "بن السلطان", "لمسة دهب", "تك زون"],
+    rows: [
+      ["بيت الورد", "ركن الهدايا", "تك زون", "بن السلطان", "سارة بوتيك", "العطّار", "لمسة دهب", "جيم ستور"],
+      ["قهوة الصباح", "كوتشي", "دار الأناقة", "صيدلية الشفا", "فيونكة", "نسيج", "ليفل أب", "بيبي لاند"],
+      ["قيراط", "كاميرا شوب", "هاند ميد", "مكتبة النور", "عالم الألعاب", "حلويات زمان", "ستايل", "ورق وألوان"],
+    ],
+    hint: "دوس على الاسم واكتب اسم محلك",
+    prompt: "اكتب اسم متجرك",
+    checking: "بنشوف الاسم…",
+    available: "متاح:",
+    taken: "الاسم ده مستخدم، جرّب:",
+    invalid: "اكتب حروف أو أرقام",
+    cta: "احجز الاسم وابدأ",
+    secondary: "شوف الأسعار",
+    note: "تجربة مجانية 3 أيام · من غير بطاقة ائتمان",
+  },
   // Hero (HeroNumber.tsx): the headline, then today's sales as one giant live number.
   number: {
     badgeNew: "جديد",
@@ -362,6 +382,25 @@ const en: LandingCopy = {
     invalid: "Use letters or numbers",
     secondary: "See pricing",
     facts: ["Live in 3 minutes", "Vodafone Cash, InstaPay and cards", "Bosta and Aramex shipping"],
+  },
+  name: {
+    title: "Every big store started with a name.",
+    label: "Type your store's name",
+    examples: ["Beit El Ward", "Sara Boutique", "Bon El Soltan", "Golden Touch", "Tech Zone"],
+    rows: [
+      ["Beit El Ward", "Gift Corner", "Tech Zone", "Bon El Soltan", "Sara Boutique", "El Attar", "Golden Touch", "Gym Store"],
+      ["Morning Coffee", "Sneakers", "Dar El Anaqa", "El Shefa", "Fiyonka", "Naseej", "Level Up", "Baby Land"],
+      ["Qirat", "Camera Shop", "Handmade", "El Nour Books", "Toy World", "Zaman Sweets", "Style", "Paper & Colors"],
+    ],
+    hint: "Tap the name and type your shop's",
+    prompt: "Type your store's name",
+    checking: "Checking the name…",
+    available: "Available:",
+    taken: "That one's taken, try:",
+    invalid: "Use letters or numbers",
+    cta: "Claim it and start",
+    secondary: "See pricing",
+    note: "3-day free trial · No credit card",
   },
   number: {
     badgeNew: "New",
