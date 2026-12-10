@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId } from "../auth/require-user-id.actions";
 import { transliterate } from "@/lib/utils";
 import * as XLSX from "xlsx";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
 export type ImportRow = {
   rowIndex: number;
@@ -31,10 +32,10 @@ export type ParseImportFileResult =
 export async function ParseImportFileAction(
   formData: FormData,
 ): Promise<ParseImportFileResult> {
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: { id: true },
   });
   if (!store) return { success: false, message: "المتجر غير موجود" };
@@ -122,10 +123,10 @@ export type ConfirmImportResult =
 export async function ConfirmImportAction(
   rows: ImportRow[],
 ): Promise<ConfirmImportResult> {
-  const userId = await requireUserId();
+  await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: { id: true },
   });
   if (!store) return { success: false, message: "المتجر غير موجود" };

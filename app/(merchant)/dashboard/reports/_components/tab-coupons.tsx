@@ -14,7 +14,8 @@ const STATUS: Record<ReportsData["coupons"][number]["status"], { label: string; 
   used_up: { get label() { return tr("خلص استخدامه"); }, tone: "warning" },
 };
 
-export function TabCoupons({ data }: { data: ReportsData }) {
+/** `canCreate`: coupons are made on /coupons, which is the owner's. */
+export function TabCoupons({ data, canCreate = true }: { data: ReportsData; canCreate?: boolean }) {
   const used = data.coupons.filter((c) => c.uses > 0);
   const totalDiscount = used.reduce((s, c) => s + c.discount, 0);
   const totalSales = used.reduce((s, c) => s + c.sales, 0);
@@ -24,11 +25,13 @@ export function TabCoupons({ data }: { data: ReportsData }) {
     return (
       <Panel title={tr("الكوبونات")}>
         <EmptyNote icon={TicketPercent} title={tr("لسه معملتش كوبونات")} description={tr("الكوبونات بتساعدك تجيب عملاء جداد وترجّع القدام.")} />
-        <div className="mt-4 text-center">
-          <Link href="/coupons" className={`${appleButton.filled} h-9 px-4`}>
-            {tr("اعمل كوبون")}
-          </Link>
-        </div>
+        {canCreate && (
+          <div className="mt-4 text-center">
+            <Link href="/coupons" className={`${appleButton.filled} h-9 px-4`}>
+              {tr("اعمل كوبون")}
+            </Link>
+          </div>
+        )}
       </Panel>
     );
   }

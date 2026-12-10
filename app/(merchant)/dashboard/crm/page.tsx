@@ -25,6 +25,7 @@ import { isEntitlementError } from "@/lib/entitlements";
 import { UpgradeRequiredCard } from "@/components/entitlements/UpgradeRequiredCard";
 import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import { getDashboardContext } from "@/lib/store/store-guard";
 
 export async function generateMetadata(): Promise<Metadata> {
   await loadDashboardLocale();
@@ -35,6 +36,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CRMDashboardPage() {
   await loadDashboardLocale();
+  // Loyalty settings are the owner's; staff and managers only see the numbers.
+  const isOwner = (await getDashboardContext())?.isOwner ?? true;
   let stats: Awaited<ReturnType<typeof GetCRMDashboardStatsAction>>;
   let birthdays: Awaited<ReturnType<typeof GetUpcomingBirthdaysAction>>;
 
@@ -242,9 +245,11 @@ export default async function CRMDashboardPage() {
                   %
                 </span>
               </div>
-              <Button variant="outline" size="sm" className="w-full mt-1" asChild>
-                <Link href="/dashboard/loyalty">{tr("إعدادات نظام النقاط")}</Link>
-              </Button>
+              {isOwner && (
+                <Button variant="outline" size="sm" className="w-full mt-1" asChild>
+                  <Link href="/dashboard/loyalty">{tr("إعدادات نظام النقاط")}</Link>
+                </Button>
+              )}
             </CardContent>
           </Card>
         </div>

@@ -1,12 +1,12 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { MustOwnStore } from "../auth/auth-helpers.actions";
 import { revalidatePath } from "next/cache";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
 import { slugify } from "@/lib/utils";
 import { SubscriptionStatus } from "@prisma/client";
 import { requireUserId } from "../auth/require-user-id.actions";
+import { mustWorkInStore } from "@/lib/store/store-guard";
 
 export type CategoryMutationResult =
   | { ok: true; message?: string }
@@ -44,8 +44,8 @@ export async function CreateCategoryAction(
   name: string,
   image?: string,
 ): Promise<CategoryMutationResult> {
-  const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  await requireUserId();
+  const store = await mustWorkInStore(storeId, "manage_products");
 
   const trimmedName = name.trim();
   if (!trimmedName) return { ok: false, code: "INVALID", message: "اكتب اسم التصنيف." };
@@ -76,8 +76,8 @@ export async function UpdateCategoryAction(
   name: string,
   image?: string,
 ): Promise<CategoryMutationResult> {
-  const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  await requireUserId();
+  const store = await mustWorkInStore(storeId, "manage_products");
 
   const category = await prisma.category.findFirst({
     where: { id: categoryId, storeId },
@@ -121,8 +121,8 @@ export async function DeleteCategoryAction(
   storeId: string,
   moveToCategoryId?: string,
 ): Promise<CategoryMutationResult> {
-  const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  await requireUserId();
+  const store = await mustWorkInStore(storeId, "manage_products");
 
   const category = await prisma.category.findFirst({
     where: { id: categoryId, storeId },

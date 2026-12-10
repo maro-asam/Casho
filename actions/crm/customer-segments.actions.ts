@@ -5,17 +5,18 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { Prisma, SegmentType } from "@prisma/client";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreId(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getStoreId() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   await assertCanUse(store.id, FEATURE_KEYS.CRM_ADVANCED);
   return store.id;
 }
 
 export async function GetSegmentsAction() {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   return prisma.customerSegment.findMany({
     where: { storeId },
@@ -33,8 +34,8 @@ export async function CreateSegmentAction(data: {
 }) {
   if (!data.name.trim()) return { success: false as const, message: "اسم الشريحة مطلوب" };
 
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const existing = await prisma.customerSegment.findUnique({
     where: { storeId_name: { storeId, name: data.name.trim() } },
@@ -65,8 +66,8 @@ export async function UpdateSegmentAction(
     rules?: Record<string, Prisma.InputJsonValue>;
   }
 ) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const segment = await prisma.customerSegment.findFirst({ where: { id: segmentId, storeId } });
   if (!segment) return { success: false as const, message: "الشريحة غير موجودة" };
@@ -86,8 +87,8 @@ export async function UpdateSegmentAction(
 }
 
 export async function DeleteSegmentAction(segmentId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const segment = await prisma.customerSegment.findFirst({ where: { id: segmentId, storeId } });
   if (!segment) return { success: false as const, message: "الشريحة غير موجودة" };
@@ -99,8 +100,8 @@ export async function DeleteSegmentAction(segmentId: string) {
 }
 
 export async function AddToSegmentAction(customerId: string, segmentId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const [customer, segment] = await Promise.all([
     prisma.customer.findFirst({ where: { id: customerId, storeId } }),
@@ -120,11 +121,12 @@ export async function AddToSegmentAction(customerId: string, segmentId: string) 
 }
 
 export async function RemoveFromSegmentAction(customerId: string, segmentId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
+  // Scoped to the store: another store's customer or segment id removes nothing.
   await prisma.customerSegmentMembership.deleteMany({
-    where: { customerId, segmentId },
+    where: { customerId, segmentId, customer: { storeId }, segment: { storeId } },
   });
 
   revalidatePath(`/dashboard/crm/customers/${customerId}`);
@@ -135,8 +137,8 @@ export async function RemoveFromSegmentAction(customerId: string, segmentId: str
 // ─── Auto-populate built-in segments ─────────────────────────────────────────
 
 export async function RefreshAutoSegmentsAction() {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const now = new Date();
   const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);

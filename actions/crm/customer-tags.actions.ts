@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreId(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getStoreId() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   return store.id;
 }
@@ -13,8 +14,8 @@ async function getStoreId(userId: string) {
 // ─── Tag CRUD ─────────────────────────────────────────────────────────────────
 
 export async function GetTagsAction() {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   return prisma.customerTag.findMany({
     where: { storeId },
@@ -26,8 +27,8 @@ export async function GetTagsAction() {
 export async function CreateTagAction(name: string, color?: string) {
   if (!name.trim()) return { success: false as const, message: "اسم العلامة مطلوب" };
 
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const existing = await prisma.customerTag.findUnique({
     where: { storeId_name: { storeId, name: name.trim() } },
@@ -44,8 +45,8 @@ export async function CreateTagAction(name: string, color?: string) {
 }
 
 export async function UpdateTagAction(tagId: string, name: string, color?: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const tag = await prisma.customerTag.findFirst({ where: { id: tagId, storeId } });
   if (!tag) return { success: false as const, message: "العلامة غير موجودة" };
@@ -60,8 +61,8 @@ export async function UpdateTagAction(tagId: string, name: string, color?: strin
 }
 
 export async function DeleteTagAction(tagId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const tag = await prisma.customerTag.findFirst({ where: { id: tagId, storeId } });
   if (!tag) return { success: false as const, message: "العلامة غير موجودة" };
@@ -76,8 +77,8 @@ export async function DeleteTagAction(tagId: string) {
 // ─── Tag Assignments ──────────────────────────────────────────────────────────
 
 export async function AssignTagAction(customerId: string, tagId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const [customer, tag] = await Promise.all([
     prisma.customer.findFirst({ where: { id: customerId, storeId } }),
@@ -105,8 +106,8 @@ export async function AssignTagAction(customerId: string, tagId: string) {
 }
 
 export async function RemoveTagAction(customerId: string, tagId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({ where: { id: customerId, storeId } });
   if (!customer) return { success: false as const, message: "العميل غير موجود" };

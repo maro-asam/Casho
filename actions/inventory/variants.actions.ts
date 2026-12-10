@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { syncDefaultBranch } from "@/lib/inventory/branch-stock";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreForUser(userId: string) {
+async function getStoreForUser() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_products"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -17,8 +18,8 @@ async function getStoreForUser(userId: string) {
 export type VariantAttribute = { key: string; value: string };
 
 export async function GetProductVariantsAction(productId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   return prisma.productVariant.findMany({
     where: { productId, storeId: store.id },
@@ -52,8 +53,8 @@ export async function CreateVariantAction(data: {
   lowStockThreshold?: number;
   imageUrl?: string;
 }) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const product = await prisma.product.findFirst({
     where: { id: data.productId, storeId: store.id },
@@ -110,8 +111,8 @@ export async function UpdateVariantAction(
     isActive?: boolean;
   },
 ) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const variant = await prisma.productVariant.findFirst({
     where: { id: variantId, storeId: store.id },
@@ -138,8 +139,8 @@ export async function UpdateVariantAction(
 }
 
 export async function DeleteVariantAction(variantId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const variant = await prisma.productVariant.findFirst({
     where: { id: variantId, storeId: store.id },
@@ -176,8 +177,8 @@ export async function BulkCreateVariantsAction(data: {
   productId: string;
   attributeGroups: { key: string; values: string[] }[];
 }) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const product = await prisma.product.findFirst({
     where: { id: data.productId, storeId: store.id },

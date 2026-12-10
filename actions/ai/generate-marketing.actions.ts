@@ -9,6 +9,7 @@ import {
 import { featureFlags } from "@/lib/feature-flags";
 import { prisma } from "@/lib/prisma";
 import { hasFeature, FEATURE_KEYS } from "@/lib/entitlements";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
 export type GenerateMarketingResult =
   | { ok: true;  content: MarketingContent }
@@ -26,13 +27,13 @@ export async function generateMarketingAction(
     return { ok: false, error: "هذه الميزة غير متاحة حالياً" };
   }
 
-  const userId = await requireUserId();
+  await requireUserId();
 
-  // Fetch product + category name, verify ownership
+  // Fetch product + category name, verify it's in the dashboard's store
   const product = await prisma.product.findFirst({
     where: {
       id: productId,
-      store: { userId },
+      store: await dashboardStoreWhere("manage_products"),
     },
     select: {
       id:          true,
@@ -80,9 +81,9 @@ export async function generateMarketingFromDataAction(input: {
   }
 
   // Auth check — must be a logged-in merchant
-  const userId = await requireUserId();
+  await requireUserId();
 
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_products"), select: { id: true } });
   if (!store) return { ok: false, error: "المتجر غير موجود" };
 
   if (!(await hasFeature(store.id, FEATURE_KEYS.AI))) {

@@ -3,10 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreId(userId: string) {
+async function getStoreId() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_customers"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -20,8 +21,8 @@ export async function AddWalletBalanceAction(
 ) {
   if (amount <= 0) return { success: false as const, message: "المبلغ يجب أن يكون أكبر من صفر" };
 
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -72,8 +73,8 @@ export async function DeductWalletBalanceAction(
 ) {
   if (amount <= 0) return { success: false as const, message: "المبلغ يجب أن يكون أكبر من صفر" };
 
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -127,8 +128,8 @@ export async function RefundToWalletAction(
 ) {
   if (amount <= 0) return { success: false as const, message: "مبلغ الاسترداد غير صالح" };
 
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -174,8 +175,8 @@ export async function RefundToWalletAction(
 }
 
 export async function GetWalletTransactionsAction(customerId: string, page = 1) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const PAGE = 20;
   const [transactions, total] = await Promise.all([

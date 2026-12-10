@@ -2,7 +2,7 @@ import { SubscriptionStatus } from "@prisma/client";
 import { Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { prisma } from "@/lib/prisma";
 
@@ -40,6 +40,9 @@ const ONBOARDING_WHATSAPP = "201211504120";
 const MerchantDashboardRoute = async () => {
   await loadDashboardLocale();
   await requireUserId();
+  // A store manager sees the numbers and the orders; setup, billing and the
+  // owner's links (payments, shipping, balance) stay the owner's.
+  const isOwner = (await getDashboardContext())?.isOwner ?? true;
 
   const store = await prisma.store.findFirst({
     where: await dashboardStoreWhere("view_analytics"),
@@ -65,7 +68,7 @@ const MerchantDashboardRoute = async () => {
     );
   }
 
-  const [data, setup] = await Promise.all([getOverviewData(store.id), loadStoreSetup(store.id)]);
+  const [data, setup] = await Promise.all([getOverviewData(store.id), isOwner ? loadStoreSetup(store.id) : null]);
 
   const stepDone = (id: string) => Boolean(setup?.steps.find((s) => s.id === id)?.done);
   const hasPaymentMethods = stepDone("payment");
@@ -125,14 +128,15 @@ const MerchantDashboardRoute = async () => {
   const isNewMerchant = now.getTime() - store.createdAt.getTime() < NEW_MERCHANT_DAYS * 24 * 60 * 60 * 1000;
   // The onboarding call is booked on the Casho team's WhatsApp, with the store prefilled.
   const meetingText = `أهلًا فريق كاشو 👋 عايز أحجز مكالمة زووم مجانية عشان أبدأ متجري.\nالمتجر: ${store.name}\nاللينك: ${storePublicUrl(store)}`;
-  const onboarding = isNewMerchant
+  const onboarding = isOwner && isNewMerchant
     ? { href: `https://wa.me/${ONBOARDING_WHATSAPP}?text=${encodeURIComponent(meetingText)}`, external: true }
     : null;
 
   const attentionItems = buildAttentionItems({
     pendingOrders: data.pendingOrders,
     lowStockCount: data.lowStockCount,
-    subscription,
+    // The subscription item links to the balance, which is the owner's.
+    subscription: isOwner ? subscription : "active",
   });
 
   return (
@@ -176,10 +180,10 @@ const MerchantDashboardRoute = async () => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
-        <div className="xl:col-span-2">
+        <div className={isOwner ? "xl:col-span-2" : "xl:col-span-3"}>
           <RecentOrdersTable orders={store.orders} />
         </div>
-        <StoreStatus balance={formatMoneyFromPiasters(store.balance)} rows={statusRows} />
+        {isOwner && <StoreStatus balance={formatMoneyFromPiasters(store.balance)} rows={statusRows} />}
       </div>
     </div>
   );

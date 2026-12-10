@@ -445,5 +445,8 @@
   "الوادي الجديد": "New Valley",
   "اختار طريقة الاستلام": "Choose how to get paid",
   "اكتب بيانات الاستلام كاملة": "Enter the full payout details",
-  "طريقة الشحن مش متاحة": "This top-up method isn't available"
+  "طريقة الشحن مش متاحة": "This top-up method isn't available",
+  "مش مسموحلك تعمل ده في المتجر ده": "You're not allowed to do this in this store",
+  "إشعارات المتجر بيمسحها صاحب المتجر بس": "Only the store owner can delete the store's notifications",
+  "صفحة دفع Kashier ما اتفتحتش": "The Kashier payment page didn't open"
 }

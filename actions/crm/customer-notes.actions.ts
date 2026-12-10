@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreId(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getStoreId() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   return store.id;
 }
@@ -17,7 +18,7 @@ export async function AddCustomerNoteAction(
   if (!content.trim()) return { success: false as const, message: "محتوى الملاحظة مطلوب" };
 
   const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  const storeId = await getStoreId();
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -54,8 +55,8 @@ export async function AddCustomerNoteAction(
 }
 
 export async function DeleteCustomerNoteAction(noteId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const note = await prisma.customerNote.findFirst({
     where: { id: noteId, storeId },

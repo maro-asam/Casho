@@ -3,10 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreForUser(userId: string) {
+async function getStoreForUser() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_inventory"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -19,8 +20,8 @@ export async function GetSuppliersAction(filters: {
   search?: string;
   includeInactive?: boolean;
 } = {}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const page = filters.page ?? 1;
   const pageSize = filters.pageSize ?? 20;
@@ -67,8 +68,8 @@ export async function GetSuppliersAction(filters: {
 }
 
 export async function GetSupplierDetailAction(supplierId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const supplier = await prisma.supplier.findFirst({
     where: { id: supplierId, storeId: store.id },
@@ -117,8 +118,8 @@ export async function CreateSupplierAction(data: {
   taxNumber?: string;
   notes?: string;
 }) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   if (!data.name?.trim()) throw new Error("اسم المورد مطلوب");
 
@@ -150,8 +151,8 @@ export async function UpdateSupplierAction(
     isActive?: boolean;
   },
 ) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const supplier = await prisma.supplier.findFirst({
     where: { id: supplierId, storeId: store.id },
@@ -177,8 +178,8 @@ export async function UpdateSupplierAction(
 }
 
 export async function DeleteSupplierAction(supplierId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const supplier = await prisma.supplier.findFirst({
     where: { id: supplierId, storeId: store.id },
@@ -200,8 +201,8 @@ export async function LinkProductToSupplierAction(data: {
   isPrimary?: boolean;
   costPrice?: number;
 }) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const [product, supplier] = await Promise.all([
     prisma.product.findFirst({ where: { id: data.productId, storeId: store.id } }),

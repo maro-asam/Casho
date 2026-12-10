@@ -3,10 +3,11 @@
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { StockMovementType } from "@prisma/client";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreForUser(userId: string) {
+async function getStoreForUser() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_inventory"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -24,8 +25,8 @@ export async function GetMovementsAction(filters: {
   to?: Date;
   search?: string;
 } = {}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const page = filters.page ?? 1;
   const pageSize = filters.pageSize ?? 30;
@@ -82,8 +83,8 @@ export async function GetMovementsAction(filters: {
 }
 
 export async function GetProductMovementHistoryAction(productId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const product = await prisma.product.findFirst({
     where: { id: productId, storeId: store.id },

@@ -4,6 +4,7 @@ import { Clock, MessageCircle, PauseCircle, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { prisma } from "@/lib/prisma";
+import { getDashboardContext } from "@/lib/store/store-guard";
 import { formatMoney } from "@/lib/balance-ui/meta";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -18,10 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TrialExpiredPage() {
   await loadDashboardLocale();
-  const userId = await requireUserId();
+  await requireUserId();
+  // The store the layout found closed: the merchant's own, or the one they work in.
+  const ctx = await getDashboardContext();
+  if (ctx && !ctx.isOwner) return <MemberNotice storeId={ctx.storeId} />;
 
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     select: {
       monthlyPrice: true,
       billingCycle: true,
@@ -32,7 +36,6 @@ export default async function TrialExpiredPage() {
       plan: { select: { name: true } },
       _count: { select: { balanceTransactions: { where: { type: "SUBSCRIPTION_CHARGE" } } } },
     },
-    orderBy: { createdAt: "asc" },
   });
 
   const price = store?.monthlyPrice ?? 0;
@@ -101,6 +104,24 @@ export default async function TrialExpiredPage() {
           <Link href="/support" className="font-medium text-primary underline-offset-2 hover:underline">
             {tr("كلّم الدعم")}
           </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** A team member can't pay for the store: they're told who can, and nothing of its billing. */
+async function MemberNotice({ storeId }: { storeId: string }) {
+  const store = await prisma.store.findUnique({ where: { id: storeId }, select: { name: true } });
+  return (
+    <div dir={tdir()} className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md text-center">
+        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <PauseCircle className="size-8" />
+        </div>
+        <h1 className="text-2xl font-bold">{tr("اشتراك المتجر متوقف")}</h1>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          {tr("متجر {0} مش بيستقبل طلبات دلوقتي، وبياناته كلها محفوظة. صاحب المتجر لازم يجدد الاشتراك عشان ترجعوا تشتغلوا عليه.", store?.name ?? "")}
         </p>
       </div>
     </div>

@@ -20,11 +20,12 @@ import {
   type ShipmentEvent,
 } from "@/lib/shipping/shipment-status";
 import { governorateNameEn } from "@/constants/egypt-governorates";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
 type Result = { success: true; message: string } | { success: false; message: string; canCancelLocally?: boolean };
 
-async function getStoreForUser(userId: string) {
-  return prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getStoreForUser() {
+  return prisma.store.findFirst({ where: await dashboardStoreWhere("manage_orders"), select: { id: true } });
 }
 
 /** The merchant as the shipper: store name, contact and pickup address (Aramex prints these on the waybill). */
@@ -83,8 +84,8 @@ async function syncOrderStatus(orderId: string | null, storeId: string, status: 
  * the carrier; manual carriers record the tracking number the merchant got.
  */
 export async function CreateShipmentAction(orderId: string, formData: FormData): Promise<Result> {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
   if (!store) return { success: false, message: "المتجر غير موجود" };
 
   const order = await prisma.order.findFirst({
@@ -230,8 +231,8 @@ export async function CreateShipmentAction(orderId: string, formData: FormData):
 // ─── Update status (manual) ───────────────────────────────────────────────────
 
 export async function UpdateShipmentStatusAction(shipmentId: string, status: ShipmentStatus, note?: string): Promise<Result> {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
   if (!store) return { success: false, message: "المتجر غير موجود" };
   if (!(status in SHIPMENT_STATUS_META) || status === "CANCELED") {
     return { success: false, message: "الحالة دي مش متاحة" };
@@ -274,8 +275,8 @@ export async function UpdateShipmentStatusAction(shipmentId: string, status: Shi
 // ─── Sync from carrier API ────────────────────────────────────────────────────
 
 export async function SyncShipmentAction(shipmentId: string): Promise<Result> {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
   if (!store) return { success: false, message: "المتجر غير موجود" };
 
   const shipment = await prisma.shipment.findFirst({ where: { id: shipmentId, storeId: store.id } });
@@ -339,8 +340,8 @@ export async function SyncShipmentAction(shipmentId: string): Promise<Result> {
  * they'll cancel on the carrier's side themselves.
  */
 export async function CancelShipmentAction(shipmentId: string, opts: { localOnly?: boolean } = {}): Promise<Result> {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
   if (!store) return { success: false, message: "المتجر غير موجود" };
 
   const shipment = await prisma.shipment.findFirst({ where: { id: shipmentId, storeId: store.id } });
@@ -401,8 +402,8 @@ export async function CancelShipmentAction(shipmentId: string, opts: { localOnly
 
 /** The merchant received (or un-received) the cash the carrier collected. */
 export async function MarkCodCollectedAction(shipmentIds: string[], collected: boolean): Promise<Result> {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
   if (!store) return { success: false, message: "المتجر غير موجود" };
   if (shipmentIds.length === 0 || shipmentIds.length > 200) return { success: false, message: "اختار شحنات" };
 

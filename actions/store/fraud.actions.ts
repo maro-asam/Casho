@@ -6,6 +6,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { MustOwnStore } from "@/actions/auth/auth-helpers.actions";
+import { mustWorkInStore } from "@/lib/store/store-guard";
 import { canonicalPhone } from "@/lib/fraud/phone";
 import { isOtpConfigured } from "@/lib/fraud/otp";
 
@@ -50,7 +51,7 @@ const blockSchema = z.object({
 
 export async function BlockPhoneAction(storeId: string, input: z.input<typeof blockSchema>): Promise<FraudActionResult> {
   const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  const store = await mustWorkInStore(storeId, "manage_orders");
 
   const parsed = blockSchema.safeParse(input);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "بيانات مش صحيحة" };
@@ -65,8 +66,8 @@ export async function BlockPhoneAction(storeId: string, input: z.input<typeof bl
 }
 
 export async function UnblockPhoneAction(storeId: string, blockedPhoneId: string): Promise<FraudActionResult> {
-  const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  await requireUserId();
+  const store = await mustWorkInStore(storeId, "manage_orders");
 
   const { count } = await prisma.blockedPhone.deleteMany({ where: { id: blockedPhoneId, storeId: store.id } });
   if (!count) return { ok: false, message: "الرقم مش في قايمة الحظر" };

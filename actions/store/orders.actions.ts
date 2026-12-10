@@ -10,7 +10,7 @@ import { cookies, headers } from "next/headers";
 import { z } from "zod";
 import { NotificationType, OrderConfirmationStatus, OrderOtpMode, OrderRiskLevel, OrderStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { MustOwnStore, MustSession } from "@/actions/auth/auth-helpers.actions";
+import { MustSession } from "@/actions/auth/auth-helpers.actions";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { calculateCouponDiscount } from "@/helpers/coupon";
 import { isAvailablePaymentMethod, isOnlinePaymentMethod, type PaymentMethodKey } from "@/constants/welcome/payment-methods";
@@ -38,6 +38,7 @@ import { DIGITAL_ADDRESS, stockOf } from "@/lib/products/digital";
 import { isPaused } from "@/lib/store/pause";
 import { PROOF_FOLDER, checkProof, needsPaymentProof, proofRules } from "@/lib/payments/manual-proof";
 import { uploadImageFromServer } from "@/lib/cloudinary/server-upload";
+import { mustWorkInStore } from "@/lib/store/store-guard";
 
 // Retired methods (Kashier) can't be chosen any more.
 const isPaymentMethodKey = isAvailablePaymentMethod;
@@ -712,8 +713,8 @@ export async function CreateOrderAction(
 }
 
 export async function GetOrdersAction(storeId: string) {
-  const userId = await requireUserId();
-  await MustOwnStore(storeId, userId);
+  await requireUserId();
+  await mustWorkInStore(storeId, "view_orders");
 
   return prisma.order.findMany({
     where: { storeId },
@@ -764,7 +765,7 @@ export async function UpdateOrderStatusAction(
   opts: { returned?: boolean } = {},
 ) {
   const userId = await requireUserId();
-  const store = await MustOwnStore(storeId, userId);
+  const store = await mustWorkInStore(storeId, "update_order_status");
 
   const order = await prisma.order.findFirst({
     where: { id: orderId, storeId },

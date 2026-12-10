@@ -30,6 +30,7 @@ import {
   MarkNotificationAsReadAction,
 } from "@/actions/notifications/notifications.actions";
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
+import { useDashboardAccess } from "@/app/(merchant)/_components/main/dashboard-access";
 import { intlLocale, tdir, tr, trv } from "@/lib/i18n/dashboard";
 
 type NotificationsPageClientProps = {
@@ -109,6 +110,9 @@ export default function NotificationsPageClient({
   const [notifications, setNotifications] = useState(initialNotifications);
   const [filter, setFilter] = useState<Filter>("all");
   const [isPending, startTransition] = useTransition();
+  // The store's notifications are one inbox for the team: members read them, the owner deletes them.
+  const access = useDashboardAccess();
+  const canDelete = !access || access.isOwner;
 
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.readAt).length,
@@ -212,17 +216,19 @@ export default function NotificationsPageClient({
             <CheckCheck className="size-3.5" />
             {tr("تعليم الكل كمقروء")}
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="gap-2 rounded-xl text-destructive hover:bg-destructive/10 hover:text-destructive"
-            disabled={notifications.every((n) => !n.readAt) || isPending}
-            onClick={deleteReadNotifications}
-          >
-            <Trash2 className="size-3.5" />
-            {tr("حذف المقروء")}
-          </Button>
+          {canDelete && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="gap-2 rounded-xl text-destructive hover:bg-destructive/10 hover:text-destructive"
+              disabled={notifications.every((n) => !n.readAt) || isPending}
+              onClick={deleteReadNotifications}
+            >
+              <Trash2 className="size-3.5" />
+              {tr("حذف المقروء")}
+            </Button>
+          )}
         </div>
       </div>
 
@@ -304,15 +310,17 @@ export default function NotificationsPageClient({
                         {tr("مقروء")}
                       </Button>
                     )}
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="size-7 rounded-lg text-muted-foreground/50 hover:bg-destructive/10 hover:text-destructive"
-                      onClick={() => deleteNotification(notification.id)}
-                    >
-                      <Trash2 className="size-3.5" />
-                    </Button>
+                    {canDelete && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-7 rounded-lg text-muted-foreground/50 hover:bg-destructive/10 hover:text-destructive"
+                        onClick={() => deleteNotification(notification.id)}
+                      >
+                        <Trash2 className="size-3.5" />
+                      </Button>
+                    )}
                   </div>
                 </div>
               );

@@ -3,10 +3,11 @@
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { StockMovementType } from "@prisma/client";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreForUser(userId: string) {
+async function getStoreForUser() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_inventory"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -14,8 +15,8 @@ async function getStoreForUser(userId: string) {
 }
 
 export async function GetInventoryOverviewAction() {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const settings = await prisma.storeSettings.findUnique({
     where: { storeId: store.id },
@@ -143,8 +144,8 @@ export async function GetInventoryOverviewAction() {
 }
 
 export async function GetInventoryValueByCategory() {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const products = await prisma.product.findMany({
     where: { storeId: store.id, isActive: true },
@@ -168,8 +169,8 @@ export async function GetInventoryValueByCategory() {
 }
 
 export async function GetStockMovementSummary(days: number = 30) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const since = new Date();
   since.setDate(since.getDate() - days);
@@ -189,8 +190,8 @@ export async function GetStockMovementSummary(days: number = 30) {
 }
 
 export async function GetRestockRecommendations() {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  await requireUserId();
+  const store = await getStoreForUser();
 
   const settings = await prisma.storeSettings.findUnique({
     where: { storeId: store.id },

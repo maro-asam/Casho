@@ -7,6 +7,7 @@ import { transliterate } from "@/lib/utils";
 import { redirect } from "next/navigation";
 import { requireUserId } from "../auth/require-user-id.actions";
 import { createNotification } from "@/lib/notifications/in-app";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { ProductType } from "@prisma/client";
 import { assertCanUse, FEATURE_KEYS, isEntitlementError, entitlementErrorMessage } from "@/lib/entitlements";
 
@@ -137,7 +138,7 @@ export async function CreateProductAction(
   _prevState: ProductFormState,
   formData: FormData,
 ): Promise<ProductFormState> {
-  const userId = await requireUserId();
+  await requireUserId();
 
   try {
     const name = String(formData.get("name") ?? "").trim();
@@ -181,8 +182,9 @@ export async function CreateProductAction(
     const digital = parseDigital(formData);
     if (digital.error) return { success: false, message: digital.error };
 
+    // The dashboard's store: the merchant's own, or the one they manage.
     const store = await prisma.store.findFirst({
-      where: { userId },
+      where: await dashboardStoreWhere("manage_products"),
       select: { id: true },
     });
 
@@ -303,7 +305,7 @@ export async function UpdateProductAction(
   _prevState: ProductFormState,
   formData: FormData,
 ): Promise<ProductFormState> {
-  const userId = await requireUserId();
+  await requireUserId();
 
   try {
     const name = String(formData.get("name") ?? "").trim();
@@ -347,8 +349,9 @@ export async function UpdateProductAction(
     const digital = parseDigital(formData);
     if (digital.error) return { success: false, message: digital.error };
 
+    // The dashboard's store: the merchant's own, or the one they manage.
     const store = await prisma.store.findFirst({
-      where: { userId },
+      where: await dashboardStoreWhere("manage_products"),
       select: { id: true },
     });
 
@@ -477,9 +480,9 @@ export type ProductMutationResult =
   | { ok: false; code: "NOT_FOUND" | "HAS_ORDERS" | "FAILED"; message: string };
 
 async function findOwnedProduct(productId: string) {
-  const userId = await requireUserId();
+  await requireUserId();
   return prisma.product.findFirst({
-    where: { id: productId, store: { userId } },
+    where: { id: productId, store: await dashboardStoreWhere("manage_products") },
     select: { id: true, _count: { select: { orderItems: true } } },
   });
 }

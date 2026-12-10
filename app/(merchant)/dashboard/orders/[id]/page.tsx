@@ -5,7 +5,8 @@ import type { Metadata } from "next";
 import { ChevronRight, MessageCircle, Package, Phone } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { hasPermission } from "@/lib/store/permissions";
 import { prisma } from "@/lib/prisma";
 import ExportInvoiceButton from "../_components/export-invoice-button";
 import { ORDER_CHANNELS, ORDER_RISK_META, ORDER_STATUS_META, paymentMethodLabel } from "../_components/order-meta";
@@ -78,6 +79,15 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
     select: { id: true },
   });
   if (!store) notFound();
+
+  // Staff see the order and move its status; shipping, blocking a number and the
+  // product pages need a role that manages orders / products.
+  const ctx = await getDashboardContext();
+  const isOwner = ctx?.isOwner ?? true;
+  const can = (permission: Parameters<typeof hasPermission>[1]) => isOwner || (ctx ? hasPermission(ctx.role, permission) : false);
+  const canManageOrders = can("manage_orders");
+  const canOpenProducts = can("manage_products");
+  const canOpenCustomers = can("manage_customers");
 
   const order = await prisma.order.findFirst({
     where: { id, storeId: store.id },
@@ -240,6 +250,8 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
               shipment={shipmentView}
               defaultCod={isPaid ? 0 : order.total}
               destination={destination}
+              canManage={canManageOrders}
+              isOwner={isOwner}
             />
           )}
 
@@ -268,12 +280,16 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <Link
-                          href={`/products/${item.product.id}/edit`}
-                          className="block truncate text-[15px] leading-5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                        >
-                          {item.product.name}
-                        </Link>
+                        {canOpenProducts ? (
+                          <Link
+                            href={`/products/${item.product.id}/edit`}
+                            className="block truncate text-[15px] leading-5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                          >
+                            {item.product.name}
+                          </Link>
+                        ) : (
+                          <p className="truncate text-[15px] leading-5">{item.product.name}</p>
+                        )}
                         {item.product.isDigital && (
                           <p className="text-[13px] text-muted-foreground">
                             {isPaid ? tr("رقمي · العميل يقدر ينزّله من صفحة الطلب") : tr("رقمي · هيتفتح للعميل بعد الدفع")}
@@ -391,7 +407,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
                     <dd className="text-[22px] leading-7 font-semibold tabular-nums">{nf.format(reputation.platform.returned)}</dd>
                   </div>
                 </dl>
-                <BlockPhoneButton storeId={store.id} phone={order.phone} blockedId={blocked?.id ?? null} />
+                {canManageOrders && <BlockPhoneButton storeId={store.id} phone={order.phone} blockedId={blocked?.id ?? null} />}
               </div>
             </Card>
           )}
@@ -399,7 +415,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
           <Card
             title={tr("العميل")}
             action={
-              order.customerId ? (
+              order.customerId && canOpenCustomers ? (
                 <Link href={`/crm/customers/${order.customerId}`} className={appleButton.plain}>
                   {tr("ملف العميل")}
                 </Link>

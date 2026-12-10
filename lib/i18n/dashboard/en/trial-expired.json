@@ -9,5 +9,7 @@
  "كل حاجة عملتها في متجرك محفوظة زي ما هي. فعّل اشتراكك وكمّل من مكان ما وقفت.": "Everything in your store is saved as is. Activate your subscription and pick up where you left off.",
  "كلّم الدعم": "Contact support",
  "متجرك مش بيستقبل طلبات دلوقتي، بس كل بياناتك محفوظة. اشحن وهيرجع يشتغل فورًا.": "Your store isn't taking orders right now, but all your data is safe. Top up and it'll be back immediately.",
- "محتاج مساعدة؟": "Need help?"
+ "محتاج مساعدة؟": "Need help?",
+ "اشتراك المتجر متوقف": "The store's subscription is paused",
+ "متجر {0} مش بيستقبل طلبات دلوقتي، وبياناته كلها محفوظة. صاحب المتجر لازم يجدد الاشتراك عشان ترجعوا تشتغلوا عليه.": "{0} isn't taking orders right now, and all its data is saved. The store owner needs to renew the subscription before you can work on it again."
 }

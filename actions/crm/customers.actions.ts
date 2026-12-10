@@ -6,12 +6,13 @@ import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { CustomerStatus } from "@prisma/client";
 import { computeHealthScore } from "@/lib/crm/health-score";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
 const PAGE_SIZE = 20;
 
-async function getStoreId(userId: string) {
+async function getStoreId() {
   const store = await prisma.store.findFirst({
-    where: { userId },
+    where: await dashboardStoreWhere("manage_customers"),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -38,8 +39,8 @@ export async function GetCRMCustomersAction({
   sortBy?: "createdAt" | "totalSpend" | "points" | "walletBalance" | "orderCount";
   sortDir?: "asc" | "desc";
 } = {}) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const where = {
     storeId,
@@ -129,8 +130,8 @@ export async function GetCRMCustomersAction({
 // ─── Single Customer Profile ──────────────────────────────────────────────────
 
 export async function GetCustomerProfileAction(customerId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -241,8 +242,8 @@ export async function CreateCRMCustomerAction(data: {
   notes?: string;
   status?: CustomerStatus;
 }) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const existing = await prisma.customer.findUnique({
     where: { storeId_phone: { storeId, phone: data.phone } },
@@ -278,8 +279,8 @@ export async function UpdateCRMCustomerAction(
     status?: CustomerStatus;
   }
 ) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -319,8 +320,8 @@ export async function UpdateCRMCustomerAction(
 }
 
 export async function DeleteCRMCustomerAction(customerId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -337,8 +338,8 @@ export async function DeleteCRMCustomerAction(customerId: string) {
 // ─── Smart Insights ───────────────────────────────────────────────────────────
 
 export async function GetCustomerInsightsAction(customerId: string) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -425,8 +426,8 @@ export async function GetCustomerInsightsAction(customerId: string) {
 // ─── Birthday List ────────────────────────────────────────────────────────────
 
 export async function GetUpcomingBirthdaysAction(days = 30) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const all = await prisma.customer.findMany({
     where: {

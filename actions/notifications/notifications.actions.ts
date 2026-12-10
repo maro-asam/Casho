@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { NotificationType, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { getDashboardContext } from "@/lib/store/store-guard";
+import { memberNotificationTypes } from "@/lib/store/dashboard-sections";
 
 export type NotificationDTO = {
   id: string;
@@ -40,24 +42,52 @@ function serializeNotification(notification: NotificationRow): NotificationDTO {
   };
 }
 
-async function getNotificationScope() {
+type NotificationScope = {
+  userId: string;
+  storeIds: string[];
+  /** The store a team member works in, and the notification types their role covers there. */
+  team: { storeId: string; types: NotificationType[] } | null;
+};
+
+async function getNotificationScope(): Promise<NotificationScope> {
   const userId = await requireUserId();
-  const stores = await prisma.store.findMany({
-    where: { userId },
-    select: { id: true },
-  });
+  const [stores, ctx] = await Promise.all([
+    prisma.store.findMany({
+      where: { userId },
+      select: { id: true },
+    }),
+    getDashboardContext(),
+  ]);
+  const types = ctx && !ctx.isOwner ? memberNotificationTypes(ctx.role) : [];
 
   return {
     userId,
     storeIds: stores.map((store) => store.id),
+    team: ctx && types.length > 0 ? { storeId: ctx.storeId, types } : null,
   };
 }
 
-function buildScopeWhere(userId: string, storeIds: string[], notificationId?: string) {
-  const OR: Prisma.NotificationWhereInput[] = [{ userId }];
+/**
+ * `includeTeam: false` leaves out the team store's notifications: a member can
+ * read them and mark them read (one shared inbox), but only the owner deletes them.
+ */
+function buildScopeWhere(
+  { userId, storeIds, team }: NotificationScope,
+  notificationId?: string,
+  { includeTeam = true }: { includeTeam?: boolean } = {},
+) {
+  // What a member did in the team store (an order they moved) carries their
+  // userId too; it's still the store's, so it stays out of what they delete.
+  const mine: Prisma.NotificationWhereInput =
+    team && !includeTeam ? { userId, OR: [{ storeId: null }, { storeId: { not: team.storeId } }] } : { userId };
+  const OR: Prisma.NotificationWhereInput[] = [mine];
 
   if (storeIds.length > 0) {
     OR.push({ storeId: { in: storeIds } });
+  }
+
+  if (team && includeTeam) {
+    OR.push({ storeId: team.storeId, type: { in: team.types } });
   }
 
   return {
@@ -68,8 +98,8 @@ function buildScopeWhere(userId: string, storeIds: string[], notificationId?: st
 
 export async function GetNotificationsAction(limit = 20) {
   const safeLimit = Math.min(Math.max(Number(limit) || 20, 1), 50);
-  const { userId, storeIds } = await getNotificationScope();
-  const where = buildScopeWhere(userId, storeIds);
+  const scope = await getNotificationScope();
+  const where = buildScopeWhere(scope);
 
   const [notifications, unreadCount] = await Promise.all([
     prisma.notification.findMany({
@@ -102,8 +132,8 @@ export async function GetNotificationsAction(limit = 20) {
 }
 
 export async function GetUnreadNotificationsCountAction() {
-  const { userId, storeIds } = await getNotificationScope();
-  const where = buildScopeWhere(userId, storeIds);
+  const scope = await getNotificationScope();
+  const where = buildScopeWhere(scope);
 
   return prisma.notification.count({
     where: {
@@ -120,9 +150,9 @@ export async function MarkNotificationAsReadAction(notificationId: string) {
     return { success: false, message: "الإشعار غير موجود" };
   }
 
-  const { userId, storeIds } = await getNotificationScope();
+  const scope = await getNotificationScope();
   const existing = await prisma.notification.findFirst({
-    where: buildScopeWhere(userId, storeIds, id),
+    where: buildScopeWhere(scope, id),
     select: { id: true, readAt: true },
   });
 
@@ -144,8 +174,8 @@ export async function MarkNotificationAsReadAction(notificationId: string) {
 }
 
 export async function MarkAllNotificationsAsReadAction() {
-  const { userId, storeIds } = await getNotificationScope();
-  const where = buildScopeWhere(userId, storeIds);
+  const scope = await getNotificationScope();
+  const where = buildScopeWhere(scope);
 
   await prisma.notification.updateMany({
     where: {
@@ -170,14 +200,15 @@ export async function DeleteNotificationAction(notificationId: string) {
     return { success: false, message: "الإشعار غير موجود" };
   }
 
-  const { userId, storeIds } = await getNotificationScope();
+  const scope = await getNotificationScope();
   const existing = await prisma.notification.findFirst({
-    where: buildScopeWhere(userId, storeIds, id),
+    where: buildScopeWhere(scope, id, { includeTeam: false }),
     select: { id: true },
   });
 
   if (!existing) {
-    return { success: false, message: "الإشعار غير موجود" };
+    const teamOnly = scope.team && (await prisma.notification.count({ where: buildScopeWhere(scope, id) })) > 0;
+    return { success: false, message: teamOnly ? "إشعارات المتجر بيمسحها صاحب المتجر بس" : "الإشعار غير موجود" };
   }
 
   await prisma.notification.delete({ where: { id: existing.id } });
@@ -189,8 +220,8 @@ export async function DeleteNotificationAction(notificationId: string) {
 }
 
 export async function DeleteReadNotificationsAction() {
-  const { userId, storeIds } = await getNotificationScope();
-  const where = buildScopeWhere(userId, storeIds);
+  const scope = await getNotificationScope();
+  const where = buildScopeWhere(scope, undefined, { includeTeam: false });
 
   await prisma.notification.deleteMany({
     where: {

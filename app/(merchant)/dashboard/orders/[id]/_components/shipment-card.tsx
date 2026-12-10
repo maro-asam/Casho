@@ -111,16 +111,20 @@ function Shell({ children, action }: { children: React.ReactNode; action?: React
 
 /* ── No carrier connected ──────────────────────────────────────────────── */
 
-function NoCarriers() {
+function NoCarriers({ isOwner }: { isOwner: boolean }) {
   return (
     <Shell>
       <div className="mx-5 mb-5 flex flex-col items-start gap-3 rounded-2xl bg-background p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[15px] leading-6 text-muted-foreground">
-          {tr("اربط شركة شحن — أو مندوبك — عشان تشحن الطلب من هنا وتتابع حالته وتحصيله.")}
+          {isOwner
+            ? tr("اربط شركة شحن — أو مندوبك — عشان تشحن الطلب من هنا وتتابع حالته وتحصيله.")
+            : tr("مفيش شركة شحن مربوطة بالمتجر. صاحب المتجر يقدر يربطها من إعدادات الشحن.")}
         </p>
-        <Link href="/shipping/integrations" className={cn(appleButton.tinted, "bg-card text-primary")}>
-          {tr("اربط شركة شحن")}
-        </Link>
+        {isOwner && (
+          <Link href="/shipping/integrations" className={cn(appleButton.tinted, "bg-card text-primary")}>
+            {tr("اربط شركة شحن")}
+          </Link>
+        )}
       </div>
     </Shell>
   );
@@ -321,7 +325,8 @@ function Track({ status }: { status: ShipmentStatus }) {
   );
 }
 
-function ShipmentDetails({ shipment }: { shipment: ShipmentView }) {
+/** `readOnly`: staff see the shipment; changing it is for roles that manage orders. */
+function ShipmentDetails({ shipment, readOnly = false }: { shipment: ShipmentView; readOnly?: boolean }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [confirmCancel, setConfirmCancel] = useState<null | "carrier" | "local">(null);
@@ -347,6 +352,7 @@ function ShipmentDetails({ shipment }: { shipment: ShipmentView }) {
   return (
     <Shell
       action={
+        readOnly ? undefined : (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button type="button" className={small} disabled={isPending}>
@@ -377,6 +383,7 @@ function ShipmentDetails({ shipment }: { shipment: ShipmentView }) {
             )}
           </DropdownMenuContent>
         </DropdownMenu>
+        )
       }
     >
       <div className="space-y-5 px-5 pb-5">
@@ -412,7 +419,7 @@ function ShipmentDetails({ shipment }: { shipment: ShipmentView }) {
                 {tr("تتبّع")}
               </a>
             )}
-            {shipment.isApi && (
+            {shipment.isApi && !readOnly && (
               <button
                 type="button"
                 className={small}
@@ -467,7 +474,7 @@ function ShipmentDetails({ shipment }: { shipment: ShipmentView }) {
                 )}
               </dd>
             </div>
-            {codDue && shipment.status === "DELIVERED" && (
+            {codDue && shipment.status === "DELIVERED" && !readOnly && (
               <button
                 type="button"
                 className={cn(small, "bg-card", shipment.codCollectedAt ? "text-muted-foreground" : "text-primary")}
@@ -554,6 +561,8 @@ export function ShipmentCard({
   shipment,
   defaultCod,
   destination,
+  canManage = true,
+  isOwner = true,
 }: {
   orderId: string;
   orderCanceled: boolean;
@@ -562,9 +571,12 @@ export function ShipmentCard({
   /** Piasters to collect by default (unpaid cash orders). */
   defaultCod: number;
   destination: string | null;
+  /** The role may ship, change or cancel shipments (manage_orders); staff only see them. */
+  canManage?: boolean;
+  isOwner?: boolean;
 }) {
-  if (shipment) return <ShipmentDetails shipment={shipment} />;
-  if (orderCanceled) return null;
-  if (carriers.length === 0) return <NoCarriers />;
+  if (shipment) return <ShipmentDetails shipment={shipment} readOnly={!canManage} />;
+  if (orderCanceled || !canManage) return null;
+  if (carriers.length === 0) return <NoCarriers isOwner={isOwner} />;
   return <ShipForm orderId={orderId} carriers={carriers} defaultCod={defaultCod} destination={destination} />;
 }

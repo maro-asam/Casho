@@ -5,6 +5,7 @@ import { LargeTitle } from "@/components/saas-page";
 import ImportProductsForm from "../_components/ImportProductsForm";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import { getDashboardContext } from "@/lib/store/store-guard";
 
 export async function generateMetadata(): Promise<Metadata> {
   await loadDashboardLocale();
@@ -16,6 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ImportProductsPage() {
   await loadDashboardLocale();
+  // Moving a whole store from Shopify / WooCommerce is the owner's (/integrations).
+  const isOwner = (await getDashboardContext())?.isOwner ?? true;
   return (
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
@@ -32,6 +35,7 @@ export default async function ImportProductsPage() {
         subtitle={tr("ارفع ملف CSV أو Excel لإضافة منتجات بالجملة دفعة واحدة")}
       />
 
+      {isOwner && (
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           href="/integrations/shopify"
@@ -60,6 +64,7 @@ export default async function ImportProductsPage() {
           <ChevronLeft className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" strokeWidth={2.4} />
         </Link>
       </div>
+      )}
 
       <ImportProductsForm />
     </div>

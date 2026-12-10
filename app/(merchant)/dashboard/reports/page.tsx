@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { BarChart3, Download } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
 import { LargeTitle, Segmented, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { BranchSwitcher } from "@/components/branch/BranchSwitcher";
 import { requireBranchScope } from "@/lib/store/branch-context";
@@ -133,7 +133,7 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
           {tab === "customers" && <TabCustomers data={data} />}
           {tab === "inventory" && <TabInventory data={data} />}
           {tab === "pos" && data.pos && <TabPos pos={data.pos} />}
-          {tab === "coupons" && <TabCoupons data={data} />}
+          {tab === "coupons" && <TabCoupons data={data} canCreate={(await getDashboardContext())?.isOwner ?? true} />}
         </>
       )}
     </div>

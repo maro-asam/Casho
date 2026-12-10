@@ -92,6 +92,24 @@ export async function requireDashboardStore(permission: StorePermission): Promis
 }
 
 /**
+ * For dashboard actions handed a store id (`MustOwnStore(storeId, userId)` in
+ * the sections a team member opens): the user's access to that store when their
+ * role there has `permission` — the owner has all. Throws StoreAccessError otherwise.
+ */
+export async function requireStoreAccess(storeId: string, permission: StorePermission): Promise<StoreContext> {
+  const session = await getCurrentSession();
+  const ctx = session?.user && typeof storeId === "string" ? await resolveStoreAccess(session.user.id, storeId) : null;
+  if (!ctx || !(ctx.isOwner || hasPermission(ctx.role, permission))) throw new StoreAccessError();
+  return ctx;
+}
+
+/** requireStoreAccess, then the store's id, slug and name — what MustOwnStore returned. */
+export async function mustWorkInStore(storeId: string, permission: StorePermission) {
+  await requireStoreAccess(storeId, permission);
+  return prisma.store.findUniqueOrThrow({ where: { id: storeId }, select: { id: true, slug: true, name: true } });
+}
+
+/**
  * Prisma `where` for "the dashboard's store, if this role may do `permission`
  * there". Drop-in for the owner lookup `{ userId }`: without access it matches
  * no store, so the caller's existing not-found path runs.

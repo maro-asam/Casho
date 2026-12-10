@@ -4,9 +4,10 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { computeHealthScore } from "@/lib/crm/health-score";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 
-async function getStoreId(userId: string) {
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+async function getStoreId() {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   // Base CRM dashboard stats only need CRM; GetCRMAnalyticsAction additionally
   // requires CRM_ADVANCED below since it's the "advanced analytics" surface.
@@ -15,8 +16,8 @@ async function getStoreId(userId: string) {
 }
 
 export async function GetCRMDashboardStatsAction() {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
 
   const now = new Date();
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
@@ -166,8 +167,8 @@ export async function GetCRMDashboardStatsAction() {
 }
 
 export async function GetCRMAnalyticsAction(period: 30 | 60 | 90 | 365 = 30) {
-  const userId = await requireUserId();
-  const storeId = await getStoreId(userId);
+  await requireUserId();
+  const storeId = await getStoreId();
   await assertCanUse(storeId, FEATURE_KEYS.CRM_ADVANCED);
 
   const periodStart = new Date(Date.now() - period * 24 * 60 * 60 * 1000);
