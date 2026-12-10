@@ -6,6 +6,7 @@ import { getCampaignAdmin } from "@/lib/sales/campaign-queries";
 import { fmtMoney, fmtNum } from "@/lib/sales/format";
 import { getMonthlyTrend, getPayableItems, getSalesSummary, listSalesReps } from "@/lib/sales/queries";
 import { RepsCard, TeamFunnelCard, TeamTrendCard } from "./_components/team";
+import { tr } from "@/lib/i18n/dashboard";
 
 async function listRepsWithPayable() {
   const reps = await listSalesReps();
@@ -37,27 +38,27 @@ export default async function AdminSalesPage() {
       <KpiStrip
         items={[
           {
-            label: "مستحق للصرف",
+            label: tr("مستحق للصرف"),
             value: fmtMoney(payable),
-            hint: owed > 0 ? `لـ ${fmtNum(owed)} ${owed === 1 ? "مندوب" : "مندوبين"} — المعتمد ± التسويات` : "مفيش مستحقات دلوقتي",
+            hint: owed === 0 ? tr("مفيش مستحقات دلوقتي") : owed === 1 ? tr("لمندوب واحد — المعتمد ± التسويات") : tr("لـ {0} مندوبين — المعتمد ± التسويات", fmtNum(owed)),
             href: "/admin/sales/payouts",
           },
           {
-            label: "عمولات الشهر ده",
+            label: tr("عمولات الشهر ده"),
             value: fmtMoney(current.commissions),
-            hint: previous ? `الشهر اللي فات ${fmtMoney(previous.commissions)}` : undefined,
+            hint: previous ? tr("الشهر اللي فات {0}", fmtMoney(previous.commissions)) : undefined,
             href: `/admin/sales/commissions?month=${current.month}`,
           },
           {
-            label: "عملاء مؤهلين",
+            label: tr("عملاء مؤهلين"),
             value: fmtNum(summary.eligible),
-            hint: `${fmtNum(summary.acquired)} دفعوا من ${fmtNum(summary.signups)} سجّلوا`,
+            hint: tr("{0} دفعوا من {1} سجّلوا", fmtNum(summary.acquired), fmtNum(summary.signups)),
             href: "/admin/sales/customers?state=eligible",
           },
           {
-            label: "إيراد اشتراكات العملاء",
+            label: tr("إيراد اشتراكات العملاء"),
             value: fmtMoney(summary.revenue.net),
-            hint: "خصم الاشتراك ناقص المرتجع — من أول يوم",
+            hint: tr("خصم الاشتراك ناقص المرتجع — من أول يوم"),
           },
         ]}
       />

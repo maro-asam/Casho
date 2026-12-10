@@ -22,6 +22,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Live counters shown as sidebar badges (filled by the layout). */
 export type AdminBadgeKey = "stores" | "topups" | "services" | "support" | "sharks" | "sales" | "leads";
@@ -43,55 +44,56 @@ export type AdminNavSection = { title?: string; items: AdminNavItem[] };
 export const ADMIN_NAV: AdminNavSection[] = [
   {
     items: [
-      { name: "نظرة عامة", href: "/admin", icon: LayoutDashboard },
-      { name: "مركز التحليلات", href: "/admin/analytics", icon: Activity },
+      { get name() { return tr("نظرة عامة"); }, href: "/admin", icon: LayoutDashboard },
+      { get name() { return tr("مركز التحليلات"); }, href: "/admin/analytics", icon: Activity },
     ],
   },
   {
-    title: "العملاء",
+    get title() { return tr("العملاء"); },
     items: [
-      { name: "المتاجر", href: "/admin/stores", icon: Store, badge: "stores", badgeTone: "news" },
-      { name: "المستخدمين", href: "/admin/users", icon: Users },
-      { name: "طلبات المتاجر", href: "/admin/orders", icon: ShoppingCart },
+      { get name() { return tr("المتاجر"); }, href: "/admin/stores", icon: Store, badge: "stores", badgeTone: "news" },
+      { get name() { return tr("المستخدمين"); }, href: "/admin/users", icon: Users },
+      { get name() { return tr("طلبات المتاجر"); }, href: "/admin/orders", icon: ShoppingCart },
     ],
   },
   {
-    title: "المالية",
+    get title() { return tr("المالية"); },
     items: [
-      { name: "الأرباح", href: "/admin/profit", icon: TrendingUp },
-      { name: "طلبات الشحن", href: "/admin/topup-requests", icon: Wallet, badge: "topups" },
-      { name: "الحركات المالية", href: "/admin/transactions", icon: ArrowLeftRight },
-      { name: "الباقات", href: "/admin/plans", icon: Layers },
-      { name: "الميزات", href: "/admin/features", icon: ListChecks },
-      { name: "الدومينات", href: "/admin/domains", icon: Globe },
+      { get name() { return tr("الأرباح"); }, href: "/admin/profit", icon: TrendingUp },
+      { get name() { return tr("طلبات الشحن"); }, href: "/admin/topup-requests", icon: Wallet, badge: "topups" },
+      { get name() { return tr("الحركات المالية"); }, href: "/admin/transactions", icon: ArrowLeftRight },
+      { get name() { return tr("الباقات"); }, href: "/admin/plans", icon: Layers },
+      { get name() { return tr("الميزات"); }, href: "/admin/features", icon: ListChecks },
+      { get name() { return tr("الدومينات"); }, href: "/admin/domains", icon: Globe },
     ],
   },
   {
-    title: "التشغيل",
+    get title() { return tr("التشغيل"); },
     items: [
-      { name: "طلبات الخدمات", href: "/admin/service-requests", icon: BriefcaseBusiness, badge: "services" },
-      { name: "الدعم الفني", href: "/admin/support-requests", icon: Headset, badge: "support" },
+      { get name() { return tr("طلبات الخدمات"); }, href: "/admin/service-requests", icon: BriefcaseBusiness, badge: "services" },
+      { get name() { return tr("الدعم الفني"); }, href: "/admin/support-requests", icon: Headset, badge: "support" },
       { name: "Instagram AI", href: "/admin/instagram", icon: Camera },
     ],
   },
   {
-    title: "النمو والتواصل",
+    get title() { return tr("النمو والتواصل"); },
     items: [
-      { name: "فريق المبيعات", href: "/admin/sales", icon: Handshake, badge: "sales" },
-      { name: "الليدز", href: "/admin/leads", icon: Target, badge: "leads", roles: ["SUPER_ADMIN"] },
+      { get name() { return tr("فريق المبيعات"); }, href: "/admin/sales", icon: Handshake, badge: "sales" },
+      { get name() { return tr("الليدز"); }, href: "/admin/leads", icon: Target, badge: "leads", roles: ["SUPER_ADMIN"] },
       { name: "Casho Sharks", href: "/admin/sharks", icon: Telescope, badge: "sharks" },
-      { name: "أمثلة كاشو", href: "/admin/showcase", icon: LayoutTemplate },
-      { name: "المدونة", href: "/admin/blog", icon: FileText },
-      { name: "الإشعارات", href: "/admin/notifications", icon: Bell },
+      { get name() { return tr("أمثلة كاشو"); }, href: "/admin/showcase", icon: LayoutTemplate },
+      { get name() { return tr("المدونة"); }, href: "/admin/blog", icon: FileText },
+      { get name() { return tr("الإشعارات"); }, href: "/admin/notifications", icon: Bell },
     ],
   },
   {
-    title: "النظام",
-    items: [{ name: "سجل الأمان", href: "/admin/security", icon: ShieldAlert }],
+    get title() { return tr("النظام"); },
+    items: [{ get name() { return tr("سجل الأمان"); }, href: "/admin/security", icon: ShieldAlert }],
   },
 ];
 
 /** A media buyer's sidebar (lib/admin/panel-roles.ts): the Analytics Center is the whole panel. */
+// i18n-ignore: filters the same item objects, their names are still read at render.
 export const ANALYTICS_ONLY_NAV: AdminNavSection[] = [{ items: ADMIN_NAV[0].items.filter((item) => item.href === "/admin/analytics") }];
 
 /** The sidebar for a viewer: items limited to some roles are dropped for everyone else. */
@@ -100,6 +102,7 @@ export function adminNavFor(role: string | undefined, analyticsOnly: boolean): A
   return ADMIN_NAV.map((s) => ({ ...s, items: s.items.filter((i) => !i.roles || (role !== undefined && i.roles.includes(role))) })).filter((s) => s.items.length > 0);
 }
 
+// i18n-ignore: the same item objects, names still read at render.
 const ALL_ITEMS = ADMIN_NAV.flatMap((s) => s.items);
 
 /** Longest matching nav item for a pathname ("/admin" only matches itself). */

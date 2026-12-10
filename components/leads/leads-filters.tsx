@@ -6,12 +6,13 @@ import { CalendarRange, SlidersHorizontal } from "lucide-react";
 import { SearchInput, SelectFilter } from "@/components/saas-page";
 import { LEAD_SOURCES, PRIORITIES, PRIORITY_META, SOURCE_LABELS } from "@/lib/leads/constants";
 import { cn } from "@/lib/utils";
+import { numberFormat, tr } from "@/lib/i18n/dashboard";
 
 const FOLLOW_UP_OPTIONS = [
-  { value: "overdue", label: "متابعة متأخرة" },
-  { value: "today", label: "متابعة النهارده" },
-  { value: "week", label: "متابعة خلال أسبوع" },
-  { value: "none", label: "من غير متابعة" },
+  { value: "overdue", get label() { return tr("متابعة متأخرة"); } },
+  { value: "today", get label() { return tr("متابعة النهارده"); } },
+  { value: "week", get label() { return tr("متابعة خلال أسبوع"); } },
+  { value: "none", get label() { return tr("من غير متابعة"); } },
 ];
 
 function DateRange() {
@@ -31,12 +32,12 @@ function DateRange() {
     <div className={cn("flex items-center gap-1.5", pending && "opacity-60")}>
       <CalendarRange className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       <label className="sr-only" htmlFor="lead-from">
-        اتضاف من
+        {tr("اتضاف من")}
       </label>
       <input id="lead-from" type="date" dir="ltr" defaultValue={params.get("from") ?? ""} onChange={(e) => set("from", e.target.value)} className={input} />
-      <span className="text-[13px] text-muted-foreground">لـ</span>
+      <span className="text-[13px] text-muted-foreground">{tr("لـ")}</span>
       <label className="sr-only" htmlFor="lead-to">
-        اتضاف لحد
+        {tr("اتضاف لحد")}
       </label>
       <input id="lead-to" type="date" dir="ltr" defaultValue={params.get("to") ?? ""} onChange={(e) => set("to", e.target.value)} className={input} />
     </div>
@@ -62,7 +63,7 @@ export function LeadFiltersBar({
   return (
     <div className="w-full space-y-2">
       <div className="flex items-center gap-2">
-        <SearchInput placeholder="ابحث بالاسم أو الموبايل أو الإيميل" className="flex-1" />
+        <SearchInput placeholder={tr("ابحث بالاسم أو الموبايل أو الإيميل")} className="flex-1" />
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -70,8 +71,8 @@ export function LeadFiltersBar({
           className={cn("inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[14px]", open || active ? "bg-primary/10 text-primary" : "bg-(--fill-3) text-foreground/80")}
         >
           <SlidersHorizontal className="size-4" />
-          فلاتر
-          {active > 0 && <span className="tabular-nums">({new Intl.NumberFormat("ar-EG").format(active)})</span>}
+          {tr("فلاتر")}
+          {active > 0 && <span className="tabular-nums">({numberFormat().format(active)})</span>}
         </button>
       </div>
       {open && (
@@ -79,18 +80,18 @@ export function LeadFiltersBar({
           {mode === "admin" && (
             <SelectFilter
               param="rep"
-              allLabel="كل المندوبين"
-              label="المندوب"
-              options={[{ value: "none", label: "مش متسند" }, { value: "inactive", label: "مع مندوب موقوف" }, ...reps.map((r) => ({ value: r.id, label: r.label }))]}
+              allLabel={tr("كل المندوبين")}
+              label={tr("المندوب")}
+              options={[{ value: "none", label: tr("مش متسند") }, { value: "inactive", label: tr("مع مندوب موقوف") }, ...reps.map((r) => ({ value: r.id, label: r.label }))]}
             />
           )}
-          <SelectFilter param="priority" allLabel="كل الأولويات" label="الأولوية" options={PRIORITIES.map((p) => ({ value: p, label: PRIORITY_META[p].label }))} />
-          <SelectFilter param="followUp" allLabel="كل المتابعات" label="المتابعة" options={FOLLOW_UP_OPTIONS} />
+          <SelectFilter param="priority" allLabel={tr("كل الأولويات")} label={tr("الأولوية")} options={PRIORITIES.map((p) => ({ value: p, label: PRIORITY_META[p].label }))} />
+          <SelectFilter param="followUp" allLabel={tr("كل المتابعات")} label={tr("المتابعة")} options={FOLLOW_UP_OPTIONS} />
           {mode === "admin" && (
             <>
-              <SelectFilter param="source" allLabel="كل المصادر" label="المصدر" options={LEAD_SOURCES.map((s) => ({ value: s, label: SOURCE_LABELS[s] }))} />
-              {categories.length > 0 && <SelectFilter param="category" allLabel="كل المجالات" label="المجال" options={categories.map((c) => ({ value: c, label: c }))} />}
-              {cities.length > 0 && <SelectFilter param="city" allLabel="كل المدن" label="المدينة" options={cities.map((c) => ({ value: c, label: c }))} />}
+              <SelectFilter param="source" allLabel={tr("كل المصادر")} label={tr("المصدر")} options={LEAD_SOURCES.map((s) => ({ value: s, label: SOURCE_LABELS[s] }))} />
+              {categories.length > 0 && <SelectFilter param="category" allLabel={tr("كل المجالات")} label={tr("المجال")} options={categories.map((c) => ({ value: c, label: c }))} />}
+              {cities.length > 0 && <SelectFilter param="city" allLabel={tr("كل المدن")} label={tr("المدينة")} options={cities.map((c) => ({ value: c, label: c }))} />}
               <DateRange />
             </>
           )}

@@ -7,6 +7,7 @@ import { buildReferralLink } from "@/lib/sales/attribution";
 import { getSalesRepContext } from "@/lib/sales/guard";
 import { SalesTabBar, SalesTopbar } from "./_components/sales-nav";
 import { TeamTrafficMarker } from "@/components/analytics/TeamTrafficMarker";
+import DashboardI18nProvider from "@/lib/i18n/dashboard/provider";
 
 export const metadata: Metadata = {
   title: "لوحة المبيعات — كاشو",
@@ -35,14 +36,19 @@ export default async function SalesLayout({ children }: { children: ReactNode })
   // The rep's own notifications (signups, commissions, alerts — lib/sales/notify), scoped by the session user.
   const notifications = await GetNotificationsAction(10);
 
+  // The reps' panel is Arabic only. It shares components with the admin panel (which
+  // has English), so it pins the language: arriving from an English admin page
+  // must not leave those components in English.
   return (
-    <div dir="rtl" className="apple-ui min-h-screen bg-background text-foreground">
-      <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
-      <SalesTopbar name={name} email={rep.email} referralLink={buildReferralLink(rep.referralCode)} notifications={notifications} />
-      <main id="main-content" className="apple-form mx-auto w-full max-w-screen-xl px-4 pt-5 pb-32 sm:px-6 md:pt-7 md:pb-14">
-        {children}
-      </main>
-      <SalesTabBar />
-    </div>
+    <DashboardI18nProvider locale="ar">
+      <div dir="rtl" className="apple-ui min-h-screen bg-background text-foreground">
+        <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
+        <SalesTopbar name={name} email={rep.email} referralLink={buildReferralLink(rep.referralCode)} notifications={notifications} />
+        <main id="main-content" className="apple-form mx-auto w-full max-w-screen-xl px-4 pt-5 pb-32 sm:px-6 md:pt-7 md:pb-14">
+          {children}
+        </main>
+        <SalesTabBar />
+      </div>
+    </DashboardI18nProvider>
   );
 }

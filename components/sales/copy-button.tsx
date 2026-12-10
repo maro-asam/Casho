@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { appleButton } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 /**
  * Copies `value`. The glyph swaps to a checkmark for a moment (state change, no extra toast);
@@ -12,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function CopyButton({
   value,
-  label = "نسخ",
+  label = tr("نسخ"),
   iconOnly = false,
   className,
 }: {
@@ -29,7 +30,7 @@ export function CopyButton({
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      toast.error("مقدرناش ننسخ — انسخه يدويًا");
+      toast.error(tr("مقدرناش ننسخ — انسخه يدويًا"));
     }
   }
 
@@ -43,21 +44,21 @@ export function CopyButton({
       className={cn(iconOnly ? cn(appleButton.more, "size-9") : cn(appleButton.tinted, "text-primary"), className)}
     >
       <Icon className={cn("size-4", copied && "text-(--sys-green)")} strokeWidth={2} />
-      {!iconOnly && (copied ? "اتنسخ" : label)}
+      {!iconOnly && (copied ? tr("اتنسخ") : label)}
       <span className="sr-only" aria-live="polite">
-        {copied ? "اتنسخ" : ""}
+        {copied ? tr("اتنسخ") : ""}
       </span>
     </button>
   );
 }
 
 /** A read-only link in a filled field with its copy action; the link itself is LTR. */
-export function LinkField({ link, label = "نسخ الرابط" }: { link: string; label?: string }) {
+export function LinkField({ link, label = tr("نسخ الرابط") }: { link: string; label?: string }) {
   return (
     <div className="flex items-center gap-2">
       <code
         dir="ltr"
-        className="flex h-11 min-w-0 flex-1 items-center truncate rounded-[12px] bg-(--fill-3) px-3.5 text-left font-mono text-[13px] text-foreground/85"
+        className="flex h-11 min-w-0 flex-1 items-center truncate rounded-[12px] bg-(--fill-3) px-3.5 text-end font-mono text-[13px] text-foreground/85"
       >
         {link}
       </code>
@@ -72,7 +73,7 @@ export function ReferralLinkBox({ link, code }: { link: string; code: string }) 
     <div className="space-y-1.5">
       <LinkField link={link} />
       <p className="text-[13px] text-muted-foreground">
-        كود الإحالة{" "}
+        {tr("كود الإحالة")}{" "}
         <span dir="ltr" className="font-mono font-semibold text-foreground">
           {code}
         </span>

@@ -23,6 +23,9 @@ export const isMediaBuyer = (role: UserRole) => role === "MEDIA_BUYER";
 /** May open /admin at all (the shell). Pages then apply their own rule. */
 export const canOpenAdminPanel = (role: UserRole) => isAdminRole(role) || isMediaBuyer(role);
 
+/** Where «لوحة التحكم» in the merchant dashboard's account menu goes, or null for everyone else. */
+export const adminPanelHome = (role: UserRole): string | null => (isAdminRole(role) ? "/admin" : isMediaBuyer(role) ? MEDIA_BUYER_HOME : null);
+
 /** Analytics Center sections a media buyer doesn't get: merchants' stores, and the center's own configuration. */
 export const MEDIA_BUYER_HIDDEN_ANALYTICS = ["/admin/analytics/stores", "/admin/analytics/settings"] as const;
 

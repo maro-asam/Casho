@@ -7,6 +7,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { addDaysToKey, cairoDayKey, cairoMidnight } from "@/app/(merchant)/dashboard/reports/_lib/range";
+import { tr } from "@/lib/i18n/dashboard";
 
 export type RangePreset = "today" | "yesterday" | "7d" | "30d" | "90d" | "month" | "last_month" | "custom";
 export type CompareMode = "previous" | "year" | "none";
@@ -33,27 +34,27 @@ export type AnalyticsFilter = {
 };
 
 export const RANGE_OPTIONS: { value: Exclude<RangePreset, "custom">; label: string }[] = [
-  { value: "today", label: "اليوم" },
-  { value: "yesterday", label: "امبارح" },
-  { value: "7d", label: "آخر ٧ أيام" },
-  { value: "30d", label: "آخر ٣٠ يوم" },
-  { value: "90d", label: "آخر ٩٠ يوم" },
-  { value: "month", label: "الشهر ده" },
-  { value: "last_month", label: "الشهر اللي فات" },
+  { value: "today", get label() { return tr("اليوم"); } },
+  { value: "yesterday", get label() { return tr("امبارح"); } },
+  { value: "7d", get label() { return tr("آخر ٧ أيام"); } },
+  { value: "30d", get label() { return tr("آخر ٣٠ يوم"); } },
+  { value: "90d", get label() { return tr("آخر ٩٠ يوم"); } },
+  { value: "month", get label() { return tr("الشهر ده"); } },
+  { value: "last_month", get label() { return tr("الشهر اللي فات"); } },
 ];
 
 export const SCOPE_OPTIONS: { value: ScopeFilter; label: string; hint: string }[] = [
-  { value: "marketing", label: "موقع كاشو", hint: "casho.store وصفحات التسجيل والدخول" },
-  { value: "app", label: "لوحة التاجر", hint: "استخدام التجار للداشبورد" },
-  { value: "storefront", label: "المتاجر", hint: "زوار متاجر التجار" },
-  { value: "all", label: "الكل", hint: "كل اللي فوق مع بعض" },
+  { value: "marketing", get label() { return tr("موقع كاشو"); }, get hint() { return tr("casho.store وصفحات التسجيل والدخول"); } },
+  { value: "app", get label() { return tr("لوحة التاجر"); }, get hint() { return tr("استخدام التجار للداشبورد"); } },
+  { value: "storefront", get label() { return tr("المتاجر"); }, get hint() { return tr("زوار متاجر التجار"); } },
+  { value: "all", get label() { return tr("الكل"); }, get hint() { return tr("كل اللي فوق مع بعض"); } },
 ];
 
 export const DEVICE_OPTIONS: { value: DeviceFilter; label: string }[] = [
-  { value: "all", label: "كل الأجهزة" },
-  { value: "desktop", label: "كمبيوتر" },
-  { value: "tablet", label: "تابلت" },
-  { value: "mobile", label: "موبايل" },
+  { value: "all", get label() { return tr("كل الأجهزة"); } },
+  { value: "desktop", get label() { return tr("كمبيوتر"); } },
+  { value: "tablet", get label() { return tr("تابلت"); } },
+  { value: "mobile", get label() { return tr("موبايل"); } },
 ];
 
 const MAX_DAYS = 400;

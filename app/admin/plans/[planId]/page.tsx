@@ -9,17 +9,22 @@ import { fmtNum, fmtRelative } from "../../_lib/format";
 import { PlanFeatureMatrix } from "./_components/PlanFeatureMatrix";
 import { PlanMetadataForm } from "./_components/PlanMetadataForm";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "تعديل الباقة" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("تعديل الباقة") };
+}
 
 const AUDIT_LABELS: Record<string, string> = {
-  plan_created: "اتعملت الباقة",
-  plan_updated: "تعديل بيانات الباقة",
-  plan_feature_updated: "تعديل ميزة",
-  admin_plan_assigned: "الأدمن نقل متجر للباقة",
-  subscription_upgraded: "متجر رقّى للباقة",
-  subscription_downgraded: "متجر نزل للباقة",
-  subscription_selected: "متجر اختار الباقة",
+  get plan_created() { return tr("اتعملت الباقة"); },
+  get plan_updated() { return tr("تعديل بيانات الباقة"); },
+  get plan_feature_updated() { return tr("تعديل ميزة"); },
+  get admin_plan_assigned() { return tr("الأدمن نقل متجر للباقة"); },
+  get subscription_upgraded() { return tr("متجر رقّى للباقة"); },
+  get subscription_downgraded() { return tr("متجر نزل للباقة"); },
+  get subscription_selected() { return tr("متجر اختار الباقة"); },
 };
 
 export default async function AdminPlanEditorPage({ params }: { params: Promise<{ planId: string }> }) {
@@ -41,19 +46,19 @@ export default async function AdminPlanEditorPage({ params }: { params: Promise<
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/plans">كل الباقات</BackLink>
+      <BackLink href="/admin/plans">{tr("كل الباقات")}</BackLink>
 
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-bold tracking-tight">{plan.name}</h1>
-          <StatusText tone={plan.isActive ? "success" : "neutral"}>{plan.isActive ? "ظاهرة" : "مخفية"}</StatusText>
-          {!plan.pricingConfigured && <StatusText tone="warning">السعر مش مؤكد</StatusText>}
+          <StatusText tone={plan.isActive ? "success" : "neutral"}>{plan.isActive ? tr("ظاهرة") : tr("مخفية")}</StatusText>
+          {!plan.pricingConfigured && <StatusText tone="warning">{tr("السعر مش مؤكد")}</StatusText>}
         </div>
         <p className="text-sm text-muted-foreground">
           <span className="font-mono" dir="ltr">
             {plan.key}
           </span>{" "}
-          · {fmtNum(storeCount)} متجر على الباقة دي
+          · {fmtNum(storeCount)} {tr("متجر على الباقة دي")}
         </p>
       </header>
 
@@ -62,16 +67,16 @@ export default async function AdminPlanEditorPage({ params }: { params: Promise<
           <PlanMetadataForm plan={plan} />
           <PlanFeatureMatrix planId={plan.id} rows={rows} />
         </div>
-        <Panel title="سجل التغييرات" flush className="h-fit">
+        <Panel title={tr("سجل التغييرات")} flush className="h-fit">
           {audit.length === 0 ? (
-            <PanelEmpty>مفيش تغييرات مسجلة.</PanelEmpty>
+            <PanelEmpty>{tr("مفيش تغييرات مسجلة.")}</PanelEmpty>
           ) : (
             <ol className="divide-y divide-border text-sm">
               {audit.map((a) => (
                 <li key={a.id} className="px-4 py-2.5">
                   <p className="font-medium">{AUDIT_LABELS[a.action] ?? a.action}</p>
                   <p className="text-xs text-muted-foreground">
-                    {a.store?.name ?? (a.actor ? (a.actor.name ?? a.actor.email) : "النظام")} · {fmtRelative(a.createdAt)}
+                    {a.store?.name ?? (a.actor ? (a.actor.name ?? a.actor.email) : tr("النظام"))} · {fmtRelative(a.createdAt)}
                   </p>
                 </li>
               ))}

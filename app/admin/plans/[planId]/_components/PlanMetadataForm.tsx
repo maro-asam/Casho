@@ -13,6 +13,7 @@ import { UpdatePlanAction } from "@/actions/admin/admin-plans.actions";
 import type { Plan } from "@prisma/client";
 import { Panel } from "../../../_components/admin-ui";
 import { egpToPiasters, piastersToEgpInput } from "../../_components/money";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 /** Plan name, copy, prices (edited in EGP, stored in piasters) and visibility. */
 export function PlanMetadataForm({ plan }: { plan: Plan }) {
@@ -68,16 +69,16 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
         pricingConfigured,
       });
       if (result.success) {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         router.refresh();
-      } else toast.error(result.message);
+      } else toast.error(trv(result.message));
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <Panel title="بيانات الباقة" description="الأسعار بالجنيه. السعر الجديد بيطبق على التجديدات اللي جاية، مش على الاشتراكات الحالية.">
+    <Panel title={tr("بيانات الباقة")} description={tr("الأسعار بالجنيه. السعر الجديد بيطبق على التجديدات اللي جاية، مش على الاشتراكات الحالية.")}>
       <form
         className="space-y-5"
         onSubmit={(e) => {
@@ -87,42 +88,42 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
       >
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="pm-name">الاسم</Label>
+            <Label htmlFor="pm-name">{tr("الاسم")}</Label>
             <Input id="pm-name" value={name} onChange={(e) => setName(e.target.value)} aria-invalid={errors.name} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pm-sort">ترتيب العرض</Label>
+            <Label htmlFor="pm-sort">{tr("ترتيب العرض")}</Label>
             <Input id="pm-sort" dir="ltr" inputMode="numeric" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-invalid={errors.sort} />
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="pm-desc">الوصف</Label>
-          <Textarea id="pm-desc" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="سطر بيظهر تحت اسم الباقة في صفحة الأسعار" />
+          <Label htmlFor="pm-desc">{tr("الوصف")}</Label>
+          <Textarea id="pm-desc" rows={2} value={description} onChange={(e) => setDescription(e.target.value)} placeholder={tr("سطر بيظهر تحت اسم الباقة في صفحة الأسعار")} />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="pm-monthly">السعر الشهري (جنيه)</Label>
+            <Label htmlFor="pm-monthly">{tr("السعر الشهري (جنيه)")}</Label>
             <Input id="pm-monthly" dir="ltr" inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} aria-invalid={errors.monthly} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pm-yearly">السعر السنوي (جنيه)</Label>
+            <Label htmlFor="pm-yearly">{tr("السعر السنوي (جنيه)")}</Label>
             <Input id="pm-yearly" dir="ltr" inputMode="decimal" value={yearly} onChange={(e) => setYearly(e.target.value)} aria-invalid={errors.yearly} />
             {yearlySaving !== null && Number.isFinite(yearlySaving) && (
-              <p className="text-xs text-muted-foreground">{yearlySaving > 0 ? `السنوي بيوفّر ${yearlySaving}٪ عن ١٢ شهر` : "السنوي مش أرخص من ١٢ شهر"}</p>
+              <p className="text-xs text-muted-foreground">{yearlySaving > 0 ? tr("السنوي بيوفّر {0}٪ عن ١٢ شهر", yearlySaving) : tr("السنوي مش أرخص من ١٢ شهر")}</p>
             )}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pm-orig-m">السعر قبل الخصم — شهري (اختياري)</Label>
+            <Label htmlFor="pm-orig-m">{tr("السعر قبل الخصم — شهري (اختياري)")}</Label>
             <Input id="pm-orig-m" dir="ltr" inputMode="decimal" value={origMonthly} onChange={(e) => setOrigMonthly(e.target.value)} aria-invalid={errors.origMonthly} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pm-orig-y">السعر قبل الخصم — سنوي (اختياري)</Label>
+            <Label htmlFor="pm-orig-y">{tr("السعر قبل الخصم — سنوي (اختياري)")}</Label>
             <Input id="pm-orig-y" dir="ltr" inputMode="decimal" value={origYearly} onChange={(e) => setOrigYearly(e.target.value)} aria-invalid={errors.origYearly} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="pm-discount">شارة الخصم ٪ (اختياري)</Label>
+            <Label htmlFor="pm-discount">{tr("شارة الخصم ٪ (اختياري)")}</Label>
             <Input id="pm-discount" dir="ltr" inputMode="numeric" value={discount} onChange={(e) => setDiscount(e.target.value)} aria-invalid={errors.discount} />
           </div>
         </div>
@@ -130,15 +131,15 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
             <span>
-              <span className="block text-sm font-medium">ظاهرة للتجار</span>
-              <span className="block text-xs text-muted-foreground">لو مخفية محدش يقدر يختارها</span>
+              <span className="block text-sm font-medium">{tr("ظاهرة للتجار")}</span>
+              <span className="block text-xs text-muted-foreground">{tr("لو مخفية محدش يقدر يختارها")}</span>
             </span>
             <Switch checked={isActive} onCheckedChange={setIsActive} />
           </label>
           <label className="flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
             <span>
-              <span className="block text-sm font-medium">السعر مؤكد</span>
-              <span className="block text-xs text-muted-foreground">شيل علامة «مبدئي» من الباقة</span>
+              <span className="block text-sm font-medium">{tr("السعر مؤكد")}</span>
+              <span className="block text-xs text-muted-foreground">{tr("شيل علامة «مبدئي» من الباقة")}</span>
             </span>
             <Switch checked={pricingConfigured} onCheckedChange={setPricingConfigured} />
           </label>
@@ -147,7 +148,7 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
         <div className="flex justify-end">
           <Button type="submit" disabled={saving || !valid}>
             {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-            حفظ التعديلات
+            {tr("حفظ التعديلات")}
           </Button>
         </div>
       </form>

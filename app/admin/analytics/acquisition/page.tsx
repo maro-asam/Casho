@@ -8,18 +8,19 @@ import { BarList } from "../_components/bar-list";
 import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { channelLabel, deviceLabel, fmtMoney, fmtNum, fmtPct, pathLabel } from "../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
 const DIMS: { value: Dimension & TouchDimension; label: string }[] = [
-  { value: "channel", label: "نوع المصدر" },
-  { value: "source", label: "المصدر" },
+  { value: "channel", get label() { return tr("نوع المصدر"); } },
+  { value: "source", get label() { return tr("المصدر"); } },
   { value: "medium", label: "utm_medium" },
   { value: "campaign", label: "utm_campaign" },
   { value: "content", label: "utm_content" },
   { value: "term", label: "utm_term" },
-  { value: "referrer", label: "المواقع المحيلة" },
-  { value: "landing", label: "صفحات الهبوط" },
+  { value: "referrer", get label() { return tr("المواقع المحيلة"); } },
+  { value: "landing", get label() { return tr("صفحات الهبوط"); } },
 ];
 
 export default async function AcquisitionPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -41,16 +42,16 @@ export default async function AcquisitionPage({ searchParams }: { searchParams: 
     .sort((a, b) => (b.t?.sessions ?? 0) - (a.t?.sessions ?? 0) || (b.c?.signups ?? b.c?.orders ?? 0) - (a.c?.signups ?? a.c?.orders ?? 0));
 
   const label = (key: string) => {
-    if (!key) return <span className="text-muted-foreground">{dim === "landing" || dim === "channel" ? "—" : "(من غير قيمة)"}</span>;
+    if (!key) return <span className="text-muted-foreground">{dim === "landing" || dim === "channel" ? "—" : tr("(من غير قيمة)")}</span>;
     if (dim === "channel") return channelLabel(key);
     if (dim === "landing") return <span dir="auto">{pathLabel(key)}</span>;
-    if (dim === "source" && key === "(direct)") return "(مباشر)";
+    if (dim === "source" && key === "(direct)") return tr("(مباشر)");
     return <span dir="auto">{key}</span>;
   };
 
   const head = storefront
-    ? ["", "زيارات", "زوار", "تفاعل", "تحويل", "طلبات", "قيمة الطلبات"]
-    : ["", "زيارات", "زوار", "تفاعل", "تحويل", "تسجيلات", "دفعوا", "الإيراد"];
+    ? ["", tr("زيارات"), tr("زوار"), tr("تفاعل"), tr("تحويل"), tr("طلبات"), tr("قيمة الطلبات")]
+    : ["", tr("زيارات"), tr("زوار"), tr("تفاعل"), tr("تحويل"), tr("تسجيلات"), tr("دفعوا"), tr("الإيراد")];
 
   return (
     <div className="space-y-6">
@@ -58,8 +59,8 @@ export default async function AcquisitionPage({ searchParams }: { searchParams: 
 
       <div className="grid gap-4 lg:grid-cols-[1fr_1.2fr]">
         <Section
-          title="أنواع المصادر"
-          subtitle="الزيارات ونسبة التحويل لكل نوع"
+          title={tr("أنواع المصادر")}
+          subtitle={tr("الزيارات ونسبة التحويل لكل نوع")}
           flush
           info={
             <>
@@ -72,42 +73,42 @@ export default async function AcquisitionPage({ searchParams }: { searchParams: 
           }
         >
           <BarList
-            valueLabel="زيارات"
+            valueLabel={tr("زيارات")}
             items={channels.map((r) => ({
               key: r.key ?? "none",
               label: channelLabel(r.key),
               value: r.sessions,
-              extra: `${fmtPct(ratio(r.converted, r.sessions))} تحويل`,
+              extra: tr("{0} تحويل", fmtPct(ratio(r.converted, r.sessions))),
               href: `/admin/analytics/acquisition${filterParams(f, { dim: "source" })}`,
             }))}
           />
         </Section>
         <Section
-          title="إزاي بنحسب التحويلات"
-          info={<p>حملات Meta: حط في رابط الإعلان utm_source={"{{site_source_name}}"}&utm_medium=paid&utm_campaign={"{{campaign.name}}"}&utm_content={"{{ad.name}}"} — fb/ig بيتجمعوا تلقائيًا كـ facebook/instagram.</p>}
+          title={tr("إزاي بنحسب التحويلات")}
+          info={<p>{tr("حملات Meta: حط في رابط الإعلان utm_source={{site_source_name}}&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}} — fb/ig بيتجمعوا تلقائيًا كـ facebook/instagram.")}</p>}
         >
           <div className="space-y-2 text-[14px] leading-[21px] text-muted-foreground">
             {storefront ? (
-              <p>الطلبات والقيمة من جدول الطلبات نفسه، مربوطة بالزيارة اللي اتعمل فيها الطلب (آخر زيارة). الطلبات الملغية مش محسوبة.</p>
+              <p>{tr("الطلبات والقيمة من جدول الطلبات نفسه، مربوطة بالزيارة اللي اتعمل فيها الطلب (آخر زيارة). الطلبات الملغية مش محسوبة.")}</p>
             ) : (
               <>
                 <p>
-                  التسجيلات = حسابات اتعملت في الفترة، كل حساب بيتنسب لـ
-                  <b className="text-foreground"> {model === "first" ? "أول زيارة" : "آخر زيارة من مصدر معروف"}</b> للمتصفح قبل التسجيل.
+                  {tr("التسجيلات = حسابات اتعملت في الفترة، كل حساب بيتنسب لـ")}
+                  <b className="text-foreground"> {model === "first" ? tr("أول زيارة") : tr("آخر زيارة من مصدر معروف")}</b> {tr("للمتصفح قبل التسجيل.")}
                 </p>
-                <p>«دفعوا» و«الإيراد» = متاجر الحسابات دي اللي اتخصم منها اشتراك فعلًا (لحد النهارده)، وصافي الاشتراكات منهم.</p>
-                <p>الحسابات اللي اتعملت من متصفح مش متتبع (رفض القياس مثلًا) مش بتظهر هنا، فمجموع الجدول ممكن يبقى أقل من إجمالي التسجيلات.</p>
+                <p>{tr("«دفعوا» و«الإيراد» = متاجر الحسابات دي اللي اتخصم منها اشتراك فعلًا (لحد النهارده)، وصافي الاشتراكات منهم.")}</p>
+                <p>{tr("الحسابات اللي اتعملت من متصفح مش متتبع (رفض القياس مثلًا) مش بتظهر هنا، فمجموع الجدول ممكن يبقى أقل من إجمالي التسجيلات.")}</p>
               </>
             )}
             {!storefront && (
               <Segmented
-                label="طريقة النسب"
+                label={tr("طريقة النسب")}
                 param="model"
                 basePath="/admin/analytics/acquisition"
                 searchParams={sp}
                 segments={[
-                  { label: "أول زيارة", value: undefined },
-                  { label: "آخر زيارة", value: "last" },
+                  { label: tr("أول زيارة"), value: undefined },
+                  { label: tr("آخر زيارة"), value: "last" },
                 ]}
               />
             )}
@@ -115,9 +116,9 @@ export default async function AcquisitionPage({ searchParams }: { searchParams: 
         </Section>
       </div>
 
-      <Section title="التفاصيل" subtitle="اختار البُعد" flush actions={null}>
+      <Section title={tr("التفاصيل")} subtitle={tr("اختار البُعد")} flush actions={null}>
         <div className="px-5 pb-3">
-          <Segmented label="البُعد" param="dim" basePath="/admin/analytics/acquisition" searchParams={sp} segments={DIMS.map((d) => ({ label: d.label, value: d.value === "channel" ? undefined : d.value }))} />
+          <Segmented label={tr("البُعد")} param="dim" basePath="/admin/analytics/acquisition" searchParams={sp} segments={DIMS.map((d) => ({ label: d.label, value: d.value === "channel" ? undefined : d.value }))} />
         </div>
         {rows.length ? (
           <DataTable head={head} minWidth={760}>
@@ -144,13 +145,13 @@ export default async function AcquisitionPage({ searchParams }: { searchParams: 
             ))}
           </DataTable>
         ) : (
-          <p className="px-5 pb-6 text-[14px] text-muted-foreground">مفيش زيارات بالبُعد ده في الفترة.</p>
+          <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("مفيش زيارات بالبُعد ده في الفترة.")}</p>
         )}
       </Section>
 
       <Note className="px-1">
-        {dim === "referrer" && "المواقع المحيلة = الدومين اللي الزائر جه منه (من غير الصفحة). "}
-        «تحويل» = نسبة الزيارات من المصدر ده اللي {storefront ? "اتعمل فيها طلب" : "اتعمل فيها حساب"} في نفس الزيارة.{f.device !== "all" && ` (${deviceLabel(f.device)} بس)`}
+        {dim === "referrer" && tr("المواقع المحيلة = الدومين اللي الزائر جه منه (من غير الصفحة). ")}
+        {tr("«تحويل» = نسبة الزيارات من المصدر ده اللي")} {storefront ? tr("اتعمل فيها طلب") : tr("اتعمل فيها حساب")} {tr("في نفس الزيارة.")}{f.device !== "all" && tr(" ({0} بس)", deviceLabel(f.device))}
       </Note>
     </div>
   );

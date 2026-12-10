@@ -8,6 +8,7 @@ import { filterParams } from "@/lib/analytics/filters";
 import { getSessionTimeline } from "@/lib/analytics/queries/activity";
 import { Section, Stat } from "../../_components/ui";
 import { SCOPE_LABELS, channelLabel, countryName, deviceLabel, eventLabel, flagOf, fmtDateTime, fmtDuration, fmtNum, fmtTime, pathLabel } from "../../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -26,9 +27,9 @@ export default async function SessionPage({
   if (!viewer.superAdmin) {
     return (
       <div className="space-y-4">
-        <BackLink href={back}>رحلات الزوار</BackLink>
+        <BackLink href={back}>{tr("رحلات الزوار")}</BackLink>
         <section className="apple-card">
-          <Unavailable icon={Lock} title="للسوبر أدمن بس" description="الرحلات الفردية متاحة للسوبر أدمن." />
+          <Unavailable icon={Lock} title={tr("للسوبر أدمن بس")} description={tr("الرحلات الفردية متاحة للسوبر أدمن.")} />
         </section>
       </div>
     );
@@ -40,7 +41,7 @@ export default async function SessionPage({
 
   const { session: s } = data;
   const items = [
-    ...data.pages.map((p) => ({ kind: "page" as const, at: p.startedAt, key: p.id, title: pathLabel(p.path), detail: `${fmtDuration(p.engagedMs)} تفاعل · سكرول ${fmtNum(p.scrollPct)}٪` })),
+    ...data.pages.map((p) => ({ kind: "page" as const, at: p.startedAt, key: p.id, title: pathLabel(p.path), detail: tr("{0} تفاعل · سكرول {1}٪", fmtDuration(p.engagedMs), fmtNum(p.scrollPct)) })),
     ...data.events
       .filter((e) => e.name !== "click" || e.props)
       .map((e) => {
@@ -52,32 +53,31 @@ export default async function SessionPage({
 
   return (
     <div className="space-y-6">
-      <BackLink href={back}>رحلات الزوار</BackLink>
+      <BackLink href={back}>{tr("رحلات الزوار")}</BackLink>
       <div>
-        <h2 className="text-[24px] leading-[30px] font-bold">زيارة {fmtDateTime(s.startedAt)}</h2>
+        <h2 className="text-[24px] leading-[30px] font-bold">{tr("زيارة {0}", fmtDateTime(s.startedAt))}</h2>
         <p className="text-[14px] text-muted-foreground">
-          {SCOPE_LABELS[s.scope]}
-          {s.store ? ` · ${s.store.name}` : ""} · زائر {s.visitorId.slice(0, 8)} · {fmtNum(data.visitorSessions)} زيارة لنفس المتصفح
+          {tr("{0}{1} · زائر {2} · {3} زيارة لنفس المتصفح", SCOPE_LABELS[s.scope], s.store ? ` · ${s.store.name}` : "", s.visitorId.slice(0, 8), fmtNum(data.visitorSessions))}
         </p>
       </div>
 
       <section className="apple-card grid grid-cols-2 gap-5 p-5 sm:grid-cols-3 lg:grid-cols-6">
-        <Stat label="المدة" value={fmtDuration(s.lastSeenAt.getTime() - s.startedAt.getTime())} />
-        <Stat label="وقت التفاعل" value={fmtDuration(s.engagedMs)} />
-        <Stat label="صفحات" value={fmtNum(s.pageviews)} />
-        <Stat label="المصدر" value={channelLabel(s.channel)} hint={[s.source, s.utmCampaign].filter(Boolean).join(" · ")} />
-        <Stat label="الجهاز" value={deviceLabel(s.device)} hint={[s.browser, s.os].filter(Boolean).join(" · ")} />
-        <Stat label="المكان (تقريبي)" value={s.country ? `${flagOf(s.country)} ${countryName(s.country)}` : "—"} hint={s.city ?? undefined} />
+        <Stat label={tr("المدة")} value={fmtDuration(s.lastSeenAt.getTime() - s.startedAt.getTime())} />
+        <Stat label={tr("وقت التفاعل")} value={fmtDuration(s.engagedMs)} />
+        <Stat label={tr("صفحات")} value={fmtNum(s.pageviews)} />
+        <Stat label={tr("المصدر")} value={channelLabel(s.channel)} hint={[s.source, s.utmCampaign].filter(Boolean).join(" · ")} />
+        <Stat label={tr("الجهاز")} value={deviceLabel(s.device)} hint={[s.browser, s.os].filter(Boolean).join(" · ")} />
+        <Stat label={tr("المكان (تقريبي)")} value={s.country ? `${flagOf(s.country)} ${countryName(s.country)}` : "—"} hint={s.city ?? undefined} />
       </section>
 
-      <Section title="اللي حصل بالترتيب" subtitle={s.converted ? "الزيارة دي حوّلت" : undefined} flush>
+      <Section title={tr("اللي حصل بالترتيب")} subtitle={s.converted ? tr("الزيارة دي حوّلت") : undefined} flush>
         <ol className="relative space-y-0 px-5 pb-5">
           {items.map((it) => (
             <li key={it.key} className="relative flex gap-3 border-s-2 border-border/70 ps-4 pb-4 last:pb-0">
               <span aria-hidden className={`absolute -start-[6px] top-1 size-2.5 rounded-full ${it.kind === "page" ? "bg-(--viz-1)" : "bg-(--viz-2)"}`} />
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-medium" dir="auto">
-                  {it.kind === "page" ? `فتح ${it.title}` : it.title}
+                  {it.kind === "page" ? tr("فتح {0}", it.title) : it.title}
                 </p>
                 {it.detail && (
                   <p className="text-[12px] break-words text-muted-foreground" dir="auto">
@@ -90,7 +90,7 @@ export default async function SessionPage({
           ))}
         </ol>
       </Section>
-      <p className="px-1 text-[12px] text-muted-foreground">فتحك للزيارة دي اتسجل في سجل الأمان.</p>
+      <p className="px-1 text-[12px] text-muted-foreground">{tr("فتحك للزيارة دي اتسجل في سجل الأمان.")}</p>
     </div>
   );
 }

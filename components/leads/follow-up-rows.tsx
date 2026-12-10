@@ -7,6 +7,7 @@ import { fmtDateTime, fmtWhen, whatsappLink } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
 import { DueChip, LeadPriorityTag, LeadStatusTag } from "./lead-ui";
 import { CompleteFollowUpDialog, FollowUpMenu } from "./lead-work-actions";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Follow-up list rows with quick complete / reschedule — the same for the admin and the rep. */
 export function FollowUpRows({ rows, now, detailBase, showRep }: { rows: FollowUpRow[]; now: Date; detailBase: string; showRep: boolean }) {
@@ -29,24 +30,24 @@ export function FollowUpRows({ rows, now, detailBase, showRep }: { rows: FollowU
                 {pending ? (
                   <DueChip at={f.dueAt} now={now} label={`${fmtWhen(f.dueAt, now)} · ${fmtDateTime(f.dueAt)}`} />
                 ) : (
-                  <span className="text-muted-foreground">خلصت {f.closedAt ? fmtWhen(f.closedAt, now) : ""}</span>
+                  <span className="text-muted-foreground">{tr("خلصت {0}", f.closedAt ? fmtWhen(f.closedAt, now) : "")}</span>
                 )}
               </p>
               {f.note && <p className="line-clamp-2 text-[14px] text-foreground/85">{f.note}</p>}
-              {f.outcome && <p className="text-[13px] text-muted-foreground">النتيجة: {f.outcome}</p>}
+              {f.outcome && <p className="text-[13px] text-muted-foreground">{tr("النتيجة: {0}", f.outcome)}</p>}
               <p className="text-[12px] text-muted-foreground">
-                {[f.lead.ownerName, showRep ? (repLabel(f.lead.assignedRep) ?? "متابعة الإدارة") : null].filter(Boolean).join(" · ")}
+                {[f.lead.ownerName, showRep ? (repLabel(f.lead.assignedRep) ?? tr("متابعة الإدارة")) : null].filter(Boolean).join(" · ")}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              <a href={`tel:${f.lead.phone}`} aria-label={`اتصل بـ${f.lead.businessName}`} className={cn(appleButton.tinted, "size-9 px-0 text-primary")}>
+              <a href={`tel:${f.lead.phone}`} aria-label={tr("اتصل بـ{0}", f.lead.businessName)} className={cn(appleButton.tinted, "size-9 px-0 text-primary")}>
                 <Phone className="size-4" />
               </a>
               <a
-                href={whatsappLink(f.lead.whatsapp || f.lead.phone, `أهلًا${first ? ` ${first}` : ""}، معاك فريق كاشو.`)}
+                href={whatsappLink(f.lead.whatsapp || f.lead.phone, tr("أهلًا{0}، معاك فريق كاشو.", first ? ` ${first}` : ""))}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`واتساب ${f.lead.businessName}`}
+                aria-label={tr("واتساب {0}", f.lead.businessName)}
                 className={cn(appleButton.tinted, "size-9 bg-(--sys-green)/12 px-0 text-(--sys-green)")}
               >
                 <MessageCircle className="size-4" />

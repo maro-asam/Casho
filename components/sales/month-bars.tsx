@@ -1,6 +1,7 @@
 import type { MonthlyTrend } from "@/lib/sales/queries";
 import { fmtMoney, fmtMonthName, fmtNum } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Screen Time–style monthly bars: commissions per month, the current month tinted, a dashed average line. */
 export function MonthBars({ trend }: { trend: MonthlyTrend }) {
@@ -23,7 +24,7 @@ export function MonthBars({ trend }: { trend: MonthlyTrend }) {
         <ol className="flex h-full items-end gap-2 border-b-[0.5px] border-border sm:gap-3">
           {trend.map((t, i) => {
             const pct = t.commissions > 0 ? Math.max(4, (t.commissions / max) * 100) : 0;
-            const label = `${fmtMonthName(t.month)}: ${fmtMoney(t.commissions)}، ${fmtNum(t.signups)} تسجيل، ${fmtNum(t.acquired)} دفعوا`;
+            const label = tr("{0}: {1}، {2} تسجيل، {3} دفعوا", fmtMonthName(t.month), fmtMoney(t.commissions), fmtNum(t.signups), fmtNum(t.acquired));
             return (
               <li
                 key={t.month}
@@ -44,7 +45,7 @@ export function MonthBars({ trend }: { trend: MonthlyTrend }) {
                   <p className="font-semibold">{fmtMonthName(t.month)}</p>
                   <p className="tabular-nums">{fmtMoney(t.commissions)}</p>
                   <p className="text-muted-foreground tabular-nums">
-                    {fmtNum(t.signups)} تسجيل · {fmtNum(t.acquired)} دفعوا
+                    {tr("{0} تسجيل · {1} دفعوا", fmtNum(t.signups), fmtNum(t.acquired))}
                   </p>
                 </div>
                 {pct > 0 ? (

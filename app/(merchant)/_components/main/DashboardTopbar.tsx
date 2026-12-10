@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { ChevronLeft, ExternalLink, Headset, Languages, LogOut, Moon, Settings, Sun, Wallet } from "lucide-react";
+import { ChevronLeft, ExternalLink, Headset, Languages, LogOut, Moon, Settings, ShieldCheck, Sun, Wallet } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { LogoutAction } from "@/actions/auth/logout.actions";
@@ -38,6 +38,8 @@ type Props = {
   storeFamily?: StoreFamilyEntry[] | null;
   /** The stores this user can work in (own + team), when more than one. */
   workspaces?: Workspace[] | null;
+  /** Casho staff (admins, media buyers): where «لوحة التحكم» goes. */
+  adminPanelHref?: string | null;
 };
 
 function ThemeToggle() {
@@ -56,7 +58,17 @@ function ThemeToggle() {
   );
 }
 
-function AccountMenu({ store, storeFamily, workspaces }: { store: Props["store"]; storeFamily?: Props["storeFamily"]; workspaces?: Props["workspaces"] }) {
+function AccountMenu({
+  store,
+  storeFamily,
+  workspaces,
+  adminPanelHref,
+}: {
+  store: Props["store"];
+  storeFamily?: Props["storeFamily"];
+  workspaces?: Props["workspaces"];
+  adminPanelHref?: Props["adminPanelHref"];
+}) {
   const access = useDashboardAccess();
   const owner = !access || access.isOwner;
   const initials = store.name.trim().slice(0, 1).toUpperCase();
@@ -82,6 +94,18 @@ function AccountMenu({ store, storeFamily, workspaces }: { store: Props["store"]
             {displayHost(store.url)}
           </p>
         </DropdownMenuLabel>
+        {adminPanelHref && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href={adminPanelHref}>
+                <ShieldCheck />
+                {/* "Dashboard" is this page's own name in English, so the admin panel says so. */}
+                {locale === "ar" ? "لوحة التحكم" : "Admin panel"}{/* i18n-ignore */}
+              </Link>
+            </DropdownMenuItem>
+          </>
+        )}
         {storeFamily && <StoreFamilyItems stores={storeFamily} onCreate={() => setCreatingStore(true)} />}
         {workspaces && workspaces.length > 1 && <WorkspaceItems workspaces={workspaces} />}
         <DropdownMenuSeparator />
@@ -145,7 +169,7 @@ function AccountMenu({ store, storeFamily, workspaces }: { store: Props["store"]
   );
 }
 
-export default function DashboardTopbar({ store, active, initialNotifications, initialUnreadCount, menuSlot, storeFamily, workspaces }: Props) {
+export default function DashboardTopbar({ store, active, initialNotifications, initialUnreadCount, menuSlot, storeFamily, workspaces, adminPanelHref }: Props) {
   return (
     <div className="sticky top-0 z-30 px-3 pt-3 sm:px-5">
       {/* Scroll edge effect: content softens as it slides under the floating bar. */}
@@ -186,7 +210,7 @@ export default function DashboardTopbar({ store, active, initialNotifications, i
         <NotificationsBell initialNotifications={initialNotifications} initialUnreadCount={initialUnreadCount} />
         <ThemeToggle />
         <span aria-hidden className="mx-1 hidden h-5 border-s-[0.5px] border-border sm:block" />
-        <AccountMenu store={store} storeFamily={storeFamily} workspaces={workspaces} />
+        <AccountMenu store={store} storeFamily={storeFamily} workspaces={workspaces} adminPanelHref={adminPanelHref} />
       </div>
     </header>
     </div>

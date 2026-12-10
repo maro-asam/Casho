@@ -4,21 +4,22 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { mediaBuyerMayOpen } from "@/lib/admin/panel-roles";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const ANALYTICS_TABS = [
-  { href: "/admin/analytics", label: "نظرة عامة" },
-  { href: "/admin/analytics/realtime", label: "الآن" },
-  { href: "/admin/analytics/visitors", label: "الزوار" },
-  { href: "/admin/analytics/acquisition", label: "مصادر الزيارات" },
-  { href: "/admin/analytics/pages", label: "الصفحات" },
+  { href: "/admin/analytics", get label() { return tr("نظرة عامة"); } },
+  { href: "/admin/analytics/realtime", get label() { return tr("الآن"); } },
+  { href: "/admin/analytics/visitors", get label() { return tr("الزوار"); } },
+  { href: "/admin/analytics/acquisition", get label() { return tr("مصادر الزيارات"); } },
+  { href: "/admin/analytics/pages", get label() { return tr("الصفحات"); } },
   { href: "/admin/analytics/heatmaps", label: "Heatmaps" },
   { href: "/admin/analytics/funnels", label: "Funnels" },
-  { href: "/admin/analytics/journeys", label: "رحلات الزوار" },
-  { href: "/admin/analytics/campaigns", label: "الحملات" },
-  { href: "/admin/analytics/performance", label: "الأداء التقني" },
-  { href: "/admin/analytics/events", label: "الأحداث" },
-  { href: "/admin/analytics/stores", label: "المتاجر" },
-  { href: "/admin/analytics/settings", label: "الإعدادات" },
+  { href: "/admin/analytics/journeys", get label() { return tr("رحلات الزوار"); } },
+  { href: "/admin/analytics/campaigns", get label() { return tr("الحملات"); } },
+  { href: "/admin/analytics/performance", get label() { return tr("الأداء التقني"); } },
+  { href: "/admin/analytics/events", get label() { return tr("الأحداث"); } },
+  { href: "/admin/analytics/stores", get label() { return tr("المتاجر"); } },
+  { href: "/admin/analytics/settings", get label() { return tr("الإعدادات"); } },
 ];
 
 /** Keep the filters (range, scope, store, device) when switching sections. */
@@ -36,7 +37,7 @@ export function AnalyticsNav({ mediaBuyer = false }: { mediaBuyer?: boolean }) {
   const qs = keep.toString();
 
   return (
-    <nav aria-label="أقسام التحليلات" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+    <nav aria-label={tr("أقسام التحليلات")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px]">
         {tabs.map((tab) => {
           const active = tab.href === "/admin/analytics" ? pathname === tab.href : pathname.startsWith(tab.href);

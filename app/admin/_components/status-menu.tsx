@@ -9,6 +9,7 @@ import { toneDotClass, type PillTone } from "@/components/saas-page";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 type Option = { value: string; label: string; tone: PillTone };
 
@@ -17,7 +18,7 @@ export function StatusMenu({
   value,
   options,
   action,
-  label = "تغيير الحالة",
+  label = tr("تغيير الحالة"),
 }: {
   value: string;
   options: Option[];
@@ -37,17 +38,17 @@ export function StatusMenu({
       try {
         const result = await action(next);
         if (result.success) {
-          toast.success(result.message);
+          toast.success(trv(result.message));
           router.refresh();
-        } else toast.error(result.message);
+        } else toast.error(trv(result.message));
       } catch {
-        toast.error("محصلش التحديث، جرّب تاني");
+        toast.error(tr("محصلش التحديث، جرّب تاني"));
       }
     });
   };
 
   return (
-    <DropdownMenu dir="rtl" modal={false}>
+    <DropdownMenu dir={tdir()} modal={false}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" aria-label={label} className="relative z-10 h-8 gap-1.5 px-2.5 text-xs font-medium" disabled={pending}>
           {pending ? <Loader2 className="size-3 animate-spin" /> : <span aria-hidden className={cn("size-1.5 rounded-full", toneDotClass(current.tone))} />}

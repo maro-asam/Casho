@@ -25,6 +25,7 @@ import { AssignLeadsDialog, type RepOption } from "./admin-lead-actions";
 import { formValues, SubmitRow, useLeadAction } from "./form-kit";
 import { DueChip, LeadPriorityTag, LeadStatusTag } from "./lead-ui";
 import { LostReasonFields } from "./lead-work-actions";
+import { numberFormat, tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 export type LeadTableRow = {
   id: string;
@@ -47,17 +48,17 @@ export type LeadTableRow = {
 };
 
 const COLUMNS = [
-  { key: "owner", label: "صاحب النشاط" },
-  { key: "phone", label: "الموبايل" },
-  { key: "category", label: "المجال" },
-  { key: "city", label: "المدينة" },
-  { key: "source", label: "المصدر" },
-  { key: "status", label: "الحالة", sort: "status" },
-  { key: "priority", label: "الأولوية", sort: "priority" },
-  { key: "rep", label: "المندوب" },
-  { key: "lastContact", label: "آخر تواصل", sort: "lastContactedAt" },
-  { key: "nextFollowUp", label: "المتابعة الجاية", sort: "nextFollowUpAt" },
-  { key: "created", label: "اتضاف", sort: "createdAt" },
+  { key: "owner", get label() { return tr("صاحب النشاط"); } },
+  { key: "phone", get label() { return tr("الموبايل"); } },
+  { key: "category", get label() { return tr("المجال"); } },
+  { key: "city", get label() { return tr("المدينة"); } },
+  { key: "source", get label() { return tr("المصدر"); } },
+  { key: "status", get label() { return tr("الحالة"); }, sort: "status" },
+  { key: "priority", get label() { return tr("الأولوية"); }, sort: "priority" },
+  { key: "rep", get label() { return tr("المندوب"); } },
+  { key: "lastContact", get label() { return tr("آخر تواصل"); }, sort: "lastContactedAt" },
+  { key: "nextFollowUp", get label() { return tr("المتابعة الجاية"); }, sort: "nextFollowUpAt" },
+  { key: "created", get label() { return tr("اتضاف"); }, sort: "createdAt" },
 ] as const;
 type ColumnKey = (typeof COLUMNS)[number]["key"];
 
@@ -114,7 +115,7 @@ function SortHeader({ label, sort, current, dir, basePath, searchParams }: { lab
     <Link
       href={hrefWith(basePath, searchParams, { sort, dir: nextDir })}
       className={cn("inline-flex items-center gap-1 hover:text-foreground", active && "text-foreground")}
-      aria-label={`رتّب حسب ${label}`}
+      aria-label={tr("رتّب حسب {0}", label)}
       scroll={false}
     >
       {label}
@@ -135,18 +136,18 @@ function BulkStatus({ ids, onDone }: { ids: string[]; onDone: () => void }) {
     start(async () => {
       const res = await bulkLeadStatusAction({ leadIds: ids, status });
       if (res.success) {
-        toast.success(res.message);
+        toast.success(trv(res.message));
         onDone();
         router.refresh();
-      } else toast.error(res.message);
+      } else toast.error(trv(res.message));
     });
   }
   return (
     <>
-      <DropdownMenu dir="rtl" modal={false}>
+      <DropdownMenu dir={tdir()} modal={false}>
         <DropdownMenuTrigger asChild>
           <button type="button" disabled={pending} className={cn(appleButton.tinted, "h-9 bg-card text-primary")}>
-            غيّر الحالة
+            {tr("غيّر الحالة")}
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className={appleMenu}>
@@ -160,12 +161,12 @@ function BulkStatus({ ids, onDone }: { ids: string[]; onDone: () => void }) {
       <Dialog open={lostOpen} onOpenChange={setLostOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{`خسرنا ${ids.length} ليد؟`}</DialogTitle>
-            <DialogDescription>نفس السبب بيتسجل على كلهم، والمتابعات المفتوحة بتتلغي.</DialogDescription>
+            <DialogTitle>{tr("خسرنا {0} ليد؟", ids.length)}</DialogTitle>
+            <DialogDescription>{tr("نفس السبب بيتسجل على كلهم، والمتابعات المفتوحة بتتلغي.")}</DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => lost.submit({ ...formValues(e), leadIds: ids, status: "LOST" })}>
             <LostReasonFields errors={lost.errors} />
-            <SubmitRow pending={lost.pending} label="سجّل الخسارة" destructive />
+            <SubmitRow pending={lost.pending} label={tr("سجّل الخسارة")} destructive />
           </form>
         </DialogContent>
       </Dialog>
@@ -212,36 +213,36 @@ export function LeadsTable({
   }
 
   const show = (k: ColumnKey) => !hidden.includes(k);
-  const greeting = (r: LeadTableRow) => `أهلًا${r.ownerName ? ` ${r.ownerName.split(/\s+/)[0]}` : ""}، معاك فريق كاشو.`;
+  const greeting = (r: LeadTableRow) => tr("أهلًا{0}، معاك فريق كاشو.", r.ownerName ? ` ${r.ownerName.split(/\s+/)[0]}` : "");
 
   return (
     <div>
       <div className="flex min-h-12 flex-wrap items-center justify-between gap-2 border-t-[0.5px] border-border px-4 py-2">
         {selectable && selected.size > 0 ? (
-          <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label="إجراءات على المحدد">
-            <span className="text-[14px] font-semibold tabular-nums">{new Intl.NumberFormat("ar-EG").format(selected.size)} محدد</span>
+          <div className="flex flex-wrap items-center gap-2" role="toolbar" aria-label={tr("إجراءات على المحدد")}>
+            <span className="text-[14px] font-semibold tabular-nums">{tr("{0} محدد", numberFormat().format(selected.size))}</span>
             <button type="button" onClick={() => setAssignOpen(true)} className={cn(appleButton.tinted, "h-9 bg-card text-primary")}>
               <UserPlus className="size-4" />
-              اسند
+              {tr("اسند")}
             </button>
             <BulkStatus ids={ids} onDone={() => setSelected(new Set())} />
             <button type="button" onClick={() => setSelected(new Set())} className={appleButton.plain}>
               <X className="size-4" />
-              إلغاء التحديد
+              {tr("إلغاء التحديد")}
             </button>
           </div>
         ) : (
-          <span className="text-[13px] text-muted-foreground">{selectable ? "حدّد ليدز عشان تسندهم أو تغير حالتهم مرة واحدة" : ""}</span>
+          <span className="text-[13px] text-muted-foreground">{selectable ? tr("حدّد ليدز عشان تسندهم أو تغير حالتهم مرة واحدة") : ""}</span>
         )}
-        <DropdownMenu dir="rtl" modal={false}>
+        <DropdownMenu dir={tdir()} modal={false}>
           <DropdownMenuTrigger asChild>
             <button type="button" className={cn(appleButton.plain, "hidden md:inline-flex")}>
               <Columns3 className="size-4" />
-              الأعمدة
+              {tr("الأعمدة")}
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
-            <DropdownMenuLabel className="text-[12px] text-muted-foreground">الأعمدة الظاهرة</DropdownMenuLabel>
+            <DropdownMenuLabel className="text-[12px] text-muted-foreground">{tr("الأعمدة الظاهرة")}</DropdownMenuLabel>
             <DropdownMenuSeparator />
             {COLUMNS.map((c) => (
               <DropdownMenuCheckboxItem key={c.key} checked={show(c.key)} onCheckedChange={() => toggle(c.key)} onSelect={(e) => e.preventDefault()}>
@@ -261,7 +262,7 @@ export function LeadsTable({
                 <th className="w-10 ps-4">
                   <input
                     type="checkbox"
-                    aria-label="حدد الكل"
+                    aria-label={tr("حدد الكل")}
                     checked={allSelected}
                     onChange={(e) => setSelected(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())}
                     className="size-4 accent-(--primary)"
@@ -269,7 +270,7 @@ export function LeadsTable({
                 </th>
               )}
               <th className="h-10 px-3 text-start font-medium">
-                <SortHeader label="النشاط" sort="businessName" current={sort} dir={dir} basePath={basePath} searchParams={searchParams} />
+                <SortHeader label={tr("النشاط")} sort="businessName" current={sort} dir={dir} basePath={basePath} searchParams={searchParams} />
               </th>
               {visible.map((c) => (
                 <th key={c.key} className="h-10 px-3 text-start font-medium whitespace-nowrap">
@@ -277,7 +278,7 @@ export function LeadsTable({
                 </th>
               ))}
               <th className="w-12 pe-4">
-                <span className="sr-only">إجراءات</span>
+                <span className="sr-only">{tr("إجراءات")}</span>
               </th>
             </tr>
           </thead>
@@ -288,7 +289,7 @@ export function LeadsTable({
                   <td className="ps-4">
                     <input
                       type="checkbox"
-                      aria-label={`حدد ${r.businessName}`}
+                      aria-label={tr("حدد {0}", r.businessName)}
                       checked={selected.has(r.id)}
                       onChange={(e) =>
                         setSelected((cur) => {
@@ -307,7 +308,7 @@ export function LeadsTable({
                     {r.businessName}
                   </Link>
                   {(!show("owner") && r.ownerName) || r.archived ? (
-                    <span className="block truncate text-[12px] text-muted-foreground">{[!show("owner") ? r.ownerName : null, r.archived ? "في الأرشيف" : null].filter(Boolean).join(" · ")}</span>
+                    <span className="block truncate text-[12px] text-muted-foreground">{[!show("owner") ? r.ownerName : null, r.archived ? tr("في الأرشيف") : null].filter(Boolean).join(" · ")}</span>
                   ) : null}
                 </td>
                 {show("owner") && <td className="max-w-[10rem] truncate px-3 py-2.5 text-foreground/85">{r.ownerName ?? "—"}</td>}
@@ -332,9 +333,9 @@ export function LeadsTable({
                   </td>
                 )}
                 {show("rep") && (
-                  <td className={cn("max-w-[10rem] truncate px-3 py-2.5", !r.repName && "text-muted-foreground", r.repName && !r.repActive && "text-(--sys-orange)")}>{r.repName ?? "مش متسند"}</td>
+                  <td className={cn("max-w-[10rem] truncate px-3 py-2.5", !r.repName && "text-muted-foreground", r.repName && !r.repActive && "text-(--sys-orange)")}>{r.repName ?? tr("مش متسند")}</td>
                 )}
-                {show("lastContact") && <td className="px-3 py-2.5 whitespace-nowrap text-[13px] text-muted-foreground">{r.lastContactedAt ? fmtWhen(r.lastContactedAt, now) : "لسه"}</td>}
+                {show("lastContact") && <td className="px-3 py-2.5 whitespace-nowrap text-[13px] text-muted-foreground">{r.lastContactedAt ? fmtWhen(r.lastContactedAt, now) : tr("لسه")}</td>}
                 {show("nextFollowUp") && (
                   <td className="px-3 py-2.5">
                     <DueChip at={r.nextFollowUpAt} now={now} label={r.nextFollowUpAt ? fmtWhen(r.nextFollowUpAt, now) : null} />
@@ -342,29 +343,29 @@ export function LeadsTable({
                 )}
                 {show("created") && <td className="px-3 py-2.5 whitespace-nowrap text-[13px] text-muted-foreground">{fmtDate(r.createdAt)}</td>}
                 <td className="pe-4">
-                  <DropdownMenu dir="rtl" modal={false}>
+                  <DropdownMenu dir={tdir()} modal={false}>
                     <DropdownMenuTrigger asChild>
-                      <button type="button" aria-label={`خيارات ${r.businessName}`} className={cn(appleButton.more, "size-8")}>
+                      <button type="button" aria-label={tr("خيارات {0}", r.businessName)} className={cn(appleButton.more, "size-8")}>
                         <MoreHorizontal className="size-4" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className={appleMenu}>
                       <DropdownMenuItem asChild>
                         <Link href={`${detailBase}/${r.id}`}>
-                          <ChevronLeft />
-                          افتح الليد
+                          <ChevronLeft className="ltr:-scale-x-100" />
+                          {tr("افتح الليد")}
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
                         <a href={whatsappLink(r.whatsapp || r.phone, greeting(r))} target="_blank" rel="noreferrer">
                           <MessageCircle />
-                          واتساب
+                          {tr("واتساب")}
                         </a>
                       </DropdownMenuItem>
                       {mode === "admin" && (
                         <DropdownMenuItem onSelect={() => setAssignFor([r.id])}>
                           <UserPlus />
-                          {r.repName ? "انقل لمندوب تاني" : "اسند لمندوب"}
+                          {r.repName ? tr("انقل لمندوب تاني") : tr("اسند لمندوب")}
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>
@@ -383,7 +384,7 @@ export function LeadsTable({
             {selectable && (
               <input
                 type="checkbox"
-                aria-label={`حدد ${r.businessName}`}
+                aria-label={tr("حدد {0}", r.businessName)}
                 checked={selected.has(r.id)}
                 onChange={(e) =>
                   setSelected((cur) => {
@@ -403,10 +404,10 @@ export function LeadsTable({
                 <LeadPriorityTag priority={r.priority} />
               </div>
               <p className="truncate text-[12px] text-muted-foreground">
-                {[mode === "admin" ? (r.repName ?? "مش متسند") : r.ownerName, r.nextFollowUpAt ? `متابعة ${fmtWhen(r.nextFollowUpAt, now)}` : null].filter(Boolean).join(" · ")}
+                {[mode === "admin" ? (r.repName ?? tr("مش متسند")) : r.ownerName, r.nextFollowUpAt ? tr("متابعة {0}", fmtWhen(r.nextFollowUpAt, now)) : null].filter(Boolean).join(" · ")}
               </p>
             </Link>
-            <ChevronLeft className="size-4 shrink-0 text-(--label-3)" />
+            <ChevronLeft className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" />
           </li>
         ))}
       </ul>

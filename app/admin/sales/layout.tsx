@@ -4,6 +4,7 @@ import { requireAdminPage } from "@/lib/admin/page-guard";
 import { LargeTitle } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
 import { SalesAdminNav } from "./_components/sales-admin-nav";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default async function AdminSalesLayout({ children }: { children: ReactNode }) {
   await requireAdminPage();
@@ -15,7 +16,7 @@ export default async function AdminSalesLayout({ children }: { children: ReactNo
 
   return (
     <div className="space-y-6">
-      <LargeTitle title="فريق المبيعات" subtitle="المندوبين وعملاؤهم، العمولات وصرفها. كل المبالغ بالجنيه ومصدرها دفتر رصيد المتاجر." />
+      <LargeTitle title={tr("فريق المبيعات")} subtitle={tr("المندوبين وعملاؤهم، العمولات وصرفها. كل المبالغ بالجنيه ومصدرها دفتر رصيد المتاجر.")} />
       <SalesAdminNav toReview={toReview} toPay={toPay} />
       {children}
     </div>

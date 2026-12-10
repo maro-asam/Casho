@@ -20,6 +20,7 @@ import {
 import { ACTIVITY_LABELS, LOST_REASONS, REACHABLE_INTERACTIONS, STATUS_META, type InteractionType } from "@/lib/leads/constants";
 import { cn } from "@/lib/utils";
 import { DueAtInput, Field, SubmitRow, formValues, useLeadAction } from "./form-kit";
+import { tr, tdir } from "@/lib/i18n/dashboard";
 
 // ─── Status ─────────────────────────────────────────────────────────────────
 
@@ -27,10 +28,10 @@ export function LostReasonFields({ errors }: { errors: Record<string, string> })
   const [reason, setReason] = useState("");
   return (
     <>
-      <Field label="ليه خسرناه؟" name="lostReason" error={errors.lostReason}>
-        <Select name="lostReason" value={reason} onValueChange={setReason} dir="rtl">
+      <Field label={tr("ليه خسرناه؟")} name="lostReason" error={errors.lostReason}>
+        <Select name="lostReason" value={reason} onValueChange={setReason} dir={tdir()}>
           <SelectTrigger id="lostReason" className="h-11 w-full rounded-[10px]">
-            <SelectValue placeholder="اختار السبب" />
+            <SelectValue placeholder={tr("اختار السبب")} />
           </SelectTrigger>
           <SelectContent>
             {Object.entries(LOST_REASONS).map(([value, label]) => (
@@ -41,7 +42,7 @@ export function LostReasonFields({ errors }: { errors: Record<string, string> })
           </SelectContent>
         </Select>
       </Field>
-      <Field label={reason === "OTHER" ? "اكتب السبب" : "تفاصيل (اختياري)"} name="lostNote" error={errors.lostNote}>
+      <Field label={reason === "OTHER" ? tr("اكتب السبب") : tr("تفاصيل (اختياري)")} name="lostNote" error={errors.lostNote}>
         <Input id="lostNote" name="lostNote" maxLength={300} required={reason === "OTHER"} />
       </Field>
     </>
@@ -58,10 +59,10 @@ export function StatusChanger({ leadId, current, targets }: { leadId: string; cu
 
   return (
     <>
-      <DropdownMenu dir="rtl" modal={false}>
+      <DropdownMenu dir={tdir()} modal={false}>
         <DropdownMenuTrigger asChild>
           <button type="button" disabled={quick.pending} className={cn(appleButton.tinted, "text-primary")}>
-            غيّر الحالة
+            {tr("غيّر الحالة")}
             <ChevronDown className="size-4" />
           </button>
         </DropdownMenuTrigger>
@@ -80,12 +81,12 @@ export function StatusChanger({ leadId, current, targets }: { leadId: string; cu
       <Dialog open={lostOpen} onOpenChange={setLostOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>خسرنا الليد ده؟</DialogTitle>
-            <DialogDescription>السبب بيتسجل في تاريخ الليد وبيبان في التقارير. المتابعات المفتوحة بتتلغي.</DialogDescription>
+            <DialogTitle>{tr("خسرنا الليد ده؟")}</DialogTitle>
+            <DialogDescription>{tr("السبب بيتسجل في تاريخ الليد وبيبان في التقارير. المتابعات المفتوحة بتتلغي.")}</DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => lost.submit({ ...formValues(e), leadId, status: "LOST" })}>
             <LostReasonFields errors={lost.errors} />
-            <SubmitRow pending={lost.pending} label="سجّل الخسارة" destructive />
+            <SubmitRow pending={lost.pending} label={tr("سجّل الخسارة")} destructive />
           </form>
         </DialogContent>
       </Dialog>
@@ -105,12 +106,12 @@ const INTERACTION_ICONS: Record<InteractionType, LucideIcon> = {
 };
 
 const INTERACTION_TITLES: Record<InteractionType, string> = {
-  CALL: "سجّل مكالمة",
-  WHATSAPP: "سجّل رسالة واتساب",
-  EMAIL: "سجّل إيميل",
-  MEETING: "سجّل مقابلة",
-  DEMO: "سجّل ديمو",
-  NOTE: "ملاحظة جديدة",
+  get CALL() { return tr("سجّل مكالمة"); },
+  get WHATSAPP() { return tr("سجّل رسالة واتساب"); },
+  get EMAIL() { return tr("سجّل إيميل"); },
+  get MEETING() { return tr("سجّل مقابلة"); },
+  get DEMO() { return tr("سجّل ديمو"); },
+  get NOTE() { return tr("ملاحظة جديدة"); },
 };
 
 function InteractionDialog({ leadId, type, open, onOpenChange }: { leadId: string; type: InteractionType; open: boolean; onOpenChange: (o: boolean) => void }) {
@@ -123,16 +124,16 @@ function InteractionDialog({ leadId, type, open, onOpenChange }: { leadId: strin
         <DialogHeader>
           <DialogTitle>{INTERACTION_TITLES[type]}</DialogTitle>
           <DialogDescription>
-            {type === "NOTE" ? "الملاحظة بتظهر في تاريخ الليد لك وللإدارة." : "بيتسجل في تاريخ الليد بالوقت واسمك، وبيحرّك الحالة لقدام لو لسه في الأول."}
+            {type === "NOTE" ? tr("الملاحظة بتظهر في تاريخ الليد لك وللإدارة.") : tr("بيتسجل في تاريخ الليد بالوقت واسمك، وبيحرّك الحالة لقدام لو لسه في الأول.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), leadId, type, reached: reachable ? reached : "" })}>
           {reachable && (
-            <div role="radiogroup" aria-label="رد؟" className="grid grid-cols-2 gap-2">
+            <div role="radiogroup" aria-label={tr("رد؟")} className="grid grid-cols-2 gap-2">
               {(
                 [
-                  ["yes", type === "EMAIL" ? "ردّ" : "ردّ واتكلمنا"],
-                  ["no", type === "CALL" ? "مردّش / مشغول" : "مردّش لسه"],
+                  ["yes", type === "EMAIL" ? tr("ردّ") : tr("ردّ واتكلمنا")],
+                  ["no", type === "CALL" ? tr("مردّش / مشغول") : tr("مردّش لسه")],
                 ] as const
               ).map(([v, label]) => (
                 <button
@@ -151,10 +152,10 @@ function InteractionDialog({ leadId, type, open, onOpenChange }: { leadId: strin
               ))}
             </div>
           )}
-          <Field label={type === "NOTE" ? "الملاحظة" : "إيه اللي حصل؟ (اختياري)"} name="description" error={errors.description}>
+          <Field label={type === "NOTE" ? tr("الملاحظة") : tr("إيه اللي حصل؟ (اختياري)")} name="description" error={errors.description}>
             <Textarea id="description" name="description" rows={4} maxLength={1000} required={type === "NOTE"} />
           </Field>
-          <SubmitRow pending={pending} label="سجّل" />
+          <SubmitRow pending={pending} label={tr("سجّل")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -193,13 +194,13 @@ export function ScheduleFollowUpDialog({ leadId, trigger = "button" }: { leadId:
       <DialogTrigger asChild>
         <button type="button" className={trigger === "plain" ? appleButton.plain : cn(appleButton.tinted, "text-primary")}>
           <CalendarPlus className="size-4" />
-          حدّد متابعة
+          {tr("حدّد متابعة")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>متابعة جديدة</DialogTitle>
-          <DialogDescription>هيوصل تنبيه للمندوب قبل الميعاد بساعة (الجرس + الإيميل).</DialogDescription>
+          <DialogTitle>{tr("متابعة جديدة")}</DialogTitle>
+          <DialogDescription>{tr("هيوصل تنبيه للمندوب قبل الميعاد بساعة (الجرس + الإيميل).")}</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
@@ -209,10 +210,10 @@ export function ScheduleFollowUpDialog({ leadId, trigger = "button" }: { leadId:
           }}
         >
           <DueAtInput name="dueAt" error={errors.dueAt} />
-          <Field label="هتتكلموا في إيه؟ (اختياري)" name="note" error={errors.note}>
+          <Field label={tr("هتتكلموا في إيه؟ (اختياري)")} name="note" error={errors.note}>
             <Textarea id="note" name="note" rows={3} maxLength={500} />
           </Field>
-          <SubmitRow pending={pending} label="حدّد" />
+          <SubmitRow pending={pending} label={tr("حدّد")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -226,15 +227,15 @@ export function CompleteFollowUpDialog({ followUpId, compact = false }: { follow
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button type="button" aria-label="خلصت المتابعة" className={compact ? cn(appleButton.tinted, "size-9 px-0 text-(--sys-green)") : cn(appleButton.tinted, "text-(--sys-green)")}>
+        <button type="button" aria-label={tr("خلصت المتابعة")} className={compact ? cn(appleButton.tinted, "size-9 px-0 text-(--sys-green)") : cn(appleButton.tinted, "text-(--sys-green)")}>
           <Check className="size-4" strokeWidth={2.4} />
-          {!compact && "خلصت"}
+          {!compact && tr("خلصت")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>المتابعة خلصت</DialogTitle>
-          <DialogDescription>اكتب النتيجة باختصار — وتقدر تحدد اللي بعدها على طول.</DialogDescription>
+          <DialogTitle>{tr("المتابعة خلصت")}</DialogTitle>
+          <DialogDescription>{tr("اكتب النتيجة باختصار — وتقدر تحدد اللي بعدها على طول.")}</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
@@ -243,22 +244,22 @@ export function CompleteFollowUpDialog({ followUpId, compact = false }: { follow
             submit({ followUpId, outcome: v.outcome, nextDueAt: scheduleNext ? v.nextDueAtIso : "", nextNote: v.nextNote });
           }}
         >
-          <Field label="النتيجة (اختياري)" name="outcome" error={errors.outcome}>
+          <Field label={tr("النتيجة (اختياري)")} name="outcome" error={errors.outcome}>
             <Textarea id="outcome" name="outcome" rows={3} maxLength={500} />
           </Field>
           <label className="flex cursor-pointer items-center gap-3 rounded-[12px] bg-(--fill-3) px-3.5 py-3 text-[15px]">
             <input type="checkbox" checked={scheduleNext} onChange={(e) => setScheduleNext(e.target.checked)} className="size-4 accent-(--primary)" />
-            حدّد المتابعة اللي بعدها
+            {tr("حدّد المتابعة اللي بعدها")}
           </label>
           {scheduleNext && (
             <>
-              <DueAtInput name="nextDueAt" error={errors.nextDueAt} label="ميعاد المتابعة الجاية" />
-              <Field label="ملاحظة للمتابعة الجاية (اختياري)" name="nextNote">
+              <DueAtInput name="nextDueAt" error={errors.nextDueAt} label={tr("ميعاد المتابعة الجاية")} />
+              <Field label={tr("ملاحظة للمتابعة الجاية (اختياري)")} name="nextNote">
                 <Input id="nextNote" name="nextNote" maxLength={500} />
               </Field>
             </>
           )}
-          <SubmitRow pending={pending} label="خلّصها" />
+          <SubmitRow pending={pending} label={tr("خلّصها")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -273,9 +274,9 @@ export function FollowUpMenu({ followUpId, dueAt }: { followUpId: string; dueAt:
   const cancel = useLeadAction(cancelLeadFollowUpAction, () => setMode(null));
   return (
     <>
-      <DropdownMenu dir="rtl" modal={false}>
+      <DropdownMenu dir={tdir()} modal={false}>
         <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="خيارات المتابعة" className={appleButton.more}>
+          <button type="button" aria-label={tr("خيارات المتابعة")} className={appleButton.more}>
             <MoreHorizontal className="size-4" />
           </button>
         </DropdownMenuTrigger>
@@ -288,11 +289,11 @@ export function FollowUpMenu({ followUpId, dueAt }: { followUpId: string; dueAt:
             }}
           >
             <CalendarClock />
-            أجّلها
+            {tr("أجّلها")}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setMode("cancel")}>
             <X />
-            الغيها
+            {tr("الغيها")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -301,8 +302,8 @@ export function FollowUpMenu({ followUpId, dueAt }: { followUpId: string; dueAt:
           {mode === "reschedule" ? (
             <>
               <DialogHeader>
-                <DialogTitle>ميعاد جديد للمتابعة</DialogTitle>
-                <DialogDescription>التنبيه بيتبعت تاني قبل الميعاد الجديد بساعة.</DialogDescription>
+                <DialogTitle>{tr("ميعاد جديد للمتابعة")}</DialogTitle>
+                <DialogDescription>{tr("التنبيه بيتبعت تاني قبل الميعاد الجديد بساعة.")}</DialogDescription>
               </DialogHeader>
               <form
                 className="space-y-4"
@@ -312,23 +313,23 @@ export function FollowUpMenu({ followUpId, dueAt }: { followUpId: string; dueAt:
                 }}
               >
                 <DueAtInput name="dueAt" defaultValue={defaultDue} error={resched.errors.dueAt} />
-                <Field label="السبب (اختياري)" name="reason">
+                <Field label={tr("السبب (اختياري)")} name="reason">
                   <Input id="reason" name="reason" maxLength={300} />
                 </Field>
-                <SubmitRow pending={resched.pending} label="أجّل" />
+                <SubmitRow pending={resched.pending} label={tr("أجّل")} />
               </form>
             </>
           ) : (
             <>
               <DialogHeader>
-                <DialogTitle>تلغي المتابعة دي؟</DialogTitle>
-                <DialogDescription>بتفضل في تاريخ الليد على إنها اتلغت.</DialogDescription>
+                <DialogTitle>{tr("تلغي المتابعة دي؟")}</DialogTitle>
+                <DialogDescription>{tr("بتفضل في تاريخ الليد على إنها اتلغت.")}</DialogDescription>
               </DialogHeader>
               <form className="space-y-4" onSubmit={(e) => cancel.submit({ ...formValues(e), followUpId })}>
-                <Field label="السبب (اختياري)" name="reason">
+                <Field label={tr("السبب (اختياري)")} name="reason">
                   <Input id="reason" name="reason" maxLength={300} />
                 </Field>
-                <SubmitRow pending={cancel.pending} label="الغيها" destructive />
+                <SubmitRow pending={cancel.pending} label={tr("الغيها")} destructive />
               </form>
             </>
           )}

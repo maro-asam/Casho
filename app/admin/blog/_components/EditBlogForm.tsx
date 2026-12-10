@@ -29,6 +29,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 type Category = {
   id: string;
@@ -77,9 +78,9 @@ const EditBlogForm = ({
       setIsUploadingImage(true);
       const url = await uploadToCloudinary(file);
       setForm((prev) => ({ ...prev, coverImage: url }));
-      toast.success("تم رفع الصورة بنجاح");
+      toast.success(tr("تم رفع الصورة بنجاح"));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "فشل رفع الصورة");
+      toast.error(trv(err instanceof Error ? err.message : tr("فشل رفع الصورة")));
     } finally {
       setIsUploadingImage(false);
       e.target.value = "";
@@ -167,17 +168,17 @@ const EditBlogForm = ({
       <Card className="rounded-xl">
         <CardHeader>
           <CardTitle>
-            البيانات الأساسية
+            {tr("البيانات الأساسية")}
           </CardTitle>
 
           <CardDescription>
-            تعديل المقال
+            {tr("تعديل المقال")}
           </CardDescription>
         </CardHeader>
 
         <CardContent className="grid gap-5">
           <Input
-            placeholder="عنوان المقال"
+            placeholder={tr("عنوان المقال")}
             value={form.title}
             onChange={(e) =>
               setForm({
@@ -202,7 +203,7 @@ const EditBlogForm = ({
 
           <Textarea
             rows={4}
-            placeholder="الوصف المختصر"
+            placeholder={tr("الوصف المختصر")}
             value={form.excerpt}
             onChange={(e) =>
               setForm({
@@ -215,7 +216,7 @@ const EditBlogForm = ({
 
           <Textarea
             rows={14}
-            placeholder="محتوى المقال"
+            placeholder={tr("محتوى المقال")}
             value={form.content}
             onChange={(e) =>
               setForm({
@@ -230,7 +231,7 @@ const EditBlogForm = ({
           <div className="space-y-3 rounded-[12px] bg-(--fill-3) p-4">
             <p className="flex items-center gap-2 text-sm font-medium">
               <ImagePlus className="size-4" />
-              صورة المقال
+              {tr("صورة المقال")}
             </p>
 
             <div className="flex rounded-lg border p-1 gap-1">
@@ -240,7 +241,7 @@ const EditBlogForm = ({
                 className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${imageInputMode === "upload" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 <Upload className="size-3.5" />
-                رفع صورة
+                {tr("رفع صورة")}
               </button>
               <button
                 type="button"
@@ -248,7 +249,7 @@ const EditBlogForm = ({
                 className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${imageInputMode === "link" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 <Link2 className="size-3.5" />
-                رابط
+                {tr("رابط")}
               </button>
             </div>
 
@@ -260,7 +261,7 @@ const EditBlogForm = ({
                   <Upload className="size-6 text-muted-foreground" />
                 )}
                 <span className="text-sm text-muted-foreground">
-                  {isUploadingImage ? "جاري الرفع..." : "اضغط لاختيار صورة"}
+                  {isUploadingImage ? tr("جاري الرفع...") : tr("اضغط لاختيار صورة")}
                 </span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isUploadingImage} />
               </label>
@@ -293,7 +294,7 @@ const EditBlogForm = ({
 
           <Input
             type="number"
-            placeholder="وقت القراءة (عرض فقط)"
+            placeholder={tr("وقت القراءة (عرض فقط)")}
             value={
               form.readTime
             }
@@ -315,7 +316,7 @@ const EditBlogForm = ({
       <Card className="rounded-xl">
         <CardHeader>
           <CardTitle>
-            الإعدادات
+            {tr("الإعدادات")}
           </CardTitle>
         </CardHeader>
 
@@ -338,15 +339,15 @@ const EditBlogForm = ({
 
             <SelectContent>
               <SelectItem value="DRAFT">
-                مسودة
+                {tr("مسودة")}
               </SelectItem>
 
               <SelectItem value="PUBLISHED">
-                منشور
+                {tr("منشور")}
               </SelectItem>
 
               <SelectItem value="ARCHIVED">
-                مؤرشف
+                {tr("مؤرشف")}
               </SelectItem>
             </SelectContent>
           </Select>
@@ -370,12 +371,12 @@ const EditBlogForm = ({
             }
           >
             <SelectTrigger>
-              <SelectValue placeholder="التصنيف" />
+              <SelectValue placeholder={tr("التصنيف")} />
             </SelectTrigger>
 
             <SelectContent>
               <SelectItem value="none">
-                بدون تصنيف
+                {tr("بدون تصنيف")}
               </SelectItem>
 
               {categories.map(
@@ -414,7 +415,7 @@ const EditBlogForm = ({
             />
 
             <span className="text-sm">
-              مقال مميز
+              {tr("مقال مميز")}
             </span>
           </div>
         </CardContent>
@@ -425,7 +426,7 @@ const EditBlogForm = ({
       <Card className="rounded-xl">
         <CardHeader>
           <CardTitle>
-            إعدادات SEO
+            {tr("إعدادات SEO")}
           </CardTitle>
         </CardHeader>
 
@@ -487,12 +488,12 @@ const EditBlogForm = ({
           {isPending ? (
             <>
               <Loader2 className="me-2 size-4 animate-spin" />
-              جاري الحفظ...
+              {tr("جاري الحفظ...")}
             </>
           ) : (
             <>
               <Save className="me-2 size-4" />
-              حفظ التعديلات
+              {tr("حفظ التعديلات")}
             </>
           )}
         </Button>
@@ -505,8 +506,8 @@ const EditBlogForm = ({
             )
           }
         >
-          <ArrowLeft className="me-2 size-4" />
-          رجوع
+          <ArrowLeft className="me-2 size-4 ltr:-scale-x-100" />
+          {tr("رجوع")}
         </Button>
       </div>
     </div>

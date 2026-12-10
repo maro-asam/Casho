@@ -3,24 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 const TABS = [
-  { href: "/admin/leads", label: "نظرة عامة" },
-  { href: "/admin/leads/list", label: "كل الليدز" },
-  { href: "/admin/leads/pipeline", label: "المراحل" },
-  { href: "/admin/leads/follow-ups", label: "المتابعات", badge: "overdue" as const },
-  { href: "/admin/leads/imports", label: "الاستيراد" },
-  { href: "/admin/leads/matches", label: "مطابقات", badge: "matches" as const },
+  { href: "/admin/leads", get label() { return tr("نظرة عامة"); } },
+  { href: "/admin/leads/list", get label() { return tr("كل الليدز"); } },
+  { href: "/admin/leads/pipeline", get label() { return tr("المراحل"); } },
+  { href: "/admin/leads/follow-ups", get label() { return tr("المتابعات"); }, badge: "overdue" as const },
+  { href: "/admin/leads/imports", get label() { return tr("الاستيراد"); } },
+  { href: "/admin/leads/matches", get label() { return tr("مطابقات"); }, badge: "matches" as const },
 ];
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 /** Same capsule tab bar as the Sales admin. The lead pages (/admin/leads/<id>) live under "كل الليدز". */
 export function LeadsAdminNav({ overdue = 0, matches = 0 }: { overdue?: number; matches?: number }) {
   const pathname = usePathname();
   const isDetail = /^\/admin\/leads\/(?!list|pipeline|follow-ups|imports|matches|new)[^/]+/.test(pathname);
   return (
-    <nav aria-label="أقسام الليدز" className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+    <nav aria-label={tr("أقسام الليدز")} className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px]">
         {TABS.map((tab) => {
           const active =
@@ -46,7 +47,7 @@ export function LeadsAdminNav({ overdue = 0, matches = 0 }: { overdue?: number; 
                     <span aria-hidden className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-(--sys-orange) px-1.5 text-[11px] font-semibold text-white tabular-nums">
                       {nf.format(count)}
                     </span>
-                    <span className="sr-only">، {nf.format(count)} محتاجة نظرة</span>
+                    <span className="sr-only">{tr("، {0} محتاجة نظرة", nf.format(count))}</span>
                   </>
                 )}
               </Link>

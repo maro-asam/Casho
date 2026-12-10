@@ -43,6 +43,8 @@ interface DashboardShellProps {
   access: DashboardAccess;
   /** The stores this user can work in (own + team), when more than one. */
   workspaces?: Workspace[] | null;
+  /** Casho staff (admins, media buyers): where «لوحة التحكم» in the account menu goes. */
+  adminPanelHref?: string | null;
   children: ReactNode;
 }
 
@@ -97,6 +99,7 @@ export default function DashboardShell({
   storeFamily,
   access,
   workspaces,
+  adminPanelHref,
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
@@ -181,6 +184,7 @@ export default function DashboardShell({
             menuSlot={mobileMenu}
             storeFamily={storeFamily}
             workspaces={workspaces}
+            adminPanelHref={adminPanelHref}
           />
 
           <main

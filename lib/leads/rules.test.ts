@@ -4,7 +4,7 @@ import { bandForScore, effectivePriority, scoreLead, type ScoreInput } from "./s
 import { canManageLead, canViewLead, canWorkLead, checkStatusChange, statusAfterAssignment, statusAfterInteraction, type LeadActor } from "./workflow";
 import { cairoDayBounds, followUpBucket, reminderDue, validateDueAt } from "./follow-ups";
 import { decideMatch, type MatchAccount, type MatchCandidate } from "./conversion-rules";
-import { autoMapColumns, applyMapping, checkImportRow, fillBlanks, inFileDuplicates, mappingProblems, TEMPLATE_HEADERS } from "./import";
+import { autoMapColumns, applyMapping, checkImportRow, fillBlanks, inFileDuplicates, mappingProblems, templateHeaders } from "./import";
 import { createLeadSchema, changeStatusSchema, logInteractionSchema } from "@/validations/leads.schema";
 
 describe("normalizePhone", () => {
@@ -218,7 +218,7 @@ describe("import", () => {
   it("maps Arabic and English headers, and the template's own headers", () => {
     expect(autoMapColumns(["Business Name", "Mobile", "E-mail", "Notes"])).toEqual({ "Business Name": "businessName", Mobile: "phone", "E-mail": "email", Notes: "notes" });
     expect(autoMapColumns(["اسم المحل", "رقم الموبايل", "المحافظة"])).toEqual({ "اسم المحل": "businessName", "رقم الموبايل": "phone", المحافظة: "city" });
-    const mapped = autoMapColumns(TEMPLATE_HEADERS);
+    const mapped = autoMapColumns(templateHeaders());
     expect(Object.values(mapped).every(Boolean)).toBe(true);
     expect(mappingProblems(mapped)).toEqual([]);
   });

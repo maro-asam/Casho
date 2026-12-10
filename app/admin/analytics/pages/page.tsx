@@ -7,6 +7,7 @@ import { getPagesTable, pageInsights, type PageRow } from "@/lib/analytics/queri
 import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { fmtDuration, fmtNum, fmtPct, pathLabel } from "../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +42,7 @@ function InsightCard({ title, info, rows, metric, href }: { title: string; info:
           ))}
         </ol>
       ) : (
-        <p className="px-5 pb-5 text-[13px] text-muted-foreground">مفيش صفحات عليها زيارات كفاية لسه.</p>
+        <p className="px-5 pb-5 text-[13px] text-muted-foreground">{tr("مفيش صفحات عليها زيارات كفاية لسه.")}</p>
       )}
     </Section>
   );
@@ -63,8 +64,8 @@ export default async function PagesPage({ searchParams }: { searchParams: Promis
       {sort === key ? " ↓" : ""}
     </Link>
   );
-  const enough = `بين الصفحات اللي عليها ${fmtNum(insights.minViews)} مشاهدة أو أكتر.`;
-  const conv = storefront ? "طلب" : "تسجيل";
+  const enough = tr("بين الصفحات اللي عليها {0} مشاهدة أو أكتر.", fmtNum(insights.minViews));
+  const conv = storefront ? tr("طلب") : tr("تسجيل");
 
   return (
     <div className="space-y-6">
@@ -72,58 +73,58 @@ export default async function PagesPage({ searchParams }: { searchParams: Promis
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <InsightCard
-          title="الأفضل أداءً"
-          info={<p>أعلى نسبة زيارات فيها {conv} من الزيارات اللي شافت الصفحة. {enough}</p>}
+          title={tr("الأفضل أداءً")}
+          info={<p>{tr("أعلى نسبة زيارات فيها {0} من الزيارات اللي شافت الصفحة. {1}", conv, enough)}</p>}
           rows={insights.top}
-          metric={(r) => `${fmtPct(ratio(r.convertedSessions, r.sessions))} تحويل`}
+          metric={(r) => tr("{0} تحويل", fmtPct(ratio(r.convertedSessions, r.sessions)))}
           href={detail}
         />
         <InsightCard
-          title="أفضل صفحات هبوط"
-          info={<p>صفحات الدخول بأعلى تحويل لكل زيارة بدأت منها، وبعدين الأقل ارتداد.</p>}
+          title={tr("أفضل صفحات هبوط")}
+          info={<p>{tr("صفحات الدخول بأعلى تحويل لكل زيارة بدأت منها، وبعدين الأقل ارتداد.")}</p>}
           rows={insights.bestLanding}
-          metric={(r) => `${fmtPct(ratio(r.entryConversions, r.entrances))} تحويل · ${fmtNum(r.entrances)} دخول`}
+          metric={(r) => tr("{0} تحويل · {1} دخول", fmtPct(ratio(r.entryConversions, r.entrances)), fmtNum(r.entrances))}
           href={detail}
         />
         <InsightCard
-          title="الأسوأ أداءً"
-          info={<p>صفحات الدخول بأعلى معدل ارتداد (الزائر دخل عليها ومشي من غير تفاعل).</p>}
+          title={tr("الأسوأ أداءً")}
+          info={<p>{tr("صفحات الدخول بأعلى معدل ارتداد (الزائر دخل عليها ومشي من غير تفاعل).")}</p>}
           rows={insights.worst}
-          metric={(r) => `${fmtPct(ratio(r.bounces, r.entrances))} ارتداد`}
+          metric={(r) => tr("{0} ارتداد", fmtPct(ratio(r.bounces, r.entrances)))}
           href={detail}
         />
         <InsightCard
-          title="زيارات كتير وتحويل قليل"
-          info={<p>من أكتر ربع صفحات في المشاهدات، ونسبة التحويل فيها أقل من متوسط الموقع ({fmtPct(insights.siteConversion)}).</p>}
+          title={tr("زيارات كتير وتحويل قليل")}
+          info={<p>{tr("من أكتر ربع صفحات في المشاهدات، ونسبة التحويل فيها أقل من متوسط الموقع ({0}).", fmtPct(insights.siteConversion))}</p>}
           rows={insights.highTrafficLowConversion}
-          metric={(r) => `${fmtNum(r.views)} مشاهدة · ${fmtPct(ratio(r.convertedSessions, r.sessions))}`}
+          metric={(r) => tr("{0} مشاهدة · {1}", fmtNum(r.views), fmtPct(ratio(r.convertedSessions, r.sessions)))}
           href={detail}
         />
         <InsightCard
-          title="أعلى نسبة خروج"
-          info={<p>الخروج = آخر صفحة في الزيارة. النسبة = مرات الخروج ÷ المشاهدات. {enough}</p>}
+          title={tr("أعلى نسبة خروج")}
+          info={<p>{tr("الخروج = آخر صفحة في الزيارة. النسبة = مرات الخروج ÷ المشاهدات. {0}", enough)}</p>}
           rows={insights.highExit}
-          metric={(r) => `${fmtPct(ratio(r.exits, r.views))} خروج`}
+          metric={(r) => tr("{0} خروج", fmtPct(ratio(r.exits, r.views)))}
           href={detail}
         />
       </div>
 
-      <Section title="كل الصفحات" subtitle="اضغط على صفحة عشان تشوف تفاصيلها" flush>
+      <Section title={tr("كل الصفحات")} subtitle={tr("اضغط على صفحة عشان تشوف تفاصيلها")} flush>
         {sorted.length ? (
           <DataTable
             minWidth={1080}
             head={[
-              "الصفحة",
-              sortHead("views", "مشاهدات"),
-              sortHead("visitors", "زوار"),
-              sortHead("entrances", "دخول"),
-              sortHead("exits", "خروج"),
-              sortHead("engaged", "وقت التفاعل"),
-              sortHead("scroll", "السكرول"),
-              sortHead("bounce", "ارتداد"),
-              sortHead("exitRate", "نسبة الخروج"),
-              sortHead("conversion", "تحويل"),
-              sortHead("cta", "ضغطات CTA"),
+              tr("الصفحة"),
+              sortHead("views", tr("مشاهدات")),
+              sortHead("visitors", tr("زوار")),
+              sortHead("entrances", tr("دخول")),
+              sortHead("exits", tr("خروج")),
+              sortHead("engaged", tr("وقت التفاعل")),
+              sortHead("scroll", tr("السكرول")),
+              sortHead("bounce", tr("ارتداد")),
+              sortHead("exitRate", tr("نسبة الخروج")),
+              sortHead("conversion", tr("تحويل")),
+              sortHead("cta", tr("ضغطات CTA")),
             ]}
           >
             {sorted.map((r) => (
@@ -147,13 +148,13 @@ export default async function PagesPage({ searchParams }: { searchParams: Promis
             ))}
           </DataTable>
         ) : (
-          <p className="px-5 pb-6 text-[14px] text-muted-foreground">مفيش مشاهدات في الفترة دي.</p>
+          <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("مفيش مشاهدات في الفترة دي.")}</p>
         )}
       </Section>
 
       <Note className="px-1">
-        الارتداد محسوب على الزيارات اللي بدأت من الصفحة. التحويل = الزيارات اللي شافت الصفحة واتعمل فيها {conv}. السكرول = متوسط أعمق نقطة وصلها الزائر من طول الصفحة. المسارات اللي فيها أرقام تعريف بتتجمع كـ <span dir="ltr">:id</span>.
-        {storefront && !f.storeId && " في «كل المتاجر» نفس المسار من متاجر مختلفة بيتجمع مع بعض — اختار متجر عشان تشوف صفحاته لوحدها."}
+        {tr("الارتداد محسوب على الزيارات اللي بدأت من الصفحة. التحويل = الزيارات اللي شافت الصفحة واتعمل فيها")} {conv}{tr(". السكرول = متوسط أعمق نقطة وصلها الزائر من طول الصفحة. المسارات اللي فيها أرقام تعريف بتتجمع كـ")} <span dir="ltr">:id</span>.
+        {storefront && !f.storeId && tr(" في «كل المتاجر» نفس المسار من متاجر مختلفة بيتجمع مع بعض — اختار متجر عشان تشوف صفحاته لوحدها.")}
       </Note>
     </div>
   );

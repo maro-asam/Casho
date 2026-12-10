@@ -1,5 +1,6 @@
 import { BalanceTransactionType, SalesCommissionStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { lazyIntl } from "@/lib/i18n/dashboard";
 
 // Platform revenue and profit, month by month (Africa/Cairo).
 //
@@ -15,8 +16,8 @@ import { prisma } from "@/lib/prisma";
 
 const TZ = "Africa/Cairo";
 const keyFmt = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: TZ });
-const labelFmt = new Intl.DateTimeFormat("ar-EG", { month: "short", year: "2-digit", timeZone: TZ });
-const longLabelFmt = new Intl.DateTimeFormat("ar-EG", { month: "long", year: "numeric", timeZone: TZ });
+const labelFmt = lazyIntl.date({ month: "short", year: "2-digit", timeZone: TZ });
+const longLabelFmt = lazyIntl.date({ month: "long", year: "numeric", timeZone: TZ });
 
 export const EARNED_COMMISSION: SalesCommissionStatus[] = [
   SalesCommissionStatus.PENDING,

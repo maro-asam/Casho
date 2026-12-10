@@ -25,6 +25,7 @@ import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
 import { STORY_STATUS } from "@/lib/sharks/catalog";
 import { parseVideoUrl } from "@/lib/sharks/video";
 import { FieldError, useSharksAction } from "./use-sharks-action";
+import { tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
 
 /* ── Content ─────────────────────────────────────────────────────────────── */
 
@@ -51,11 +52,11 @@ export type StoryContent = {
 type TextKey = Exclude<keyof StoryContent, "showTrack">;
 
 const LONG: { key: TextKey; label: string; hint?: string }[] = [
-  { key: "intro", label: "مقدمة" },
-  { key: "challenge", label: "التحدي اللي كان قدامهم" },
-  { key: "whySelected", label: "ليه اخترناهم" },
-  { key: "supportProvided", label: "الدعم اللي اتقدّم فعلًا" },
-  { key: "outcomes", label: "اللي وصلوله (اللي متاح نشاركه بس)", hint: "نتايج حقيقية ومتوافق عليها بس. لو مفيش أرقام موثّقة، احكي الرحلة من غير أرقام." },
+  { key: "intro", get label() { return tr("مقدمة"); } },
+  { key: "challenge", get label() { return tr("التحدي اللي كان قدامهم"); } },
+  { key: "whySelected", get label() { return tr("ليه اخترناهم"); } },
+  { key: "supportProvided", get label() { return tr("الدعم اللي اتقدّم فعلًا"); } },
+  { key: "outcomes", get label() { return tr("اللي وصلوله (اللي متاح نشاركه بس)"); }, get hint() { return tr("نتايج حقيقية ومتوافق عليها بس. لو مفيش أرقام موثّقة، احكي الرحلة من غير أرقام."); } },
 ];
 
 export function StoryEditor({ storyId, content, locked, approved }: { storyId: string; content: StoryContent; locked: boolean; approved: boolean }) {
@@ -75,53 +76,53 @@ export function StoryEditor({ storyId, content, locked, approved }: { storyId: s
     >
       <fieldset disabled={locked} className="space-y-5 disabled:opacity-60">
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="اسم البيزنس" value={text("businessName")} onChange={(x) => set("businessName", x)} error={errors.businessName} />
-          <TextField label="المجال" value={text("industry")} onChange={(x) => set("industry", x)} error={errors.industry} />
+          <TextField label={tr("اسم البيزنس")} value={text("businessName")} onChange={(x) => set("businessName", x)} error={errors.businessName} />
+          <TextField label={tr("المجال")} value={text("industry")} onChange={(x) => set("industry", x)} error={errors.industry} />
         </div>
-        <TextField label="عنوان القصة" value={text("title")} onChange={(x) => set("title", x)} error={errors.title} />
-        <TextField label="الرابط" value={text("slug")} onChange={(x) => set("slug", x)} error={errors.slug} ltr prefix="casho.store/sharks/" />
-        <AreaField label="وصف عام (بيظهر في الكارت وأول القصة)" value={text("summary")} onChange={(x) => set("summary", x)} error={errors.summary} rows={3} />
+        <TextField label={tr("عنوان القصة")} value={text("title")} onChange={(x) => set("title", x)} error={errors.title} />
+        <TextField label={tr("الرابط")} value={text("slug")} onChange={(x) => set("slug", x)} error={errors.slug} ltr prefix="casho.store/sharks/" />
+        <AreaField label={tr("وصف عام (بيظهر في الكارت وأول القصة)")} value={text("summary")} onChange={(x) => set("summary", x)} error={errors.summary} rows={3} />
         {LONG.map((f) => (
           <AreaField key={f.key} label={f.label} hint={f.hint} value={text(f.key)} onChange={(x) => set(f.key, x)} error={errors[f.key]} rows={5} />
         ))}
         <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
-          <AreaField label="اقتباس من المؤسس (بموافقته بس)" value={text("founderQuote")} onChange={(x) => set("founderQuote", x)} error={errors.founderQuote} rows={2} />
-          <TextField label="اسم صاحب الاقتباس" value={text("founderName")} onChange={(x) => set("founderName", x)} error={errors.founderName} />
+          <AreaField label={tr("اقتباس من المؤسس (بموافقته بس)")} value={text("founderQuote")} onChange={(x) => set("founderQuote", x)} error={errors.founderQuote} rows={2} />
+          <TextField label={tr("اسم صاحب الاقتباس")} value={text("founderName")} onChange={(x) => set("founderName", x)} error={errors.founderName} />
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <ImageField label="صورة الغلاف" value={text("coverImageUrl")} onChange={(x) => set("coverImageUrl", x)} error={errors.coverImageUrl} />
-          <ImageField label="اللوجو" value={text("logoUrl")} onChange={(x) => set("logoUrl", x)} error={errors.logoUrl} />
+          <ImageField label={tr("صورة الغلاف")} value={text("coverImageUrl")} onChange={(x) => set("coverImageUrl", x)} error={errors.coverImageUrl} />
+          <ImageField label={tr("اللوجو")} value={text("logoUrl")} onChange={(x) => set("logoUrl", x)} error={errors.logoUrl} />
         </div>
 
         <div className="space-y-3 rounded-[12px] bg-(--fill-3) p-4">
           <TextField
-            label="رابط الفيديو (YouTube / Vimeo / ملف mp4 أو webm)"
+            label={tr("رابط الفيديو (YouTube / Vimeo / ملف mp4 أو webm)")}
             value={text("videoUrl")}
             onChange={(x) => set("videoUrl", x)}
             error={errors.videoUrl}
             ltr
-            hint="الفيديو بيترفع على منصة خارجية (YouTube Shorts أو Cloudinary مثلاً) — مش على السيرفر. تغيير الرابط بيقفل نشر الفيديو لحد ما تفعّله تاني."
+            hint={tr("الفيديو بيترفع على منصة خارجية (YouTube Shorts أو Cloudinary مثلاً) — مش على السيرفر. تغيير الرابط بيقفل نشر الفيديو لحد ما تفعّله تاني.")}
           />
-          {v.videoUrl && <p className="text-xs text-muted-foreground">{video ? `اتعرف عليه: ${video.kind}` : "رابط مش مدعوم"}</p>}
-          <ImageField label="صورة غلاف الفيديو (اختياري)" value={text("videoPosterUrl")} onChange={(x) => set("videoPosterUrl", x)} error={errors.videoPosterUrl} />
+          {v.videoUrl && <p className="text-xs text-muted-foreground">{video ? tr("اتعرف عليه: {0}", video.kind) : tr("رابط مش مدعوم")}</p>}
+          <ImageField label={tr("صورة غلاف الفيديو (اختياري)")} value={text("videoPosterUrl")} onChange={(x) => set("videoPosterUrl", x)} error={errors.videoPosterUrl} />
         </div>
 
         <label className="flex items-center gap-2 text-sm">
           <Switch checked={v.showTrack} onCheckedChange={(on) => set("showTrack", on)} />
-          اعرض مسار الدعم في القصة
+          {tr("اعرض مسار الدعم في القصة")}
         </label>
       </fieldset>
 
       {locked ? (
-        <p className="text-sm text-muted-foreground">القصة منشورة — شيلها من النشر الأول عشان تعدّلها.</p>
+        <p className="text-sm text-muted-foreground">{tr("القصة منشورة — شيلها من النشر الأول عشان تعدّلها.")}</p>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={pending}>
             {pending && <Loader2 className="size-4 animate-spin" />}
-            احفظ المحتوى
+            {tr("احفظ المحتوى")}
           </Button>
-          {approved && <p className="text-xs text-muted-foreground">الحفظ هيلغي الاعتماد ويرجّع القصة للمراجعة الداخلية.</p>}
+          {approved && <p className="text-xs text-muted-foreground">{tr("الحفظ هيلغي الاعتماد ويرجّع القصة للمراجعة الداخلية.")}</p>}
         </div>
       )}
     </form>
@@ -165,9 +166,9 @@ function ImageField({ label, value, onChange, error }: { label: string; value: s
     setBusy(true);
     try {
       onChange(await uploadImageToCloudinary(file, "casho/uploads/sharks", 8));
-      toast.success("الصورة اترفعت");
+      toast.success(tr("الصورة اترفعت"));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "فشل رفع الصورة");
+      toast.error(trv(e instanceof Error ? e.message : tr("فشل رفع الصورة")));
     } finally {
       setBusy(false);
     }
@@ -178,7 +179,7 @@ function ImageField({ label, value, onChange, error }: { label: string; value: s
       <Label htmlFor={id}>{label}</Label>
       <div className="flex gap-2">
         <Input id={id} dir="ltr" value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://" aria-invalid={error ? true : undefined} />
-        <Button type="button" variant="outline" size="icon" aria-label={`ارفع ${label}`} disabled={busy} onClick={() => input.current?.click()}>
+        <Button type="button" variant="outline" size="icon" aria-label={tr("ارفع {0}", label)} disabled={busy} onClick={() => input.current?.click()}>
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
         </Button>
         <input ref={input} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
@@ -219,41 +220,41 @@ export function StoryWorkflow({
       <div className="flex flex-wrap gap-2">
         {status === "IN_REVIEW" && (
           <Button size="sm" disabled={busy || !canApprove.ok} onClick={() => approve.run({ storyId })}>
-            اعتمد للنشر
+            {tr("اعتمد للنشر")}
           </Button>
         )}
         {(status === "APPROVED" || status === "UNPUBLISHED") && (
           <Button size="sm" disabled={busy || !canPublish.ok} onClick={() => setConfirm("publish")}>
-            انشر القصة
+            {tr("انشر القصة")}
           </Button>
         )}
         {status === "PUBLISHED" && (
           <Button size="sm" variant="outline" disabled={busy} onClick={() => setConfirm("unpublish")}>
-            شيلها من النشر
+            {tr("شيلها من النشر")}
           </Button>
         )}
         {moves.map((to) => (
           <Button key={to} size="sm" variant={to === "ARCHIVED" ? "ghost" : "secondary"} disabled={busy} onClick={() => move.run({ storyId, status: to })}>
-            {to === "ARCHIVED" ? "أرشفة" : `انقلها لـ «${STORY_STATUS[to].ar}»`}
+            {to === "ARCHIVED" ? tr("أرشفة") : tr("انقلها لـ «{0}»", bilingual(STORY_STATUS[to]))}
           </Button>
         ))}
       </div>
-      {status === "IN_REVIEW" && !canApprove.ok && <p className="text-xs text-muted-foreground">مينفعش تتعتمد: {canApprove.reason}</p>}
-      {(status === "APPROVED" || status === "UNPUBLISHED") && !canPublish.ok && <p className="text-xs text-muted-foreground">مينفعش تتنشر: {canPublish.reason}</p>}
+      {status === "IN_REVIEW" && !canApprove.ok && <p className="text-xs text-muted-foreground">{tr("مينفعش تتعتمد: {0}", canApprove.reason)}</p>}
+      {(status === "APPROVED" || status === "UNPUBLISHED") && !canPublish.ok && <p className="text-xs text-muted-foreground">{tr("مينفعش تتنشر: {0}", canPublish.reason)}</p>}
 
       <Dialog open={!!confirm} onOpenChange={(o) => !o && !busy && setConfirm(null)}>
-        <DialogContent dir="rtl">
+        <DialogContent dir={tdir()}>
           <DialogHeader>
-            <DialogTitle>{confirm === "publish" ? "تنشر القصة؟" : "تشيل القصة من النشر؟"}</DialogTitle>
+            <DialogTitle>{confirm === "publish" ? tr("تنشر القصة؟") : tr("تشيل القصة من النشر؟")}</DialogTitle>
             <DialogDescription>
               {confirm === "publish"
-                ? "القصة هتظهر للكل على casho.store/sharks. الفيديو ليه زرار منفصل."
-                : "القصة هتختفي من الموقع فورًا. الطلب والسجل والموافقة مش هيتمسحوا."}
+                ? tr("القصة هتظهر للكل على casho.store/sharks. الفيديو ليه زرار منفصل.")
+                : tr("القصة هتختفي من الموقع فورًا. الطلب والسجل والموافقة مش هيتمسحوا.")}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="ghost" onClick={() => setConfirm(null)} disabled={busy}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button
               variant={confirm === "unpublish" ? "destructive" : "default"}
@@ -264,7 +265,7 @@ export function StoryWorkflow({
               }}
             >
               {busy && <Loader2 className="size-4 animate-spin" />}
-              تأكيد
+              {tr("تأكيد")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -291,33 +292,33 @@ export function ConsentForm({ storyId }: { storyId: string }) {
       }}
     >
       <p className="text-xs leading-5 text-muted-foreground">
-        سجّل موافقة صاحب البيزنس على نشر القصة (والصور والفيديو لو فيه). موافقته وقت التقديم على «التواصل بخصوص النشر» مش كفاية.
+        {tr("سجّل موافقة صاحب البيزنس على نشر القصة (والصور والفيديو لو فيه). موافقته وقت التقديم على «التواصل بخصوص النشر» مش كفاية.")}
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="c-by">مين وافق</Label>
-          <Input id="c-by" value={givenBy} onChange={(e) => setGivenBy(e.target.value)} placeholder="الاسم والصفة" />
+          <Label htmlFor="c-by">{tr("مين وافق")}</Label>
+          <Input id="c-by" value={givenBy} onChange={(e) => setGivenBy(e.target.value)} placeholder={tr("الاسم والصفة")} />
           <FieldError message={errors.givenBy} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="c-at">تاريخ الموافقة</Label>
+          <Label htmlFor="c-at">{tr("تاريخ الموافقة")}</Label>
           <Input id="c-at" type="date" dir="ltr" value={givenAt} onChange={(e) => setGivenAt(e.target.value)} />
           <FieldError message={errors.givenAt} />
         </div>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="c-method">الوسيلة</Label>
-        <Input id="c-method" value={method} onChange={(e) => setMethod(e.target.value)} placeholder="نموذج موقّع، رسالة إيميل، رسالة واتساب محفوظة…" />
+        <Label htmlFor="c-method">{tr("الوسيلة")}</Label>
+        <Input id="c-method" value={method} onChange={(e) => setMethod(e.target.value)} placeholder={tr("نموذج موقّع، رسالة إيميل، رسالة واتساب محفوظة…")} />
         <FieldError message={errors.method} />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="c-scope">نطاق الموافقة</Label>
-        <Textarea id="c-scope" rows={3} value={scope} onChange={(e) => setScope(e.target.value)} placeholder="القصة المكتوبة؟ الصور؟ الفيديو؟ الأرقام؟ القنوات؟" />
+        <Label htmlFor="c-scope">{tr("نطاق الموافقة")}</Label>
+        <Textarea id="c-scope" rows={3} value={scope} onChange={(e) => setScope(e.target.value)} placeholder={tr("القصة المكتوبة؟ الصور؟ الفيديو؟ الأرقام؟ القنوات؟")} />
         <FieldError message={errors.scope} />
       </div>
       <Button type="submit" size="sm" disabled={pending}>
         {pending && <Loader2 className="size-4 animate-spin" />}
-        سجّل الموافقة
+        {tr("سجّل الموافقة")}
       </Button>
     </form>
   );
@@ -330,25 +331,25 @@ export function RevokeConsentButton({ storyId, published }: { storyId: string; p
   return (
     <>
       <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-        الموافقة اتسحبت
+        {tr("الموافقة اتسحبت")}
       </Button>
       <Dialog open={open} onOpenChange={(o) => !pending && setOpen(o)}>
-        <DialogContent dir="rtl">
+        <DialogContent dir={tdir()}>
           <DialogHeader>
-            <DialogTitle>تسجيل سحب الموافقة</DialogTitle>
+            <DialogTitle>{tr("تسجيل سحب الموافقة")}</DialogTitle>
             <DialogDescription>
-              {published ? "القصة هتتشال من الموقع فورًا، والفيديو هيتقفل." : "القصة هترجع لمستنية موافقة."} الطلب والسجل مش هيتمسحوا.
+              {tr("{0} الطلب والسجل مش هيتمسحوا.", published ? tr("القصة هتتشال من الموقع فورًا، والفيديو هيتقفل.") : tr("القصة هترجع لمستنية موافقة."))}
             </DialogDescription>
           </DialogHeader>
-          <Textarea aria-label="السبب" placeholder="السبب" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
+          <Textarea aria-label={tr("السبب")} placeholder={tr("السبب")} rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
           <FieldError message={errors.reason} />
           <DialogFooter>
             <Button variant="ghost" onClick={() => setOpen(false)} disabled={pending}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button variant="destructive" disabled={pending} onClick={() => run({ storyId, reason })}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              تأكيد
+              {tr("تأكيد")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -363,7 +364,7 @@ export function VideoPublishSwitch({ storyId, published, disabledReason }: { sto
     <div className="space-y-1">
       <label className="flex items-center gap-2 text-sm">
         <Switch checked={published} disabled={pending || (!published && !!disabledReason)} onCheckedChange={(on) => run({ storyId, published: on })} />
-        الفيديو يظهر مع القصة المنشورة
+        {tr("الفيديو يظهر مع القصة المنشورة")}
       </label>
       {!published && disabledReason && <p className="text-xs text-muted-foreground">{disabledReason}</p>}
     </div>

@@ -10,12 +10,13 @@ import { BUCKET_WIDTH, type DeviceBucket } from "@/lib/analytics/constants";
 import { depthReachedBy, scrollReach } from "@/lib/analytics/metrics";
 import type { HeatmapData } from "@/lib/analytics/queries/heatmaps";
 import { selectorOf } from "@/lib/analytics/sdk/selector";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 type Mode = "clicks" | "scroll" | "elements";
 
-const nf = new Intl.NumberFormat("ar-EG");
-const pct = new Intl.NumberFormat("ar-EG", { style: "percent", maximumFractionDigits: 0 });
-const BUCKET_LABEL: Record<DeviceBucket, string> = { desktop: "كمبيوتر", tablet: "تابلت", mobile: "موبايل" };
+const nf = lazyIntl.number();
+const pct = lazyIntl.number({ style: "percent", maximumFractionDigits: 0 });
+const BUCKET_LABEL: Record<DeviceBucket, string> = { get desktop() { return tr("كمبيوتر"); }, get tablet() { return tr("تابلت"); }, get mobile() { return tr("موبايل"); } };
 const DEFAULT_VH: Record<DeviceBucket, number> = { desktop: 820, tablet: 1080, mobile: 780 };
 const LAYER_ID = "casho-heatmap-layer";
 const STYLE_ID = "casho-heatmap-style";
@@ -227,9 +228,9 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
       const marks: [number, string][] = [];
       for (const share of [0.75, 0.5, 0.25]) {
         const d = depthReachedBy(data.scroll, share);
-        if (d !== null) marks.push([d, `${pct.format(share)} وصلوا هنا`]);
+        if (d !== null) marks.push([d, tr("{0} وصلوا هنا", pct.format(share))]);
       }
-      marks.push([Math.min(100, (vh / Math.max(size.h, 1)) * 100), "آخر الشاشة الأولى (متوسط)"]);
+      marks.push([Math.min(100, (vh / Math.max(size.h, 1)) * 100), tr("آخر الشاشة الأولى (متوسط)")]);
       for (const [depth, text] of marks) {
         const mark = doc.createElement("div");
         mark.className = "hm-mark";
@@ -250,7 +251,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
         if ([...seen].some((t) => Math.abs(t - top) < 80)) continue;
         seen.add(top);
         const heading = node.querySelector("h1,h2,h3")?.textContent?.replace(/\s+/g, " ").trim().slice(0, 50);
-        const label = heading || (node.tagName === "FOOTER" ? "الفوتر" : `قسم على ${nf.format(top)}px`);
+        const label = heading || (node.tagName === "FOOTER" ? tr("الفوتر") : tr("قسم على {0}px", nf.format(top)));
         const depth = (top / Math.max(size.h, 1)) * 100;
         found.push({ label, top: depth, reached: data.scroll.length ? data.scroll.filter((v) => v >= depth).length / data.scroll.length : 0 });
       }
@@ -275,7 +276,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
         box.style.width = `${r.w}px`;
         box.style.height = `${r.h}px`;
         box.style.opacity = String(0.45 + 0.55 * (n / top));
-        box.title = `${e.label ?? e.tag ?? ""} — ${n} ضغطة`;
+        box.title = tr("{0} — {1} ضغطة", e.label ?? e.tag ?? "", n);
         const badge = doc.createElement("span");
         badge.className = "hm-badge";
         badge.textContent = `${nf.format(n)} · ${pct.format(n / views)}`;
@@ -337,18 +338,18 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
   const legend =
     mode === "scroll" ? (
       <span className="flex items-center gap-2">
-        <span>وصلها ناس أقل</span>
+        <span>{tr("وصلها ناس أقل")}</span>
         <span className="h-2 w-24 rounded-full" style={{ background: LEGEND }} aria-hidden />
-        <span>وصلها ناس أكتر</span>
+        <span>{tr("وصلها ناس أكتر")}</span>
       </span>
     ) : mode === "clicks" ? (
       <span className="flex items-center gap-2">
-        <span>ضغطات أقل</span>
+        <span>{tr("ضغطات أقل")}</span>
         <span className="h-2 w-24 rounded-full" style={{ background: LEGEND }} aria-hidden />
-        <span>ضغطات أكتر</span>
+        <span>{tr("ضغطات أكتر")}</span>
       </span>
     ) : (
-      <span>كل مربع = عنصر اتضغط عليه · الرقم = ضغطات · النسبة = ضغطات لكل مشاهدة</span>
+      <span>{tr("كل مربع = عنصر اتضغط عليه · الرقم = ضغطات · النسبة = ضغطات لكل مشاهدة")}</span>
     );
 
   return (
@@ -356,7 +357,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
       <section className="apple-card min-w-0 overflow-hidden">
         <div className="flex flex-wrap items-center gap-2 px-4 pt-4 pb-3 sm:px-5">
           <SegmentedButtons
-            label="نوع الخريطة"
+            label={tr("نوع الخريطة")}
             role="tablist"
             value={mode}
             onChange={(m) => {
@@ -364,13 +365,13 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
               setUrl({ type: m === "clicks" ? null : m });
             }}
             options={[
-              ["clicks", "النقرات"],
-              ["scroll", "السكرول"],
-              ["elements", "العناصر"],
+              ["clicks", tr("النقرات")],
+              ["scroll", tr("السكرول")],
+              ["elements", tr("العناصر")],
             ]}
           />
           <SegmentedButtons
-            label="الجهاز"
+            label={tr("الجهاز")}
             value={data.bucket}
             onChange={(b) => setUrl({ bucket: b === "desktop" ? null : b })}
             options={(["desktop", "tablet", "mobile"] as DeviceBucket[]).map((b) => [b, `${BUCKET_LABEL[b]} ${nf.format(data.viewsByBucket[b])}`] as const)}
@@ -378,14 +379,14 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
           {mode === "clicks" && deadCount > 0 && (
             <label className="ms-auto flex items-center gap-2 text-[13px] text-muted-foreground">
               <input type="checkbox" checked={onlyDead} onChange={(e) => setOnlyDead(e.target.checked)} className="size-4 accent-(--sys-red)" />
-              النقرات الميتة بس
+              {tr("النقرات الميتة بس")}
             </label>
           )}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 pb-3 text-[12px] text-muted-foreground sm:px-5">
           {legend}
           <span>
-            عرض {nf.format(width)}px · {BUCKET_LABEL[data.bucket]}
+            {tr("عرض {0}px · {1}", nf.format(width), BUCKET_LABEL[data.bucket])}
           </span>
         </div>
 
@@ -396,7 +397,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
                 ref={frameRef}
                 key={frameSrc}
                 src={frameSrc}
-                title={`الصفحة ${data.path} بعرض ${width}px`}
+                title={tr("الصفحة {0} بعرض {1}px", data.path, width)}
                 onLoad={onLoad}
                 style={{ width, height: vh, transform: `scale(${scale})`, transformOrigin: "top left", border: 0, display: "block" }}
                 className="bg-background"
@@ -408,54 +409,54 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
               )}
             </div>
           ) : (
-            <Unavailable icon={AlertTriangle} title="مش هنقدر نعرض الصفحة دي" description={frameNote ?? "اختار صفحة من القائمة."} className="py-14" />
+            <Unavailable icon={AlertTriangle} title={tr("مش هنقدر نعرض الصفحة دي")} description={frameNote ?? tr("اختار صفحة من القائمة.")} className="py-14" />
           )}
         </div>
         <p className="px-4 py-3 text-[12px] text-muted-foreground sm:px-5">
-          الصفحة بتتعرض زي ما هي النهارده (نسخة حية، مش صورة). النقرات مترسومة على العنصر اللي اتضغط عليه؛ لو العنصر اتغير أو اختفى بنستخدم مكان النقرة المسجل.
-          {mode === "clicks" && resolvedCount.fallback > 0 && ` (${nf.format(resolvedCount.fallback)} نقرة على عناصر مش موجودة دلوقتي)`}
+          {tr("الصفحة بتتعرض زي ما هي النهارده (نسخة حية، مش صورة). النقرات مترسومة على العنصر اللي اتضغط عليه؛ لو العنصر اتغير أو اختفى بنستخدم مكان النقرة المسجل.")}
+          {mode === "clicks" && resolvedCount.fallback > 0 && tr(" ({0} نقرة على عناصر مش موجودة دلوقتي)", nf.format(resolvedCount.fallback))}
         </p>
       </section>
 
       <aside className="space-y-4">
         <section className="apple-card space-y-3 p-5">
-          <h2 className="text-[15px] font-semibold">{BUCKET_LABEL[data.bucket]} — الأرقام</h2>
+          <h2 className="text-[15px] font-semibold">{tr("{0} — الأرقام", BUCKET_LABEL[data.bucket])}</h2>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
             <div>
-              <dt className="text-muted-foreground">مشاهدات</dt>
+              <dt className="text-muted-foreground">{tr("مشاهدات")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{nf.format(data.views)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">نقرات بمكانها</dt>
+              <dt className="text-muted-foreground">{tr("نقرات بمكانها")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{nf.format(data.totalClicks)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">نقرات ميتة</dt>
+              <dt className="text-muted-foreground">{tr("نقرات ميتة")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{data.clicks.length ? pct.format(deadCount / data.clicks.length) : "—"}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">نقرات غضب</dt>
+              <dt className="text-muted-foreground">{tr("نقرات غضب")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{nf.format(rageCount)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">متوسط السكرول</dt>
+              <dt className="text-muted-foreground">{tr("متوسط السكرول")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{avgScroll === null ? "—" : pct.format(avgScroll / 100)}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">نص الزوار وقفوا عند</dt>
+              <dt className="text-muted-foreground">{tr("نص الزوار وقفوا عند")}</dt>
               <dd className="text-[18px] font-semibold tabular-nums">{half === null ? "—" : pct.format(half / 100)}</dd>
             </div>
           </dl>
-          {data.truncated && <p className="text-[12px] text-muted-foreground">معروض أحدث {nf.format(data.clicks.length)} نقرة.</p>}
+          {data.truncated && <p className="text-[12px] text-muted-foreground">{tr("معروض أحدث {0} نقرة.", nf.format(data.clicks.length))}</p>}
           <p className="text-[12px] leading-[17px] text-muted-foreground">
-            ميتة = ضغطة على حاجة مش تفاعلية ومحصلش بعدها أي تغيير في الصفحة خلال ثانية. غضب = ٣ ضغطات أو أكتر في نفس المكان خلال ثانية.
+            {tr("ميتة = ضغطة على حاجة مش تفاعلية ومحصلش بعدها أي تغيير في الصفحة خلال ثانية. غضب = ٣ ضغطات أو أكتر في نفس المكان خلال ثانية.")}
           </p>
         </section>
 
         {mode === "scroll" && (
           <section className="apple-card overflow-hidden">
-            <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">الأقسام: وصلها كام واحد</h2>
-            <p className="px-5 pb-2 text-[12px] text-muted-foreground">الأقسام اللي تحت ٢٥٪ محدش تقريبًا بيشوفها.</p>
+            <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">{tr("الأقسام: وصلها كام واحد")}</h2>
+            <p className="px-5 pb-2 text-[12px] text-muted-foreground">{tr("الأقسام اللي تحت ٢٥٪ محدش تقريبًا بيشوفها.")}</p>
             {sections.length ? (
               <ol className="apple-rows pb-2 [--row-inset:20px]">
                 {sections.map((s, i) => (
@@ -468,7 +469,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
                 ))}
               </ol>
             ) : (
-              <p className="px-5 pb-5 text-[13px] text-muted-foreground">{data.scroll.length ? "بنقرا أقسام الصفحة…" : "لسه مفيش بيانات سكرول للجهاز ده."}</p>
+              <p className="px-5 pb-5 text-[13px] text-muted-foreground">{data.scroll.length ? tr("بنقرا أقسام الصفحة…") : tr("لسه مفيش بيانات سكرول للجهاز ده.")}</p>
             )}
             <ol className="space-y-1.5 px-5 pb-5 pt-2">
               {reach.filter((r) => r.depth % 25 === 0).map((r) => (
@@ -485,15 +486,15 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
         )}
 
         <section className="apple-card overflow-hidden">
-          <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">أكتر العناصر ضغطًا</h2>
-          <p className="px-5 pb-2 text-[12px] text-muted-foreground">ضغطات لكل مشاهدة حسب الجهاز</p>
+          <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">{tr("أكتر العناصر ضغطًا")}</h2>
+          <p className="px-5 pb-2 text-[12px] text-muted-foreground">{tr("ضغطات لكل مشاهدة حسب الجهاز")}</p>
           {data.elements.length ? (
             <ol className="apple-rows pb-2 [--row-inset:20px]">
               {data.elements.slice(0, 12).map((e) => (
                 <li key={e.sel} className="space-y-0.5 px-5 py-2 text-[13px]">
                   <p className="truncate font-medium" dir="auto" title={e.sel}>
                     {e.label ?? e.href ?? e.tag ?? e.sel.split(">").pop()}
-                    {e.dead > 0 && <span className="ms-1 text-[11px] text-(--sys-red)">· {nf.format(e.dead)} ميتة</span>}
+                    {e.dead > 0 && <span className="ms-1 text-[11px] text-(--sys-red)">{tr("· {0} ميتة", nf.format(e.dead))}</span>}
                   </p>
                   <p className="flex gap-3 text-[12px] text-muted-foreground tabular-nums">
                     {(["desktop", "tablet", "mobile"] as DeviceBucket[]).map((b) => (
@@ -506,14 +507,14 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
               ))}
             </ol>
           ) : (
-            <Unavailable icon={MousePointerClick} title="مفيش ضغطات" className="py-8" />
+            <Unavailable icon={MousePointerClick} title={tr("مفيش ضغطات")} className="py-8" />
           )}
         </section>
 
         {mode === "elements" && ignored.length > 0 && (
           <section className="apple-card overflow-hidden">
-            <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">روابط وأزرار محدش ضغط عليها</h2>
-            <p className="px-5 pb-2 text-[12px] text-muted-foreground">ظاهرة على الصفحة دلوقتي ومفيش عليها ولا ضغطة في الفترة دي (على الجهاز ده).</p>
+            <h2 className="px-5 pt-5 pb-1 text-[15px] font-semibold">{tr("روابط وأزرار محدش ضغط عليها")}</h2>
+            <p className="px-5 pb-2 text-[12px] text-muted-foreground">{tr("ظاهرة على الصفحة دلوقتي ومفيش عليها ولا ضغطة في الفترة دي (على الجهاز ده).")}</p>
             <ol className="apple-rows pb-2 [--row-inset:20px]">
               {ignored.map((e) => (
                 <li key={e.sel} className="truncate px-5 py-2 text-[13px]" dir="auto">
@@ -523,7 +524,7 @@ export function HeatmapViewer({ data, frameSrc, frameNote }: { data: HeatmapData
             </ol>
           </section>
         )}
-        {docH > 0 && <p className="px-1 text-[11px] text-muted-foreground">طول الصفحة دلوقتي {nf.format(docH)}px{data.medianDocHeight ? ` · وقت الزيارات ${nf.format(data.medianDocHeight)}px` : ""}</p>}
+        {docH > 0 && <p className="px-1 text-[11px] text-muted-foreground">{tr("طول الصفحة دلوقتي {0}px{1}", nf.format(docH), data.medianDocHeight ? tr(" · وقت الزيارات {0}px", nf.format(data.medianDocHeight)) : "")}</p>}
       </aside>
     </div>
   );

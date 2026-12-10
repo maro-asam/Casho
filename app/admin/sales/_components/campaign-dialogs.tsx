@@ -29,6 +29,7 @@ import {
 } from "@/actions/admin/sales-campaign.actions";
 import { cn } from "@/lib/utils";
 import { Field, SubmitRow, formValues, useSalesForm } from "./sales-dialogs";
+import { tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
 
 // ─── Campaign ───────────────────────────────────────────────────────────────
 
@@ -53,33 +54,33 @@ export function EditCampaignDialog({ defaults }: { defaults: CampaignFormDefault
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.tinted, "h-11 px-4 text-primary")}>
           <Pencil className="size-4" />
-          تعديل العرض
+          {tr("تعديل العرض")}
         </button>
       </DialogTrigger>
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>تعديل العرض</DialogTitle>
+          <DialogTitle>{tr("تعديل العرض")}</DialogTitle>
           <DialogDescription>
-            النسب على أول اشتراك للعميل الجديد بس — التجديد بيفضل بالنسبة العادية. العمولات اللي اتحسبت قبل كده مبتتغيرش. اليومين بتوقيت القاهرة، والعرض بيقفل لوحده بعد آخر يوم.
+            {tr("النسب على أول اشتراك للعميل الجديد بس — التجديد بيفضل بالنسبة العادية. العمولات اللي اتحسبت قبل كده مبتتغيرش. اليومين بتوقيت القاهرة، والعرض بيقفل لوحده بعد آخر يوم.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), campaignId: defaults.campaignId })}>
-          <Field label="اسم العرض" name="name" error={errors.name}>
+          <Field label={tr("اسم العرض")} name="name" error={errors.name}>
             <Input id="name" name="name" defaultValue={defaults.name} required />
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="أول يوم" name="firstDay" error={errors.firstDay}>
+            <Field label={tr("أول يوم")} name="firstDay" error={errors.firstDay}>
               <Input id="firstDay" name="firstDay" type="date" dir="ltr" defaultValue={defaults.firstDay} required />
             </Field>
-            <Field label="آخر يوم" name="lastDay" error={errors.lastDay}>
+            <Field label={tr("آخر يوم")} name="lastDay" error={errors.lastDay}>
               <Input id="lastDay" name="lastDay" type="date" dir="ltr" defaultValue={defaults.lastDay} required />
             </Field>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <Field label="عميل جديد %" name="baseRate" error={errors.baseRate}>
+            <Field label={tr("عميل جديد %")} name="baseRate" error={errors.baseRate}>
               <Input id="baseRate" name="baseRate" type="number" step="0.01" min={0} max={100} dir="ltr" defaultValue={defaults.baseRate} required />
             </Field>
-            <Field label="صيدلية %" name="pharmacyRate" error={errors.pharmacyRate}>
+            <Field label={tr("صيدلية %")} name="pharmacyRate" error={errors.pharmacyRate}>
               <Input id="pharmacyRate" name="pharmacyRate" type="number" step="0.01" min={0} max={100} dir="ltr" defaultValue={defaults.pharmacyRate} required />
             </Field>
             <Field label="Scale %" name="posRate" error={errors.posRate}>
@@ -87,17 +88,17 @@ export function EditCampaignDialog({ defaults }: { defaults: CampaignFormDefault
             </Field>
           </div>
           <div className="grid grid-cols-3 gap-3">
-            <Field label="البونص (ج.م)" name="bonusEgp" error={errors.bonusEgp}>
+            <Field label={tr("البونص (ج.م)")} name="bonusEgp" error={errors.bonusEgp}>
               <Input id="bonusEgp" name="bonusEgp" type="number" step="1" min={0} dir="ltr" defaultValue={defaults.bonusEgp} required />
             </Field>
-            <Field label="عند كام عميل" name="bonusTarget" error={errors.bonusTarget}>
+            <Field label={tr("عند كام عميل")} name="bonusTarget" error={errors.bonusTarget}>
               <Input id="bonusTarget" name="bonusTarget" type="number" step="1" min={0} dir="ltr" defaultValue={defaults.bonusTarget} required />
             </Field>
-            <Field label="عدد المندوبين" name="maxMembers" error={errors.maxMembers}>
+            <Field label={tr("عدد المندوبين")} name="maxMembers" error={errors.maxMembers}>
               <Input id="maxMembers" name="maxMembers" type="number" step="1" min={1} dir="ltr" defaultValue={defaults.maxMembers} required />
             </Field>
           </div>
-          <SubmitRow pending={pending} label="حفظ" />
+          <SubmitRow pending={pending} label={tr("حفظ")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -122,9 +123,9 @@ export function AddCampaignMember({
         submit({ campaignId, salesRepId: repId });
       }}
     >
-      <Select value={repId} onValueChange={setRepId} dir="rtl">
-        <SelectTrigger aria-label="اختار مندوب" className="h-9 w-44 rounded-full border-0 bg-muted shadow-none">
-          <SelectValue placeholder="اختار مندوب" />
+      <Select value={repId} onValueChange={setRepId} dir={tdir()}>
+        <SelectTrigger aria-label={tr("اختار مندوب")} className="h-9 w-44 rounded-full border-0 bg-muted shadow-none">
+          <SelectValue placeholder={tr("اختار مندوب")} />
         </SelectTrigger>
         <SelectContent>
           {candidates.map((c) => (
@@ -136,7 +137,7 @@ export function AddCampaignMember({
       </Select>
       <button type="submit" disabled={!repId || pending} className={cn(appleButton.tinted, "text-primary")}>
         {pending ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
-        ضيف
+        {tr("ضيف")}
       </button>
     </form>
   );
@@ -149,21 +150,21 @@ export function RemoveCampaignMember({ memberId, name }: { memberId: string; nam
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.destructive, "relative z-10 h-8 px-3 text-[13px]")}>
-          شيل
+          {tr("شيل")}
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>تشيل {name} من العرض؟</DialogTitle>
-          <DialogDescription>الدفعات الجاية هترجع للنسب العادية. العمولات اللي اتحسبت بالعرض (والبونص لو اتاخد) بتفضل زي ما هي.</DialogDescription>
+          <DialogTitle>{tr("تشيل {0} من العرض؟", name)}</DialogTitle>
+          <DialogDescription>{tr("الدفعات الجاية هترجع للنسب العادية. العمولات اللي اتحسبت بالعرض (والبونص لو اتاخد) بتفضل زي ما هي.")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
           <Button variant="destructive" disabled={pending} onClick={() => submit({ memberId })}>
             {pending && <Loader2 className="size-4 animate-spin" />}
-            شيل من العرض
+            {tr("شيل من العرض")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -175,10 +176,10 @@ export function RemoveCampaignMember({ memberId, name }: { memberId: string; nam
 
 type Tone = "INFO" | "PROMO" | "ALERT";
 
-const TONES: readonly (readonly [Tone, string])[] = [
-  ["INFO", "معلومة"],
-  ["PROMO", "عرض"],
-  ["ALERT", "تنبيه"],
+const tones = (): readonly (readonly [Tone, string])[] => [
+  ["INFO", tr("معلومة")],
+  ["PROMO", bilingual({ ar: "عرض", en: "Offer" })],
+  ["ALERT", tr("تنبيه")],
 ];
 
 export type AnnouncementDefaults = { id: string; title: string; body: string; tone: string; pinned: boolean; expiresOn: string };
@@ -196,45 +197,45 @@ export function AnnouncementDialog({ announcement }: { announcement?: Announceme
         {editing ? (
           <button type="button" className={cn(appleButton.tinted, "h-8 px-3 text-[13px]")}>
             <Pencil className="size-3.5" />
-            تعديل
+            {tr("تعديل")}
           </button>
         ) : (
           <button type="button" className={appleButton.filled}>
             <Plus className="size-[18px]" strokeWidth={2.4} />
-            إعلان جديد
+            {tr("إعلان جديد")}
           </button>
         )}
       </DialogTrigger>
       <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>{editing ? "تعديل الإعلان" : "إعلان جديد للمندوبين"}</DialogTitle>
-          <DialogDescription>بيظهر في أول الصفحة الرئيسية عند كل المندوبين.</DialogDescription>
+          <DialogTitle>{editing ? tr("تعديل الإعلان") : tr("إعلان جديد للمندوبين")}</DialogTitle>
+          <DialogDescription>{tr("بيظهر في أول الصفحة الرئيسية عند كل المندوبين.")}</DialogDescription>
         </DialogHeader>
         <form
           className="space-y-4"
           onSubmit={(e) => submit({ ...formValues(e), id: announcement?.id ?? "", tone, pinned: pinned ? "on" : "" })}
         >
           <div className="space-y-1.5">
-            <p className="text-sm font-medium">النوع</p>
-            <SegmentedButtons label="نوع الإعلان" value={tone} onChange={setTone} options={TONES} />
+            <p className="text-sm font-medium">{tr("النوع")}</p>
+            <SegmentedButtons label={tr("نوع الإعلان")} value={tone} onChange={setTone} options={tones()} />
           </div>
-          <Field label="العنوان" name="title" error={errors.title}>
-            <Input id="title" name="title" defaultValue={announcement?.title} placeholder="مثلًا: عرض الإطلاق بدأ" required maxLength={80} />
+          <Field label={tr("العنوان")} name="title" error={errors.title}>
+            <Input id="title" name="title" defaultValue={announcement?.title} placeholder={tr("مثلًا: عرض الإطلاق بدأ")} required maxLength={80} />
           </Field>
-          <Field label="الرسالة" name="body" error={errors.body}>
+          <Field label={tr("الرسالة")} name="body" error={errors.body}>
             <Textarea id="body" name="body" rows={5} defaultValue={announcement?.body} required maxLength={1200} />
           </Field>
-          <Field label="يفضل ظاهر لحد (اختياري)" name="expiresOn" error={errors.expiresOn}>
+          <Field label={tr("يفضل ظاهر لحد (اختياري)")} name="expiresOn" error={errors.expiresOn}>
             <Input id="expiresOn" name="expiresOn" type="date" dir="ltr" defaultValue={announcement?.expiresOn} />
           </Field>
           <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-(--fill-3) px-3.5 py-3">
             <span className="text-sm">
-              <span className="block font-medium">تثبيت فوق</span>
-              <span className="text-muted-foreground">يفضل أول إعلان لحد ما تشيل التثبيت</span>
+              <span className="block font-medium">{tr("تثبيت فوق")}</span>
+              <span className="text-muted-foreground">{tr("يفضل أول إعلان لحد ما تشيل التثبيت")}</span>
             </span>
-            <Switch checked={pinned} onCheckedChange={setPinned} aria-label="تثبيت الإعلان" className="apple-switch" />
+            <Switch checked={pinned} onCheckedChange={setPinned} aria-label={tr("تثبيت الإعلان")} className="apple-switch" />
           </label>
-          <SubmitRow pending={pending} label={editing ? "حفظ" : "انشر للمندوبين"} />
+          <SubmitRow pending={pending} label={editing ? tr("حفظ") : tr("انشر للمندوبين")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -250,10 +251,10 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
     startTransition(async () => {
       const res = await deleteAnnouncementAction({ id });
       if (!res.success) {
-        toast.error(res.message);
+        toast.error(trv(res.message));
         return;
       }
-      toast.success(res.message);
+      toast.success(trv(res.message));
       setOpen(false);
       router.refresh();
     });
@@ -264,21 +265,21 @@ export function DeleteAnnouncement({ id, title }: { id: string; title: string })
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.destructive, "h-8 px-3 text-[13px]")}>
           <Trash2 className="size-3.5" />
-          مسح
+          {tr("مسح")}
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>تمسح &quot;{title}&quot;؟</DialogTitle>
-          <DialogDescription>هيختفي من عند كل المندوبين ومش هيرجع.</DialogDescription>
+          <DialogTitle>{tr("تمسح \"{0}\"؟", title)}</DialogTitle>
+          <DialogDescription>{tr("هيختفي من عند كل المندوبين ومش هيرجع.")}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            إلغاء
+            {tr("إلغاء")}
           </Button>
           <Button variant="destructive" disabled={pending} onClick={remove}>
             {pending && <Loader2 className="size-4 animate-spin" />}
-            مسح
+            {tr("مسح")}
           </Button>
         </DialogFooter>
       </DialogContent>

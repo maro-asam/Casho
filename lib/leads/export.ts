@@ -4,7 +4,7 @@
  * keeps Arabic; every cell is guarded against formula injection.
  */
 import { IMPORT_ROW_META, PRIORITY_META, SOURCE_LABELS, STATUS_META } from "./constants";
-import { IMPORT_FIELDS, TEMPLATE_HEADERS } from "./import";
+import { IMPORT_FIELDS, templateHeaders } from "./import";
 
 export type Cell = string | number | null;
 
@@ -105,7 +105,7 @@ export function exportRows(leads: ExportLead[]): Cell[][] {
 }
 
 /** Template: the headers the importer maps on its own. */
-export const templateRows = (): Cell[][] => [TEMPLATE_HEADERS];
+export const templateRows = (): Cell[][] => [templateHeaders()];
 
 export const TEMPLATE_NOTES: Cell[][] = [
   ["العمود", "مطلوب؟", "ملاحظات"],

@@ -15,6 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 export type ActionResult = { success: boolean; message: string } | void;
 
@@ -43,7 +44,7 @@ export function ActionButton({
   size = "sm",
   className,
   confirm,
-  successMessage = "تم",
+  successMessage = tr("تم"),
   disabled,
   open: controlledOpen,
   onOpenChange,
@@ -60,14 +61,14 @@ export function ActionButton({
       try {
         const result = await action();
         if (result && !result.success) {
-          toast.error(result.message);
+          toast.error(trv(result.message));
         } else {
-          toast.success(result?.message ?? successMessage);
+          toast.success(trv(result?.message ?? successMessage));
           setOpen(false);
           router.refresh();
         }
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "حصل خطأ، جرّب تاني");
+        toast.error(trv(error instanceof Error ? error.message : tr("حصل خطأ، جرّب تاني")));
       }
     });
 
@@ -91,17 +92,17 @@ export function ActionButton({
     <>
       {!controlled && button}
       <AlertDialog open={open} onOpenChange={(next) => !pending && setOpen(next)}>
-        <AlertDialogContent dir="rtl">
+        <AlertDialogContent dir={tdir()}>
           <AlertDialogHeader>
             <AlertDialogTitle>{confirm.title}</AlertDialogTitle>
             <AlertDialogDescription>{confirm.description}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>رجوع</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>{tr("رجوع")}</AlertDialogCancel>
             {/* Plain Button, not AlertDialogAction: that one closes before the action finishes. */}
             <Button variant={confirm.destructive ? "destructive" : "default"} onClick={run} disabled={pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              {confirm.confirmLabel ?? "تأكيد"}
+              {confirm.confirmLabel ?? tr("تأكيد")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -20,15 +20,16 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { lazyIntl, tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 const AUDIENCES: { value: BroadcastAudience; label: string; hint: string }[] = [
-  { value: "all", label: "كل المتاجر", hint: "أي متجر على المنصة" },
-  { value: "active", label: "المشتركين", hint: "اشتراكهم نشط" },
-  { value: "attention", label: "محتاجين متابعة", hint: "سماح، متأخر، أو غير مفعل" },
-  { value: "store", label: "متجر واحد", hint: "بالرابط (slug)" },
+  { value: "all", get label() { return tr("كل المتاجر"); }, get hint() { return tr("أي متجر على المنصة"); } },
+  { value: "active", get label() { return tr("المشتركين"); }, get hint() { return tr("اشتراكهم نشط"); } },
+  { value: "attention", get label() { return tr("محتاجين متابعة"); }, get hint() { return tr("سماح، متأخر، أو غير مفعل"); } },
+  { value: "store", get label() { return tr("متجر واحد"); }, get hint() { return tr("بالرابط (slug)"); } },
 ];
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 export function BroadcastForm() {
   const router = useRouter();
@@ -61,13 +62,13 @@ export function BroadcastForm() {
     start(async () => {
       const result = await broadcastNotificationAction({ audience, storeSlug, title, message, href });
       if (result.success) {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         setConfirming(false);
         setTitle("");
         setMessage("");
         setHref("");
         router.refresh();
-      } else toast.error(result.message);
+      } else toast.error(trv(result.message));
     });
 
   return (
@@ -79,7 +80,7 @@ export function BroadcastForm() {
       }}
     >
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-sm font-medium">مين يوصله؟</legend>
+        <legend className="mb-2 text-sm font-medium">{tr("مين يوصله؟")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {AUDIENCES.map((a) => (
             <label
@@ -98,54 +99,54 @@ export function BroadcastForm() {
           ))}
         </div>
         {audience === "store" && (
-          <Input dir="ltr" value={storeSlug} onChange={(e) => setStoreSlug(e.target.value)} placeholder="store-slug" aria-label="رابط المتجر" className="mt-2" />
+          <Input dir="ltr" value={storeSlug} onChange={(e) => setStoreSlug(e.target.value)} placeholder="store-slug" aria-label={tr("رابط المتجر")} className="mt-2" />
         )}
         <p className="text-xs text-muted-foreground">
-          {reach === null ? "بنحسب…" : audience === "store" && storeSlug && reach === 0 ? "مفيش متجر بالرابط ده." : `هيوصل لـ ${nf.format(reach)} متجر.`}
+          {reach === null ? tr("بنحسب…") : audience === "store" && storeSlug && reach === 0 ? tr("مفيش متجر بالرابط ده.") : tr("هيوصل لـ {0} متجر.", nf.format(reach))}
         </p>
       </fieldset>
 
       <div className="space-y-1.5">
-        <Label htmlFor="bc-title">العنوان</Label>
-        <Input id="bc-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="مثال: ميزة جديدة في نقطة البيع" />
+        <Label htmlFor="bc-title">{tr("العنوان")}</Label>
+        <Input id="bc-title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder={tr("مثال: ميزة جديدة في نقطة البيع")} />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="bc-message">الرسالة</Label>
-        <Textarea id="bc-message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={600} placeholder="جملتين واضحين: إيه الجديد وإيه المطلوب من التاجر." />
-        <p className="text-left text-xs tabular-nums text-muted-foreground">{nf.format(message.length)} / ٦٠٠</p>
+        <Label htmlFor="bc-message">{tr("الرسالة")}</Label>
+        <Textarea id="bc-message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={600} placeholder={tr("جملتين واضحين: إيه الجديد وإيه المطلوب من التاجر.")} />
+        <p className="text-end text-xs tabular-nums text-muted-foreground">{tr("{0} / ٦٠٠", nf.format(message.length))}</p>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="bc-href">صفحة يفتحها الإشعار (اختياري)</Label>
+        <Label htmlFor="bc-href">{tr("صفحة يفتحها الإشعار (اختياري)")}</Label>
         <Input id="bc-href" dir="ltr" value={href} onChange={(e) => setHref(e.target.value)} placeholder="/dashboard/pos" />
       </div>
 
       {/* Preview, as the merchant sees it in the bell. */}
       {(title || message) && (
         <div className="rounded-[12px] bg-(--fill-3) p-3">
-          <p className="mb-2 text-xs text-muted-foreground">معاينة</p>
-          <p className="text-sm font-semibold">{title || "العنوان"}</p>
-          <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{message || "الرسالة"}</p>
+          <p className="mb-2 text-xs text-muted-foreground">{tr("معاينة")}</p>
+          <p className="text-sm font-semibold">{title || tr("العنوان")}</p>
+          <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{message || tr("الرسالة")}</p>
         </div>
       )}
 
       <div className="flex justify-end">
         <Button type="submit" disabled={!valid || pending}>
           <Send className="size-4" />
-          ابعت الإشعار
+          {tr("ابعت الإشعار")}
         </Button>
       </div>
 
       <AlertDialog open={confirming} onOpenChange={(o) => !pending && setConfirming(o)}>
-        <AlertDialogContent dir="rtl">
+        <AlertDialogContent dir={tdir()}>
           <AlertDialogHeader>
-            <AlertDialogTitle>تبعت لـ {nf.format(reach ?? 0)} متجر؟</AlertDialogTitle>
-            <AlertDialogDescription>الإشعار هيظهر في لوحة كل تاجر خلال دقيقة، ومش هينفع تسحبه بعد الإرسال.</AlertDialogDescription>
+            <AlertDialogTitle>{tr("تبعت لـ {0} متجر؟", nf.format(reach ?? 0))}</AlertDialogTitle>
+            <AlertDialogDescription>{tr("الإشعار هيظهر في لوحة كل تاجر خلال دقيقة، ومش هينفع تسحبه بعد الإرسال.")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={pending}>رجوع</AlertDialogCancel>
+            <AlertDialogCancel disabled={pending}>{tr("رجوع")}</AlertDialogCancel>
             <Button onClick={send} disabled={pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              ابعت
+              {tr("ابعت")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -7,25 +7,26 @@ import { cn } from "@/lib/utils";
 import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { deviceLabel, fmtDateTime, fmtNum, fmtPct, pathLabel } from "../_lib/format";
+import { intlLocale, tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
 const VITALS: { key: string; name: string; what: string }[] = [
-  { key: "LCP", name: "أكبر عنصر ظهر (LCP)", what: "إمتى المحتوى الأساسي للصفحة ظهر." },
-  { key: "INP", name: "سرعة الاستجابة (INP)", what: "الصفحة بترد على الضغط والكتابة في قد إيه." },
-  { key: "CLS", name: "ثبات الصفحة (CLS)", what: "قد إيه المحتوى بيتنطط وهو بيحمّل." },
-  { key: "FCP", name: "أول رسم (FCP)", what: "إمتى أول حاجة ظهرت على الشاشة." },
-  { key: "TTFB", name: "رد السيرفر (TTFB)", what: "أول بايت وصل من السيرفر." },
+  { key: "LCP", get name() { return tr("أكبر عنصر ظهر (LCP)"); }, get what() { return tr("إمتى المحتوى الأساسي للصفحة ظهر."); } },
+  { key: "INP", get name() { return tr("سرعة الاستجابة (INP)"); }, get what() { return tr("الصفحة بترد على الضغط والكتابة في قد إيه."); } },
+  { key: "CLS", get name() { return tr("ثبات الصفحة (CLS)"); }, get what() { return tr("قد إيه المحتوى بيتنطط وهو بيحمّل."); } },
+  { key: "FCP", get name() { return tr("أول رسم (FCP)"); }, get what() { return tr("إمتى أول حاجة ظهرت على الشاشة."); } },
+  { key: "TTFB", get name() { return tr("رد السيرفر (TTFB)"); }, get what() { return tr("أول بايت وصل من السيرفر."); } },
 ];
 
 const RATING: Record<string, { label: string; cls: string }> = {
-  good: { label: "كويس", cls: "text-(--viz-good)" },
-  "needs-improvement": { label: "محتاج تحسين", cls: "text-(--sys-orange)" },
-  poor: { label: "ضعيف", cls: "text-(--viz-bad)" },
+  good: { get label() { return tr("كويس"); }, cls: "text-(--viz-good)" },
+  "needs-improvement": { get label() { return tr("محتاج تحسين"); }, cls: "text-(--sys-orange)" },
+  poor: { get label() { return tr("ضعيف"); }, cls: "text-(--viz-bad)" },
 };
 
 const fmtVital = (key: string, v: number | null) =>
-  v === null ? "—" : key === "CLS" ? v.toLocaleString("ar-EG", { maximumFractionDigits: 3 }) : v >= 1000 ? `${(v / 1000).toLocaleString("ar-EG", { maximumFractionDigits: 2 })} ث` : `${fmtNum(v)} مللي`;
+  v === null ? "—" : key === "CLS" ? v.toLocaleString(intlLocale(), { maximumFractionDigits: 3 }) : v >= 1000 ? tr("{0} ث", (v / 1000).toLocaleString(intlLocale(), { maximumFractionDigits: 2 })) : tr("{0} مللي", fmtNum(v));
 
 function RatingText({ metric, value }: { metric: string; value: number | null }) {
   const r = value === null ? null : vitalRating(metric, value);
@@ -61,20 +62,20 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
               </p>
               {total > 0 ? (
                 <>
-                  <div className="flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={`كويس ${fmtPct(m!.good / total)}، محتاج تحسين ${fmtPct(m!.ni / total)}، ضعيف ${fmtPct(m!.poor / total)}`}>
+                  <div className="flex h-2 gap-[2px] overflow-hidden rounded-full" role="img" aria-label={tr("كويس {0}، محتاج تحسين {1}، ضعيف {2}", fmtPct(m!.good / total), fmtPct(m!.ni / total), fmtPct(m!.poor / total))}>
                     <span className="bg-(--viz-good)" style={{ width: `${(m!.good / total) * 100}%` }} />
                     <span className="bg-(--viz-warn)" style={{ width: `${(m!.ni / total) * 100}%` }} />
                     <span className="bg-(--viz-bad)" style={{ width: `${(m!.poor / total) * 100}%` }} />
                   </div>
                   <p className="text-[11px] text-muted-foreground tabular-nums">
-                    {fmtPct(m!.good / total)} كويس · {fmtNum(total)} قياس
+                    {tr("{0} كويس · {1} قياس", fmtPct(m!.good / total), fmtNum(total))}
                   </p>
                 </>
               ) : (
-                <p className="text-[12px] text-muted-foreground">لسه مفيش قياسات</p>
+                <p className="text-[12px] text-muted-foreground">{tr("لسه مفيش قياسات")}</p>
               )}
               <p className="text-[11px] leading-[15px] text-muted-foreground">
-                {v.what} الحد الكويس ≤ {fmtVital(v.key, VITAL_THRESHOLDS[v.key][0])}
+                {tr("{0} الحد الكويس ≤ {1}", v.what, fmtVital(v.key, VITAL_THRESHOLDS[v.key][0]))}
               </p>
             </div>
           );
@@ -82,9 +83,9 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Section title="الأداء حسب الجهاز" subtitle="الـ p75: ٧٥٪ من الزيارات أسرع من الرقم ده" flush>
+        <Section title={tr("الأداء حسب الجهاز")} subtitle={tr("الـ p75: ٧٥٪ من الزيارات أسرع من الرقم ده")} flush>
           {devices.length ? (
-            <DataTable minWidth={520} head={["الجهاز", "LCP", "INP", "CLS", "TTFB"]}>
+            <DataTable minWidth={520} head={[tr("الجهاز"), "LCP", "INP", "CLS", "TTFB"]}>
               {devices.map((dev) => {
                 const get = (k: string) => d.byDevice.find((r) => r.device === dev && r.metric === k)?.p75 ?? null;
                 return (
@@ -100,38 +101,38 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
               })}
             </DataTable>
           ) : (
-            <p className="px-5 pb-6 text-[14px] text-muted-foreground">لسه مفيش قياسات.</p>
+            <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("لسه مفيش قياسات.")}</p>
           )}
         </Section>
         <Section
-          title="البطء بيأثر على التحويل؟"
-          subtitle="الزيارات حسب سرعة أول صفحة (LCP)"
-          info={<p>بنقارن الزيارات اللي أول صفحة فيها ظهرت بسرعة (LCP كويس) باللي كانت أبطأ. الفرق مش بيثبت سبب، بس بيوريك لو البطء مرتبط بخسارة زوار.</p>}
+          title={tr("البطء بيأثر على التحويل؟")}
+          subtitle={tr("الزيارات حسب سرعة أول صفحة (LCP)")}
+          info={<p>{tr("بنقارن الزيارات اللي أول صفحة فيها ظهرت بسرعة (LCP كويس) باللي كانت أبطأ. الفرق مش بيثبت سبب، بس بيوريك لو البطء مرتبط بخسارة زوار.")}</p>}
         >
           {lcpGood || lcpPoor.sessions ? (
             <dl className="grid grid-cols-2 gap-4 text-[14px]">
               <div className="space-y-1">
-                <dt className="text-[12px] text-muted-foreground">أول صفحة سريعة</dt>
-                <dd className="tabular-nums">{fmtNum(lcpGood?.sessions ?? 0)} زيارة</dd>
-                <dd className="tabular-nums">تفاعل {fmtPct(lcpGood ? ratio(lcpGood.engaged, lcpGood.sessions) : null)}</dd>
-                <dd className="tabular-nums">تحويل {fmtPct(lcpGood ? ratio(lcpGood.converted, lcpGood.sessions) : null)}</dd>
+                <dt className="text-[12px] text-muted-foreground">{tr("أول صفحة سريعة")}</dt>
+                <dd className="tabular-nums">{tr("{0} زيارة", fmtNum(lcpGood?.sessions ?? 0))}</dd>
+                <dd className="tabular-nums">{tr("تفاعل {0}", fmtPct(lcpGood ? ratio(lcpGood.engaged, lcpGood.sessions) : null))}</dd>
+                <dd className="tabular-nums">{tr("تحويل {0}", fmtPct(lcpGood ? ratio(lcpGood.converted, lcpGood.sessions) : null))}</dd>
               </div>
               <div className="space-y-1">
-                <dt className="text-[12px] text-muted-foreground">أول صفحة بطيئة</dt>
-                <dd className="tabular-nums">{fmtNum(lcpPoor.sessions)} زيارة</dd>
-                <dd className="tabular-nums">تفاعل {fmtPct(ratio(lcpPoor.engaged, lcpPoor.sessions))}</dd>
-                <dd className="tabular-nums">تحويل {fmtPct(ratio(lcpPoor.converted, lcpPoor.sessions))}</dd>
+                <dt className="text-[12px] text-muted-foreground">{tr("أول صفحة بطيئة")}</dt>
+                <dd className="tabular-nums">{tr("{0} زيارة", fmtNum(lcpPoor.sessions))}</dd>
+                <dd className="tabular-nums">{tr("تفاعل {0}", fmtPct(ratio(lcpPoor.engaged, lcpPoor.sessions)))}</dd>
+                <dd className="tabular-nums">{tr("تحويل {0}", fmtPct(ratio(lcpPoor.converted, lcpPoor.sessions)))}</dd>
               </div>
             </dl>
           ) : (
-            <p className="text-[14px] text-muted-foreground">لسه مفيش قياسات كفاية.</p>
+            <p className="text-[14px] text-muted-foreground">{tr("لسه مفيش قياسات كفاية.")}</p>
           )}
         </Section>
       </div>
 
-      <Section title="أبطأ الصفحات" subtitle="حسب LCP (p75)، الصفحات اللي عليها ٣ قياسات أو أكتر" flush>
+      <Section title={tr("أبطأ الصفحات")} subtitle={tr("حسب LCP (p75)، الصفحات اللي عليها ٣ قياسات أو أكتر")} flush>
         {d.byPage.length ? (
-          <DataTable minWidth={720} head={["الصفحة", "LCP", "INP", "CLS", "TTFB", "قياسات"]}>
+          <DataTable minWidth={720} head={[tr("الصفحة"), "LCP", "INP", "CLS", "TTFB", tr("قياسات")]}>
             {d.byPage.map((r) => (
               <tr key={r.path}>
                 <td className="max-w-72 truncate font-medium" dir="auto">
@@ -154,13 +155,13 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
             ))}
           </DataTable>
         ) : (
-          <Unavailable icon={Gauge} title="لسه مفيش قياسات كفاية" className="py-10" />
+          <Unavailable icon={Gauge} title={tr("لسه مفيش قياسات كفاية")} className="py-10" />
         )}
       </Section>
 
-      <Section title="أخطاء JavaScript وملفات ما اتحملتش" subtitle="متجمعة بالرسالة · الأرقام والإيميلات جوه الرسايل متخفية" flush>
+      <Section title={tr("أخطاء JavaScript وملفات ما اتحملتش")} subtitle={tr("متجمعة بالرسالة · الأرقام والإيميلات جوه الرسايل متخفية")} flush>
         {d.errors.length ? (
-          <DataTable minWidth={860} head={["الخطأ", "مرات", "زيارات", "صفحات", "آخر مرة"]}>
+          <DataTable minWidth={860} head={[tr("الخطأ"), tr("مرات"), tr("زيارات"), tr("صفحات"), tr("آخر مرة")]}>
             {d.errors.map((e, i) => (
               <tr key={i}>
                 <td className="max-w-[420px]">
@@ -168,7 +169,7 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
                     {e.message}
                   </p>
                   <p className="truncate text-[12px] text-muted-foreground" dir="ltr">
-                    {e.kind === "resource_error" ? "ملف ما اتحملش" : "JS"} · {e.source ?? "—"} · {e.samplePath ?? ""}
+                    {e.kind === "resource_error" ? tr("ملف ما اتحملش") : "JS"} · {e.source ?? "—"} · {e.samplePath ?? ""}
                   </p>
                 </td>
                 <td>{fmtNum(e.n)}</td>
@@ -179,18 +180,18 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
             ))}
           </DataTable>
         ) : (
-          <Unavailable icon={Bug} title="مفيش أخطاء متسجلة" description="أخطاء الـ JavaScript اللي بتحصل عند الزوار بتظهر هنا (لو مفعّلة من الإعدادات)." className="py-10" />
+          <Unavailable icon={Bug} title={tr("مفيش أخطاء متسجلة")} description={tr("أخطاء الـ JavaScript اللي بتحصل عند الزوار بتظهر هنا (لو مفعّلة من الإعدادات).")} className="py-10" />
         )}
       </Section>
 
       <Section
-        title="طلبات شبكة فشلت"
-        subtitle="ردود ٤٠٠ و٥٠٠ اللي المتصفح قدر يشوفها (صفحات، API، صور)"
-        info={<p>من Resource Timing في المتصفح (Chrome / Edge). المتصفحات اللي مش بتدي حالة الرد مش بتظهر هنا. مفيش أي محتوى من الطلب بيتسجل — العنوان (من غير query) والحالة بس.</p>}
+        title={tr("طلبات شبكة فشلت")}
+        subtitle={tr("ردود ٤٠٠ و٥٠٠ اللي المتصفح قدر يشوفها (صفحات، API، صور)")}
+        info={<p>{tr("من Resource Timing في المتصفح (Chrome / Edge). المتصفحات اللي مش بتدي حالة الرد مش بتظهر هنا. مفيش أي محتوى من الطلب بيتسجل — العنوان (من غير query) والحالة بس.")}</p>}
         flush
       >
         {d.failed.length ? (
-          <DataTable minWidth={760} head={["العنوان", "الحالة", "النوع", "مرات", "زيارات", "آخر مرة"]}>
+          <DataTable minWidth={760} head={[tr("العنوان"), tr("الحالة"), tr("النوع"), tr("مرات"), tr("زيارات"), tr("آخر مرة")]}>
             {d.failed.map((r, i) => (
               <tr key={i}>
                 <td className="max-w-80 truncate font-medium" dir="ltr">
@@ -205,11 +206,11 @@ export default async function PerformancePage({ searchParams }: { searchParams: 
             ))}
           </DataTable>
         ) : (
-          <p className="px-5 pb-6 text-[14px] text-muted-foreground">مفيش طلبات فاشلة متسجلة.</p>
+          <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("مفيش طلبات فاشلة متسجلة.")}</p>
         )}
       </Section>
 
-      <Note className="px-1">القياسات من متصفحات الزوار الحقيقيين (Real User Monitoring) عن طريق web-vitals المدمجة في Next.js. التصنيف حسب حدود Google.</Note>
+      <Note className="px-1">{tr("القياسات من متصفحات الزوار الحقيقيين (Real User Monitoring) عن طريق web-vitals المدمجة في Next.js. التصنيف حسب حدود Google.")}</Note>
     </div>
   );
 }

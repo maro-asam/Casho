@@ -10,6 +10,7 @@
  */
 import { leadFieldsSchema, type LeadFields } from "@/validations/leads.schema";
 import { normalizePhone } from "./normalize";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const IMPORT_LIMITS = {
   /** Bytes — checked in the browser before parsing. */
@@ -27,20 +28,20 @@ export const IMPORT_EXTENSIONS = ["csv", "xlsx", "xls"] as const;
 export type ImportFileType = (typeof IMPORT_EXTENSIONS)[number];
 
 export const IMPORT_FIELDS = [
-  { key: "businessName", label: "اسم النشاط", required: true, aliases: ["business name", "business", "company", "store", "shop", "brand", "اسم النشاط", "النشاط", "اسم المحل", "المحل", "اسم المتجر", "المتجر", "اسم البراند", "البراند", "الشركة"] },
-  { key: "ownerName", label: "اسم صاحب النشاط", required: false, aliases: ["owner", "owner name", "contact", "contact name", "name", "full name", "الاسم", "اسم صاحب النشاط", "صاحب النشاط", "المالك", "اسم العميل", "العميل"] },
-  { key: "phone", label: "الموبايل", required: true, aliases: ["phone", "mobile", "phone number", "mobile number", "tel", "telephone", "الموبايل", "موبايل", "رقم الموبايل", "التليفون", "تليفون", "رقم التليفون", "الهاتف", "رقم الهاتف"] },
-  { key: "whatsapp", label: "واتساب", required: false, aliases: ["whatsapp", "whats app", "wa", "whatsapp number", "واتساب", "واتس", "رقم الواتساب", "الواتساب"] },
-  { key: "email", label: "الإيميل", required: false, aliases: ["email", "e-mail", "mail", "email address", "الإيميل", "ايميل", "البريد", "البريد الإلكتروني", "البريد الالكتروني"] },
-  { key: "category", label: "مجال النشاط", required: false, aliases: ["category", "industry", "business type", "type", "niche", "المجال", "مجال النشاط", "نوع النشاط", "التصنيف", "القسم"] },
-  { key: "city", label: "المدينة / المحافظة", required: false, aliases: ["city", "governorate", "area", "location", "region", "المدينة", "المحافظة", "المنطقة", "العنوان", "مكان"] },
-  { key: "website", label: "الموقع", required: false, aliases: ["website", "site", "url", "web", "الموقع", "موقع", "الويب سايت", "رابط الموقع"] },
-  { key: "instagram", label: "إنستجرام", required: false, aliases: ["instagram", "insta", "ig", "إنستجرام", "انستجرام", "انستا", "إنستا"] },
-  { key: "facebook", label: "فيسبوك", required: false, aliases: ["facebook", "fb", "facebook page", "فيسبوك", "فيس بوك", "فيس", "صفحة الفيسبوك"] },
-  { key: "businessSize", label: "حجم النشاط", required: false, aliases: ["size", "business size", "company size", "الحجم", "حجم النشاط"] },
-  { key: "source", label: "المصدر", required: false, aliases: ["source", "lead source", "channel", "المصدر", "مصدر الليد", "القناة"] },
-  { key: "sourceDetails", label: "تفاصيل المصدر", required: false, aliases: ["source details", "campaign", "details", "تفاصيل المصدر", "الحملة"] },
-  { key: "notes", label: "ملاحظات", required: false, aliases: ["notes", "note", "comment", "comments", "remarks", "ملاحظات", "ملاحظة", "تعليق"] },
+  { key: "businessName", get label() { return tr("اسم النشاط"); }, required: true, aliases: ["business name", "business", "company", "store", "shop", "brand", "اسم النشاط", "النشاط", "اسم المحل", "المحل", "اسم المتجر", "المتجر", "اسم البراند", "البراند", "الشركة"] },
+  { key: "ownerName", get label() { return tr("اسم صاحب النشاط"); }, required: false, aliases: ["owner", "owner name", "contact", "contact name", "name", "full name", "الاسم", "اسم صاحب النشاط", "صاحب النشاط", "المالك", "اسم العميل", "العميل"] },
+  { key: "phone", get label() { return tr("الموبايل"); }, required: true, aliases: ["phone", "mobile", "phone number", "mobile number", "tel", "telephone", "الموبايل", "موبايل", "رقم الموبايل", "التليفون", "تليفون", "رقم التليفون", "الهاتف", "رقم الهاتف"] },
+  { key: "whatsapp", get label() { return tr("واتساب"); }, required: false, aliases: ["whatsapp", "whats app", "wa", "whatsapp number", "واتساب", "واتس", "رقم الواتساب", "الواتساب"] },
+  { key: "email", get label() { return tr("الإيميل"); }, required: false, aliases: ["email", "e-mail", "mail", "email address", "الإيميل", "ايميل", "البريد", "البريد الإلكتروني", "البريد الالكتروني"] },
+  { key: "category", get label() { return tr("مجال النشاط"); }, required: false, aliases: ["category", "industry", "business type", "type", "niche", "المجال", "مجال النشاط", "نوع النشاط", "التصنيف", "القسم"] },
+  { key: "city", get label() { return tr("المدينة / المحافظة"); }, required: false, aliases: ["city", "governorate", "area", "location", "region", "المدينة", "المحافظة", "المنطقة", "العنوان", "مكان"] },
+  { key: "website", get label() { return tr("الموقع"); }, required: false, aliases: ["website", "site", "url", "web", "الموقع", "موقع", "الويب سايت", "رابط الموقع"] },
+  { key: "instagram", get label() { return tr("إنستجرام"); }, required: false, aliases: ["instagram", "insta", "ig", "إنستجرام", "انستجرام", "انستا", "إنستا"] },
+  { key: "facebook", get label() { return tr("فيسبوك"); }, required: false, aliases: ["facebook", "fb", "facebook page", "فيسبوك", "فيس بوك", "فيس", "صفحة الفيسبوك"] },
+  { key: "businessSize", get label() { return tr("حجم النشاط"); }, required: false, aliases: ["size", "business size", "company size", "الحجم", "حجم النشاط"] },
+  { key: "source", get label() { return tr("المصدر"); }, required: false, aliases: ["source", "lead source", "channel", "المصدر", "مصدر الليد", "القناة"] },
+  { key: "sourceDetails", get label() { return tr("تفاصيل المصدر"); }, required: false, aliases: ["source details", "campaign", "details", "تفاصيل المصدر", "الحملة"] },
+  { key: "notes", get label() { return tr("ملاحظات"); }, required: false, aliases: ["notes", "note", "comment", "comments", "remarks", "ملاحظات", "ملاحظة", "تعليق"] },
 ] as const;
 
 export type ImportFieldKey = (typeof IMPORT_FIELDS)[number]["key"];
@@ -77,8 +78,8 @@ export function mappingProblems(mapping: ColumnMapping): string[] {
   const counts = new Map<string, number>();
   for (const field of Object.values(mapping)) if (field) counts.set(field, (counts.get(field) ?? 0) + 1);
   for (const f of IMPORT_FIELDS) {
-    if (f.required && !counts.get(f.key)) problems.push(`لازم عمود لـ«${f.label}»`);
-    if ((counts.get(f.key) ?? 0) > 1) problems.push(`«${f.label}» متحدد لأكتر من عمود`);
+    if (f.required && !counts.get(f.key)) problems.push(tr("لازم عمود لـ«{0}»", f.label));
+    if ((counts.get(f.key) ?? 0) > 1) problems.push(tr("«{0}» متحدد لأكتر من عمود", f.label));
   }
   return problems;
 }
@@ -138,8 +139,8 @@ export function checkImportRow(values: Partial<Record<ImportFieldKey, string>>):
   if (!parsed.success) {
     const errors = parsed.error.issues.map((i) => {
       const key = String(i.path[0] ?? "");
-      if (key === "businessSize") return "حجم النشاط مش من القيم المعروفة";
-      if (key === "source") return "المصدر مش من القيم المعروفة";
+      if (key === "businessSize") return tr("حجم النشاط مش من القيم المعروفة");
+      if (key === "source") return tr("المصدر مش من القيم المعروفة");
       return i.message;
     });
     return { ok: false, errors: [...new Set(errors)] };
@@ -194,5 +195,5 @@ export function fileTypeOf(name: string): ImportFileType | null {
   return (IMPORT_EXTENSIONS as readonly string[]).includes(ext) ? (ext as ImportFileType) : null;
 }
 
-/** Template headers, in the order the template lists them. */
-export const TEMPLATE_HEADERS = IMPORT_FIELDS.map((f) => f.label);
+/** Template headers, in the order the template lists them (in the language of the request: Arabic for the export route). */
+export const templateHeaders = () => IMPORT_FIELDS.map((f) => f.label);

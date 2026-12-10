@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { egpToPiasters } from "./money";
+import { tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
   const router = useRouter();
@@ -45,10 +46,10 @@ export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
         sortOrder: nextSortOrder,
       });
       if (result.success && "plan" in result && result.plan) {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         setOpen(false);
         router.push(`/admin/plans/${result.plan.id}`);
-      } else toast.error(result.message);
+      } else toast.error(trv(result.message));
     });
 
   return (
@@ -56,10 +57,10 @@ export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
       <DialogTrigger asChild>
         <Button size="sm">
           <Plus className="size-4" />
-          باقة جديدة
+          {tr("باقة جديدة")}
         </Button>
       </DialogTrigger>
-      <DialogContent dir="rtl" className="sm:max-w-md">
+      <DialogContent dir={tdir()} className="sm:max-w-md">
         <form
           className="space-y-4"
           onSubmit={(e) => {
@@ -68,12 +69,12 @@ export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
           }}
         >
           <DialogHeader>
-            <DialogTitle>باقة جديدة</DialogTitle>
-            <DialogDescription>الباقة بتتعمل معطّلة. فعّلها بعد ما تظبط مميزاتها وتأكد أسعارها.</DialogDescription>
+            <DialogTitle>{tr("باقة جديدة")}</DialogTitle>
+            <DialogDescription>{tr("الباقة بتتعمل معطّلة. فعّلها بعد ما تظبط مميزاتها وتأكد أسعارها.")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="plan-name">الاسم</Label>
+              <Label htmlFor="plan-name">{tr("الاسم")}</Label>
               <Input
                 id="plan-name"
                 value={name}
@@ -83,7 +84,7 @@ export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="plan-key">الكود</Label>
+                <Label htmlFor="plan-key">{tr("الكود")}</Label>
                 <Input
                   id="plan-key"
                   dir="ltr"
@@ -97,28 +98,28 @@ export function CreatePlanDialog({ nextSortOrder }: { nextSortOrder: number }) {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="plan-slug">الرابط</Label>
+                <Label htmlFor="plan-slug">{tr("الرابط")}</Label>
                 <Input id="plan-slug" dir="ltr" value={slug} onChange={(e) => setSlug(e.target.value.toLowerCase())} placeholder="enterprise" />
               </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="plan-monthly">السعر الشهري (جنيه)</Label>
+                <Label htmlFor="plan-monthly">{tr("السعر الشهري (جنيه)")}</Label>
                 <Input id="plan-monthly" dir="ltr" inputMode="decimal" value={monthly} onChange={(e) => setMonthly(e.target.value)} placeholder="299" />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="plan-yearly">السعر السنوي (جنيه)</Label>
+                <Label htmlFor="plan-yearly">{tr("السعر السنوي (جنيه)")}</Label>
                 <Input id="plan-yearly" dir="ltr" inputMode="decimal" value={yearly} onChange={(e) => setYearly(e.target.value)} placeholder="2990" />
               </div>
             </div>
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={pending}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button type="submit" disabled={!valid || pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              أنشئ الباقة
+              {tr("أنشئ الباقة")}
             </Button>
           </DialogFooter>
         </form>

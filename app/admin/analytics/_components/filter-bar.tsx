@@ -19,6 +19,7 @@ import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/compon
 import { appleMenu } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import { CASHO_SCOPES, DEVICE_OPTIONS, RANGE_OPTIONS, SCOPE_OPTIONS, type ScopeFilter } from "@/lib/analytics/filters";
+import { tr, tdir } from "@/lib/i18n/dashboard";
 
 export type StoreOption = { id: string; name: string; slug: string };
 
@@ -26,9 +27,9 @@ const pill =
   "apple-press inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-card px-3.5 text-[14px] text-foreground shadow-[0_0_0_0.5px_var(--border)] hover:bg-card/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50";
 
 const COMPARE = [
-  { value: "previous", label: "الفترة اللي قبلها" },
-  { value: "year", label: "نفس الفترة السنة اللي فاتت" },
-  { value: "none", label: "من غير مقارنة" },
+  { value: "previous", get label() { return tr("الفترة اللي قبلها"); } },
+  { value: "year", get label() { return tr("نفس الفترة السنة اللي فاتت"); } },
+  { value: "none", get label() { return tr("من غير مقارنة"); } },
 ];
 
 /**
@@ -86,7 +87,7 @@ export function FilterBar({
     startTransition(() => router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
   }
 
-  const rangeText = range === "custom" ? rangeLabel : (RANGE_OPTIONS.find((r) => r.value === range)?.label ?? "آخر ٣٠ يوم");
+  const rangeText = range === "custom" ? rangeLabel : (RANGE_OPTIONS.find((r) => r.value === range)?.label ?? tr("آخر ٣٠ يوم"));
   const exportHref = (format: "csv" | "xlsx") => {
     const p = new URLSearchParams(params.toString());
     p.set("report", exportReport ?? "overview");
@@ -102,7 +103,7 @@ export function FilterBar({
       <Popover open={customOpen} onOpenChange={setCustomOpen}>
       <PopoverAnchor asChild>
       <span className="inline-flex">
-      <DropdownMenu dir="rtl">
+      <DropdownMenu dir={tdir()}>
         <DropdownMenuTrigger className={pill}>
           <CalendarDays className="size-4 text-muted-foreground" />
           {rangeText}
@@ -117,12 +118,12 @@ export function FilterBar({
             ))}
           </DropdownMenuRadioGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onSelect={() => setCustomOpen(true)}>فترة مخصصة…</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => setCustomOpen(true)}>{tr("فترة مخصصة…")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       </span>
       </PopoverAnchor>
-        <PopoverContent align="start" className="w-72 rounded-2xl p-4" dir="rtl">
+        <PopoverContent align="start" className="w-72 rounded-2xl p-4" dir={tdir()}>
           <form
             className="apple-form space-y-3"
             onSubmit={(e) => {
@@ -132,26 +133,26 @@ export function FilterBar({
               apply({ range: "custom", from, to });
             }}
           >
-            <p className="text-[15px] font-semibold">فترة مخصصة</p>
+            <p className="text-[15px] font-semibold">{tr("فترة مخصصة")}</p>
             <label className="block space-y-1 text-[13px] text-muted-foreground">
-              من
+              {tr("من")}
               <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} required className="apple-field block h-11 w-full px-3 text-foreground" />
             </label>
             <label className="block space-y-1 text-[13px] text-muted-foreground">
-              إلى
+              {tr("إلى")}
               <input type="date" value={to} onChange={(e) => setTo(e.target.value)} required className="apple-field block h-11 w-full px-3 text-foreground" />
             </label>
             <button type="submit" className="apple-press h-10 w-full rounded-full bg-primary text-[15px] font-semibold text-primary-foreground">
-              عرض
+              {tr("عرض")}
             </button>
           </form>
         </PopoverContent>
       </Popover>
 
       {/* Comparison */}
-      <DropdownMenu dir="rtl">
+      <DropdownMenu dir={tdir()}>
         <DropdownMenuTrigger className={pill}>
-          <span className="text-muted-foreground">مقارنة:</span>
+          <span className="text-muted-foreground">{tr("مقارنة:")}</span>
           {COMPARE.find((c) => c.value === compare)?.label}
           <ChevronDown className="size-3.5 text-muted-foreground" />
         </DropdownMenuTrigger>
@@ -171,13 +172,13 @@ export function FilterBar({
       {!hideScope && (
         <>
           {/* Scope */}
-          <DropdownMenu dir="rtl">
+          <DropdownMenu dir={tdir()}>
             <DropdownMenuTrigger className={pill}>
-              {store ? "متجر واحد" : scopeOptions.find((s) => s.value === scope)?.label}
+              {store ? tr("متجر واحد") : scopeOptions.find((s) => s.value === scope)?.label}
               <ChevronDown className="size-3.5 text-muted-foreground" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className={cn(appleMenu, "w-64")}>
-              <DropdownMenuLabel className="text-[12px] font-normal text-muted-foreground">أنهي جزء من كاشو؟</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-[12px] font-normal text-muted-foreground">{tr("أنهي جزء من كاشو؟")}</DropdownMenuLabel>
               <DropdownMenuRadioGroup value={store ? "store" : scope} onValueChange={(v) => apply({ scope: v === "marketing" ? null : v, store: null })}>
                 {scopeOptions.map((s) => (
                   <DropdownMenuRadioItem key={s.value} value={s.value} className="h-auto! py-1.5">
@@ -196,14 +197,14 @@ export function FilterBar({
             <Popover open={storeOpen} onOpenChange={setStoreOpen}>
               <PopoverTrigger className={pill}>
                 <StoreIcon className="size-4 text-muted-foreground" />
-                <span className="max-w-40 truncate">{storeName ?? "كل المتاجر"}</span>
+                <span className="max-w-40 truncate">{storeName ?? tr("كل المتاجر")}</span>
                 <ChevronDown className="size-3.5 text-muted-foreground" />
               </PopoverTrigger>
-              <PopoverContent align="start" className="w-72 overflow-hidden rounded-2xl p-0" dir="rtl">
+              <PopoverContent align="start" className="w-72 overflow-hidden rounded-2xl p-0" dir={tdir()}>
                 <Command>
-                  <CommandInput placeholder="ابحث باسم المتجر أو الرابط…" />
+                  <CommandInput placeholder={tr("ابحث باسم المتجر أو الرابط…")} />
                   <CommandList className="max-h-72">
-                    <CommandEmpty>مفيش متجر بالاسم ده</CommandEmpty>
+                    <CommandEmpty>{tr("مفيش متجر بالاسم ده")}</CommandEmpty>
                     <CommandItem
                       value="__all"
                       onSelect={() => {
@@ -212,7 +213,7 @@ export function FilterBar({
                       }}
                     >
                       <Check className={cn("size-4", store ? "opacity-0" : "opacity-100")} />
-                      كل المتاجر
+                      {tr("كل المتاجر")}
                     </CommandItem>
                     {stores.map((s) => (
                       <CommandItem
@@ -240,7 +241,7 @@ export function FilterBar({
 
       {/* Device */}
       {!hideDevice && (
-      <DropdownMenu dir="rtl">
+      <DropdownMenu dir={tdir()}>
         <DropdownMenuTrigger className={pill}>
           <Monitor className="size-4 text-muted-foreground" />
           {DEVICE_OPTIONS.find((d) => d.value === device)?.label}
@@ -259,20 +260,20 @@ export function FilterBar({
       )}
 
       {exportReport && (
-        <DropdownMenu dir="rtl">
+        <DropdownMenu dir={tdir()}>
           <DropdownMenuTrigger className={cn(pill, "ms-auto")}>
             <Download className="size-4 text-muted-foreground" />
-            تصدير
+            {tr("تصدير")}
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className={appleMenu}>
             <DropdownMenuItem asChild>
               <a href={exportHref("csv")} download>
-                ملف CSV
+                {tr("ملف CSV")}
               </a>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <a href={exportHref("xlsx")} download>
-                ملف Excel
+                {tr("ملف Excel")}
               </a>
             </DropdownMenuItem>
           </DropdownMenuContent>

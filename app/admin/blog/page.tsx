@@ -24,15 +24,20 @@ import { th, theadRow } from "../_components/admin-ui";
 import { fmtDate, fmtNum, pickEnum } from "../_lib/format";
 import BlogActions from "./_components/BlogActions";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "المدونة" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("المدونة") };
+}
 
 const PAGE_SIZE = 20;
 const BASE_PATH = "/admin/blog";
 const STATUS_META: Record<BlogStatus, { label: string; tone: PillTone }> = {
-  PUBLISHED: { label: "منشور", tone: "success" },
-  DRAFT: { label: "مسودة", tone: "neutral" },
-  ARCHIVED: { label: "مؤرشف", tone: "warning" },
+  PUBLISHED: { get label() { return tr("منشور"); }, tone: "success" },
+  DRAFT: { get label() { return tr("مسودة"); }, tone: "neutral" },
+  ARCHIVED: { get label() { return tr("مؤرشف"); }, tone: "warning" },
 };
 
 export default async function AdminBlogPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
@@ -72,13 +77,13 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
   return (
     <div className="space-y-6">
       <PageHeader
-        title="المدونة"
-        description={`مقالات مدونة كاشو العامة · ${fmtNum(views._sum.views ?? 0)} مشاهدة على المنشور.`}
+        title={tr("المدونة")}
+        description={tr("مقالات مدونة كاشو العامة · {0} مشاهدة على المنشور.", fmtNum(views._sum.views ?? 0))}
         actions={
           <Button asChild size="sm">
             <Link href={`${BASE_PATH}/create`}>
               <Plus className="size-4" />
-              مقال جديد
+              {tr("مقال جديد")}
             </Link>
           </Button>
         }
@@ -86,12 +91,12 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
 
       <div className="space-y-4">
         <Segmented
-          label="حالة المقال"
+          label={tr("حالة المقال")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
             { label: STATUS_META.PUBLISHED.label, value: "PUBLISHED", count: counts.PUBLISHED ?? 0 },
             { label: STATUS_META.DRAFT.label, value: "DRAFT", count: counts.DRAFT ?? 0 },
             { label: STATUS_META.ARCHIVED.label, value: "ARCHIVED", count: counts.ARCHIVED ?? 0 },
@@ -101,35 +106,35 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث بالعنوان أو الرابط" />
+              <SearchInput placeholder={tr("ابحث بالعنوان أو الرابط")} />
               {categories.length > 0 && (
-                <SelectFilter param="category" allLabel="كل التصنيفات" label="التصنيف" options={categories.map((c) => ({ value: c.id, label: c.name }))} />
+                <SelectFilter param="category" allLabel={tr("كل التصنيفات")} label={tr("التصنيف")} options={categories.map((c) => ({ value: c.id, label: c.name }))} />
               )}
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="مقال" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("مقال")} />}
         >
           {posts.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش مقالات بالفلاتر دي"
+                title={tr("مفيش مقالات بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
               <Unavailable
                 icon={FileText}
-                title="مفيش مقالات لسه"
-                description="المقالات بتجيب زيارات من جوجل للموقع."
+                title={tr("مفيش مقالات لسه")}
+                description={tr("المقالات بتجيب زيارات من جوجل للموقع.")}
                 action={
                   <Button asChild size="sm">
                     <Link href={`${BASE_PATH}/create`}>
                       <Plus className="size-4" />
-                      اكتب أول مقال
+                      {tr("اكتب أول مقال")}
                     </Link>
                   </Button>
                 }
@@ -139,11 +144,11 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
             <table className="w-full text-sm">
               <thead>
                 <tr className={theadRow}>
-                  <th className={cn(th, "ps-4")}>المقال</th>
-                  <th className={cn(th, "hidden md:table-cell")}>التصنيف</th>
-                  <th className={th}>الحالة</th>
-                  <th className={cn(th, "hidden text-left sm:table-cell")}>المشاهدات</th>
-                  <th className={cn(th, "hidden text-left lg:table-cell")}>التاريخ</th>
+                  <th className={cn(th, "ps-4")}>{tr("المقال")}</th>
+                  <th className={cn(th, "hidden md:table-cell")}>{tr("التصنيف")}</th>
+                  <th className={th}>{tr("الحالة")}</th>
+                  <th className={cn(th, "hidden text-end sm:table-cell")}>{tr("المشاهدات")}</th>
+                  <th className={cn(th, "hidden text-end lg:table-cell")}>{tr("التاريخ")}</th>
                   <th className={cn(th, "pe-4")} />
                 </tr>
               </thead>
@@ -152,24 +157,24 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
                   <tr key={post.id} className="relative transition-colors hover:bg-muted/40">
                     <td className="max-w-md py-3 ps-4">
                       <Link href={`${BASE_PATH}/${post.slug}/edit`} className="flex items-center gap-1.5 font-medium after:absolute after:inset-0">
-                        {post.featured && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label="مميز" />}
+                        {post.featured && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label={tr("مميز")} />}
                         <span className="line-clamp-1">{post.title}</span>
                       </Link>
                       <p className="truncate font-mono text-xs text-muted-foreground" dir="ltr">
-                        <span className="block text-right">/blog/{post.slug}</span>
+                        <span className="block text-start">/blog/{post.slug}</span>
                       </p>
                     </td>
                     <td className="hidden py-3 text-muted-foreground md:table-cell">{post.category?.name ?? "—"}</td>
                     <td className="py-3">
                       <StatusText tone={STATUS_META[post.status].tone}>{STATUS_META[post.status].label}</StatusText>
                     </td>
-                    <td className="hidden py-3 text-left tabular-nums text-muted-foreground sm:table-cell">
+                    <td className="hidden py-3 text-end tabular-nums text-muted-foreground sm:table-cell">
                       <span className="inline-flex items-center gap-1">
                         {fmtNum(post.views)}
                         <Eye className="size-3.5" />
                       </span>
                     </td>
-                    <td className="hidden py-3 text-left text-muted-foreground lg:table-cell">{fmtDate(post.createdAt)}</td>
+                    <td className="hidden py-3 text-end text-muted-foreground lg:table-cell">{fmtDate(post.createdAt)}</td>
                     <td className="py-3 pe-4">
                       <BlogActions blog={{ id: post.id, slug: post.slug, title: post.title, published: post.status === "PUBLISHED" }} />
                     </td>

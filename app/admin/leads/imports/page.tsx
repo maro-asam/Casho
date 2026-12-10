@@ -6,8 +6,13 @@ import { ImportWizard } from "@/components/leads/import-wizard";
 import { IMPORT_STATUS_META } from "@/lib/leads/constants";
 import { leadFilterOptions, listLeadImports } from "@/lib/leads/queries";
 import { fmtDateTime, fmtNum } from "@/lib/sales/format";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata = { title: "استيراد ليدز" };
+export async function generateMetadata() {
+  await loadDashboardLocale();
+  return { title: tr("استيراد ليدز") };
+}
 
 export default async function LeadImportsPage() {
   assertLeadAdmin(await requireAdminPage());
@@ -16,9 +21,9 @@ export default async function LeadImportsPage() {
   return (
     <div className="space-y-6">
       <ImportWizard reps={reps} />
-      <Card title="استيرادات سابقة" subtitle="كل ملف بنتيجته — افتحه عشان تكمّل استيراد وقف أو تنزّل تقرير الأخطاء">
+      <Card title={tr("استيرادات سابقة")} subtitle={tr("كل ملف بنتيجته — افتحه عشان تكمّل استيراد وقف أو تنزّل تقرير الأخطاء")}>
         {imports.length === 0 ? (
-          <p className="px-5 pb-5 text-[15px] text-muted-foreground">لسه مفيش ملفات اترفعت.</p>
+          <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("لسه مفيش ملفات اترفعت.")}</p>
         ) : (
           <ul className="apple-rows border-t-[0.5px] border-border">
             {imports.map((i) => (
@@ -29,14 +34,14 @@ export default async function LeadImportsPage() {
                       {i.fileName}
                     </p>
                     <p className="text-[12px] text-muted-foreground">
-                      {fmtDateTime(i.createdAt)} · {i.uploadedBy} · {fmtNum(i.totalRows)} صف
+                      {tr("{0} · {1} · {2} صف", fmtDateTime(i.createdAt), i.uploadedBy, fmtNum(i.totalRows))}
                     </p>
                   </div>
                   <div className="shrink-0 text-end">
                     <StatusText tone={IMPORT_STATUS_META[i.status].tone}>{IMPORT_STATUS_META[i.status].label}</StatusText>
                     {i.status === "COMPLETED" && (
                       <p className="text-[12px] tabular-nums text-muted-foreground">
-                        {fmtNum(i.importedRows)} اتضاف{i.updatedRows ? ` · ${fmtNum(i.updatedRows)} اتكمّل` : ""}
+                        {tr("{0} اتضاف{1}", fmtNum(i.importedRows), i.updatedRows ? tr(" · {0} اتكمّل", fmtNum(i.updatedRows)) : "")}
                       </p>
                     )}
                   </div>

@@ -10,13 +10,14 @@ import { Toolbar } from "../_components/toolbar";
 import { Note, Section } from "../_components/ui";
 import { fmtDuration, fmtNum, fmtPct, eventLabel } from "../_lib/format";
 import { FunnelBuilder } from "./funnel-builder";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
 function stepSource(step: FunnelDefinition["steps"][number]) {
-  if (step.type === "verified") return `مؤكد: ${VERIFIED_STEPS[step.value].source}`;
-  if (step.type === "event") return `حدث ${eventLabel(step.value)}${step.propKey ? ` (${step.propKey} = ${step.propValue})` : ""}`;
-  return step.value === "*" ? "أي صفحة" : `صفحة ${step.value}`;
+  if (step.type === "verified") return tr("مؤكد: {0}", VERIFIED_STEPS[step.value].source);
+  if (step.type === "event") return tr("حدث {0}{1}", eventLabel(step.value), step.propKey ? ` (${step.propKey} = ${step.propValue})` : "");
+  return step.value === "*" ? tr("أي صفحة") : tr("صفحة {0}", step.value);
 }
 
 export default async function FunnelsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -38,7 +39,7 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
 
       <div className="grid gap-4 xl:grid-cols-[280px_1fr]">
         <aside className="space-y-3">
-          <nav aria-label="الـ funnels" className="apple-card overflow-hidden">
+          <nav aria-label={tr("الـ funnels")} className="apple-card overflow-hidden">
             <ol className="apple-rows py-1 [--row-inset:16px]">
               {all.map((d) => (
                 <li key={d.id}>
@@ -49,8 +50,7 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
                   >
                     <span className={cn("block font-medium", d.id === selected.id && "text-primary")}>{d.name}</span>
                     <span className="block text-[12px] text-muted-foreground">
-                      {fmtNum(d.steps.length)} خطوات · {d.scope === "STOREFRONT" ? "المتاجر" : "كاشو"}
-                      {d.builtIn ? " · جاهز" : ""}
+                      {tr("{0} خطوات · {1}{2}", fmtNum(d.steps.length), d.scope === "STOREFRONT" ? tr("المتاجر") : tr("كاشو"), d.builtIn ? tr(" · جاهز") : "")}
                     </span>
                   </Link>
                 </li>
@@ -63,7 +63,7 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
               editing={editing ? { id: editing.id, name: editing.name, description: editing.description, scope: editing.scope, windowDays: editing.windowDays, steps: readSteps(editing.steps) } : null}
             />
           ) : (
-            <p className="px-1 text-[12px] text-muted-foreground">عمل funnels جديدة للسوبر أدمن.</p>
+            <p className="px-1 text-[12px] text-muted-foreground">{tr("عمل funnels جديدة للسوبر أدمن.")}</p>
           )}
         </aside>
 
@@ -72,21 +72,21 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
           subtitle={selected.description ?? undefined}
           info={
             <>
-              <p>الدخول = كل زائر عمل الخطوة الأولى في الفترة اللي فوق.</p>
-              <p>كل خطوة بتتحسب بالترتيب وبعد اللي قبلها، وخلال {fmtNum(selected.windowDays)} يوم من أول خطوة.</p>
-              <p>الخطوات «المؤكدة» من سجلات كاشو نفسها (حسابات، متاجر، طلبات شحن، دفتر الرصيد، الطلبات) — مش من ضغطة في المتصفح. بتتربط بالزائر عن طريق ربط المتصفح بالحساب وقت التسجيل أو الدخول.</p>
+              <p>{tr("الدخول = كل زائر عمل الخطوة الأولى في الفترة اللي فوق.")}</p>
+              <p>{tr("كل خطوة بتتحسب بالترتيب وبعد اللي قبلها، وخلال {0} يوم من أول خطوة.", fmtNum(selected.windowDays))}</p>
+              <p>{tr("الخطوات «المؤكدة» من سجلات كاشو نفسها (حسابات، متاجر، طلبات شحن، دفتر الرصيد، الطلبات) — مش من ضغطة في المتصفح. بتتربط بالزائر عن طريق ربط المتصفح بالحساب وقت التسجيل أو الدخول.")}</p>
             </>
           }
           actions={
             !selected.builtIn && viewer.superAdmin ? (
               <Link href={`/admin/analytics/funnels${filterParams(f, { funnel: selected.id, edit: selected.id })}`} className="text-[15px] text-primary">
-                تعديل
+                {tr("تعديل")}
               </Link>
             ) : null
           }
         >
           {first === 0 ? (
-            <Unavailable icon={Filter} title="محدش دخل الـ funnel ده في الفترة دي" description="جرّب فترة أطول، أو اتأكد إن الخطوة الأولى بتحصل فعلًا." className="py-12" />
+            <Unavailable icon={Filter} title={tr("محدش دخل الـ funnel ده في الفترة دي")} description={tr("جرّب فترة أطول، أو اتأكد إن الخطوة الأولى بتحصل فعلًا.")} className="py-12" />
           ) : (
             <ol className="space-y-1">
               {selected.steps.map((step, i) => {
@@ -97,12 +97,12 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
                     {i > 0 && (
                       <div className="flex flex-wrap items-center gap-2 py-2 ps-10 text-[12px] text-muted-foreground">
                         <span className="tabular-nums">
-                          ↓ كمّل {fmtPct(r.fromPrevious)} · خرج {fmtNum(r.dropped)} ({fmtPct(r.dropRate)})
+                          {tr("↓ كمّل {0} · خرج {1} ({2})", fmtPct(r.fromPrevious), fmtNum(r.dropped), fmtPct(r.dropRate))}
                         </span>
-                        {r.medianMsFromPrevious !== null && <span>· في الوسط بعد {fmtDuration(r.medianMsFromPrevious)}</span>}
+                        {r.medianMsFromPrevious !== null && <span>{tr("· في الوسط بعد {0}", fmtDuration(r.medianMsFromPrevious))}</span>}
                         {biggest && (
                           <Tag tone="warning">
-                            <TriangleAlert className="size-3" /> أكبر نقطة خروج
+                            <TriangleAlert className="size-3" /> {tr("أكبر نقطة خروج")}
                           </Tag>
                         )}
                       </div>
@@ -117,7 +117,7 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
                             <span className="ms-2 text-[13px] text-muted-foreground">{fmtPct(r.fromStart)}</span>
                           </p>
                         </div>
-                        <div className="h-3 overflow-hidden rounded-full bg-(--viz-track)" role="img" aria-label={`${step.label}: ${fmtPct(r.fromStart)} من البداية`}>
+                        <div className="h-3 overflow-hidden rounded-full bg-(--viz-track)" role="img" aria-label={tr("{0}: {1} من البداية", step.label, fmtPct(r.fromStart))}>
                           <div className="h-full rounded-full bg-(--viz-1) transition-[width] duration-700 ease-(--ease-apple)" style={{ width: `${Math.max(1, (r.fromStart ?? 0) * 100)}%` }} />
                         </div>
                         <p className="text-[12px] text-muted-foreground">{stepSource(step)}</p>
@@ -128,12 +128,12 @@ export default async function FunnelsPage({ searchParams }: { searchParams: Prom
               })}
             </ol>
           )}
-          {report.truncated && <Note className="mt-3">الـ funnel محسوب على أول {fmtNum(report.cohort)} زائر بس (الفترة كبيرة).</Note>}
+          {report.truncated && <Note className="mt-3">{tr("الـ funnel محسوب على أول {0} زائر بس (الفترة كبيرة).", fmtNum(report.cohort))}</Note>}
         </Section>
       </div>
 
       <Note className="px-1">
-        اختيار الباقة وقته = وقت ما اتسجل الاختيار، ولو قبل التتبع فأول خصم اشتراك، ولو مفيش فوقت إنشاء المتجر. الدفع الناجح = شحن رصيد اتقيد فعلًا في دفتر الرصيد (أونلاين أو تحويل اتوافق عليه).
+        {tr("اختيار الباقة وقته = وقت ما اتسجل الاختيار، ولو قبل التتبع فأول خصم اشتراك، ولو مفيش فوقت إنشاء المتجر. الدفع الناجح = شحن رصيد اتقيد فعلًا في دفتر الرصيد (أونلاين أو تحويل اتوافق عليه).")}
       </Note>
     </div>
   );

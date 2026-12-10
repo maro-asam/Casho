@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { getAttributedCustomer } from "@/lib/sales/queries";
 import { creditStartChoices } from "@/lib/sales/rules";
 import { AssignCustomerDialog } from "../../_components/sales-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default async function AdminSalesCustomerPage({ params }: { params: Promise<{ customerId: string }> }) {
   const admin = await requireAdminPage();
@@ -27,7 +28,7 @@ export default async function AdminSalesCustomerPage({ params }: { params: Promi
 
   return (
     <div className="space-y-3">
-      <BackLink href="/admin/sales/customers">العملاء</BackLink>
+      <BackLink href="/admin/sales/customers">{tr("العملاء")}</BackLink>
       <CustomerDetail
         detail={detail}
         repNames={names}
@@ -36,7 +37,7 @@ export default async function AdminSalesCustomerPage({ params }: { params: Promi
             reps={activeReps}
             customerUserId={customerId}
             currentRepId={detail.attribution.salesRepId}
-            triggerLabel="نقل لمندوب تاني"
+            triggerLabel={tr("نقل لمندوب تاني")}
             credit={admin.role === "SUPER_ADMIN" ? creditStartChoices() : undefined}
           />
         }

@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n/dashboard";
 /**
  * "Who to call today" — pure rules behind the rep's call list, no DB access
  * (unit-tested in call-list.test.ts). The queries in queries.ts feed it one
@@ -19,10 +20,10 @@ export type ActivationStep = (typeof ACTIVATION_STEPS)[number];
 
 /** `done` / `missing` / `todo` describe the merchant to the rep; `offer` is the rep talking to the merchant. */
 export const ACTIVATION_LABELS: Record<ActivationStep, { done: string; missing: string; todo: string; offer: string }> = {
-  products: { done: "ضاف منتجات", missing: "مضافش منتجات", todo: "يضيف منتجات", offer: "تضيف منتجاتك" },
-  payment: { done: "جهّز طرق الدفع", missing: "مجهّزش الدفع", todo: "يجهّز طرق الدفع", offer: "تجهّز طرق الدفع" },
-  shipping: { done: "حدّد الشحن", missing: "محدّدش الشحن", todo: "يحدّد الشحن", offer: "تحدّد أسعار الشحن" },
-  firstOrder: { done: "جاله أول طلب", missing: "مجالوش طلبات", todo: "يستقبل أول طلب", offer: "تجيب أول طلب" },
+  products: { get done() { return tr("ضاف منتجات"); }, get missing() { return tr("مضافش منتجات"); }, get todo() { return tr("يضيف منتجات"); }, get offer() { return tr("تضيف منتجاتك"); } },
+  payment: { get done() { return tr("جهّز طرق الدفع"); }, get missing() { return tr("مجهّزش الدفع"); }, get todo() { return tr("يجهّز طرق الدفع"); }, get offer() { return tr("تجهّز طرق الدفع"); } },
+  shipping: { get done() { return tr("حدّد الشحن"); }, get missing() { return tr("محدّدش الشحن"); }, get todo() { return tr("يحدّد الشحن"); }, get offer() { return tr("تحدّد أسعار الشحن"); } },
+  firstOrder: { get done() { return tr("جاله أول طلب"); }, get missing() { return tr("مجالوش طلبات"); }, get todo() { return tr("يستقبل أول طلب"); }, get offer() { return tr("تجيب أول طلب"); } },
 };
 
 export type ActivationInput = {

@@ -7,6 +7,7 @@ import { ListCard, Unavailable, StatusText } from "@/components/saas-page";
 import { STORY_STATUS } from "@/lib/sharks/catalog";
 import { hasValidConsent } from "@/lib/sharks/workflow";
 import { fmtDate } from "../../_lib/format";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 export default async function SharksStoriesPage() {
   await requireAdminPage();
@@ -29,7 +30,7 @@ export default async function SharksStoriesPage() {
   return (
     <ListCard>
       {stories.length === 0 ? (
-        <Unavailable icon={BookOpen} title="مفيش قصص لسه" description="افتح طلب مقبول واضغط «اقترح قصة». القصة مش بتتنشر إلا بعد موافقة البيزنس واعتماد داخلي." />
+        <Unavailable icon={BookOpen} title={tr("مفيش قصص لسه")} description={tr("افتح طلب مقبول واضغط «اقترح قصة». القصة مش بتتنشر إلا بعد موافقة البيزنس واعتماد داخلي.")} />
       ) : (
         <ul className="divide-y divide-border">
           {stories.map((s) => (
@@ -41,17 +42,17 @@ export default async function SharksStoriesPage() {
                 <p className="truncate text-sm text-muted-foreground">{s.title}</p>
               </div>
               <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                <span>{hasValidConsent(s) ? "موافقة مسجلة" : s.consentRevokedAt ? "الموافقة اتسحبت" : "مفيش موافقة"}</span>
+                <span>{hasValidConsent(s) ? tr("موافقة مسجلة") : s.consentRevokedAt ? tr("الموافقة اتسحبت") : tr("مفيش موافقة")}</span>
                 {s.videoUrl && (
                   <span className="inline-flex items-center gap-1">
                     <Video className="size-3.5" />
-                    {s.videoPublished ? "الفيديو مفعّل" : "الفيديو مقفول"}
+                    {s.videoPublished ? tr("الفيديو مفعّل") : tr("الفيديو مقفول")}
                   </span>
                 )}
-                {s.publishedAt && s.status === "PUBLISHED" && <span>اتنشرت {fmtDate(s.publishedAt)}</span>}
+                {s.publishedAt && s.status === "PUBLISHED" && <span>{tr("اتنشرت {0}", fmtDate(s.publishedAt))}</span>}
               </div>
               <div className="md:justify-self-end">
-                <StatusText tone={STORY_STATUS[s.status].tone}>{STORY_STATUS[s.status].ar}</StatusText>
+                <StatusText tone={STORY_STATUS[s.status].tone}>{bilingual(STORY_STATUS[s.status])}</StatusText>
               </div>
             </li>
           ))}

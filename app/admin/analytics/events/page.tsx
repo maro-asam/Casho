@@ -10,6 +10,7 @@ import { Toolbar } from "../_components/toolbar";
 import { TrendChart } from "../_components/trend-chart";
 import { DataTable, Note, Section } from "../_components/ui";
 import { SCOPE_LABELS, deviceLabel, eventLabel, fmtDateTime, fmtNum, pathLabel } from "../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -57,25 +58,25 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
 
       <div className="space-y-3">
         <div className="max-w-md [&_input]:h-11 [&_input]:rounded-[12px] [&_input]:border-0 [&_input]:bg-card [&_input]:text-[15px]">
-          <SearchInput placeholder="ابحث باسم الحدث أو الصفحة…" />
+          <SearchInput placeholder={tr("ابحث باسم الحدث أو الصفحة…")} />
         </div>
         <div className="flex flex-wrap gap-2">
-          {chip(null, "كل الأحداث")}
+          {chip(null, tr("كل الأحداث"))}
           {data.names.map((n) => chip(n.name, eventLabel(n.name), n.n))}
         </div>
       </div>
 
       <TrendChart
-        title={name ? `${eventLabel(name)} على مدار الفترة` : "كل الأحداث على مدار الفترة"}
+        title={name ? tr("{0} على مدار الفترة", eventLabel(name)) : tr("كل الأحداث على مدار الفترة")}
         labels={data.volume.map((v) => v.label)}
         prevLabels={[]}
-        metrics={[{ key: "n", label: "عدد", format: "count", current: data.volume.map((v) => v.n), previous: null }]}
+        metrics={[{ key: "n", label: tr("عدد"), format: "count", current: data.volume.map((v) => v.n), previous: null }]}
       />
 
-      <Section title="الأحداث" subtitle={`${fmtNum(data.total)} حدث · الأحدث فوق`} flush>
+      <Section title={tr("الأحداث")} subtitle={tr("{0} حدث · الأحدث فوق", fmtNum(data.total))} flush>
         {data.rows.length ? (
           <>
-            <DataTable minWidth={900} head={["الحدث", "الصفحة", "الجهاز", "النطاق", "القيمة", "الخصائص", "الوقت"]}>
+            <DataTable minWidth={900} head={[tr("الحدث"), tr("الصفحة"), tr("الجهاز"), tr("النطاق"), tr("القيمة"), tr("الخصائص"), tr("الوقت")]}>
               {data.rows.map((r) => (
                 <tr key={r.id}>
                   <td className="whitespace-nowrap">
@@ -83,7 +84,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
                     <span className="ms-1.5 text-[11px] text-muted-foreground" dir="ltr">
                       {r.name}
                     </span>
-                    {r.server && <span className="ms-1.5 rounded-full bg-(--sys-green)/12 px-1.5 text-[10px] text-foreground">مؤكد</span>}
+                    {r.server && <span className="ms-1.5 rounded-full bg-(--sys-green)/12 px-1.5 text-[10px] text-foreground">{tr("مؤكد")}</span>}
                   </td>
                   <td className="max-w-56 truncate" dir="auto">
                     {pathLabel(r.path)}
@@ -101,27 +102,27 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
                 </tr>
               ))}
             </DataTable>
-            <Pager page={page} pageSize={data.pageSize} total={data.total} basePath="/admin/analytics/events" searchParams={sp} noun="حدث" />
+            <Pager page={page} pageSize={data.pageSize} total={data.total} basePath="/admin/analytics/events" searchParams={sp} noun={tr("حدث")} />
           </>
         ) : (
-          <Unavailable icon={ListFilter} title="مفيش أحداث بالفلتر ده" className="py-12" />
+          <Unavailable icon={ListFilter} title={tr("مفيش أحداث بالفلتر ده")} className="py-12" />
         )}
       </Section>
 
-      <Section title="الأحداث المتاحة" subtitle="اللي كاشو بتسجله لوحدها — وتقدر تضيف أحداث جديدة من الكود" flush>
-        <DataTable minWidth={560} head={["الاسم", "المعنى", "المصدر"]}>
+      <Section title={tr("الأحداث المتاحة")} subtitle={tr("اللي كاشو بتسجله لوحدها — وتقدر تضيف أحداث جديدة من الكود")} flush>
+        <DataTable minWidth={560} head={[tr("الاسم"), tr("المعنى"), tr("المصدر")]}>
           {Object.entries(KNOWN_EVENTS).map(([key, label]) => (
             <tr key={key}>
               <td className="font-medium" dir="ltr">
                 {key}
               </td>
               <td>{label}</td>
-              <td>{SERVER_ONLY_EVENTS.has(key) ? "السيرفر (بعد ما السجل يتحفظ)" : "المتصفح"}</td>
+              <td>{SERVER_ONLY_EVENTS.has(key) ? tr("السيرفر (بعد ما السجل يتحفظ)") : tr("المتصفح")}</td>
             </tr>
           ))}
         </DataTable>
         <Note className="px-5 pb-5">
-          حدث جديد من أي client component: <code dir="ltr">trackEvent(&quot;pricing_toggle&quot;, &#123; cycle: &quot;yearly&quot; &#125;)</code> من <code dir="ltr">@/lib/analytics/track</code>. أو زرار بـ <code dir="ltr">data-cta=&quot;name&quot;</code> بيتسجل كـ cta_clicked لوحده. الأسماء snake_case، والخصائص قيم قصيرة من غير بيانات شخصية.
+          {tr("حدث جديد من أي client component:")} <code dir="ltr">trackEvent(&quot;pricing_toggle&quot;, &#123; cycle: &quot;yearly&quot; &#125;)</code> {tr("من")} <code dir="ltr">@/lib/analytics/track</code>{tr(". أو زرار بـ")} <code dir="ltr">data-cta=&quot;name&quot;</code> {tr("بيتسجل كـ cta_clicked لوحده. الأسماء snake_case، والخصائص قيم قصيرة من غير بيانات شخصية.")}
         </Note>
       </Section>
     </div>

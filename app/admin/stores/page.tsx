@@ -23,13 +23,18 @@ import { th, theadRow } from "../_components/admin-ui";
 import { SUBSCRIPTION_META, fmtDate, fmtMoney, fmtRelative, pickEnum } from "../_lib/format";
 import MarkStoresSeen from "./_components/mark-stores-seen";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "المتاجر" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("المتاجر") };
+}
 
 const PAGE_SIZE = 20;
 const BASE_PATH = "/admin/stores";
 const EXPIRING = "EXPIRING"; // pseudo-status: active, renews within 7 days
-const SORTS = { newest: "الأحدث", balance: "الرصيد الأعلى", ending: "ينتهي أولًا" } as const;
+const SORTS = { get newest() { return tr("الأحدث"); }, get balance() { return tr("الرصيد الأعلى"); }, get ending() { return tr("ينتهي أولًا"); } } as const;
 
 export default async function AdminStoresPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await requireAdminPage();
@@ -113,18 +118,18 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
   return (
     <div className="space-y-6">
       {unseen > 0 && <MarkStoresSeen at={now.toISOString()} />}
-      <PageHeader title="المتاجر" description="كل المتاجر على المنصة: الاشتراك، الرصيد، والنشاط. افتح أي متجر عشان تديره." />
+      <PageHeader title={tr("المتاجر")} description={tr("كل المتاجر على المنصة: الاشتراك، الرصيد، والنشاط. افتح أي متجر عشان تديره.")} />
 
       <div className="space-y-4">
         <Segmented
-          label="حالة الاشتراك"
+          label={tr("حالة الاشتراك")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: all },
+            { label: tr("الكل"), count: all },
             { label: SUBSCRIPTION_META.ACTIVE.label, value: "ACTIVE", count: counts.ACTIVE ?? 0 },
-            { label: "تنتهي خلال ٧ أيام", value: EXPIRING, count: expiringCount },
+            { label: tr("تنتهي خلال ٧ أيام"), value: EXPIRING, count: expiringCount },
             { label: SUBSCRIPTION_META.GRACE_PERIOD.label, value: "GRACE_PERIOD", count: counts.GRACE_PERIOD ?? 0 },
             { label: SUBSCRIPTION_META.PAST_DUE.label, value: "PAST_DUE", count: counts.PAST_DUE ?? 0 },
             { label: SUBSCRIPTION_META.INACTIVE.label, value: "INACTIVE", count: counts.INACTIVE ?? 0 },
@@ -135,28 +140,28 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث بالاسم أو الرابط أو بريد المالك أو موبايله" className="sm:max-w-sm" />
+              <SearchInput placeholder={tr("ابحث بالاسم أو الرابط أو بريد المالك أو موبايله")} className="sm:max-w-sm" />
               <div className="flex gap-2">
-                <SelectFilter param="plan" allLabel="كل الباقات" label="الباقة" options={plans.map((p) => ({ value: p.id, label: p.name }))} />
-                <SelectFilter param="sort" allLabel={SORTS.newest} label="الترتيب" options={[{ value: "balance", label: SORTS.balance }, { value: "ending", label: SORTS.ending }]} />
+                <SelectFilter param="plan" allLabel={tr("كل الباقات")} label={tr("الباقة")} options={plans.map((p) => ({ value: p.id, label: p.name }))} />
+                <SelectFilter param="sort" allLabel={SORTS.newest} label={tr("الترتيب")} options={[{ value: "balance", label: SORTS.balance }, { value: "ending", label: SORTS.ending }]} />
               </div>
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="متجر" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("متجر")} />}
         >
           {stores.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش متاجر بالفلاتر دي"
+                title={tr("مفيش متاجر بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={Store} title="مفيش متاجر لسه" description="أول ما تاجر يسجّل ويعمل متجره هيظهر هنا." />
+              <Unavailable icon={Store} title={tr("مفيش متاجر لسه")} description={tr("أول ما تاجر يسجّل ويعمل متجره هيظهر هنا.")} />
             )
           ) : (
             <>
@@ -164,13 +169,13 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={theadRow}>
-                      <th className={cn(th, "ps-4")}>المتجر</th>
-                      <th className={cn(th, "hidden lg:table-cell")}>المالك</th>
-                      <th className={th}>الباقة</th>
-                      <th className={th}>الاشتراك</th>
-                      <th className={cn(th, "hidden xl:table-cell")}>النشاط</th>
-                      <th className={cn(th, "text-left")}>الرصيد</th>
-                      <th className={cn(th, "hidden pe-4 text-left lg:table-cell")}>اتعمل</th>
+                      <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
+                      <th className={cn(th, "hidden lg:table-cell")}>{tr("المالك")}</th>
+                      <th className={th}>{tr("الباقة")}</th>
+                      <th className={th}>{tr("الاشتراك")}</th>
+                      <th className={cn(th, "hidden xl:table-cell")}>{tr("النشاط")}</th>
+                      <th className={cn(th, "text-end")}>{tr("الرصيد")}</th>
+                      <th className={cn(th, "hidden pe-4 text-end lg:table-cell")}>{tr("اتعمل")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -192,21 +197,21 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                         </td>
                         <td className="py-3">
                           <p>{store.plan?.name ?? "—"}</p>
-                          <p className="text-xs text-muted-foreground">{store.billingCycle === "YEARLY" ? "سنوي" : "شهري"}</p>
+                          <p className="text-xs text-muted-foreground">{store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري")}</p>
                         </td>
                         <td className="py-3">
                           <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
                           {store.subscriptionEndsAt && (
                             <p className="mt-1 text-xs text-muted-foreground">
-                              {store.subscriptionEndsAt > now ? "ينتهي" : "انتهى"} {fmtRelative(store.subscriptionEndsAt, now)}
+                              {store.subscriptionEndsAt > now ? tr("ينتهي") : tr("انتهى")} {fmtRelative(store.subscriptionEndsAt, now)}
                             </p>
                           )}
                         </td>
                         <td className="hidden py-3 text-xs text-muted-foreground xl:table-cell">
-                          {store._count.products} منتج · {store._count.orders} طلب
+                          {tr("{0} منتج · {1} طلب", store._count.products, store._count.orders)}
                         </td>
-                        <td className="py-3 text-left font-medium tabular-nums">{fmtMoney(store.balance)}</td>
-                        <td className="hidden py-3 pe-4 text-left text-muted-foreground lg:table-cell">{fmtDate(store.createdAt)}</td>
+                        <td className="py-3 text-end font-medium tabular-nums">{fmtMoney(store.balance)}</td>
+                        <td className="hidden py-3 pe-4 text-end text-muted-foreground lg:table-cell">{fmtDate(store.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -227,7 +232,7 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                     </p>
                     <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
                       <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
-                      <span>{store.plan?.name ?? "بدون باقة"}</span>
+                      <span>{store.plan?.name ?? tr("بدون باقة")}</span>
                     </div>
                   </li>
                 ))}

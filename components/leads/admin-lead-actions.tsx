@@ -36,6 +36,7 @@ import type { AccountHit } from "@/lib/leads/conversion";
 import { PRIORITIES, PRIORITY_META } from "@/lib/leads/constants";
 import { cn } from "@/lib/utils";
 import { Field, SubmitRow, formValues, useLeadAction } from "./form-kit";
+import { dateTimeFormat, tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 export type RepOption = { id: string; label: string; active: boolean };
 
@@ -76,22 +77,22 @@ export function AssignLeadsDialog({
         <DialogTrigger asChild>
           <button type="button" className={cn(appleButton.tinted, "text-primary")}>
             <UserPlus className="size-4" />
-            {currentRepId ? "انقل لمندوب تاني" : "اسند لمندوب"}
+            {currentRepId ? tr("انقل لمندوب تاني") : tr("اسند لمندوب")}
           </button>
         </DialogTrigger>
       )}
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{many ? `إسناد ${leadIds.length} ليد` : currentRepId ? "نقل الليد" : "إسناد الليد"}</DialogTitle>
+          <DialogTitle>{many ? tr("إسناد {0} ليد", leadIds.length) : currentRepId ? tr("نقل الليد") : tr("إسناد الليد")}</DialogTitle>
           <DialogDescription>
-            المندوب بيشوف الليدز المسندة له بس، ويوصله تنبيه. المتابعات المفتوحة بتنتقل معاه. الإسناد مش بيغيّر نسبة العميل في العمولات — دي بتمشي برابط الإحالة.
+            {tr("المندوب بيشوف الليدز المسندة له بس، ويوصله تنبيه. المتابعات المفتوحة بتنتقل معاه. الإسناد مش بيغيّر نسبة العميل في العمولات — دي بتمشي برابط الإحالة.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), leadIds, salesRepId: rep === NONE ? "" : rep })}>
-          <Field label="المندوب" name="salesRepId" error={errors.salesRepId}>
-            <Select value={rep} onValueChange={setRep} dir="rtl">
+          <Field label={tr("المندوب")} name="salesRepId" error={errors.salesRepId}>
+            <Select value={rep} onValueChange={setRep} dir={tdir()}>
               <SelectTrigger id="salesRepId" className="h-11 w-full rounded-[10px]">
-                <SelectValue placeholder="اختار مندوب" />
+                <SelectValue placeholder={tr("اختار مندوب")} />
               </SelectTrigger>
               <SelectContent>
                 {active.map((r) => (
@@ -99,14 +100,14 @@ export function AssignLeadsDialog({
                     {r.label}
                   </SelectItem>
                 ))}
-                <SelectItem value={NONE}>شيله من المندوب (مش متسند)</SelectItem>
+                <SelectItem value={NONE}>{tr("شيله من المندوب (مش متسند)")}</SelectItem>
               </SelectContent>
             </Select>
           </Field>
-          <Field label="السبب (اختياري — بيتسجل في التاريخ)" name="reason" error={errors.reason}>
+          <Field label={tr("السبب (اختياري — بيتسجل في التاريخ)")} name="reason" error={errors.reason}>
             <Input id="reason" name="reason" maxLength={300} />
           </Field>
-          <SubmitRow pending={pending || !rep} label={rep === NONE ? "شيله" : "اسند"} />
+          <SubmitRow pending={pending || !rep} label={rep === NONE ? tr("شيله") : tr("اسند")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -145,7 +146,7 @@ function ReasonDialog({
             run(reason);
           }}
         >
-          <Field label="السبب (اختياري)" name="reason">
+          <Field label={tr("السبب (اختياري)")} name="reason">
             <Input id="reason" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} />
           </Field>
           <SubmitRow pending={false} label={label} destructive={destructive} />
@@ -169,24 +170,24 @@ export function LeadAdminMenu({
     startTransition(async () => {
       try {
         const res = await action(input);
-        if (!res.success) toast.error(res.message);
+        if (!res.success) toast.error(trv(res.message));
         else {
-          toast.success(res.message);
+          toast.success(trv(res.message));
           setDialog(null);
           after?.();
           router.refresh();
         }
       } catch {
-        toast.error("حصلت مشكلة — جرّب تاني");
+        toast.error(tr("حصلت مشكلة — جرّب تاني"));
       }
     });
   }
 
   return (
     <>
-      <DropdownMenu dir="rtl" modal={false}>
+      <DropdownMenu dir={tdir()} modal={false}>
         <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="خيارات الليد" disabled={pending} className={appleButton.more}>
+          <button type="button" aria-label={tr("خيارات الليد")} disabled={pending} className={appleButton.more}>
             {pending ? <Loader2 className="size-4 animate-spin" /> : <MoreHorizontal className="size-4" />}
           </button>
         </DropdownMenuTrigger>
@@ -195,7 +196,7 @@ export function LeadAdminMenu({
             <DropdownMenuItem asChild>
               <Link href={`/admin/leads/${lead.id}/edit`}>
                 <Pencil />
-                تعديل البيانات
+                {tr("تعديل البيانات")}
               </Link>
             </DropdownMenuItem>
           )}
@@ -203,11 +204,11 @@ export function LeadAdminMenu({
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
                 <Flag />
-                الأولوية
+                {tr("الأولوية")}
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent className={appleMenu}>
                 <DropdownMenuItem onSelect={() => run(changeLeadPriorityAction, { leadId: lead.id, priority: "AUTO" })}>
-                  تلقائي (حسب التقييم){!lead.priorityLocked && " ✓"}
+                  {tr("تلقائي (حسب التقييم)")}{!lead.priorityLocked && " ✓"}
                 </DropdownMenuItem>
                 {PRIORITIES.map((p) => (
                   <DropdownMenuItem key={p} onSelect={() => run(changeLeadPriorityAction, { leadId: lead.id, priority: p })}>
@@ -221,7 +222,7 @@ export function LeadAdminMenu({
           {lead.customerUserId && (
             <DropdownMenuItem onSelect={() => setDialog("unlink")}>
               <Unlink />
-              فك الربط بحساب كاشو
+              {tr("فك الربط بحساب كاشو")}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
@@ -229,24 +230,24 @@ export function LeadAdminMenu({
             (lead.archivedAt ? (
               <DropdownMenuItem onSelect={() => run(restoreLeadAction, { leadId: lead.id })}>
                 <ArchiveRestore />
-                رجّعه من الأرشيف
+                {tr("رجّعه من الأرشيف")}
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem onSelect={() => setDialog("archive")}>
                 <Archive />
-                أرشفة
+                {tr("أرشفة")}
               </DropdownMenuItem>
             ))}
           {lead.deletedAt ? (
             <DropdownMenuItem onSelect={() => run(undeleteLeadAction, { leadId: lead.id })}>
               <RotateCcw />
-              رجّع الليد
+              {tr("رجّع الليد")}
             </DropdownMenuItem>
           ) : (
             !lead.convertedAt && (
               <DropdownMenuItem variant="destructive" onSelect={() => setDialog("delete")}>
                 <Trash2 />
-                امسح الليد
+                {tr("امسح الليد")}
               </DropdownMenuItem>
             )
           )}
@@ -256,26 +257,26 @@ export function LeadAdminMenu({
       <ReasonDialog
         open={dialog === "archive"}
         onOpenChange={(o) => !o && setDialog(null)}
-        title="أرشفة الليد؟"
-        description="هيختفي من عند المندوب ومن القوائم، وتاريخه كله بيفضل. تقدر ترجعه في أي وقت."
-        label="أرشف"
+        title={tr("أرشفة الليد؟")}
+        description={tr("هيختفي من عند المندوب ومن القوائم، وتاريخه كله بيفضل. تقدر ترجعه في أي وقت.")}
+        label={tr("أرشف")}
         run={(reason) => run(archiveLeadAction, { leadId: lead.id, reason })}
       />
       <ReasonDialog
         open={dialog === "delete"}
         onOpenChange={(o) => !o && setDialog(null)}
-        title="تمسح الليد ده؟"
-        description="ده مسح ناعم: الليد بيختفي من كل مكان ومن التقارير، ومتابعاته بتتلغي — بس بيفضل في «المحذوفة» وتقدر ترجعه. استخدمه للبيانات الغلط أو المكررة."
-        label="امسح"
+        title={tr("تمسح الليد ده؟")}
+        description={tr("ده مسح ناعم: الليد بيختفي من كل مكان ومن التقارير، ومتابعاته بتتلغي — بس بيفضل في «المحذوفة» وتقدر ترجعه. استخدمه للبيانات الغلط أو المكررة.")}
+        label={tr("امسح")}
         destructive
         run={(reason) => run(deleteLeadAction, { leadId: lead.id, reason }, () => router.push("/admin/leads/list"))}
       />
       <ReasonDialog
         open={dialog === "unlink"}
         onOpenChange={(o) => !o && setDialog(null)}
-        title="فك الربط بحساب كاشو؟"
-        description="لو الليد كان متحسوب تحويل، التحويل بيتلغي والحالة بترجع زي ما كانت. العمولات مش بتتأثر — دي ماشية برابط الإحالة."
-        label="فك الربط"
+        title={tr("فك الربط بحساب كاشو؟")}
+        description={tr("لو الليد كان متحسوب تحويل، التحويل بيتلغي والحالة بترجع زي ما كانت. العمولات مش بتتأثر — دي ماشية برابط الإحالة.")}
+        label={tr("فك الربط")}
         destructive
         run={(reason) => run(unlinkLeadAccountAction, { leadId: lead.id, reason })}
       />
@@ -297,7 +298,7 @@ export function LinkAccountDialog({ leadId, suggestions = [] }: { leadId: string
     startSearch(async () => {
       const res = await findLeadAccountsAction({ query });
       setHits(res.accounts);
-      setMessage(res.message);
+      setMessage(res.message ? trv(res.message) : res.message);
     });
   }
 
@@ -306,21 +307,21 @@ export function LinkAccountDialog({ leadId, suggestions = [] }: { leadId: string
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.tinted, "text-primary")}>
           <Link2 className="size-4" />
-          اربطه بحساب كاشو
+          {tr("اربطه بحساب كاشو")}
         </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>ربط الليد بحساب تاجر</DialogTitle>
+          <DialogTitle>{tr("ربط الليد بحساب تاجر")}</DialogTitle>
           <DialogDescription>
-            مفيش حساب أو متجر جديد بيتعمل — الليد بيترابط بالحساب الموجود. لو الحساب دفع اشتراك، بيتحسب تحويل بتاريخ أول دفع؛ لو لسه، بيتحسب أول ما يدفع.
+            {tr("مفيش حساب أو متجر جديد بيتعمل — الليد بيترابط بالحساب الموجود. لو الحساب دفع اشتراك، بيتحسب تحويل بتاريخ أول دفع؛ لو لسه، بيتحسب أول ما يدفع.")}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={search} className="flex gap-2">
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="الإيميل أو الموبايل أو اسم المتجر" className="h-11 flex-1" autoFocus />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={tr("الإيميل أو الموبايل أو اسم المتجر")} className="h-11 flex-1" autoFocus />
           <button type="submit" disabled={searching || query.trim().length < 3} className={cn(appleButton.filled, "h-11 px-4")}>
             {searching ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
-            ابحث
+            {tr("ابحث")}
           </button>
         </form>
         {message && <p className="text-[13px] text-muted-foreground">{message}</p>}
@@ -334,8 +335,8 @@ export function LinkAccountDialog({ leadId, suggestions = [] }: { leadId: string
                   {u.phone ? ` · ${u.phone}` : ""}
                 </p>
                 <p className="text-[12px] text-muted-foreground">
-                  {u.paidAt ? `دافع اشتراك من ${new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(u.paidAt)}` : "لسه مدفعش اشتراك"}
-                  {u.linkedLead && ` · مربوط بليد «${u.linkedLead.businessName}»`}
+                  {u.paidAt ? tr("دافع اشتراك من {0}", dateTimeFormat({ dateStyle: "medium" }).format(u.paidAt)) : tr("لسه مدفعش اشتراك")}
+                  {u.linkedLead && tr(" · مربوط بليد «{0}»", u.linkedLead.businessName)}
                 </p>
               </div>
               <button
@@ -344,7 +345,7 @@ export function LinkAccountDialog({ leadId, suggestions = [] }: { leadId: string
                 onClick={() => link.submit({ leadId, userId: u.id })}
                 className={cn(appleButton.tinted, "text-primary")}
               >
-                {link.pending ? <Loader2 className="size-4 animate-spin" /> : "اربط"}
+                {link.pending ? <Loader2 className="size-4 animate-spin" /> : tr("اربط")}
               </button>
             </li>
           ))}
@@ -359,10 +360,10 @@ export function MatchActions({ matchId }: { matchId: string }) {
   return (
     <div className="flex shrink-0 gap-2">
       <button type="button" disabled={act.pending} onClick={() => act.submit({ matchId, decision: "link" })} className={cn(appleButton.tinted, "text-primary")}>
-        اربط
+        {tr("اربط")}
       </button>
       <button type="button" disabled={act.pending} onClick={() => act.submit({ matchId, decision: "dismiss" })} className={appleButton.tinted}>
-        مش هو
+        {tr("مش هو")}
       </button>
     </div>
   );

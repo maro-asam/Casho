@@ -8,11 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import type { ProgramSettings } from "@/lib/sharks/workflow";
 import { useSharksAction } from "./use-sharks-action";
+import { tr } from "@/lib/i18n/dashboard";
 
 const ROWS: { key: keyof ProgramSettings; title: string; body: string }[] = [
-  { key: "applicationsOpen", title: "استقبال طلبات جديدة", body: "لما يتقفل، زرار التقديم بيختفي من الموقع ولوحة التاجر. الطلبات الموجودة بتكمّل عادي." },
-  { key: "benefitsAvailable", title: "Casho Benefits متاح", body: "بيظهر «متاح» على الموقع، والتاجر يقدر يطلبه، وتقدر تعمل خطط عليه." },
-  { key: "growthAvailable", title: "Casho Growth متاح", body: "افتحه بس لو الفريق أو الشركاء يقدروا يقدّموه فعلًا دلوقتي." },
+  { key: "applicationsOpen", get title() { return tr("استقبال طلبات جديدة"); }, get body() { return tr("لما يتقفل، زرار التقديم بيختفي من الموقع ولوحة التاجر. الطلبات الموجودة بتكمّل عادي."); } },
+  { key: "benefitsAvailable", get title() { return tr("Casho Benefits متاح"); }, get body() { return tr("بيظهر «متاح» على الموقع، والتاجر يقدر يطلبه، وتقدر تعمل خطط عليه."); } },
+  { key: "growthAvailable", get title() { return tr("Casho Growth متاح"); }, get body() { return tr("افتحه بس لو الفريق أو الشركاء يقدروا يقدّموه فعلًا دلوقتي."); } },
 ];
 
 export function ProgramForm({ initial }: { initial: ProgramSettings }) {
@@ -37,15 +38,15 @@ export function ProgramForm({ initial }: { initial: ProgramSettings }) {
           <div>
             <p className="text-[15px] font-medium">Casho Investment</p>
             <p className="mt-1 text-[13px] leading-[18px] text-muted-foreground">
-              مسار مستقبلي ومقفول. مفيش ميزانية تمويل أو استثمار، ومفيش أي مسار في النظام يقدر يعمل التزام مالي أو تحويل. تفعيله محتاج تنفيذ منفصل وموافقة صريحة على الميزانية والشروط — مش زرار هنا.
+              {tr("مسار مستقبلي ومقفول. مفيش ميزانية تمويل أو استثمار، ومفيش أي مسار في النظام يقدر يعمل التزام مالي أو تحويل. تفعيله محتاج تنفيذ منفصل وموافقة صريحة على الميزانية والشروط — مش زرار هنا.")}
             </p>
           </div>
-          <Lock className="mt-1 size-4 shrink-0 text-muted-foreground" aria-label="مقفول" />
+          <Lock className="mt-1 size-4 shrink-0 text-muted-foreground" aria-label={tr("مقفول")} />
         </li>
       </ul>
       <Button onClick={() => run(v)} disabled={pending}>
         {pending && <Loader2 className="size-4 animate-spin" />}
-        احفظ الإعدادات
+        {tr("احفظ الإعدادات")}
       </Button>
     </div>
   );

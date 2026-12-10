@@ -11,6 +11,7 @@ import { bucketWhere, cairoDayBounds, type FollowUpBucket } from "./follow-ups";
 import { scoreLead } from "./scoring";
 import { leadScopeFor } from "./scope";
 import type { LeadActor } from "./workflow";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const LEAD_PAGE_SIZE = 25;
 
@@ -41,7 +42,7 @@ export const LEAD_ROW_SELECT = {
 export type LeadRow = Prisma.LeadGetPayload<{ select: typeof LEAD_ROW_SELECT }>;
 
 export const repLabel = (rep: { status: SalesRepStatus; user: { name: string | null; email: string } } | null | undefined) =>
-  rep ? `${rep.user.name ?? rep.user.email}${rep.status === SalesRepStatus.DISABLED ? " (موقوف)" : ""}` : null;
+  rep ? `${rep.user.name ?? rep.user.email}${rep.status === SalesRepStatus.DISABLED ? tr(" (موقوف)") : ""}` : null;
 
 export async function listLeads(actor: LeadActor, f: LeadFilters, pageSize = LEAD_PAGE_SIZE) {
   const where = buildLeadWhere(actor, f);

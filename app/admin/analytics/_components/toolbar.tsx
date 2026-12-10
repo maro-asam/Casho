@@ -4,6 +4,7 @@ import { getStoreOptions } from "@/lib/analytics/queries/breakdowns";
 import type { AnalyticsFilter } from "@/lib/analytics/filters";
 import { fmtRangeKeys } from "../_lib/format";
 import { FilterBar } from "./filter-bar";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Filters + the exact dates being shown (and what they're compared with). */
 export async function Toolbar({
@@ -30,7 +31,7 @@ export async function Toolbar({
       </Suspense>
       {!live && <p className="text-[12px] text-muted-foreground">
         {range}
-        {prev && <> · مقارنة بـ {prev}</>} · بتوقيت القاهرة · الأرقام بتتحدث كل دقيقة
+        {prev && <> {tr("· مقارنة بـ {0}", prev)}</>} {tr("· بتوقيت القاهرة · الأرقام بتتحدث كل دقيقة")}
       </p>}
     </div>
   );

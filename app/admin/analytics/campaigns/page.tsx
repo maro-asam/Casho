@@ -8,6 +8,7 @@ import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { fmtDec, fmtMoney, fmtNum, fmtPct } from "../_lib/format";
 import { CostManager } from "./cost-manager";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -28,25 +29,25 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
       <Toolbar filter={f} report={`campaigns:${model}`} />
 
       <Section
-        title="الحملات"
-        subtitle="الزيارات اللي عليها utm_campaign"
+        title={tr("الحملات")}
+        subtitle={tr("الزيارات اللي عليها utm_campaign")}
         flush
         info={
           <>
-            <p>الحملة بتتعرف من utm_campaign في رابط الإعلان. {data.storefront ? "الطلبات والقيمة من جدول الطلبات." : "التسجيلات والدفع والإيراد من سجلات كاشو المؤكدة، منسوبة للحملة حسب طريقة النسب."}</p>
-            <p>تكلفة العميل وعائد الإعلان بيظهروا بس للحملات اللي دخلت تكلفتها تحت — مفيش تقدير. التكلفة بتتوزع بالتساوي على أيام الحملة، وبنحسب الجزء اللي جوه الفترة.</p>
+            <p>{tr("الحملة بتتعرف من utm_campaign في رابط الإعلان. {0}", data.storefront ? tr("الطلبات والقيمة من جدول الطلبات.") : tr("التسجيلات والدفع والإيراد من سجلات كاشو المؤكدة، منسوبة للحملة حسب طريقة النسب."))}</p>
+            <p>{tr("تكلفة العميل وعائد الإعلان بيظهروا بس للحملات اللي دخلت تكلفتها تحت — مفيش تقدير. التكلفة بتتوزع بالتساوي على أيام الحملة، وبنحسب الجزء اللي جوه الفترة.")}</p>
           </>
         }
         actions={
           data.storefront ? null : (
             <Segmented
-              label="طريقة النسب"
+              label={tr("طريقة النسب")}
               param="model"
               basePath="/admin/analytics/campaigns"
               searchParams={sp}
               segments={[
-                { label: "أول زيارة", value: undefined },
-                { label: "آخر زيارة", value: "last" },
+                { label: tr("أول زيارة"), value: undefined },
+                { label: tr("آخر زيارة"), value: "last" },
               ]}
             />
           )
@@ -57,8 +58,8 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
             minWidth={980}
             head={
               data.storefront
-                ? ["الحملة", "زيارات", "زوار", "تفاعل", "طلبات", "القيمة", "التكلفة", "تكلفة الطلب", "العائد (ROAS)"]
-                : ["الحملة", "زيارات", "زوار", "تفاعل", "تسجيلات", "دفعوا", "الإيراد", "التكلفة", "تكلفة التسجيل", "تكلفة العميل الدافع", "العائد (ROAS)"]
+                ? [tr("الحملة"), tr("زيارات"), tr("زوار"), tr("تفاعل"), tr("طلبات"), tr("القيمة"), tr("التكلفة"), tr("تكلفة الطلب"), tr("العائد (ROAS)")]
+                : [tr("الحملة"), tr("زيارات"), tr("زوار"), tr("تفاعل"), tr("تسجيلات"), tr("دفعوا"), tr("الإيراد"), tr("التكلفة"), tr("تكلفة التسجيل"), tr("تكلفة العميل الدافع"), tr("العائد (ROAS)")]
             }
           >
             {rows.map(({ key, t, c, cost }) => {
@@ -97,14 +98,14 @@ export default async function CampaignsPage({ searchParams }: { searchParams: Pr
             })}
           </DataTable>
         ) : (
-          <Unavailable icon={Megaphone} title="مفيش زيارات من حملات في الفترة دي" description="ضيف utm_campaign (وutm_source وutm_medium) لروابط الإعلانات عشان تظهر هنا." className="py-12" />
+          <Unavailable icon={Megaphone} title={tr("مفيش زيارات من حملات في الفترة دي")} description={tr("ضيف utm_campaign (وutm_source وutm_medium) لروابط الإعلانات عشان تظهر هنا.")} className="py-12" />
         )}
       </Section>
 
       <CostManager costs={data.costs} canEdit={canEditCampaignCosts(viewer)} />
 
       <Note className="px-1">
-        ربط Meta Ads API (لسحب الصرف تلقائيًا) مش متفعل — محتاج حساب إعلانات وتوكن ads_read. لحد ما يتعمل، الصرف بيتكتب يدويًا هنا، والتحليلات بتقرا UTM إعلانات Meta (fb / ig / an بيتجمعوا كـ facebook / instagram / meta_audience_network).
+        {tr("ربط Meta Ads API (لسحب الصرف تلقائيًا) مش متفعل — محتاج حساب إعلانات وتوكن ads_read. لحد ما يتعمل، الصرف بيتكتب يدويًا هنا، والتحليلات بتقرا UTM إعلانات Meta (fb / ig / an بيتجمعوا كـ facebook / instagram / meta_audience_network).")}
       </Note>
     </div>
   );

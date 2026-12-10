@@ -23,8 +23,13 @@ import { th, theadRow } from "../_components/admin-ui";
 import { TOPUP_METHOD_LABELS, TOPUP_STATUS_META, fmtDateTime, fmtMoney, fmtRelative, pickEnum } from "../_lib/format";
 import { TopupReview } from "./_components/topup-review";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "طلبات الشحن" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("طلبات الشحن") };
+}
 
 const PAGE_SIZE = 20;
 const BASE_PATH = "/admin/topup-requests";
@@ -83,56 +88,56 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
   return (
     <div className="space-y-6">
       <PageHeader
-        title="طلبات الشحن"
+        title={tr("طلبات الشحن")}
         description={
           counts.PENDING
-            ? `${counts.PENDING} طلب مستني مراجعة بإجمالي ${fmtMoney(pendingSum._sum.amount ?? 0)}. اتأكد من التحويل قبل الاعتماد.`
-            : "راجع تحويلات التجار واعتمدها عشان الرصيد يتضاف."
+            ? tr("{0} طلب مستني مراجعة بإجمالي {1}. اتأكد من التحويل قبل الاعتماد.", counts.PENDING, fmtMoney(pendingSum._sum.amount ?? 0))
+            : tr("راجع تحويلات التجار واعتمدها عشان الرصيد يتضاف.")
         }
       />
 
       <div className="space-y-4">
         <Segmented
-          label="حالة الطلب"
+          label={tr("حالة الطلب")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
-            { label: "مستني مراجعة", value: "PENDING", count: counts.PENDING ?? 0 },
-            { label: "اتعتمد", value: "APPROVED", count: counts.APPROVED ?? 0 },
-            { label: "اترفض", value: "REJECTED", count: counts.REJECTED ?? 0 },
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            { label: tr("مستني مراجعة"), value: "PENDING", count: counts.PENDING ?? 0 },
+            { label: tr("اتعتمد"), value: "APPROVED", count: counts.APPROVED ?? 0 },
+            { label: tr("اترفض"), value: "REJECTED", count: counts.REJECTED ?? 0 },
           ]}
         />
 
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث بالمتجر أو البريد أو رقم التحويل" />
+              <SearchInput placeholder={tr("ابحث بالمتجر أو البريد أو رقم التحويل")} />
               <SelectFilter
                 param="method"
-                allLabel="كل طرق الدفع"
-                label="طريقة الدفع"
+                allLabel={tr("كل طرق الدفع")}
+                label={tr("طريقة الدفع")}
                 options={Object.entries(TOPUP_METHOD_LABELS).map(([value, label]) => ({ value, label }))}
               />
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="طلب" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("طلب")} />}
         >
           {requests.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title={status === "PENDING" && !q && !method ? "مفيش طلبات مستنية" : "مفيش طلبات بالفلاتر دي"}
-                description={status === "PENDING" && !q && !method ? "كل طلبات الشحن اتراجعت." : undefined}
+                title={status === "PENDING" && !q && !method ? tr("مفيش طلبات مستنية") : tr("مفيش طلبات بالفلاتر دي")}
+                description={status === "PENDING" && !q && !method ? tr("كل طلبات الشحن اتراجعت.") : undefined}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    كل الطلبات
+                    {tr("كل الطلبات")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={Wallet} title="مفيش طلبات شحن لسه" description="لما تاجر يحوّل ويرفع الإيصال من صفحة الرصيد هيظهر هنا." />
+              <Unavailable icon={Wallet} title={tr("مفيش طلبات شحن لسه")} description={tr("لما تاجر يحوّل ويرفع الإيصال من صفحة الرصيد هيظهر هنا.")} />
             )
           ) : (
             <>
@@ -140,12 +145,12 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={theadRow}>
-                      <th className={cn(th, "ps-4")}>المتجر</th>
-                      <th className={th}>الطريقة</th>
-                      <th className={cn(th, "hidden lg:table-cell")}>رقم التحويل / ملاحظة</th>
-                      <th className={cn(th, "text-left")}>المبلغ</th>
-                      <th className={th}>الحالة</th>
-                      <th className={cn(th, "pe-4 text-left")} />
+                      <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
+                      <th className={th}>{tr("الطريقة")}</th>
+                      <th className={cn(th, "hidden lg:table-cell")}>{tr("رقم التحويل / ملاحظة")}</th>
+                      <th className={cn(th, "text-end")}>{tr("المبلغ")}</th>
+                      <th className={th}>{tr("الحالة")}</th>
+                      <th className={cn(th, "pe-4 text-end")} />
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -156,7 +161,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                             {r.store.name}
                           </Link>
                           <p className="text-xs text-muted-foreground">
-                            رصيده {fmtMoney(r.store.balance)} · <span title={fmtDateTime(r.createdAt)}>{fmtRelative(r.createdAt, now)}</span>
+                            {tr("رصيده")} {fmtMoney(r.store.balance)} · <span title={fmtDateTime(r.createdAt)}>{fmtRelative(r.createdAt, now)}</span>
                           </p>
                         </td>
                         <td className="py-3">{TOPUP_METHOD_LABELS[r.method]}</td>
@@ -170,7 +175,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                             </p>
                           )}
                         </td>
-                        <td className="py-3 text-left font-semibold tabular-nums">{fmtMoney(r.amount)}</td>
+                        <td className="py-3 text-end font-semibold tabular-nums">{fmtMoney(r.amount)}</td>
                         <td className="py-3">
                           <StatusText tone={TOPUP_STATUS_META[r.status].tone}>{TOPUP_STATUS_META[r.status].label}</StatusText>
                           {r.status !== "PENDING" && <p className="mt-1 text-xs text-muted-foreground">{fmtRelative(r.updatedAt, now)}</p>}
@@ -181,7 +186,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                               <Button asChild variant="ghost" size="sm" className="h-8">
                                 <a href={r.receiptImage} target="_blank" rel="noreferrer">
                                   <ImageIcon className="size-3.5" />
-                                  الإيصال
+                                  {tr("الإيصال")}
                                 </a>
                               </Button>
                             )}
@@ -217,7 +222,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                       {r.receiptImage ? (
                         <a href={r.receiptImage} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
                           <ImageIcon className="size-3.5" />
-                          الإيصال
+                          {tr("الإيصال")}
                         </a>
                       ) : (
                         <span />

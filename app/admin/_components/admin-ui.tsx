@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 // Small server-safe building blocks shared by admin pages, on the shell's
 // `.apple-ui` tokens: opaque cards on the grouped background, Settings-style
@@ -20,7 +21,7 @@ export type Kpi = {
 export function KpiStrip({ items, className }: { items: Kpi[]; className?: string }) {
   return (
     <section
-      aria-label="المؤشرات"
+      aria-label={tr("المؤشرات")}
       className={cn(
         "grid grid-cols-1 gap-3 sm:grid-cols-2",
         items.length >= 4 ? "xl:grid-cols-4" : items.length === 3 ? "lg:grid-cols-3" : "",
@@ -36,7 +37,7 @@ export function KpiStrip({ items, className }: { items: Kpi[]; className?: strin
                 {Icon && <Icon className="size-[15px] shrink-0" strokeWidth={1.8} />}
                 {kpi.label}
               </p>
-              {kpi.href && <ChevronLeft className="size-4 shrink-0 text-(--label-3)" strokeWidth={2.2} />}
+              {kpi.href && <ChevronLeft className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" strokeWidth={2.2} />}
             </div>
             <p className="text-[28px] leading-[34px] font-bold tabular-nums">{kpi.value}</p>
             {kpi.hint && <p className="text-[13px] leading-[18px] text-muted-foreground">{kpi.hint}</p>}
@@ -114,7 +115,7 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
       href={href}
       className="apple-press -ms-1.5 inline-flex h-9 items-center gap-0.5 rounded-full ps-1 pe-3 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <ChevronRight className="size-5" strokeWidth={2.2} />
+      <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
       {children}
     </Link>
   );
@@ -127,4 +128,4 @@ export function PanelEmpty({ children }: { children: ReactNode }) {
 
 /** Quiet table header: secondary label, no fill, one hairline (tables read as grouped lists). */
 export const th = "h-9 text-[13px] font-medium text-muted-foreground";
-export const theadRow = "border-b-[0.5px] border-border text-right";
+export const theadRow = "border-b-[0.5px] border-border text-start";

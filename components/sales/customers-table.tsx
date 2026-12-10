@@ -13,6 +13,7 @@ import {
   type EligibilityState,
 } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Row = Awaited<ReturnType<typeof listAttributedCustomers>>["rows"][number];
 
@@ -24,9 +25,9 @@ const AVATAR: Record<EligibilityState, string> = {
 };
 
 const SHORT_STATE: Record<EligibilityState, string> = {
-  signup: "لسه مدفعش",
-  eligible: "مؤهل",
-  expired: "انتهت الأهلية",
+  get signup() { return tr("لسه مدفعش"); },
+  get eligible() { return tr("مؤهل"); },
+  get expired() { return tr("انتهت الأهلية"); },
 };
 
 /**
@@ -73,14 +74,14 @@ export function CustomersTable({
               <p className="truncate text-[13px] text-muted-foreground">
                 {row.customer.name ?? "—"} · <span dir="ltr">{row.customer.email}</span>
               </p>
-              {showRep && <p className="truncate text-[12px] text-muted-foreground md:hidden">مع {repName}</p>}
+              {showRep && <p className="truncate text-[12px] text-muted-foreground md:hidden">{tr("مع {0}", repName)}</p>}
             </div>
 
             {showRep && (
               <div className="hidden w-36 shrink-0 md:block">
                 <p className="truncate text-[15px]">{repName}</p>
                 <p className="truncate text-[12px] text-muted-foreground">
-                  {row._count.changes > 0 ? `اتنقل ${row._count.changes} مرة` : `سجّل ${fmtDate(row.signedUpAt)}`}
+                  {row._count.changes > 0 ? tr("اتنقل {0} مرة", row._count.changes) : tr("سجّل {0}", fmtDate(row.signedUpAt))}
                 </p>
               </div>
             )}
@@ -89,11 +90,11 @@ export function CustomersTable({
               <StatusText tone={ELIGIBILITY_META[state].tone}>{SHORT_STATE[state]}</StatusText>
               <p className="truncate text-[12px] text-muted-foreground">
                 {state === "eligible"
-                  ? `لحد ${fmtEligibleThrough(row.eligibleUntil)}`
+                  ? tr("لحد {0}", fmtEligibleThrough(row.eligibleUntil))
                   : state === "expired"
-                    ? `خلصت ${fmtEligibleThrough(row.eligibleUntil)}`
-                    : `سجّل ${fmtDate(row.signedUpAt)}`}
-                {row.acquiredAt && state === "eligible" && ` · دفعة ${fmtCohort(row.cohortMonth)}`}
+                    ? tr("خلصت {0}", fmtEligibleThrough(row.eligibleUntil))
+                    : tr("سجّل {0}", fmtDate(row.signedUpAt))}
+                {row.acquiredAt && state === "eligible" && tr(" · دفعة {0}", fmtCohort(row.cohortMonth))}
               </p>
             </div>
 
@@ -102,11 +103,11 @@ export function CustomersTable({
                 <>
                   <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
                   <p className="truncate text-[12px] text-muted-foreground">
-                    {store.plan?.name ?? "بدون باقة"} · {store.billingCycle === "YEARLY" ? "سنوي" : "شهري"} · يتجدد {fmtDate(store.subscriptionEndsAt)}
+                    {tr("{0} · {1} · يتجدد {2}", store.plan?.name ?? tr("بدون باقة"), store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري"), fmtDate(store.subscriptionEndsAt))}
                   </p>
                 </>
               ) : (
-                <span className="text-[13px] text-muted-foreground">لسه معملش متجر</span>
+                <span className="text-[13px] text-muted-foreground">{tr("لسه معملش متجر")}</span>
               )}
             </div>
 
@@ -116,7 +117,7 @@ export function CustomersTable({
             </StatusText>
 
             {actions && <div className="relative z-10 hidden shrink-0 sm:block">{actions(row)}</div>}
-            <ChevronLeft aria-hidden className="size-4 shrink-0 text-(--label-3)" strokeWidth={2.2} />
+            <ChevronLeft aria-hidden className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" strokeWidth={2.2} />
           </li>
         );
       })}

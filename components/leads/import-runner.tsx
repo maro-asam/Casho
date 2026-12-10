@@ -7,8 +7,9 @@ import { toast } from "sonner";
 import { Progress } from "@/components/ui/progress";
 import { appleButton } from "@/components/saas-page";
 import { cancelLeadImportAction, runLeadImportBatchAction } from "@/actions/leads/lead-import.actions";
+import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -29,13 +30,13 @@ export function ImportRunner({ importId, toProcess, canStart }: { importId: stri
       for (;;) {
         const res = await runLeadImportBatchAction({ importId });
         if (!res.success) {
-          toast.error(res.message);
+          toast.error(trv(res.message));
           break;
         }
         if (res.busy) {
           // Another tab is running a batch of this import: wait for it.
           if (++busyTries > 20) {
-            toast.error("في صفحة تانية شغّالة على نفس الاستيراد");
+            toast.error(tr("في صفحة تانية شغّالة على نفس الاستيراد"));
             break;
           }
           await sleep(1500);
@@ -45,12 +46,12 @@ export function ImportRunner({ importId, toProcess, canStart }: { importId: stri
         processed += res.processed;
         setDone(processed);
         if (res.done) {
-          toast.success("خلص الاستيراد");
+          toast.success(tr("خلص الاستيراد"));
           break;
         }
       }
     } catch {
-      toast.error("الاتصال وقف — افتح الصفحة تاني وكمّل من مكانك");
+      toast.error(tr("الاتصال وقف — افتح الصفحة تاني وكمّل من مكانك"));
     } finally {
       setRunning(false);
       router.refresh();
@@ -61,8 +62,8 @@ export function ImportRunner({ importId, toProcess, canStart }: { importId: stri
     setCanceling(true);
     const res = await cancelLeadImportAction({ importId });
     setCanceling(false);
-    if (res.success) toast.success(res.message);
-    else toast.error(res.message);
+    if (res.success) toast.success(trv(res.message));
+    else toast.error(trv(res.message));
     router.refresh();
   }
 
@@ -71,24 +72,24 @@ export function ImportRunner({ importId, toProcess, canStart }: { importId: stri
       {running ? (
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-[14px]">
-            بنضيف الليدز… <span className="tabular-nums text-muted-foreground">{nf.format(done)} / {nf.format(toProcess)}</span>
+            {tr("بنضيف الليدز…")} <span className="tabular-nums text-muted-foreground">{nf.format(done)} / {nf.format(toProcess)}</span>
           </p>
           <Progress value={(100 * done) / Math.max(1, toProcess)} />
         </div>
       ) : (
         <p className="min-w-0 flex-1 text-[14px] text-muted-foreground">
-          {toProcess > 0 ? `هيتعالج ${nf.format(toProcess)} صف على دفعات. تقدر تقفل الصفحة وترجع تكمّل.` : "مفيش صفوف تتضاف."}
+          {toProcess > 0 ? tr("هيتعالج {0} صف على دفعات. تقدر تقفل الصفحة وترجع تكمّل.", nf.format(toProcess)) : tr("مفيش صفوف تتضاف.")}
         </p>
       )}
       <div className="flex shrink-0 gap-2">
         <button type="button" onClick={cancel} disabled={running || canceling} className={appleButton.tinted}>
           {canceling ? <Loader2 className="size-4 animate-spin" /> : <X className="size-4" />}
-          الغي
+          {tr("الغي")}
         </button>
         {canStart && toProcess > 0 && (
           <button type="button" onClick={start} disabled={running} className={appleButton.filled}>
             {running ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
-            {running ? "شغّال…" : "أكّد وابدأ الاستيراد"}
+            {running ? tr("شغّال…") : tr("أكّد وابدأ الاستيراد")}
           </button>
         )}
       </div>

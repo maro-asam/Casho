@@ -12,10 +12,13 @@ import { MATCH_REASON_LABELS } from "@/lib/leads/conversion";
 import { getLeadDetail, leadFilterOptions, possibleAccountsFor, repLabel } from "@/lib/leads/queries";
 import { checkStatusChange } from "@/lib/leads/workflow";
 import { SUBSCRIPTION_META, fmtDate, fmtDateTime, fmtMoney } from "@/lib/sales/format";
+import { tr, isRtl } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
 export async function generateMetadata({ params }: { params: Promise<{ leadId: string }> }) {
+  await loadDashboardLocale();
   const { leadId } = await params;
-  return { title: `ليد ${leadId.slice(0, 6)}` };
+  return { title: tr("ليد {0}", leadId.slice(0, 6)) };
 }
 
 export default async function AdminLeadPage({ params }: { params: Promise<{ leadId: string }> }) {
@@ -34,12 +37,12 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
   const attributedRep = attribution ? repLabel(attribution.salesRep) : null;
 
   const conversion = lead.customerUser ? (
-    <Card title={lead.convertedAt ? "اتحوّل لعميل" : "مربوط بحساب كاشو"} icon={Trophy} subtitle={lead.convertedAt ? undefined : "هيتحسب تحويل أول ما المتجر يدفع اشتراك"}>
+    <Card title={lead.convertedAt ? tr("اتحوّل لعميل") : tr("مربوط بحساب كاشو")} icon={Trophy} subtitle={lead.convertedAt ? undefined : tr("هيتحسب تحويل أول ما المتجر يدفع اشتراك")}>
       <div className="space-y-3 px-5 pb-5">
         <Fields
           rows={[
             {
-              label: "الحساب",
+              label: tr("الحساب"),
               value: (
                 <Link href={`/admin/users/${lead.customerUser.id}`} className="text-primary" dir="ltr">
                   {lead.customerUser.email}
@@ -47,26 +50,26 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
               ),
             },
             {
-              label: "المتجر",
+              label: tr("المتجر"),
               value: lead.customerStore ? (
                 <Link href={`/admin/stores/${lead.customerStore.slug}`} className="text-primary">
                   {lead.customerStore.name}
                 </Link>
               ) : null,
             },
-            { label: "الاشتراك", value: lead.customerStore ? <StatusText tone={SUBSCRIPTION_META[lead.customerStore.subscriptionStatus].tone}>{SUBSCRIPTION_META[lead.customerStore.subscriptionStatus].label}</StatusText> : null },
-            { label: "طريقة الربط", value: lead.linkSource ? LINK_SOURCE_LABELS[lead.linkSource] : null },
-            { label: "اترابط", value: lead.linkedAt ? fmtDateTime(lead.linkedAt) : null },
-            { label: "أول اشتراك مدفوع", value: firstCharge ? `${fmtDate(firstCharge.createdAt)} · ${fmtMoney(Math.abs(firstCharge.amount))}` : "لسه" },
-            { label: "منسوب في العمولات لـ", value: attributedRep ?? "مش منسوب لمندوب" },
+            { label: tr("الاشتراك"), value: lead.customerStore ? <StatusText tone={SUBSCRIPTION_META[lead.customerStore.subscriptionStatus].tone}>{SUBSCRIPTION_META[lead.customerStore.subscriptionStatus].label}</StatusText> : null },
+            { label: tr("طريقة الربط"), value: lead.linkSource ? LINK_SOURCE_LABELS[lead.linkSource] : null },
+            { label: tr("اترابط"), value: lead.linkedAt ? fmtDateTime(lead.linkedAt) : null },
+            { label: tr("أول اشتراك مدفوع"), value: firstCharge ? `${fmtDate(firstCharge.createdAt)} · ${fmtMoney(Math.abs(firstCharge.amount))}` : tr("لسه") },
+            { label: tr("منسوب في العمولات لـ"), value: attributedRep ?? tr("مش منسوب لمندوب") },
           ]}
         />
         {attribution && lead.assignedRepId && attribution.salesRepId !== lead.assignedRepId && (
           <p className="flex gap-2 rounded-[12px] bg-(--sys-orange)/10 px-3.5 py-2.5 text-[13px]">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-(--sys-orange)" />
-            العميل منسوب لمندوب غير اللي ماسك الليد. العمولة بتروح للمنسوب (رابط الإحالة هو المرجع) — ولو محتاج تغيير، من{" "}
+            {tr("العميل منسوب لمندوب غير اللي ماسك الليد. العمولة بتروح للمنسوب (رابط الإحالة هو المرجع) — ولو محتاج تغيير، من")}{" "}
             <Link href={`/admin/sales/customers/${lead.customerUser.id}`} className="text-primary">
-              صفحة العميل في المبيعات
+              {tr("صفحة العميل في المبيعات")}
             </Link>
             .
           </p>
@@ -74,24 +77,24 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
       </div>
     </Card>
   ) : (
-    <Card title="حساب كاشو" subtitle="الليد لسه مش مربوط بحساب تاجر">
+    <Card title={tr("حساب كاشو")} subtitle={tr("الليد لسه مش مربوط بحساب تاجر")}>
       <div className="space-y-3 px-5 pb-5">
         {possible.length > 0 ? (
           <>
-            <p className="text-[13px] text-muted-foreground">حسابات بنفس الرقم أو الإيميل:</p>
+            <p className="text-[13px] text-muted-foreground">{tr("حسابات بنفس الرقم أو الإيميل:")}</p>
             <ul className="space-y-1.5 text-[14px]">
               {possible.map((u) => (
                 <li key={u.id} className="flex items-center justify-between gap-2">
                   <Link href={`/admin/users/${u.id}`} className="min-w-0 truncate text-primary">
                     {u.stores[0]?.name ?? u.email}
                   </Link>
-                  <span className="shrink-0 text-[12px] text-muted-foreground">{u.lead ? "مربوط بليد تاني" : u.emailVerified ? "إيميل متأكد" : ""}</span>
+                  <span className="shrink-0 text-[12px] text-muted-foreground">{u.lead ? tr("مربوط بليد تاني") : u.emailVerified ? tr("إيميل متأكد") : ""}</span>
                 </li>
               ))}
             </ul>
           </>
         ) : (
-          <p className="text-[13px] text-muted-foreground">مفيش حساب بنفس الرقم أو الإيميل. أول ما صاحب الليد يسجّل ويدفع اشتراك، بيترابط لوحده.</p>
+          <p className="text-[13px] text-muted-foreground">{tr("مفيش حساب بنفس الرقم أو الإيميل. أول ما صاحب الليد يسجّل ويدفع اشتراك، بيترابط لوحده.")}</p>
         )}
         {!lead.deletedAt && <LinkAccountDialog leadId={lead.id} />}
       </div>
@@ -100,7 +103,7 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
 
   const matchesCard =
     matches.length > 0 ? (
-      <Card title="مطابقات محتاجة قرار" icon={AlertTriangle} subtitle="تجار دفعوا وممكن يكونوا الليد ده — مترابطوش لوحدهم عشان المطابقة مش أكيدة">
+      <Card title={tr("مطابقات محتاجة قرار")} icon={AlertTriangle} subtitle={tr("تجار دفعوا وممكن يكونوا الليد ده — مترابطوش لوحدهم عشان المطابقة مش أكيدة")}>
         <ul className="apple-rows px-5 pb-3 [--row-inset:0px]">
           {matches.map((m) => (
             <li key={m.id} className="flex items-center gap-3 py-3">
@@ -116,17 +119,17 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
     ) : null;
 
   const history = (
-    <Card title="سجل الإسناد" subtitle="مين اتسند له الليد، إمتى، ومين عمل كده">
+    <Card title={tr("سجل الإسناد")} subtitle={tr("مين اتسند له الليد، إمتى، ومين عمل كده")}>
       {assignments.length === 0 ? (
-        <PanelEmpty>الليد عمره ما اتسند.</PanelEmpty>
+        <PanelEmpty>{tr("الليد عمره ما اتسند.")}</PanelEmpty>
       ) : (
         <ul className="apple-rows px-5 pb-3 [--row-inset:0px]">
           {assignments.map((a) => (
             <li key={a.id} className="space-y-0.5 py-3 text-[14px]">
               <p>
-                <span className="text-muted-foreground">{a.fromRepId ? (repNames.get(a.fromRepId) ?? "—") : "مش متسند"}</span>
-                <span className="mx-1.5 text-muted-foreground">←</span>
-                <span className="font-medium">{a.toRepId ? (repNames.get(a.toRepId) ?? "—") : "مش متسند"}</span>
+                <span className="text-muted-foreground">{a.fromRepId ? (repNames.get(a.fromRepId) ?? "—") : tr("مش متسند")}</span>
+                <span className="mx-1.5 text-muted-foreground">{isRtl() ? "←" : "→"}</span>
+                <span className="font-medium">{a.toRepId ? (repNames.get(a.toRepId) ?? "—") : tr("مش متسند")}</span>
               </p>
               <p className="text-[12px] text-muted-foreground">
                 {fmtDateTime(a.createdAt)} · {people.get(a.assignedById) ?? "—"}
@@ -141,14 +144,14 @@ export default async function AdminLeadPage({ params }: { params: Promise<{ lead
 
   return (
     <div className="space-y-4">
-      <BackLink href="/admin/leads/list">كل الليدز</BackLink>
+      <BackLink href="/admin/leads/list">{tr("كل الليدز")}</BackLink>
       <LeadDetailView
         detail={detail}
         viewer="admin"
         now={now}
         statusTargets={statusTargets}
         canWork={canWork}
-        greeting={`أهلًا${lead.ownerName ? ` ${lead.ownerName.split(/\s+/)[0]}` : ""}، معاك فريق كاشو.`}
+        greeting={tr("أهلًا{0}، معاك فريق كاشو.", lead.ownerName ? ` ${lead.ownerName.split(/\s+/)[0]}` : "")}
         headerActions={
           <>
             {!lead.deletedAt && <AssignLeadsDialog leadIds={[lead.id]} reps={reps} currentRepId={lead.assignedRepId} />}

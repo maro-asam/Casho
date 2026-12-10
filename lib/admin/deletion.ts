@@ -1,5 +1,6 @@
 import { BalanceTransactionType, Prisma, UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { currentLocale, numberFormat, tr } from "@/lib/i18n/dashboard";
 
 // Permanent deletion of stores and accounts from the admin panel.
 //
@@ -31,8 +32,9 @@ const MONEY_TX: BalanceTransactionType[] = [
   BalanceTransactionType.DOMAIN_REFUND,
 ];
 
-const nf = new Intl.NumberFormat("ar-EG");
-const egp = (piasters: number) => `${nf.format(piasters / 100)} ج.م`;
+// The reasons are shown on the admin page (in the viewer's language) and in the delete actions' refusals (Arabic, translated on the client).
+const num = (n: number) => numberFormat().format(n);
+const egp = (piasters: number) => numberFormat({ style: "currency", currency: "EGP", maximumFractionDigits: piasters % 100 === 0 ? 0 : 2 }).format(piasters / 100);
 
 /** Human reasons a store can't be deleted without forcing; empty = deletable. */
 export async function getStoreDeletionBlockers(storeId: string, db: Db | typeof prisma = prisma): Promise<string[]> {
@@ -41,12 +43,12 @@ export async function getStoreDeletionBlockers(storeId: string, db: Db | typeof 
     db.balanceTransaction.count({ where: { storeId, type: { in: MONEY_TX } } }),
     db.salesCommission.count({ where: { storeId } }),
   ]);
-  if (!store) return ["المتجر مش موجود"];
+  if (!store) return [tr("المتجر مش موجود")];
 
   const reasons: string[] = [];
-  if (moneyTx > 0) reasons.push(`عليه ${nf.format(moneyTx)} حركة مالية حقيقية (شحن / اشتراك / دومين / استرجاع)`);
-  if (commissions > 0) reasons.push(`مرتبط بـ ${nf.format(commissions)} عمولة مبيعات`);
-  if (store.balance > 0) reasons.push(`رصيده ${egp(store.balance)}`);
+  if (moneyTx > 0) reasons.push(tr("عليه {0} حركة مالية حقيقية (شحن / اشتراك / دومين / استرجاع)", num(moneyTx)));
+  if (commissions > 0) reasons.push(tr("مرتبط بـ {0} عمولة مبيعات", num(commissions)));
+  if (store.balance > 0) reasons.push(tr("رصيده {0}", egp(store.balance)));
   return reasons;
 }
 
@@ -131,19 +133,19 @@ export async function getUserDeletionCheck(userId: string, actorId: string): Pro
       referralTransactionReceived: { select: { id: true } },
     },
   });
-  if (!user) return { hardBlockers: ["الحساب مش موجود"], blockers: [], stores: [] };
+  if (!user) return { hardBlockers: [tr("الحساب مش موجود")], blockers: [], stores: [] };
 
   const hardBlockers: string[] = [];
-  if (user.id === actorId) hardBlockers.push("مينفعش تحذف حسابك إنت");
-  if (user.role === UserRole.ADMIN || user.role === UserRole.SUPER_ADMIN) hardBlockers.push("الحساب أدمن — رجّعه تاجر الأول من صلاحياته");
+  if (user.id === actorId) hardBlockers.push(tr("مينفعش تحذف حسابك إنت"));
+  if (user.role === UserRole.ADMIN || user.role === UserRole.SUPER_ADMIN) hardBlockers.push(tr("الحساب أدمن — رجّعه تاجر الأول من صلاحياته"));
   if (user.role === UserRole.SALES || user.salesRep) {
-    hardBlockers.push("الحساب مندوب مبيعات — حذفه بيمسح نسبة كل التجار اللي جابهم وسجل صرفه، أوقفه من فريق المبيعات بدل كده");
+    hardBlockers.push(tr("الحساب مندوب مبيعات — حذفه بيمسح نسبة كل التجار اللي جابهم وسجل صرفه، أوقفه من فريق المبيعات بدل كده"));
   }
 
   const blockers: string[] = [];
-  if ((user.salesAttribution?._count.commissions ?? 0) > 0) blockers.push("اتحسب عليه عمولات لمندوب مبيعات");
+  if ((user.salesAttribution?._count.commissions ?? 0) > 0) blockers.push(tr("اتحسب عليه عمولات لمندوب مبيعات"));
   if (user._count.referralTransactionsSent > 0 || user._count.referralRewardLogs > 0 || user.referralTransactionReceived) {
-    blockers.push("ليه مكافآت إحالة مسجلة");
+    blockers.push(tr("ليه مكافآت إحالة مسجلة"));
   }
 
   // Operational records inside stores the user doesn't own (staff/cashier work).
@@ -157,12 +159,12 @@ export async function getUserDeletionCheck(userId: string, actorId: string): Pro
     prisma.inventoryAdjustment.count({ where: { userId, ...notOwned } }),
   ]);
   if (shifts + held + pos + transfers + adjustments > 0) {
-    blockers.push("ليه سجلات شغل (ورديات كاشير أو مخزون) في متجر تاجر تاني — في الحذف الإجباري بتتنقل لاسم صاحب المتجر ده");
+    blockers.push(tr("ليه سجلات شغل (ورديات كاشير أو مخزون) في متجر تاجر تاني — في الحذف الإجباري بتتنقل لاسم صاحب المتجر ده"));
   }
 
   for (const store of user.stores) {
     const reasons = await getStoreDeletionBlockers(store.id);
-    if (reasons.length) blockers.push(`متجر «${store.name}»: ${reasons.join("، ")}`);
+    if (reasons.length) blockers.push(tr("متجر «{0}»: {1}", store.name, reasons.join(currentLocale() === "ar" ? "، " : "; ")));
   }
 
   return { hardBlockers, blockers, stores: user.stores };

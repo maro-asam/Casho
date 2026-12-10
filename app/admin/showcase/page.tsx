@@ -10,8 +10,13 @@ import { resizeCloudinary } from "@/lib/showcase/public";
 import { isStorefrontOpen } from "@/lib/subscriptions";
 import { ShowcaseFormDialog } from "./_components/showcase-form-dialog";
 import { ShowcaseRow, type ShowcaseAdminRow } from "./_components/showcase-row";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "أمثلة كاشو" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("أمثلة كاشو") };
+}
 
 export default async function AdminShowcasePage() {
   await requireAdminPage();
@@ -44,7 +49,7 @@ export default async function AdminShowcasePage() {
       trigger={
         <Button size="sm">
           <Plus className="size-4" />
-          مثال جديد
+          {tr("مثال جديد")}
         </Button>
       }
     />
@@ -53,11 +58,11 @@ export default async function AdminShowcasePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="أمثلة كاشو"
+        title={tr("أمثلة كاشو")}
         description={
           sites.length
-            ? `${visible} من ${sites.length} ظاهرين في سكشن «مبني بكاشو» في الصفحة الرئيسية. الترتيب هنا هو ترتيبهم هناك.`
-            : "متاجر حقيقية معمولة بكاشو بتظهر في الصفحة الرئيسية. السكشن بيستخبى لوحده لو مفيش ولا مثال ظاهر."
+            ? tr("{0} من {1} ظاهرين في سكشن «مبني بكاشو» في الصفحة الرئيسية. الترتيب هنا هو ترتيبهم هناك.", visible, sites.length)
+            : tr("متاجر حقيقية معمولة بكاشو بتظهر في الصفحة الرئيسية. السكشن بيستخبى لوحده لو مفيش ولا مثال ظاهر.")
         }
         actions={
           <>
@@ -65,7 +70,7 @@ export default async function AdminShowcasePage() {
               <Button size="sm" variant="outline" asChild>
                 <a href="/#showcase" target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="size-4" />
-                  شوف السكشن
+                  {tr("شوف السكشن")}
                 </a>
               </Button>
             )}
@@ -78,8 +83,8 @@ export default async function AdminShowcasePage() {
         {sites.length === 0 ? (
           <Unavailable
             icon={LayoutTemplate}
-            title="مفيش أمثلة لسه"
-            description="أضف متجر معمول بكاشو، ارفع سكرين شوت للصفحة الرئيسية بتاعته، وهيظهر للزوار في الصفحة الرئيسية."
+            title={tr("مفيش أمثلة لسه")}
+            description={tr("أضف متجر معمول بكاشو، ارفع سكرين شوت للصفحة الرئيسية بتاعته، وهيظهر للزوار في الصفحة الرئيسية.")}
             action={addButton}
           />
         ) : (

@@ -7,8 +7,13 @@ import { LargeTitle, appleButton } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
 import { cn } from "@/lib/utils";
 import { LeadsAdminNav } from "./_components/leads-admin-nav";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata = { title: "الليدز" };
+export async function generateMetadata() {
+  await loadDashboardLocale();
+  return { title: tr("الليدز") };
+}
 
 export default async function AdminLeadsLayout({ children }: { children: ReactNode }) {
   assertLeadAdmin(await requireAdminPage());
@@ -22,17 +27,17 @@ export default async function AdminLeadsLayout({ children }: { children: ReactNo
   return (
     <div className="space-y-6">
       <LargeTitle
-        title="الليدز"
-        subtitle="التجار اللي لسه مسجلوش: مين جايبهم، مين بيكلمهم، ووصلوا لفين. أول ما الواحد فيهم يدفع اشتراك بيتحسب تحويل لوحده."
+        title={tr("الليدز")}
+        subtitle={tr("التجار اللي لسه مسجلوش: مين جايبهم، مين بيكلمهم، ووصلوا لفين. أول ما الواحد فيهم يدفع اشتراك بيتحسب تحويل لوحده.")}
         actions={
           <div className="flex flex-wrap gap-2">
             <Link href="/admin/leads/imports" className={cn(appleButton.gray, "h-10")}>
               <Upload className="size-4" />
-              استيراد
+              {tr("استيراد")}
             </Link>
             <Link href="/admin/leads/new" className={cn(appleButton.filled, "h-10")}>
               <Plus className="size-4" strokeWidth={2.4} />
-              ليد جديد
+              {tr("ليد جديد")}
             </Link>
           </div>
         }

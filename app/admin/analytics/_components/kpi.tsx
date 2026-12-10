@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { pctChange } from "@/lib/analytics/metrics";
 import { fmtPct } from "../_lib/format";
 import { InfoTip } from "./info-tip";
+import { tr } from "@/lib/i18n/dashboard";
 
 export type KpiSpec = {
   id: string;
@@ -49,7 +50,7 @@ export function Delta({ current, previous, better = "up", compareLabel }: { curr
   const change = pctChange(current, previous);
   if (previous === null) return null;
   if (change === null) {
-    return <span className="text-[12px] text-muted-foreground">جديد · {compareLabel}</span>;
+    return <span className="text-[12px] text-muted-foreground">{tr("جديد · {0}", compareLabel)}</span>;
   }
   const flat = Math.abs(change) < 0.005;
   const up = change > 0;
@@ -62,7 +63,7 @@ export function Delta({ current, previous, better = "up", compareLabel }: { curr
         good === null ? "text-muted-foreground" : good ? "text-(--sys-green)" : "text-(--sys-red)",
       )}
     >
-      <Icon className="size-3.5" strokeWidth={2.4} aria-hidden />
+      <Icon className="size-3.5 ltr:-scale-x-100" strokeWidth={2.4} aria-hidden />
       <span>
         {up && !flat ? "+" : ""}
         {fmtPct(change)}
@@ -83,14 +84,14 @@ export function KpiTile({ kpi, compareLabel }: { kpi: KpiSpec; compareLabel: str
       <div className="min-h-[18px]">
         {kpi.hint ?? <Delta current={kpi.current} previous={kpi.previous} better={kpi.better} compareLabel={compareLabel} />}
       </div>
-      {kpi.spark && <Sparkline values={kpi.spark} label={`${kpi.label} على مدار الفترة`} className="mt-1" />}
+      {kpi.spark && <Sparkline values={kpi.spark} label={tr("{0} على مدار الفترة", kpi.label)} className="mt-1" />}
     </div>
   );
 }
 
 export function KpiGrid({ items, compareLabel, className }: { items: KpiSpec[]; compareLabel: string; className?: string }) {
   return (
-    <section aria-label="المؤشرات" className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)}>
+    <section aria-label={tr("المؤشرات")} className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)}>
       {items.map((kpi) => (
         <KpiTile key={kpi.id} kpi={kpi} compareLabel={compareLabel} />
       ))}

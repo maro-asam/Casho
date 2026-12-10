@@ -16,6 +16,7 @@ import { SubmitRow, formValues, useLeadAction } from "./form-kit";
 import { LeadPriorityTag } from "./lead-ui";
 import { LostReasonFields } from "./lead-work-actions";
 import { toneDotClass } from "@/components/saas-page";
+import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
 export type PipelineCard = {
   id: string;
@@ -30,7 +31,7 @@ export type PipelineCard = {
 };
 export type PipelineColumnData = { status: LeadStatus; count: number; leads: PipelineCard[] };
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 function Card({ lead, status, now }: { lead: PipelineCard; status: LeadStatus; now: Date }) {
   const locked = status === "CONVERTED";
@@ -40,9 +41,9 @@ function Card({ lead, status, now }: { lead: PipelineCard; status: LeadStatus; n
     <li ref={setNodeRef} style={style} className={cn("rounded-[14px] bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_0_0_0.5px_var(--border)]", isDragging && "relative z-50 shadow-xl")}>
       <div className="flex items-start gap-1.5 p-3">
         {locked ? (
-          <Lock className="mt-0.5 size-3.5 shrink-0 text-(--label-3)" aria-label="التحويل مقفول" />
+          <Lock className="mt-0.5 size-3.5 shrink-0 text-(--label-3)" aria-label={tr("التحويل مقفول")} />
         ) : (
-          <button type="button" {...listeners} {...attributes} aria-label={`اسحب ${lead.businessName} لمرحلة تانية`} className="-ms-1 mt-0.5 cursor-grab touch-none rounded text-(--label-3) hover:text-foreground active:cursor-grabbing">
+          <button type="button" {...listeners} {...attributes} aria-label={tr("اسحب {0} لمرحلة تانية", lead.businessName)} className="-ms-1 mt-0.5 cursor-grab touch-none rounded text-(--label-3) hover:text-foreground active:cursor-grabbing">
             <GripVertical className="size-4" />
           </button>
         )}
@@ -53,7 +54,7 @@ function Card({ lead, status, now }: { lead: PipelineCard; status: LeadStatus; n
             <LeadPriorityTag priority={lead.priority} score={lead.score} />
           </div>
           <div className="flex items-center justify-between gap-2 text-[12px] text-muted-foreground">
-            <span className="truncate">{lead.repName ?? "مش متسند"}</span>
+            <span className="truncate">{lead.repName ?? tr("مش متسند")}</span>
             {lead.nextFollowUpAt && (
               <span className={cn("inline-flex shrink-0 items-center gap-1", lead.nextFollowUpAt.getTime() < now.getTime() && "text-(--sys-red)")}>
                 <CalendarClock className="size-3" />
@@ -90,11 +91,11 @@ function Column({ column, now, hiddenCount }: { column: PipelineColumnData; now:
         {column.leads.map((l) => (
           <Card key={l.id} lead={l} status={column.status} now={now} />
         ))}
-        {column.leads.length === 0 && <li className="px-2 py-6 text-center text-[12px] text-muted-foreground">{column.status === "CONVERTED" ? "بيتملى لوحده مع أول اشتراك" : "اسحب ليد هنا"}</li>}
+        {column.leads.length === 0 && <li className="px-2 py-6 text-center text-[12px] text-muted-foreground">{column.status === "CONVERTED" ? tr("بيتملى لوحده مع أول اشتراك") : tr("اسحب ليد هنا")}</li>}
         {hiddenCount > 0 && (
           <li className="px-2 py-1.5 text-center">
             <Link href={`/admin/leads/list?status=${column.status}`} className="text-[12px] text-primary">
-              و{nf.format(hiddenCount)} كمان — افتحهم في القايمة
+              {tr("و{0} كمان — افتحهم في القايمة", nf.format(hiddenCount))}
             </Link>
           </li>
         )}
@@ -140,19 +141,19 @@ export function PipelineBoard({ columns: initial, now }: { columns: PipelineColu
     const hasRep = e.active.data.current?.hasRep as boolean | undefined;
     const id = String(e.active.id);
     if (!to || !from || to === from) return;
-    if (to === "CONVERTED") return toast.error("التحويل بيتسجل لوحده مع أول اشتراك — أو اربط الليد بحسابه من صفحته");
-    if (to === "NEW" && hasRep) return toast.error("الليد متسند لمندوب — شيله من المندوب الأول");
-    if (to === "ASSIGNED" && !hasRep) return toast.error("اسند الليد لمندوب الأول");
+    if (to === "CONVERTED") return toast.error(tr("التحويل بيتسجل لوحده مع أول اشتراك — أو اربط الليد بحسابه من صفحته"));
+    if (to === "NEW" && hasRep) return toast.error(tr("الليد متسند لمندوب — شيله من المندوب الأول"));
+    if (to === "ASSIGNED" && !hasRep) return toast.error(tr("اسند الليد لمندوب الأول"));
     if (to === "LOST") return setLostFor({ id, from });
 
     move(id, from, to);
     startTransition(async () => {
       const res = await bulkLeadStatusAction({ leadIds: [id], status: to });
       if (!res.success) {
-        toast.error(res.message);
+        toast.error(trv(res.message));
         move(id, to, from);
       } else {
-        toast.success(`اتنقل لـ«${STATUS_META[to].label}»`);
+        toast.success(tr("اتنقل لـ«{0}»", STATUS_META[to].label));
         router.refresh();
       }
     });
@@ -166,7 +167,7 @@ export function PipelineBoard({ columns: initial, now }: { columns: PipelineColu
   return (
     <>
       <DndContext sensors={sensors} onDragEnd={onDragEnd}>
-        <div className="relative -mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0" role="region" aria-label="مراحل الليدز" tabIndex={0}>
+        <div className="relative -mx-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0" role="region" aria-label={tr("مراحل الليدز")} tabIndex={0}>
           <div className="flex min-w-max gap-3">
             {columns.map((c) => (
               <Column key={c.status} column={c} now={now} hiddenCount={Math.max(0, c.count - c.leads.length)} />
@@ -177,12 +178,12 @@ export function PipelineBoard({ columns: initial, now }: { columns: PipelineColu
       <Dialog open={!!lostFor} onOpenChange={(o) => !o && setLostFor(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>خسرنا الليد ده؟</DialogTitle>
-            <DialogDescription>السبب بيتسجل في تاريخه، والمتابعات المفتوحة بتتلغي.</DialogDescription>
+            <DialogTitle>{tr("خسرنا الليد ده؟")}</DialogTitle>
+            <DialogDescription>{tr("السبب بيتسجل في تاريخه، والمتابعات المفتوحة بتتلغي.")}</DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => lostFor && lost.submit({ ...formValues(e), leadIds: [lostFor.id], status: "LOST" })}>
             <LostReasonFields errors={lost.errors} />
-            <SubmitRow pending={lost.pending} label="سجّل الخسارة" destructive />
+            <SubmitRow pending={lost.pending} label={tr("سجّل الخسارة")} destructive />
           </form>
         </DialogContent>
       </Dialog>

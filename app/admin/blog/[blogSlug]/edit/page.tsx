@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/saas-page";
 import EditBlogForm from "../../_components/EditBlogForm";
 import { BackLink } from "../../../_components/admin-ui";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
 
 
 type EditBlogRouteProps = {
@@ -55,8 +56,8 @@ const EditBlogRoute = async ({ params }: EditBlogRouteProps) => {
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/blog">كل المقالات</BackLink>
-      <PageHeader title="تعديل المقال" description={blog.title} />
+      <BackLink href="/admin/blog">{tr("كل المقالات")}</BackLink>
+      <PageHeader title={tr("تعديل المقال")} description={blog.title} />
 
       {/* Form */}
 

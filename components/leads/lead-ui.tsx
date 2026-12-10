@@ -4,6 +4,7 @@ import { Flame } from "lucide-react";
 import { StatusText, Tag } from "@/components/saas-page";
 import { PRIORITY_META, STATUS_META } from "@/lib/leads/constants";
 import { cn } from "@/lib/utils";
+import { numberFormat, tr } from "@/lib/i18n/dashboard";
 
 /** Server-safe building blocks shared by the admin and the Sales lead pages. */
 
@@ -18,7 +19,7 @@ export function LeadPriorityTag({ priority, score }: { priority: LeadPriority; s
     <Tag tone={meta.tone}>
       {priority === "HOT" && <Flame className="-ms-0.5 size-3" strokeWidth={2.4} />}
       {meta.label}
-      {score !== undefined && <span className="tabular-nums text-muted-foreground">· {new Intl.NumberFormat("ar-EG").format(score)}</span>}
+      {score !== undefined && <span className="tabular-nums text-muted-foreground">· {numberFormat().format(score)}</span>}
     </Tag>
   );
 }
@@ -31,7 +32,7 @@ export function ScoreMeter({ score, className }: { score: number; className?: st
       <span className="h-1.5 w-16 overflow-hidden rounded-full bg-(--fill-3)" aria-hidden>
         <span className={cn("block h-full rounded-full", tone)} style={{ width: `${Math.max(4, score)}%` }} />
       </span>
-      <span className="text-[13px] tabular-nums text-muted-foreground">{new Intl.NumberFormat("ar-EG").format(score)}/١٠٠</span>
+      <span className="text-[13px] tabular-nums text-muted-foreground">{tr("{0}/١٠٠", numberFormat().format(score))}</span>
     </span>
   );
 }

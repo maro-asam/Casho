@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { ChevronLeft, LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
+import { ChevronLeft, Languages, LogOut, Moon, ShieldCheck, Sun, UserRound } from "lucide-react";
 
 import { LogoutAction } from "@/actions/auth/logout.actions";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { currentLocale, tr, tdir } from "@/lib/i18n/dashboard";
+import { useSwitchLocale } from "@/lib/i18n/dashboard/use-switch-locale";
 import type { AdminNavItem } from "./admin-nav";
 
 export type AdminViewer = { id: string; name: string | null; email: string; role: string };
@@ -26,7 +28,7 @@ function ThemeToggle() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="تبديل الوضع الداكن"
+      aria-label={tr("تبديل الوضع الداكن")}
       className="relative size-10 rounded-full text-foreground/80 hover:bg-muted hover:text-foreground"
     >
       <Sun className="size-4 scale-100 rotate-0 transition-transform dark:scale-0 dark:-rotate-90" />
@@ -38,11 +40,13 @@ function ThemeToggle() {
 function AccountMenu({ viewer, analyticsOnly }: { viewer: AdminViewer; analyticsOnly: boolean }) {
   const [isLoggingOut, startLogout] = useTransition();
   const display = viewer.name?.trim() || viewer.email;
+  const locale = currentLocale();
+  const { switchTo, pending: switching } = useSwitchLocale();
 
   return (
-    <DropdownMenu dir="rtl" modal={false}>
+    <DropdownMenu dir={tdir()} modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="قائمة الحساب" className="size-10 rounded-full">
+        <Button variant="ghost" size="icon" aria-label={tr("قائمة الحساب")} className="size-10 rounded-full">
           <span className="grid size-8 place-items-center rounded-full bg-linear-to-b from-[#a1a1a6] to-[#8e8e93] text-xs font-semibold text-white">
             {display.slice(0, 1).toUpperCase()}
           </span>
@@ -62,18 +66,30 @@ function AccountMenu({ viewer, analyticsOnly }: { viewer: AdminViewer; analytics
             <DropdownMenuItem asChild>
               <Link href={`/admin/users/${viewer.id}`}>
                 <UserRound />
-                حسابي
+                {tr("حسابي")}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link href="/admin/security">
                 <ShieldCheck />
-                سجل الأمان
+                {tr("سجل الأمان")}
               </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
           </>
         )}
+        <DropdownMenuItem
+          disabled={switching}
+          onSelect={(e) => {
+            e.preventDefault();
+            switchTo(locale === "ar" ? "en" : "ar");
+          }}
+        >
+          <Languages />
+          {/* Always named in the target language, so it's findable either way. */}
+          <span lang={locale === "ar" ? "en" : "ar"}>{locale === "ar" ? "English" : "العربية"}{/* i18n-ignore */}</span>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         {/* Not a <form>: selecting an item unmounts the menu before the browser submits. */}
         <DropdownMenuItem
           variant="destructive"
@@ -84,7 +100,7 @@ function AccountMenu({ viewer, analyticsOnly }: { viewer: AdminViewer; analytics
           }}
         >
           <LogOut />
-          {isLoggingOut ? "جارٍ تسجيل الخروج…" : "تسجيل الخروج"}
+          {isLoggingOut ? tr("جارٍ تسجيل الخروج…") : tr("تسجيل الخروج")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -102,7 +118,7 @@ export default function AdminTopbar({
   analyticsOnly?: boolean;
   menuSlot?: React.ReactNode;
 }) {
-  const title = active && active.href !== "/admin" ? active.name : "نظرة عامة";
+  const title = active && active.href !== "/admin" ? active.name : tr("نظرة عامة");
 
   return (
     <div className="sticky top-0 z-30 px-3 pt-3 sm:px-5">
@@ -114,11 +130,11 @@ export default function AdminTopbar({
       <header className="apple-glass relative flex h-14 items-center gap-2 rounded-full ps-4 pe-2 sm:ps-5">
         {menuSlot}
 
-        <nav aria-label="مسار الصفحة" className="min-w-0 flex-1">
+        <nav aria-label={tr("مسار الصفحة")} className="min-w-0 flex-1">
           <ol className="flex min-w-0 items-center gap-1.5 text-sm">
-            <li className="hidden text-muted-foreground sm:block">الإدارة</li>
+            <li className="hidden text-muted-foreground sm:block">{tr("الإدارة")}</li>
             <li aria-hidden className="hidden text-muted-foreground/50 sm:block">
-              <ChevronLeft className="size-3.5" />
+              <ChevronLeft className="size-3.5 ltr:-scale-x-100" />
             </li>
             <li className="truncate text-[15px] font-semibold">{title}</li>
           </ol>

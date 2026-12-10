@@ -9,6 +9,7 @@
  */
 import type { LeadBusinessSize, LeadPriority, LeadStatus } from "@prisma/client";
 import { normalizePhone, isEgyptianMobile } from "./normalize";
+import { tr } from "@/lib/i18n/dashboard";
 
 export type ScoreInput = {
   instagram: string | null;
@@ -33,21 +34,21 @@ const INTERESTED_OR_LATER: LeadStatus[] = ["INTERESTED", "DEMO_SCHEDULED", "NEGO
 const DEMO_OR_LATER: LeadStatus[] = ["DEMO_SCHEDULED", "NEGOTIATION", "CONVERTED"];
 
 export const SCORE_CRITERIA: ScoreCriterion[] = [
-  { key: "instagram", label: "عنده حساب إنستجرام", points: 10, met: (l) => !!l.instagram },
-  { key: "website", label: "عنده موقع", points: 10, met: (l) => !!l.website },
+  { key: "instagram", get label() { return tr("عنده حساب إنستجرام"); }, points: 10, met: (l) => !!l.instagram },
+  { key: "website", get label() { return tr("عنده موقع"); }, points: 10, met: (l) => !!l.website },
   {
     key: "whatsapp",
-    label: "رقم واتساب صحيح",
+    get label() { return tr("رقم واتساب صحيح"); },
     points: 10,
     met: (l) => {
       const n = normalizePhone(l.whatsapp);
       return !!n && (isEgyptianMobile(n) || n.startsWith("+"));
     },
   },
-  { key: "interested", label: "مهتم بكاشو", points: 20, met: (l) => INTERESTED_OR_LATER.includes(l.status) },
-  { key: "demo", label: "اتحدد له ديمو", points: 20, met: (l) => l.hadDemo || DEMO_OR_LATER.includes(l.status) },
-  { key: "established", label: "نشاط ثابت (مش لسه بادئ)", points: 15, met: (l) => l.businessSize === "MEDIUM" || l.businessSize === "LARGE" },
-  { key: "responded", label: "رد على تواصل قبل كده", points: 10, met: (l) => l.responded },
+  { key: "interested", get label() { return tr("مهتم بكاشو"); }, points: 20, met: (l) => INTERESTED_OR_LATER.includes(l.status) },
+  { key: "demo", get label() { return tr("اتحدد له ديمو"); }, points: 20, met: (l) => l.hadDemo || DEMO_OR_LATER.includes(l.status) },
+  { key: "established", get label() { return tr("نشاط ثابت (مش لسه بادئ)"); }, points: 15, met: (l) => l.businessSize === "MEDIUM" || l.businessSize === "LARGE" },
+  { key: "responded", get label() { return tr("رد على تواصل قبل كده"); }, points: 10, met: (l) => l.responded },
 ];
 
 const MAX_POINTS = SCORE_CRITERIA.reduce((s, c) => s + c.points, 0);

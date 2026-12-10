@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n/dashboard";
 /**
  * Shared constants of the Analytics Center — safe to import from the browser
  * SDK, the collector and the admin pages alike (no server-only imports).
@@ -70,24 +71,24 @@ export type DeviceBucket = keyof typeof BUCKET_WIDTH;
 
 /** Events the platform emits itself — the Event Explorer labels these. Custom names are allowed too. */
 export const KNOWN_EVENTS = {
-  page_view: "مشاهدة صفحة",
-  session_start: "بداية زيارة",
-  click: "نقرة",
-  cta_clicked: "نقرة على زر دعوة (CTA)",
-  form_started: "بدأ يملأ فورم",
-  form_submitted: "أرسل فورم",
-  js_error: "خطأ JavaScript",
-  resource_error: "ملف ما اتحملش",
-  request_failed: "طلب شبكة فشل",
-  web_vital: "مؤشر أداء (Web Vital)",
-  signup_completed: "تسجيل حساب (مؤكد)",
-  store_created: "إنشاء متجر (مؤكد)",
-  login: "تسجيل دخول (مؤكد)",
-  subscription_selected: "اختيار باقة (مؤكد)",
-  payment_initiated: "بدء دفع (مؤكد)",
-  add_to_cart: "إضافة للسلة",
-  checkout_started: "فتح صفحة الدفع في المتجر",
-  order_placed: "طلب في المتجر (مؤكد)",
+  get page_view() { return tr("مشاهدة صفحة"); },
+  get session_start() { return tr("بداية زيارة"); },
+  get click() { return tr("نقرة"); },
+  get cta_clicked() { return tr("نقرة على زر دعوة (CTA)"); },
+  get form_started() { return tr("بدأ يملأ فورم"); },
+  get form_submitted() { return tr("أرسل فورم"); },
+  get js_error() { return tr("خطأ JavaScript"); },
+  get resource_error() { return tr("ملف ما اتحملش"); },
+  get request_failed() { return tr("طلب شبكة فشل"); },
+  get web_vital() { return tr("مؤشر أداء (Web Vital)"); },
+  get signup_completed() { return tr("تسجيل حساب (مؤكد)"); },
+  get store_created() { return tr("إنشاء متجر (مؤكد)"); },
+  get login() { return tr("تسجيل دخول (مؤكد)"); },
+  get subscription_selected() { return tr("اختيار باقة (مؤكد)"); },
+  get payment_initiated() { return tr("بدء دفع (مؤكد)"); },
+  get add_to_cart() { return tr("إضافة للسلة"); },
+  get checkout_started() { return tr("فتح صفحة الدفع في المتجر"); },
+  get order_placed() { return tr("طلب في المتجر (مؤكد)"); },
 } as const;
 
 /** Events recorded by the server after the database write succeeded — never from the browser. */

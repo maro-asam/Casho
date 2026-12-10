@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import type { UserRole } from "@prisma/client";
 import { getCurrentSession } from "@/lib/auth/session";
 import { prisma } from "@/lib/prisma";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 import { MEDIA_BUYER_HOME, canOpenAdminPanel, isAdminRole, isMediaBuyer } from "./panel-roles";
 
 export type PanelUser = { id: string; email: string; role: UserRole };
@@ -17,11 +18,15 @@ const loadSignedInUser = cache(async (): Promise<PanelUser | null> => {
 /**
  * Anyone the admin shell is for (admins and media buyers). Signed out → /login;
  * anyone else → null (callers decide: a page shows 404, a route answers 403).
+ * Every admin and Analytics Center page passes through here first, so this is
+ * also where the panel's language (the user's dashboard locale) is loaded.
  */
 export async function getPanelUser(): Promise<PanelUser | null> {
   const user = await loadSignedInUser();
   if (!user) redirect("/login");
-  return canOpenAdminPanel(user.role) ? user : null;
+  if (!canOpenAdminPanel(user.role)) return null;
+  await loadDashboardLocale();
+  return user;
 }
 
 /**

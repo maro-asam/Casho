@@ -3,7 +3,7 @@ import type { PillTone } from "@/components/saas-page/status-pill";
 
 // Casho Sharks vocabulary: tracks, the benefits Casho can actually deliver,
 // the review rubric and status labels. Bilingual where the public site or the
-// merchant dashboard show it; admin pages read `.ar`.
+// merchant dashboard show it; admin pages show it in the admin's language (`bilingual()`).
 
 export type Bilingual = { ar: string; en: string };
 export const pick = (label: Bilingual, lang: "ar" | "en") => label[lang];
@@ -51,12 +51,12 @@ export const benefitsForTrack = (track: SharksTrack) => BENEFIT_KEYS.filter((k) 
 
 /** Evaluation rubric — totals 100. */
 export const RUBRIC = [
-  { key: "product", max: 20, ar: "جودة المنتج أو الخدمة" },
-  { key: "demand", max: 20, ar: "دليل على وجود طلب" },
-  { key: "founder", max: 20, ar: "التزام المؤسس وقدرته على التنفيذ" },
-  { key: "growth", max: 15, ar: "فرص النمو" },
-  { key: "experience", max: 10, ar: "تجربة العميل" },
-  { key: "clarity", max: 15, ar: "وضوح الاستخدام المقترح للدعم" },
+  { key: "product", max: 20, ar: "جودة المنتج أو الخدمة", en: "Product or service quality" },
+  { key: "demand", max: 20, ar: "دليل على وجود طلب", en: "Evidence of demand" },
+  { key: "founder", max: 20, ar: "التزام المؤسس وقدرته على التنفيذ", en: "Founder commitment and ability to execute" },
+  { key: "growth", max: 15, ar: "فرص النمو", en: "Growth opportunities" },
+  { key: "experience", max: 10, ar: "تجربة العميل", en: "Customer experience" },
+  { key: "clarity", max: 15, ar: "وضوح الاستخدام المقترح للدعم", en: "Clarity of the proposed use of support" },
 ] as const;
 export type RubricKey = (typeof RUBRIC)[number]["key"];
 

@@ -1,4 +1,4 @@
-// Merchant-dashboard i18n checker + key extractor.
+// Merchant-dashboard + admin-panel i18n checker + key extractor.
 //
 //   node scripts/i18n/check.mjs            → report problems, write scripts/i18n/keys.json
 //   node scripts/i18n/check.mjs --missing  → also list keys with no English entry
@@ -21,17 +21,37 @@ const SCOPE = [
   "components/common",
   "components/payments",
   "lib/i18n/dashboard",
+  // The admin panel (and the sales / leads components it shares with /sales).
+  "app/admin",
+  "components/sales",
+  "components/leads",
 ];
 // Server-side message sources: not rewritten, but their static strings are
 // looked up at runtime when shown in a toast/error (trv).
-const MESSAGE_SOURCES = ["actions", "validations", "lib/store", "lib/inventory", "lib/entitlements", "lib/shipping", "lib/offers", "lib/pos", "lib/crm", "lib/coupons", "lib/integrations", "lib/billing", "lib/balance-ui", "lib/custom-domain", "lib/domains", "lib/notifications", "lib/reviews"];
-const MESSAGE_SKIP = ["actions/admin", "actions/sales", "lib/notifications/email"];
+const MESSAGE_SOURCES = [
+  "actions", "validations", "lib/store", "lib/inventory", "lib/entitlements", "lib/shipping", "lib/offers", "lib/pos", "lib/crm", "lib/coupons",
+  "lib/integrations", "lib/billing", "lib/balance-ui", "lib/custom-domain", "lib/domains", "lib/notifications", "lib/reviews",
+  // What the admin panel's actions answer with.
+  "lib/leads", "lib/sharks", "lib/admin", "lib/showcase", "lib/sales/workflow.ts", "lib/sales/rules.ts", "lib/sales/campaign.ts", "lib/sales/attribution.ts",
+  "lib/sales/engine.ts", "lib/cloudinary-upload.ts", "lib/analytics/funnels.ts",
+];
+// Server text that never reaches a screen in the dashboard or the admin panel: emails, CSV columns, the reps' own panel.
+const MESSAGE_SKIP = ["actions/sales", "lib/notifications/email", "lib/leads/export.ts", "lib/leads/notify.ts", "lib/leads/import.ts", "lib/leads/normalize.ts"];
 
 const project = new Project({ tsConfigFilePath: path.join(ROOT, "tsconfig.json") });
 const rel = (sf) => path.relative(ROOT, sf.getFilePath());
 const under = (f, dirs) => dirs.some((d) => f.startsWith(d + "/") || f === d);
 const FN = new Set([SyntaxKind.FunctionDeclaration, SyntaxKind.ArrowFunction, SyntaxKind.FunctionExpression, SyntaxKind.MethodDeclaration, SyntaxKind.GetAccessor, SyntaxKind.SetAccessor, SyntaxKind.Constructor]);
-const inFunction = (n) => !!n.getFirstAncestor((a) => FN.has(a.getKind()));
+// A callback handed to an array method (`.map(…)`) runs right away, so at module level it
+// still runs at module load: only a function that is called later counts.
+const EAGER = new Set(["map", "flatMap", "filter", "reduce", "forEach", "find", "some", "every", "sort", "fromEntries", "entries"]);
+const runsLater = (fn) => {
+  const call = fn.getParent();
+  if (!Node.isCallExpression(call) || !call.getArguments().includes(fn)) return true;
+  const callee = call.getExpression();
+  return !(Node.isPropertyAccessExpression(callee) && EAGER.has(callee.getName()));
+};
+const inFunction = (n) => !!n.getFirstAncestor((a) => FN.has(a.getKind()) && runsLater(a));
 
 const keys = new Map(); // key -> Set(file)
 const messageKeys = new Map();
@@ -86,7 +106,10 @@ for (const sf of project.getSourceFiles()) {
         const isTrArg = Node.isCallExpression(p) && ["tr", "trIn", "lazyList"].includes(p.getExpression().getText());
         const listCall = Node.isArrayLiteralExpression(p) ? p.getFirstAncestor((a) => !Node.isAsExpression(a) && !Node.isParenthesizedExpression(a) && !Node.isArrayLiteralExpression(a)) : null;
         const inList = !!listCall && Node.isCallExpression(listCall) && listCall.getExpression().getText() === "lazyList";
-        const ok = isTrArg || inList || (Node.isPropertyAssignment(p) && p.getNameNode() === n) || Node.isCaseClause(p) || Node.isLiteralTypeNode(p) || (Node.isBinaryExpression(p) && /^[!=]==?$/.test(p.getOperatorToken().getText())) || Node.isExpressionStatement(p) || (Node.isJsxAttribute(p) && ["key", "value", "id", "name", "dir", "lang"].includes(p.getNameNode().getText()));
+        // bilingual({ ar: "…", en: "…" }): the English sits next to it (a word whose dictionary meaning is wrong here).
+        const bilingualCall = Node.isPropertyAssignment(p) && p.getName() === "ar" ? p.getParent()?.getParent() : null;
+        const inBilingual = !!bilingualCall && Node.isCallExpression(bilingualCall) && bilingualCall.getExpression().getText() === "bilingual";
+        const ok = isTrArg || inList || inBilingual || (Node.isPropertyAssignment(p) && p.getNameNode() === n) || Node.isCaseClause(p) || Node.isLiteralTypeNode(p) || (Node.isBinaryExpression(p) && /^[!=]==?$/.test(p.getOperatorToken().getText())) || Node.isExpressionStatement(p) || (Node.isJsxAttribute(p) && ["key", "value", "id", "name", "dir", "lang"].includes(p.getNameNode().getText()));
         const ignored = /i18n-ignore/.test(sf.getFullText().split("\n").slice(Math.max(0, n.getStartLineNumber() - 6), n.getEndLineNumber() + 1).join("\n"));
         if (!ok && !ignored && !f.startsWith("lib/i18n/")) problems.push(`${f}:${n.getStartLineNumber()}  unwrapped: ${n.getLiteralValue().slice(0, 60)}`);
         if (inList) add(keys, n.getLiteralValue(), f);

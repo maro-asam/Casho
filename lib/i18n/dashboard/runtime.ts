@@ -125,6 +125,11 @@ export function lazyList<T extends readonly unknown[]>(list: T): T {
   });
 }
 
+/** A label that carries both languages (`{ ar, en }`, e.g. lib/sharks/catalog, lib/showcase/catalog), in the current one. */
+export function bilingual(label: { ar: string; en: string }): string {
+  return label[currentLocale()];
+}
+
 /** Translate with an explicit locale (route handlers, exports, emails). */
 export function trIn(locale: Locale, source: string, ...args: unknown[]): string {
   if (locale === "ar") return interpolate(source, args);

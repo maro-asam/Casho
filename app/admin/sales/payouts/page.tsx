@@ -9,6 +9,7 @@ import { fmtDate, fmtDateTime, fmtMoney, fmtNum } from "@/lib/sales/format";
 import { getPayableItems, listPayouts, listPendingWithdrawals } from "@/lib/sales/queries";
 import { RecordPayoutDialog } from "../_components/sales-dialogs";
 import { WithdrawalRequests } from "../_components/withdrawal-requests";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default async function AdminSalesPayoutsPage() {
   await requireAdminPage();
@@ -39,19 +40,19 @@ export default async function AdminSalesPayoutsPage() {
       <KpiStrip
         items={[
           {
-            label: "مستحق دلوقتي",
+            label: tr("مستحق دلوقتي"),
             value: fmtMoney(owedTotal),
-            hint: owedCount > 0 ? `لـ ${fmtNum(owedCount)} ${owedCount === 1 ? "مندوب" : "مندوبين"}` : "مفيش حد مستني صرف",
+            hint: owedCount === 0 ? tr("مفيش حد مستني صرف") : owedCount === 1 ? tr("لمندوب واحد") : tr("لـ {0} مندوبين", fmtNum(owedCount)),
           },
           {
-            label: "اتصرف من أول يوم",
+            label: tr("اتصرف من أول يوم"),
             value: fmtMoney(paid._sum.amount ?? 0),
-            hint: `على ${fmtNum(paid._count._all)} تحويل`,
+            hint: tr("على {0} تحويل", fmtNum(paid._count._all)),
           },
           {
-            label: "آخر صرف",
+            label: tr("آخر صرف"),
             value: last ? fmtMoney(last.amount) : "—",
-            hint: last ? `${last.salesRep.user.name ?? last.salesRep.user.email} · ${fmtDate(last.paidAt)}` : "لسه مفيش صرف",
+            hint: last ? `${last.salesRep.user.name ?? last.salesRep.user.email} · ${fmtDate(last.paidAt)}` : tr("لسه مفيش صرف"),
           },
         ]}
       />
@@ -59,11 +60,11 @@ export default async function AdminSalesPayoutsPage() {
       <WithdrawalRequests requests={requests} payables={payableByRep} />
 
       <Card
-        title="المستحق لكل مندوب"
-        subtitle="العمولات المعتمدة اللي لسه متصرفتش ± التسويات والمكافآت والخصومات. سجّل الصرف بعد التحويل الفعلي — تغيير الحالة لوحده مش معناه إن الفلوس وصلت."
+        title={tr("المستحق لكل مندوب")}
+        subtitle={tr("العمولات المعتمدة اللي لسه متصرفتش ± التسويات والمكافآت والخصومات. سجّل الصرف بعد التحويل الفعلي — تغيير الحالة لوحده مش معناه إن الفلوس وصلت.")}
       >
         {rows.length === 0 ? (
-          <CardEmpty>مفيش مندوبين لسه.</CardEmpty>
+          <CardEmpty>{tr("مفيش مندوبين لسه.")}</CardEmpty>
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:72px]">
             {rows.map(({ rep, payable, request }) => {
@@ -82,21 +83,21 @@ export default async function AdminSalesPayoutsPage() {
                       </Link>
                       {rep.status === "DISABLED" && (
                         <StatusText tone="danger" className="text-[12px]">
-                          موقوف
+                          {tr("موقوف")}
                         </StatusText>
                       )}
                       {request && (
                         <StatusText tone="warning" className="text-[12px]">
-                          طالب سحب
+                          {tr("طالب سحب")}
                         </StatusText>
                       )}
                     </div>
                     <p className="text-[13px] text-muted-foreground tabular-nums">
                       {owed
-                        ? `${fmtNum(payable.commissionIds.length)} عمولة${payable.adjustmentIds.length ? ` · ${fmtNum(payable.adjustmentIds.length)} تسوية` : ""}${payable.repAdjustmentIds.length ? ` · ${fmtNum(payable.repAdjustmentIds.length)} مكافأة/خصم` : ""}`
+                        ? tr("{0} عمولة{1}{2}", fmtNum(payable.commissionIds.length), payable.adjustmentIds.length ? tr(" · {0} تسوية", fmtNum(payable.adjustmentIds.length)) : "", payable.repAdjustmentIds.length ? tr(" · {0} مكافأة/خصم", fmtNum(payable.repAdjustmentIds.length)) : "")
                         : payable.total < 0
-                          ? "خصومات أكبر من المستحق — بتترحّل"
-                          : "مفيش مستحقات"}
+                          ? tr("خصومات أكبر من المستحق — بتترحّل")
+                          : tr("مفيش مستحقات")}
                     </p>
                   </div>
                   <span className={owed ? "text-[17px] font-bold tabular-nums" : "text-[15px] text-muted-foreground tabular-nums"}>
@@ -110,9 +111,9 @@ export default async function AdminSalesPayoutsPage() {
         )}
       </Card>
 
-      <Card title="سجل الصرف" subtitle="آخر ١٠٠ تحويل متسجل، الأحدث الأول.">
+      <Card title={tr("سجل الصرف")} subtitle={tr("آخر ١٠٠ تحويل متسجل، الأحدث الأول.")}>
         {payouts.length === 0 ? (
-          <Unavailable icon={Banknote} title="مفيش صرف متسجل لسه" description="أول ما تسجّل تحويل لمندوب هيظهر هنا بتاريخه ومرجعه." className="py-12" />
+          <Unavailable icon={Banknote} title={tr("مفيش صرف متسجل لسه")} description={tr("أول ما تسجّل تحويل لمندوب هيظهر هنا بتاريخه ومرجعه.")} className="py-12" />
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:72px]">
             {payouts.map((p) => (
@@ -137,10 +138,9 @@ export default async function AdminSalesPayoutsPage() {
                 </div>
                 <div className="hidden w-44 shrink-0 md:block">
                   <p className="text-[13px] text-foreground/80 tabular-nums">
-                    {fmtNum(p._count.commissions)} عمولة{p._count.adjustments ? ` · ${fmtNum(p._count.adjustments)} تسوية` : ""}
-                    {p._count.repAdjustments ? ` · ${fmtNum(p._count.repAdjustments)} مكافأة/خصم` : ""}
+                    {tr("{0} عمولة{1}{2}", fmtNum(p._count.commissions), p._count.adjustments ? tr(" · {0} تسوية", fmtNum(p._count.adjustments)) : "", p._count.repAdjustments ? tr(" · {0} مكافأة/خصم", fmtNum(p._count.repAdjustments)) : "")}
                   </p>
-                  <p className="text-[12px] text-muted-foreground">سُجّل {fmtDateTime(p.createdAt)}</p>
+                  <p className="text-[12px] text-muted-foreground">{tr("سُجّل {0}", fmtDateTime(p.createdAt))}</p>
                 </div>
                 <span className="w-28 shrink-0 text-end text-[17px] font-bold tabular-nums">{fmtMoney(p.amount)}</span>
               </li>

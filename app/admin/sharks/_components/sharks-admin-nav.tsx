@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 const TABS = [
-  { href: "/admin/sharks", label: "الطلبات" },
-  { href: "/admin/sharks/stories", label: "القصص" },
-  { href: "/admin/sharks/settings", label: "إعدادات البرنامج" },
+  { href: "/admin/sharks", get label() { return tr("الطلبات"); } },
+  { href: "/admin/sharks/stories", get label() { return tr("القصص"); } },
+  { href: "/admin/sharks/settings", get label() { return tr("إعدادات البرنامج"); } },
 ];
 
 export function SharksAdminNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="أقسام Casho Sharks" className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+    <nav aria-label={tr("أقسام Casho Sharks")} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px]">
         {TABS.map((tab) => {
           const active =

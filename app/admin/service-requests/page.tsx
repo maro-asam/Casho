@@ -22,13 +22,19 @@ import { ActionButton } from "../_components/action-button";
 import { StatusMenu } from "../_components/status-menu";
 import { SERVICE_STATUS_META, fmtDateTime, fmtRelative, pickEnum } from "../_lib/format";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "طلبات الخدمات" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("طلبات الخدمات") };
+}
 
 const PAGE_SIZE = 15;
 const BASE_PATH = "/admin/service-requests";
 const POWERED_BY = "remove_powered_by_casho";
-const STATUS_OPTIONS = (Object.keys(SERVICE_STATUS_META) as ServiceRequestStatus[]).map((value) => ({ value, ...SERVICE_STATUS_META[value] }));
+/** Read at render: spreading the labels copies them in the language of the moment. */
+const statusOptions = () => (Object.keys(SERVICE_STATUS_META) as ServiceRequestStatus[]).map((value) => ({ value, ...SERVICE_STATUS_META[value] }));
 
 function waLink(n: string) {
   return `https://wa.me/${n.replace(/[^\d]/g, "")}`;
@@ -81,42 +87,42 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
 
   return (
     <div className="space-y-6">
-      <PageHeader title="طلبات الخدمات" description="طلبات الخدمات المدفوعة والإضافات من التجار. غيّر الحالة بعد كل تواصل عشان التاجر يتابع." />
+      <PageHeader title={tr("طلبات الخدمات")} description={tr("طلبات الخدمات المدفوعة والإضافات من التجار. غيّر الحالة بعد كل تواصل عشان التاجر يتابع.")} />
 
       <div className="space-y-4">
         <Segmented
-          label="حالة الطلب"
+          label={tr("حالة الطلب")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
-            ...STATUS_OPTIONS.map((o) => ({ label: o.label, value: o.value, count: counts[o.value] ?? 0 })),
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            ...statusOptions().map((o) => ({ label: o.label, value: o.value, count: counts[o.value] ?? 0 })),
           ]}
         />
 
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث بالاسم أو الموبايل أو المتجر أو الخدمة" />
-              <SelectFilter param="service" allLabel="كل الخدمات" label="الخدمة" options={serviceOptions} className="sm:w-52" />
+              <SearchInput placeholder={tr("ابحث بالاسم أو الموبايل أو المتجر أو الخدمة")} />
+              <SelectFilter param="service" allLabel={tr("كل الخدمات")} label={tr("الخدمة")} options={serviceOptions} className="sm:w-52" />
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="طلب" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("طلب")} />}
         >
           {requests.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش طلبات بالفلاتر دي"
+                title={tr("مفيش طلبات بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={BriefcaseBusiness} title="مفيش طلبات خدمات لسه" description="لما تاجر يطلب خدمة من صفحة الخدمات هتظهر هنا." />
+              <Unavailable icon={BriefcaseBusiness} title={tr("مفيش طلبات خدمات لسه")} description={tr("لما تاجر يطلب خدمة من صفحة الخدمات هتظهر هنا.")} />
             )
           ) : (
             <ul className="divide-y divide-border">
@@ -144,7 +150,7 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                         )}
                       </p>
                       {r.notes && <p className="whitespace-pre-wrap wrap-break-word text-sm leading-6 text-muted-foreground">{r.notes}</p>}
-                      {r.adminNote && <p className="text-xs text-muted-foreground">ملاحظة الأدمن: {r.adminNote}</p>}
+                      {r.adminNote && <p className="text-xs text-muted-foreground">{tr("ملاحظة الأدمن: {0}", r.adminNote)}</p>}
                     </div>
 
                     {/* Contact */}
@@ -156,13 +162,13 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                       {r.whatsapp && (
                         <a href={waLink(r.whatsapp)} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs hover:bg-muted">
                           <MessageCircle className="size-3" />
-                          واتساب
+                          {tr("واتساب")}
                         </a>
                       )}
                       {r.storeLink && (
                         <a href={r.storeLink} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs hover:bg-muted">
                           <ExternalLink className="size-3" />
-                          رابط المتجر
+                          {tr("رابط المتجر")}
                         </a>
                       )}
                     </div>
@@ -174,23 +180,23 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                           <ActionButton
                             action={ApproveRemovePoweredByRequestAction.bind(null, r.id)}
                             variant="default"
-                            successMessage="اتشالت العلامة من المتجر"
-                            confirm={{ title: "توافق على إزالة العلامة؟", description: "علامة Powered by Casho هتختفي من فوتر المتجر والطلب هيتقفل كمكتمل." }}
+                            successMessage={tr("اتشالت العلامة من المتجر")}
+                            confirm={{ title: tr("توافق على إزالة العلامة؟"), description: tr("علامة Powered by Casho هتختفي من فوتر المتجر والطلب هيتقفل كمكتمل.") }}
                           >
                             <Check className="size-3.5" />
-                            وافق
+                            {tr("وافق")}
                           </ActionButton>
                           <ActionButton
                             action={RejectRemovePoweredByRequestAction.bind(null, r.id)}
-                            successMessage="اترفض الطلب"
-                            confirm={{ title: "ترفض الطلب؟", description: "التاجر هيوصله إشعار إن الطلب اترفض.", destructive: true, confirmLabel: "ارفض" }}
+                            successMessage={tr("اترفض الطلب")}
+                            confirm={{ title: tr("ترفض الطلب؟"), description: tr("التاجر هيوصله إشعار إن الطلب اترفض."), destructive: true, confirmLabel: tr("ارفض") }}
                           >
                             <X className="size-3.5" />
-                            ارفض
+                            {tr("ارفض")}
                           </ActionButton>
                         </>
                       ) : (
-                        <StatusMenu value={r.status} options={STATUS_OPTIONS} action={setServiceRequestStatusAction.bind(null, r.id)} />
+                        <StatusMenu value={r.status} options={statusOptions()} action={setServiceRequestStatusAction.bind(null, r.id)} />
                       )}
                     </div>
                   </li>

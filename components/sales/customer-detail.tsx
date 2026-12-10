@@ -20,6 +20,7 @@ import {
   fmtNum,
 } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Detail = NonNullable<Awaited<ReturnType<typeof getAttributedCustomer>>>;
 
@@ -67,10 +68,10 @@ export function CustomerDetail({
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Tag tone={ELIGIBILITY_META[state].tone}>{ELIGIBILITY_META[state].label}</Tag>
-              {earned > 0 && <Tag tone="info">{repNames ? "عمولات منه" : "عمولاتك منه"} {fmtMoney(earned)}</Tag>}
+              {earned > 0 && <Tag tone="info">{repNames ? tr("عمولات منه") : tr("عمولاتك منه")} {fmtMoney(earned)}</Tag>}
               {repNames && (
                 <span className="text-[13px] text-muted-foreground">
-                  المندوب الحالي: {attribution.salesRep.user.name ?? attribution.salesRep.user.email}
+                  {tr("المندوب الحالي: {0}", attribution.salesRep.user.name ?? attribution.salesRep.user.email)}
                 </span>
               )}
             </div>
@@ -80,19 +81,19 @@ export function CustomerDetail({
       </section>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card title="التواريخ والأهلية" icon={CalendarDays}>
+        <Card title={tr("التواريخ والأهلية")} icon={CalendarDays}>
           <Rows>
-            <Row label="التسجيل">{fmtDate(attribution.signedUpAt)}</Row>
-            <Row label="مصدر النسب">{attribution.source === "SIGNUP_LINK" ? "رابط إحالة" : "قرار إداري"}</Row>
-            <Row label="أول دفعة (الاكتساب)">{attribution.acquiredAt ? fmtDateTime(attribution.acquiredAt) : "لم يدفع بعد"}</Row>
-            <Row label="دفعة الشهر">{fmtCohort(attribution.cohortMonth)}</Row>
-            <Row label="مؤهل لحد">{fmtEligibleThrough(attribution.eligibleUntil)}</Row>
+            <Row label={tr("التسجيل")}>{fmtDate(attribution.signedUpAt)}</Row>
+            <Row label={tr("مصدر النسب")}>{attribution.source === "SIGNUP_LINK" ? tr("رابط إحالة") : tr("قرار إداري")}</Row>
+            <Row label={tr("أول دفعة (الاكتساب)")}>{attribution.acquiredAt ? fmtDateTime(attribution.acquiredAt) : tr("لم يدفع بعد")}</Row>
+            <Row label={tr("دفعة الشهر")}>{fmtCohort(attribution.cohortMonth)}</Row>
+            <Row label={tr("مؤهل لحد")}>{fmtEligibleThrough(attribution.eligibleUntil)}</Row>
           </Rows>
         </Card>
 
-        <Card title="المتاجر والاشتراك" icon={Store}>
+        <Card title={tr("المتاجر والاشتراك")} icon={Store}>
           {customer.stores.length === 0 ? (
-            <p className="px-5 pb-5 text-[15px] text-muted-foreground">لسه معملش متجر.</p>
+            <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("لسه معملش متجر.")}</p>
           ) : (
             <ul className="apple-rows pb-2 [--row-inset:20px]">
               {customer.stores.map((store) => (
@@ -101,7 +102,7 @@ export function CustomerDetail({
                     <div className="min-w-0">
                       <p className="text-[15px] font-semibold">{store.name}</p>
                       <p className="text-[13px] text-muted-foreground">
-                        {store.plan?.name ?? "بدون باقة"} · {store.billingCycle === "YEARLY" ? "سنوي" : "شهري"} · يتجدد {fmtDate(store.subscriptionEndsAt)}
+                        {tr("{0} · {1} · يتجدد {2}", store.plan?.name ?? tr("بدون باقة"), store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري"), fmtDate(store.subscriptionEndsAt))}
                       </p>
                     </div>
                     <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
@@ -114,9 +115,9 @@ export function CustomerDetail({
         </Card>
       </div>
 
-      <Card title="العمولات على العميل ده" icon={BadgeDollarSign}>
+      <Card title={tr("العمولات على العميل ده")} icon={BadgeDollarSign}>
         {commissions.length === 0 ? (
-          <p className="px-5 pb-5 text-[15px] text-muted-foreground">مفيش عمولات لسه — بتبدأ مع أول دفعة اشتراك.</p>
+          <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("مفيش عمولات لسه — بتبدأ مع أول دفعة اشتراك.")}</p>
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:20px]">
             {commissions.map((c) => (
@@ -127,7 +128,7 @@ export function CustomerDetail({
                       CAMPAIGN_REASON_LABELS.BONUS
                     ) : (
                       <>
-                        {KIND_LABELS[c.kind]} · <span dir="ltr">{formatRateBps(c.rateBps)}</span> من {fmtMoney(c.basisAmount)}
+                        {KIND_LABELS[c.kind]} · <span dir="ltr">{formatRateBps(c.rateBps)}</span> {tr("من")} {fmtMoney(c.basisAmount)}
                       </>
                     )}
                   </p>
@@ -151,19 +152,19 @@ export function CustomerDetail({
         )}
       </Card>
 
-      <Card title="سجل المدفوعات الموثّقة" subtitle="خصومات الاشتراك من رصيد المتجر ومرتجعات تخفيض الباقة." icon={Receipt}>
+      <Card title={tr("سجل المدفوعات الموثّقة")} subtitle={tr("خصومات الاشتراك من رصيد المتجر ومرتجعات تخفيض الباقة.")} icon={Receipt}>
         {payments.length === 0 ? (
-          <p className="px-5 pb-5 text-[15px] text-muted-foreground">مفيش مدفوعات اشتراك لسه.</p>
+          <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("مفيش مدفوعات اشتراك لسه.")}</p>
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:20px]">
             {payments.map((p) => (
               <li key={p.id} className="flex min-h-11 flex-wrap items-center justify-between gap-2 px-5 py-2.5">
                 <div className="min-w-0">
                   <p className="text-[15px]">
-                    {p.type === "REFUND" ? "مرتجع رصيد" : "خصم اشتراك"} · {fmtDateTime(p.createdAt)}
+                    {p.type === "REFUND" ? tr("مرتجع رصيد") : tr("خصم اشتراك")} · {fmtDateTime(p.createdAt)}
                   </p>
                   {p.note && <p className="text-[13px] text-muted-foreground">{p.note}</p>}
-                  <p dir="ltr" className="text-right font-mono text-[11px] text-muted-foreground">
+                  <p dir="ltr" className="text-start font-mono text-[11px] text-muted-foreground">
                     {p.id.slice(0, 8)}
                   </p>
                 </div>
@@ -175,10 +176,10 @@ export function CustomerDetail({
       </Card>
 
       {repNames && (
-        <Card title="سجل النسب" icon={History}>
+        <Card title={tr("سجل النسب")} icon={History}>
           <ul className="apple-rows pb-2 [--row-inset:20px]">
             <li className="px-5 py-2.5 text-[15px]">
-              النسب الأصلي: {repNames.get(attribution.originalSalesRepId) ?? "—"}
+              {tr("النسب الأصلي:")} {repNames.get(attribution.originalSalesRepId) ?? "—"}
               <span className="ms-2 text-[13px] text-muted-foreground">{fmtDateTime(attribution.createdAt)}</span>
             </li>
             {attribution.changes.map((ch) => (
@@ -186,12 +187,12 @@ export function CustomerDetail({
                 {ch.fromSalesRepId ? `${repNames.get(ch.fromSalesRepId) ?? "—"} ← ` : ""}
                 {repNames.get(ch.toSalesRepId) ?? "—"}
                 <span className="ms-2 text-[13px] text-muted-foreground">
-                  {repNames.get(ch.actorUserId) ?? "أدمن"} · {fmtDateTime(ch.createdAt)}
+                  {repNames.get(ch.actorUserId) ?? tr("أدمن")} · {fmtDateTime(ch.createdAt)}
                 </span>
                 {ch.effectiveFrom && (
-                  <p className="text-[13px] text-muted-foreground">الدفعات محسوبة له من {fmtDate(ch.effectiveFrom)}</p>
+                  <p className="text-[13px] text-muted-foreground">{tr("الدفعات محسوبة له من {0}", fmtDate(ch.effectiveFrom))}</p>
                 )}
-                <p className="text-[13px] text-muted-foreground">السبب: {ch.reason}</p>
+                <p className="text-[13px] text-muted-foreground">{tr("السبب: {0}", ch.reason)}</p>
               </li>
             ))}
           </ul>
@@ -206,7 +207,7 @@ function StoreSetup({ activation }: { activation: StoreActivation | undefined })
   if (!activation) return null;
   return (
     <div className="space-y-1.5">
-      <ul aria-label="تجهيز المتجر" className="flex flex-wrap gap-1.5">
+      <ul aria-label={tr("تجهيز المتجر")} className="flex flex-wrap gap-1.5">
         {ACTIVATION_STEPS.map((step) => {
           const done = activation.steps[step];
           return (
@@ -224,7 +225,7 @@ function StoreSetup({ activation }: { activation: StoreActivation | undefined })
         })}
       </ul>
       <p className="text-[12px] text-muted-foreground">
-        {fmtNum(activation.products)} منتج · {fmtNum(activation.orders)} طلب
+        {tr("{0} منتج · {1} طلب", fmtNum(activation.products), fmtNum(activation.orders))}
       </p>
     </div>
   );

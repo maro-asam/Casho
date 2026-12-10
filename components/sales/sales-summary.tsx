@@ -7,6 +7,7 @@ import { formatRateBps, type CommissionRuleSet, type SalesTier } from "@/lib/sal
 import { COMMISSION_STATUS_META, KIND_LABELS, fmtCohort, fmtDateTime, fmtEligibleThrough, fmtMoney, fmtNum } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
 import { TIER, TIER_ORDER } from "./tier";
+import { tr } from "@/lib/i18n/dashboard";
 
 /* ── Small marks shared by the admin sales pages ──────────────────────────── */
 
@@ -44,19 +45,19 @@ export function CommissionBreakdown({ summary, className }: { summary: SalesSumm
   const bar = LIVE.filter((status) => byStatus[status] > 0);
 
   return (
-    <Card title="العمولات حسب الحالة" subtitle="من أول يوم. المرفوض والملغي مش داخلين في الإجمالي." className={className}>
+    <Card title={tr("العمولات حسب الحالة")} subtitle={tr("من أول يوم. المرفوض والملغي مش داخلين في الإجمالي.")} className={className}>
       {rows.length === 0 ? (
-        <CardEmpty>مفيش عمولات لسه.</CardEmpty>
+        <CardEmpty>{tr("مفيش عمولات لسه.")}</CardEmpty>
       ) : (
         <>
           <div className="px-5 pb-3">
             <p className="text-[34px] leading-[41px] font-bold tabular-nums">{fmtMoney(earned)}</p>
             <p className="text-[13px] text-muted-foreground">
-              {adjustments !== 0 ? `قبل التسويات (${fmtMoney(adjustments)})` : "مفيش تسويات"}
+              {adjustments !== 0 ? tr("قبل التسويات ({0})", fmtMoney(adjustments)) : tr("مفيش تسويات")}
             </p>
 
             {/* Segmented bar: 2px surface gaps between parts. */}
-            <div role="img" aria-label={`إجمالي العمولات ${fmtMoney(earned)}`} className="mt-4 h-3 w-full overflow-hidden rounded-full bg-(--fill-3)">
+            <div role="img" aria-label={tr("إجمالي العمولات {0}", fmtMoney(earned))} className="mt-4 h-3 w-full overflow-hidden rounded-full bg-(--fill-3)">
               {earned > 0 && (
                 <div className="apple-grow-x flex h-full w-full gap-[2px]">
                   {bar.map((status) => (
@@ -92,7 +93,7 @@ export function CommissionBreakdown({ summary, className }: { summary: SalesSumm
             {adjustments !== 0 && (
               <div className="flex min-h-11 items-center gap-3 px-5 py-2.5">
                 <span aria-hidden className="size-2.5 shrink-0 rounded-full border-[1.5px] border-(--sys-gray)" />
-                <dt className="min-w-0 flex-1 text-[15px]">تسويات (+/−)</dt>
+                <dt className="min-w-0 flex-1 text-[15px]">{tr("تسويات (+/−)")}</dt>
                 <dd className="text-[15px] font-semibold tabular-nums">{fmtMoney(adjustments)}</dd>
               </div>
             )}
@@ -109,7 +110,7 @@ export function TierLadder({
   rule,
   allocation,
   current,
-  title = "المستويات",
+  title = tr("المستويات"),
   subtitle,
   className,
 }: {
@@ -123,9 +124,9 @@ export function TierLadder({
   className?: string;
 }) {
   const ranges: Record<SalesTier, string> = {
-    STARTER: `العملاء ${fmtNum(1)}–${fmtNum(rule.starterMaxPosition)}`,
-    GROWTH: `العملاء ${fmtNum(rule.starterMaxPosition + 1)}–${fmtNum(rule.growthMaxPosition)}`,
-    PRO: `من العميل ${fmtNum(rule.growthMaxPosition + 1)}`,
+    STARTER: tr("العملاء {0}–{1}", fmtNum(1), fmtNum(rule.starterMaxPosition)),
+    GROWTH: tr("العملاء {0}–{1}", fmtNum(rule.starterMaxPosition + 1), fmtNum(rule.growthMaxPosition)),
+    PRO: tr("من العميل {0}", fmtNum(rule.growthMaxPosition + 1)),
   };
   const rates: Record<SalesTier, number> = { STARTER: rule.starterRateBps, GROWTH: rule.growthRateBps, PRO: rule.proRateBps };
 
@@ -144,11 +145,11 @@ export function TierLadder({
               <div className="min-w-0 flex-1">
                 <p className={cn("text-[15px]", here && "font-semibold")}>
                   {TIER[tier].number} <span className="text-muted-foreground">— {TIER[tier].name}</span>
-                  {here && <span className="ms-1.5 text-[12px] font-normal text-muted-foreground">العميل الجاي هنا</span>}
+                  {here && <span className="ms-1.5 text-[12px] font-normal text-muted-foreground">{tr("العميل الجاي هنا")}</span>}
                 </p>
                 <p className="text-[12px] text-muted-foreground">
                   {ranges[tier]}
-                  {allocation && ` · ${fmtNum(allocation[tier])} عنده`}
+                  {allocation && tr(" · {0} عنده", fmtNum(allocation[tier]))}
                 </p>
               </div>
               <span dir="ltr" className="text-[17px] font-semibold tabular-nums">
@@ -159,8 +160,8 @@ export function TierLadder({
         })}
       </ol>
       <p className="border-t-[0.5px] border-border px-5 py-3 text-[13px] text-muted-foreground">
-        التجديد <span dir="ltr" className="font-semibold text-foreground">{formatRateBps(rule.renewalRateBps)}</span> على كل دفعة لمدة{" "}
-        {fmtNum(rule.eligibilityMonths)} شهور تقويمية من شهر أول دفعة.
+        {tr("التجديد")} <span dir="ltr" className="font-semibold text-foreground">{formatRateBps(rule.renewalRateBps)}</span> {tr("على كل دفعة لمدة")}{" "}
+        {fmtNum(rule.eligibilityMonths)} {tr("شهور تقويمية من شهر أول دفعة.")}
       </p>
     </Card>
   );
@@ -171,9 +172,9 @@ export function TierLadder({
 export function ExpiringCohorts({ summary, className }: { summary: SalesSummary; className?: string }) {
   const cohorts = summary.expiringCohorts.slice(0, 6);
   return (
-    <Card title="انتهاء الأهلية القادم" subtitle="كل دفعة بتخرج من العدد المؤهل مع بعض أول الشهر السابع (توقيت القاهرة)." className={className}>
+    <Card title={tr("انتهاء الأهلية القادم")} subtitle={tr("كل دفعة بتخرج من العدد المؤهل مع بعض أول الشهر السابع (توقيت القاهرة).")} className={className}>
       {cohorts.length === 0 ? (
-        <CardEmpty>مفيش عملاء مؤهلين دلوقتي.</CardEmpty>
+        <CardEmpty>{tr("مفيش عملاء مؤهلين دلوقتي.")}</CardEmpty>
       ) : (
         <ul className="apple-rows pb-2 [--row-inset:61px]">
           {cohorts.map((c) => (
@@ -182,11 +183,11 @@ export function ExpiringCohorts({ summary, className }: { summary: SalesSummary;
                 <CalendarClock className="size-4" strokeWidth={2} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[15px]">دفعة {fmtCohort(c.cohortMonth)}</p>
-                <p className="text-[13px] text-muted-foreground">مؤهلين لحد {fmtEligibleThrough(c.eligibleUntil)}</p>
+                <p className="text-[15px]">{tr("دفعة {0}", fmtCohort(c.cohortMonth))}</p>
+                <p className="text-[13px] text-muted-foreground">{tr("مؤهلين لحد {0}", fmtEligibleThrough(c.eligibleUntil))}</p>
               </div>
               <span className="text-[15px] font-semibold tabular-nums">
-                {fmtNum(c.count)} <span className="font-normal text-muted-foreground">{c.count === 1 ? "عميل" : "عملاء"}</span>
+                {fmtNum(c.count)} <span className="font-normal text-muted-foreground">{c.count === 1 ? tr("عميل") : tr("عملاء")}</span>
               </span>
             </li>
           ))}
@@ -207,14 +208,14 @@ type AuditLog = {
 };
 
 export function AuditRows({ logs, labels }: { logs: AuditLog[]; labels: Record<string, string> }) {
-  if (logs.length === 0) return <CardEmpty>مفيش إجراءات لسه.</CardEmpty>;
+  if (logs.length === 0) return <CardEmpty>{tr("مفيش إجراءات لسه.")}</CardEmpty>;
   return (
     <ul className="apple-rows pb-2 [--row-inset:20px]">
       {logs.map((log) => (
         <li key={log.id} className="flex items-start justify-between gap-4 px-5 py-2.5">
           <div className="min-w-0">
             <p className="text-[15px]">{labels[log.action] ?? log.action}</p>
-            <p className="text-[13px] text-muted-foreground">{log.actor ? (log.actor.name ?? log.actor.email) : "النظام"}</p>
+            <p className="text-[13px] text-muted-foreground">{log.actor ? (log.actor.name ?? log.actor.email) : tr("النظام")}</p>
             {log.reason && <p className="text-[13px] text-foreground/75">{log.reason}</p>}
           </div>
           <time dateTime={log.createdAt.toISOString()} className="shrink-0 pt-0.5 text-[12px] text-muted-foreground tabular-nums">

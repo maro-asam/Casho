@@ -6,6 +6,7 @@ import { Unavailable } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import type { RealtimeData } from "@/lib/analytics/queries/activity";
 import { channelLabel, countryName, deviceLabel, eventLabel, flagOf, fmtNum, fmtSince, fmtTime, pathLabel } from "../_lib/format";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 const POLL_MS = 10_000;
 
@@ -77,7 +78,7 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
   const entries = useMemo(() => groupCount(data.sessions, (s) => pathLabel(s.entryPath)), [data.sessions]);
   const sources = useMemo(() => groupCount(data.sessions, (s) => `${channelLabel(s.channel)} · ${s.source}`), [data.sessions]);
   const places = useMemo(
-    () => groupCount(data.sessions, (s) => (s.country ? `${flagOf(s.country)} ${countryName(s.country)}${s.city ? ` — ${s.city}` : ""}` : "غير معروف")),
+    () => groupCount(data.sessions, (s) => (s.country ? `${flagOf(s.country)} ${countryName(s.country)}${s.city ? ` — ${s.city}` : ""}` : tr("غير معروف"))),
     [data.sessions],
   );
   const maxMinute = Math.max(1, ...data.perMinute);
@@ -89,58 +90,58 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
           <div className="space-y-1">
             <p className="flex items-center gap-2 text-[13px] font-semibold text-muted-foreground">
               <span className={cn("size-2.5 rounded-full", stale ? "bg-(--sys-gray)" : "analytics-live-dot bg-(--sys-green)")} aria-hidden />
-              {stale ? "التحديث وقف — بنحاول تاني" : `زوار نشطين آخر ${fmtNum(data.windowMin)} دقايق`}
+              {stale ? tr("التحديث وقف — بنحاول تاني") : tr("زوار نشطين آخر {0} دقايق", fmtNum(data.windowMin))}
             </p>
             <p className="text-[48px] leading-[52px] font-bold tabular-nums" aria-live="polite">
               {fmtNum(data.activeVisitors)}
             </p>
             <p className="text-[13px] text-muted-foreground tabular-nums">
-              {fmtNum(data.activeSessions)} زيارة نشطة · بيتحدث كل ١٠ ثواني
+              {tr("{0} زيارة نشطة · بيتحدث كل ١٠ ثواني", fmtNum(data.activeSessions))}
             </p>
           </div>
           <div className="w-full max-w-md space-y-1">
-            <div className="flex h-16 items-end gap-[2px]" role="img" aria-label="مشاهدات الصفحات في كل دقيقة، آخر ٣٠ دقيقة">
+            <div className="flex h-16 items-end gap-[2px]" role="img" aria-label={tr("مشاهدات الصفحات في كل دقيقة، آخر ٣٠ دقيقة")}>
               {data.perMinute.map((n, i) => (
                 <span
                   key={i}
-                  title={`${fmtNum(n)} مشاهدة`}
+                  title={tr("{0} مشاهدة", fmtNum(n))}
                   className="flex-1 rounded-t-[3px] bg-(--viz-1) transition-[height] duration-500 ease-(--ease-apple)"
                   style={{ height: `${Math.max(n ? 8 : 2, (n / maxMinute) * 100)}%`, opacity: n ? 1 : 0.25 }}
                 />
               ))}
             </div>
             <div className="flex justify-between text-[11px] text-muted-foreground">
-              <span>من ٣٠ دقيقة</span>
-              <span>دلوقتي</span>
+              <span>{tr("من ٣٠ دقيقة")}</span>
+              <span>{tr("دلوقتي")}</span>
             </div>
           </div>
         </div>
       </section>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <MiniList title="بيتفرجوا على" rows={pagesNow} empty="مفيش حد دلوقتي" />
-        <MiniList title="دخلوا من" rows={entries} empty="—" />
-        <MiniList title="المصدر" rows={sources} empty="—" />
-        <MiniList title="المكان (تقريبي)" rows={places} empty="—" />
+        <MiniList title={tr("بيتفرجوا على")} rows={pagesNow} empty={tr("مفيش حد دلوقتي")} />
+        <MiniList title={tr("دخلوا من")} rows={entries} empty="—" />
+        <MiniList title={tr("المصدر")} rows={sources} empty="—" />
+        <MiniList title={tr("المكان (تقريبي)")} rows={places} empty="—" />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_380px]">
         <section className="apple-card overflow-hidden">
           <div className="px-5 pt-5 pb-3">
-            <h2 className="text-[17px] font-semibold">الزيارات النشطة</h2>
-            <p className="text-[13px] text-muted-foreground">المكان من عنوان الـ IP (تقريبي، والـ IP نفسه مش بيتخزن). الزائر رقم عشوائي مختصر.</p>
+            <h2 className="text-[17px] font-semibold">{tr("الزيارات النشطة")}</h2>
+            <p className="text-[13px] text-muted-foreground">{tr("المكان من عنوان الـ IP (تقريبي، والـ IP نفسه مش بيتخزن). الزائر رقم عشوائي مختصر.")}</p>
           </div>
           {data.sessions.length ? (
             <div className="overflow-x-auto pb-2">
               <table className="w-full min-w-[760px] text-[13px]">
                 <thead>
-                  <tr className="border-b-[0.5px] border-border text-right text-[12px] text-muted-foreground">
-                    <th className="h-9 ps-5 font-medium">الصفحة الحالية</th>
-                    <th className="font-medium">دخل من</th>
-                    <th className="font-medium">المكان</th>
-                    <th className="font-medium">الجهاز</th>
-                    <th className="font-medium">المصدر</th>
-                    <th className="pe-5 text-end font-medium">من</th>
+                  <tr className="border-b-[0.5px] border-border text-start text-[12px] text-muted-foreground">
+                    <th className="h-9 ps-5 font-medium">{tr("الصفحة الحالية")}</th>
+                    <th className="font-medium">{tr("دخل من")}</th>
+                    <th className="font-medium">{bilingual({ ar: "المكان", en: "Location" })}</th>
+                    <th className="font-medium">{tr("الجهاز")}</th>
+                    <th className="font-medium">{tr("المصدر")}</th>
+                    <th className="pe-5 text-end font-medium">{tr("من")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -164,7 +165,7 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
                         {channelLabel(s.channel)} · {s.source}
                       </td>
                       <td className="pe-5 text-end whitespace-nowrap tabular-nums text-muted-foreground">
-                        {fmtSince(s.startedAt, now)} · {fmtNum(s.pageviews)} صفحة
+                        {tr("{0} · {1} صفحة", fmtSince(s.startedAt, now), fmtNum(s.pageviews))}
                       </td>
                     </tr>
                   ))}
@@ -172,14 +173,14 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
               </table>
             </div>
           ) : (
-            <Unavailable icon={Users} title="مفيش زوار نشطين دلوقتي" description="الصفحة بتتحدث لوحدها أول ما حد يدخل." className="py-12" />
+            <Unavailable icon={Users} title={tr("مفيش زوار نشطين دلوقتي")} description={tr("الصفحة بتتحدث لوحدها أول ما حد يدخل.")} className="py-12" />
           )}
         </section>
 
         <section className="apple-card overflow-hidden">
           <div className="px-5 pt-5 pb-3">
-            <h2 className="text-[17px] font-semibold">بيحصل دلوقتي</h2>
-            <p className="text-[13px] text-muted-foreground">آخر ٣٠ دقيقة، الأحدث فوق</p>
+            <h2 className="text-[17px] font-semibold">{tr("بيحصل دلوقتي")}</h2>
+            <p className="text-[13px] text-muted-foreground">{tr("آخر ٣٠ دقيقة، الأحدث فوق")}</p>
           </div>
           {data.feed.length ? (
             <ol className="apple-rows max-h-[560px] overflow-y-auto pb-2 [--row-inset:20px]">
@@ -190,7 +191,7 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
                     className={cn("mt-1.5 size-2 shrink-0 rounded-full", item.kind === "page" ? "bg-(--viz-1)" : "bg-(--viz-2)")}
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{item.kind === "page" ? "فتح صفحة" : eventLabel(item.name)}</span>
+                    <span className="block font-medium">{item.kind === "page" ? tr("فتح صفحة") : eventLabel(item.name)}</span>
                     <span className="block truncate text-muted-foreground" dir="auto">
                       {item.storeName ? `${item.storeName} · ` : ""}
                       {pathLabel(item.path)}
@@ -205,7 +206,7 @@ export function RealtimeView({ initial, query }: { initial: RealtimeData; query:
               ))}
             </ol>
           ) : (
-            <Unavailable icon={Radio} title="هادي" description="مفيش نشاط في آخر ٣٠ دقيقة." className="py-12" />
+            <Unavailable icon={Radio} title={tr("هادي")} description={tr("مفيش نشاط في آخر ٣٠ دقيقة.")} className="py-12" />
           )}
         </section>
       </div>

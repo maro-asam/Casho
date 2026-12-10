@@ -1,8 +1,9 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default function AnalyticsLoading() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="جاري التحميل">
+    <div className="space-y-6" aria-busy="true" aria-label={tr("جاري التحميل")}>
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton key={i} className="h-9 w-32 rounded-full bg-card" />

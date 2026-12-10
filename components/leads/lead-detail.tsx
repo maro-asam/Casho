@@ -51,6 +51,7 @@ import { fmtDate, fmtDateTime, fmtWhen, whatsappLink } from "@/lib/sales/format"
 import { cn } from "@/lib/utils";
 import { DueChip, LeadPriorityTag, LeadStatusTag, ScoreMeter } from "./lead-ui";
 import { CompleteFollowUpDialog, FollowUpMenu, InteractionBar, ScheduleFollowUpDialog, StatusChanger } from "./lead-work-actions";
+import { tr, trv, bilingual } from "@/lib/i18n/dashboard";
 
 const ICONS: Record<LeadActivityType, LucideIcon> = {
   CREATED: Sparkles,
@@ -99,7 +100,7 @@ const isIso = (v: string | null) => !!v && /^\d{4}-\d{2}-\d{2}T/.test(v);
 function valueLabel(v: string | null): string | null {
   if (!v) return null;
   if (isStatus(v)) return STATUS_META[v].label;
-  if (v === "AUTO") return "تلقائي";
+  if (v === "AUTO") return tr("تلقائي");
   if (v in PRIORITY_META) return PRIORITY_META[v as keyof typeof PRIORITY_META].label;
   if (isIso(v)) return fmtDateTime(new Date(v));
   return v;
@@ -121,7 +122,7 @@ function changeLines(prev: string | null, next: string | null): { field: string;
 
 function Timeline({ detail }: { detail: Detail }) {
   const { activities, people } = detail;
-  if (activities.length === 0) return <p className="px-5 pb-5 text-[15px] text-muted-foreground">لسه مفيش حاجة اتسجلت.</p>;
+  if (activities.length === 0) return <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("لسه مفيش حاجة اتسجلت.")}</p>;
   return (
     <ol className="relative px-5 pb-5">
       {activities.map((a, i) => {
@@ -129,7 +130,7 @@ function Timeline({ detail }: { detail: Detail }) {
         const lines = a.type === "UPDATED" ? changeLines(a.previousValue, a.newValue) : null;
         const prev = a.type === "UPDATED" ? null : valueLabel(a.previousValue);
         const next = a.type === "UPDATED" ? null : valueLabel(a.newValue);
-        const who = a.actorRole === "SYSTEM" ? "النظام" : `${people.get(a.actorUserId ?? "") ?? "—"} · ${ACTOR_ROLE_LABELS[a.actorRole] ?? a.actorRole}`;
+        const who = a.actorRole === "SYSTEM" ? tr("النظام") : `${people.get(a.actorUserId ?? "") ?? "—"} · ${ACTOR_ROLE_LABELS[a.actorRole] ?? a.actorRole}`;
         return (
           <li key={a.id} className="relative flex gap-3 pb-5 last:pb-0">
             {i < activities.length - 1 && <span aria-hidden className="absolute start-[15px] top-9 bottom-0 w-px bg-border" />}
@@ -140,8 +141,8 @@ function Timeline({ detail }: { detail: Detail }) {
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                 <p className="text-[15px] font-semibold">
                   {ACTIVITY_LABELS[a.type]}
-                  {a.reached === true && <span className="ms-2 text-[13px] font-normal text-(--sys-green)">ردّ</span>}
-                  {a.reached === false && <span className="ms-2 text-[13px] font-normal text-muted-foreground">مردّش</span>}
+                  {a.reached === true && <span className="ms-2 text-[13px] font-normal text-(--sys-green)">{tr("ردّ")}</span>}
+                  {a.reached === false && <span className="ms-2 text-[13px] font-normal text-muted-foreground">{tr("مردّش")}</span>}
                 </p>
                 <time dateTime={a.createdAt.toISOString()} className="text-[12px] tabular-nums text-muted-foreground" title={fmtDateTime(a.createdAt)}>
                   {fmtDateTime(a.createdAt)}
@@ -166,8 +167,8 @@ function Timeline({ detail }: { detail: Detail }) {
                   ))}
                 </ul>
               )}
-              {a.description && a.type !== "UPDATED" && <p className="whitespace-pre-line wrap-break-word text-[14px] leading-[20px] text-foreground/85">{a.description}</p>}
-              {a.type === "UPDATED" && !lines?.length && a.description && <p className="text-[13px] text-muted-foreground">{a.description}</p>}
+              {a.description && a.type !== "UPDATED" && <p className="whitespace-pre-line wrap-break-word text-[14px] leading-[20px] text-foreground/85">{trv(a.description)}</p>}
+              {a.type === "UPDATED" && !lines?.length && a.description && <p className="text-[13px] text-muted-foreground">{trv(a.description)}</p>}
               <p className="text-[12px] text-muted-foreground">{who}</p>
             </div>
           </li>
@@ -179,7 +180,7 @@ function Timeline({ detail }: { detail: Detail }) {
 
 function FollowUps({ detail, now, canWork }: { detail: Detail; now: Date; canWork: boolean }) {
   const { followUps, people } = detail;
-  if (followUps.length === 0) return <p className="px-5 pb-5 text-[15px] text-muted-foreground">مفيش متابعات. حدّد ميعاد عشان الليد ميتنساش.</p>;
+  if (followUps.length === 0) return <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("مفيش متابعات. حدّد ميعاد عشان الليد ميتنساش.")}</p>;
   return (
     <ul className="apple-rows px-5 pb-3 [--row-inset:0px]">
       {followUps.map((f) => {
@@ -194,13 +195,13 @@ function FollowUps({ detail, now, canWork }: { detail: Detail; now: Date; canWor
               {f.note && <p className="whitespace-pre-line text-[14px] text-foreground/85">{f.note}</p>}
               {f.outcome && (
                 <p className="text-[13px] text-muted-foreground">
-                  {f.status === "DONE" ? "النتيجة: " : "السبب: "}
+                  {f.status === "DONE" ? tr("النتيجة: ") : tr("السبب: ")}
                   {f.outcome}
                 </p>
               )}
               <p className="text-[12px] text-muted-foreground">
-                {f.salesRep ? `المندوب: ${repLabel(f.salesRep)}` : "متابعة الإدارة"}
-                {f.closedAt && ` · اتقفلت ${fmtDateTime(f.closedAt)}${f.closedById ? ` بواسطة ${people.get(f.closedById) ?? "—"}` : ""}`}
+                {f.salesRep ? tr("المندوب: {0}", repLabel(f.salesRep)) : tr("متابعة الإدارة")}
+                {f.closedAt && tr(" · اتقفلت {0}{1}", fmtDateTime(f.closedAt), f.closedById ? tr(" بواسطة {0}", people.get(f.closedById) ?? "—") : "")}
               </p>
             </div>
             {canWork && f.status === "PENDING" && (
@@ -222,7 +223,7 @@ function ContactButtons({ lead, greeting }: { lead: Detail["lead"]; greeting: st
     <div className="flex flex-wrap gap-2">
       <a href={`tel:${lead.phone}`} className={cn(appleButton.tinted, "gap-1.5")}>
         <Phone className="size-4 text-primary" />
-        اتصل
+        {tr("اتصل")}
       </a>
       <a
         href={whatsappLink(wa, greeting)}
@@ -231,12 +232,12 @@ function ContactButtons({ lead, greeting }: { lead: Detail["lead"]; greeting: st
         className={cn(appleButton.tinted, "gap-1.5 bg-(--sys-green)/12 text-(--sys-green) hover:bg-(--sys-green)/18")}
       >
         <MessageCircle className="size-4" />
-        واتساب
+        {tr("واتساب")}
       </a>
       {lead.email && (
         <a href={`mailto:${lead.email}`} className={cn(appleButton.tinted, "gap-1.5")}>
           <Mail className="size-4 text-primary" />
-          إيميل
+          {tr("إيميل")}
         </a>
       )}
     </div>
@@ -270,9 +271,9 @@ export function LeadDetailView({
   const { lead, score, firstCharge } = detail;
   const repName = repLabel(lead.assignedRep);
   const flags = [
-    lead.archivedAt && { label: "في الأرشيف", tone: "neutral" as const },
-    lead.deletedAt && { label: "ممسوح", tone: "danger" as const },
-    lead.assignedRep?.status === "DISABLED" && { label: "المندوب موقوف — محتاج إسناد", tone: "warning" as const },
+    lead.archivedAt && { label: tr("في الأرشيف"), tone: "neutral" as const },
+    lead.deletedAt && { label: tr("ممسوح"), tone: "danger" as const },
+    lead.assignedRep?.status === "DISABLED" && { label: tr("المندوب موقوف — محتاج إسناد"), tone: "warning" as const },
   ].filter(Boolean) as { label: string; tone: "neutral" | "danger" | "warning" }[];
 
   return (
@@ -304,7 +305,7 @@ export function LeadDetailView({
         <ContactButtons lead={lead} greeting={greeting} />
         {lead.status === "LOST" && (
           <p className="rounded-[12px] bg-(--sys-red)/8 px-3.5 py-2.5 text-[14px]">
-            <span className="font-semibold">سبب الخسارة: </span>
+            <span className="font-semibold">{tr("سبب الخسارة:")} </span>
             {lostReasonLabel(lead.lostReason, lead.lostNote)}
             {lead.lostAt && <span className="text-muted-foreground"> · {fmtDate(lead.lostAt)}</span>}
           </p>
@@ -313,17 +314,17 @@ export function LeadDetailView({
 
       {canWork && (
         <section className="apple-card space-y-2 p-5">
-          <h2 className="text-[13px] font-semibold text-muted-foreground">سجّل تواصل</h2>
+          <h2 className="text-[13px] font-semibold text-muted-foreground">{tr("سجّل تواصل")}</h2>
           <InteractionBar leadId={lead.id} />
         </section>
       )}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="min-w-0 space-y-4">
-          <Card title="المتابعات" subtitle={lead.nextFollowUpAt ? `الجاية ${fmtWhen(lead.nextFollowUpAt, now)}` : "مفيش متابعة جاية"} action={canWork ? <ScheduleFollowUpDialog leadId={lead.id} trigger="plain" /> : undefined}>
+          <Card title={tr("المتابعات")} subtitle={lead.nextFollowUpAt ? tr("الجاية {0}", fmtWhen(lead.nextFollowUpAt, now)) : tr("مفيش متابعة جاية")} action={canWork ? <ScheduleFollowUpDialog leadId={lead.id} trigger="plain" /> : undefined}>
             <FollowUps detail={detail} now={now} canWork={canWork} />
           </Card>
-          <Card title="التاريخ" subtitle="كل اللي حصل مع الليد، الأحدث الأول">
+          <Card title={bilingual({ ar: "التاريخ", en: "History" })} subtitle={tr("كل اللي حصل مع الليد، الأحدث الأول")}>
             <Timeline detail={detail} />
           </Card>
           {adminPanels}
@@ -331,7 +332,7 @@ export function LeadDetailView({
 
         <div className="min-w-0 space-y-4">
           {sideTop}
-          <Card title="التقييم" subtitle={`${score.earned} من ${score.max} نقطة — كل نقطة ليها سبب`}>
+          <Card title={bilingual({ ar: "التقييم", en: "Score" })} subtitle={tr("{0} من {1} نقطة — كل نقطة ليها سبب", score.earned, score.max)}>
             <div className="space-y-3 px-5 pb-5">
               <ScoreMeter score={score.score} />
               <ul className="space-y-1.5 text-[14px]">
@@ -346,34 +347,34 @@ export function LeadDetailView({
                 ))}
               </ul>
               <p className="text-[12px] text-muted-foreground">
-                {lead.priorityLocked ? `الأولوية «${PRIORITY_META[lead.priority].label}» متحددة يدويًا.` : "الأولوية بتتحدد من التقييم: ٢٥+ متوسط، ٥٠+ عالي، ٧٥+ ساخن."}
+                {lead.priorityLocked ? tr("الأولوية «{0}» متحددة يدويًا.", PRIORITY_META[lead.priority].label) : tr("الأولوية بتتحدد من التقييم: ٢٥+ متوسط، ٥٠+ عالي، ٧٥+ ساخن.")}
               </p>
             </div>
           </Card>
 
-          <Card title="المبيعات">
+          <Card title={tr("المبيعات")}>
             <div className="px-5 pb-5">
               <Fields
                 rows={[
-                  { label: "المندوب", value: repName ?? "مش متسند" },
-                  { label: "اتسند", value: lead.assignedAt ? fmtDate(lead.assignedAt) : "—" },
-                  { label: "آخر تواصل", value: lead.lastContactedAt ? fmtWhen(lead.lastContactedAt, now) : "لسه" },
-                  { label: "المتابعة الجاية", value: lead.nextFollowUpAt ? <DueChip at={lead.nextFollowUpAt} now={now} label={fmtDateTime(lead.nextFollowUpAt)} /> : "—" },
-                  { label: "في المرحلة من", value: fmtDate(lead.statusChangedAt) },
+                  { label: tr("المندوب"), value: repName ?? tr("مش متسند") },
+                  { label: tr("اتسند"), value: lead.assignedAt ? fmtDate(lead.assignedAt) : "—" },
+                  { label: tr("آخر تواصل"), value: lead.lastContactedAt ? fmtWhen(lead.lastContactedAt, now) : tr("لسه") },
+                  { label: tr("المتابعة الجاية"), value: lead.nextFollowUpAt ? <DueChip at={lead.nextFollowUpAt} now={now} label={fmtDateTime(lead.nextFollowUpAt)} /> : "—" },
+                  { label: tr("في المرحلة من"), value: fmtDate(lead.statusChangedAt) },
                 ]}
               />
             </div>
           </Card>
 
-          <Card title="بيانات التواصل">
+          <Card title={tr("بيانات التواصل")}>
             <div className="px-5 pb-5">
               <Fields
                 rows={[
-                  { label: "الموبايل", value: lead.phone, ltr: true },
-                  { label: "واتساب", value: lead.whatsapp, ltr: true },
-                  { label: "الإيميل", value: lead.email, ltr: true },
+                  { label: tr("الموبايل"), value: lead.phone, ltr: true },
+                  { label: tr("واتساب"), value: lead.whatsapp, ltr: true },
+                  { label: tr("الإيميل"), value: lead.email, ltr: true },
                   {
-                    label: "إنستجرام",
+                    label: tr("إنستجرام"),
                     value: lead.instagram ? (
                       <a href={socialUrl("instagram", lead.instagram)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary" dir="ltr">
                         <AtSign className="size-3.5" />
@@ -382,7 +383,7 @@ export function LeadDetailView({
                     ) : null,
                   },
                   {
-                    label: "فيسبوك",
+                    label: tr("فيسبوك"),
                     value: lead.facebook ? (
                       <a href={socialUrl("facebook", lead.facebook)} target="_blank" rel="noreferrer" className="text-primary" dir="ltr">
                         {lead.facebook}
@@ -390,7 +391,7 @@ export function LeadDetailView({
                     ) : null,
                   },
                   {
-                    label: "الموقع",
+                    label: tr("الموقع"),
                     value: lead.website ? (
                       <a href={lead.website} target="_blank" rel="noreferrer nofollow" className="inline-flex items-center gap-1 text-primary" dir="ltr">
                         <Globe className="size-3.5" />
@@ -403,23 +404,23 @@ export function LeadDetailView({
             </div>
           </Card>
 
-          <Card title="النشاط">
+          <Card title={tr("النشاط")}>
             <div className="px-5 pb-5">
               <Fields
                 rows={[
-                  { label: "صاحب النشاط", value: lead.ownerName },
-                  { label: "المجال", value: lead.category },
-                  { label: "المدينة", value: lead.city },
-                  { label: "الحجم", value: lead.businessSize ? SIZE_LABELS[lead.businessSize] : null },
-                  { label: "المصدر", value: lead.source ? SOURCE_LABELS[lead.source] : null },
-                  { label: "تفاصيل المصدر", value: lead.sourceDetails },
-                  { label: "اتضاف", value: fmtDate(lead.createdAt) },
-                  ...(viewer === "admin" && lead.import ? [{ label: "من ملف", value: lead.import.fileName }] : []),
+                  { label: tr("صاحب النشاط"), value: lead.ownerName },
+                  { label: tr("المجال"), value: lead.category },
+                  { label: tr("المدينة"), value: lead.city },
+                  { label: tr("الحجم"), value: lead.businessSize ? SIZE_LABELS[lead.businessSize] : null },
+                  { label: tr("المصدر"), value: lead.source ? SOURCE_LABELS[lead.source] : null },
+                  { label: tr("تفاصيل المصدر"), value: lead.sourceDetails },
+                  { label: tr("اتضاف"), value: fmtDate(lead.createdAt) },
+                  ...(viewer === "admin" && lead.import ? [{ label: tr("من ملف"), value: lead.import.fileName }] : []),
                 ]}
               />
               {lead.notes && (
                 <div className="mt-3 rounded-[12px] bg-(--fill-3) px-3.5 py-2.5">
-                  <p className="text-[12px] font-semibold text-muted-foreground">ملاحظات أول ما اتضاف</p>
+                  <p className="text-[12px] font-semibold text-muted-foreground">{tr("ملاحظات أول ما اتضاف")}</p>
                   <p className="whitespace-pre-line text-[14px]">{lead.notes}</p>
                 </div>
               )}
@@ -427,16 +428,16 @@ export function LeadDetailView({
           </Card>
 
           {viewer === "rep" && lead.convertedAt && (
-            <Card title="اتحوّل لعميل" icon={Trophy}>
+            <Card title={tr("اتحوّل لعميل")} icon={Trophy}>
               <div className="px-5 pb-5">
                 <Fields
                   rows={[
-                    { label: "المتجر", value: lead.customerStore?.name },
-                    { label: "أول اشتراك", value: fmtDate(lead.convertedAt) },
-                    { label: "طريقة الربط", value: lead.linkSource ? LINK_SOURCE_LABELS[lead.linkSource] : null },
+                    { label: tr("المتجر"), value: lead.customerStore?.name },
+                    { label: tr("أول اشتراك"), value: fmtDate(lead.convertedAt) },
+                    { label: tr("طريقة الربط"), value: lead.linkSource ? LINK_SOURCE_LABELS[lead.linkSource] : null },
                   ]}
                 />
-                {firstCharge && <p className="mt-2 text-[12px] text-muted-foreground">العمولات بتتحسب من رابط الإحالة زي العادي — مش من الليد.</p>}
+                {firstCharge && <p className="mt-2 text-[12px] text-muted-foreground">{tr("العمولات بتتحسب من رابط الإحالة زي العادي — مش من الليد.")}</p>}
               </div>
             </Card>
           )}

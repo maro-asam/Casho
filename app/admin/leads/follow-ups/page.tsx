@@ -5,6 +5,7 @@ import { ListCard, Pager, Segmented, SelectFilter, Unavailable, readPage, readPa
 import { FollowUpRows } from "@/components/leads/follow-up-rows";
 import { BUCKET_LABELS, FOLLOW_UP_BUCKETS, type FollowUpBucket } from "@/lib/leads/follow-ups";
 import { countFollowUps, leadFilterOptions, listFollowUps } from "@/lib/leads/queries";
+import { tr } from "@/lib/i18n/dashboard";
 
 const BASE = "/admin/leads/follow-ups";
 
@@ -23,7 +24,7 @@ export default async function AdminFollowUpsPage({ searchParams }: { searchParam
   return (
     <div className="space-y-4">
       <Segmented
-        label="المتابعات"
+        label={tr("المتابعات")}
         param="bucket"
         basePath={BASE}
         searchParams={params}
@@ -31,15 +32,15 @@ export default async function AdminFollowUpsPage({ searchParams }: { searchParam
       />
       <ListCard
         toolbar={
-          <SelectFilter param="rep" allLabel="كل المندوبين" label="المندوب" options={[{ value: "none", label: "متابعات الإدارة" }, ...reps.map((r) => ({ value: r.id, label: r.label }))]} />
+          <SelectFilter param="rep" allLabel={tr("كل المندوبين")} label={tr("المندوب")} options={[{ value: "none", label: tr("متابعات الإدارة") }, ...reps.map((r) => ({ value: r.id, label: r.label }))]} />
         }
-        footer={<Pager page={list.page} pageSize={list.pageSize} total={list.total} basePath={BASE} searchParams={params} noun="متابعة" />}
+        footer={<Pager page={list.page} pageSize={list.pageSize} total={list.total} basePath={BASE} searchParams={params} noun={tr("متابعة")} />}
       >
         {list.rows.length === 0 ? (
           <Unavailable
             icon={repId ? SearchX : CalendarCheck2}
-            title={bucket === "overdue" ? "مفيش متابعات متأخرة" : bucket === "today" ? "مفيش متابعات النهارده" : bucket === "upcoming" ? "مفيش متابعات جاية" : "مفيش متابعات خلصت لسه"}
-            description={bucket === "overdue" ? "كل المواعيد اتعملت في وقتها." : undefined}
+            title={bucket === "overdue" ? tr("مفيش متابعات متأخرة") : bucket === "today" ? tr("مفيش متابعات النهارده") : bucket === "upcoming" ? tr("مفيش متابعات جاية") : tr("مفيش متابعات خلصت لسه")}
+            description={bucket === "overdue" ? tr("كل المواعيد اتعملت في وقتها.") : undefined}
           />
         ) : (
           <div className="border-t-[0.5px] border-border">

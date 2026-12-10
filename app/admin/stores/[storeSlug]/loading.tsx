@@ -1,8 +1,9 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default function Loading() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="جاري التحميل">
+    <div className="space-y-6" aria-busy="true" aria-label={tr("جاري التحميل")}>
       <Skeleton className="h-4 w-24" />
       <div className="space-y-2">
         <Skeleton className="h-10 w-56 rounded-lg" />

@@ -8,6 +8,7 @@ import { fmtDayMonth, fmtMoney, fmtNum, fmtPounds } from "@/lib/sales/format";
 import { formatRateBps } from "@/lib/sales/rules";
 import { cn } from "@/lib/utils";
 import { AddCampaignMember, EditCampaignDialog, RemoveCampaignMember } from "../_components/campaign-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 export default async function AdminSalesCampaignPage() {
   await requireAdminPage();
@@ -16,7 +17,7 @@ export default async function AdminSalesCampaignPage() {
   if (!data) {
     return (
       <div className="apple-card">
-        <Unavailable icon={Sparkles} title="مفيش عرض متسجل" description="العرض بيتعمل من الـ migration بتاع عرض الإطلاق." />
+        <Unavailable icon={Sparkles} title={tr("مفيش عرض متسجل")} description={tr("العرض بيتعمل من الـ migration بتاع عرض الإطلاق.")} />
       </div>
     );
   }
@@ -34,11 +35,11 @@ export default async function AdminSalesCampaignPage() {
         <div aria-hidden className="pointer-events-none absolute -top-24 -start-16 -z-10 size-72 rounded-full bg-[#a855f7]/12 blur-3xl" />
         <div className="space-y-1.5">
           <StatusText tone={state === "running" ? "success" : state === "upcoming" ? "info" : "neutral"}>
-            {state === "running" ? `شغال · فاضل ${fmtNum(daysLeft)} يوم` : state === "upcoming" ? "لسه مبدأش" : "خلص"}
+            {state === "running" ? tr("شغال · فاضل {0} يوم", fmtNum(daysLeft)) : state === "upcoming" ? tr("لسه مبدأش") : tr("خلص")}
           </StatusText>
           <h2 className="text-[28px] leading-[34px] font-bold">{c.name}</h2>
           <p className="text-[15px] text-muted-foreground">
-            من {fmtDayMonth(c.startsAt)} لحد {fmtDayMonth(new Date(c.endsAt.getTime() - 1))} (توقيت القاهرة) · لأول {fmtNum(c.maxMembers)} مندوبين
+            {tr("من {0} لحد {1} (توقيت القاهرة) · لأول {2} مندوبين", fmtDayMonth(c.startsAt), fmtDayMonth(new Date(c.endsAt.getTime() - 1)), fmtNum(c.maxMembers))}
           </p>
         </div>
         <EditCampaignDialog
@@ -59,17 +60,17 @@ export default async function AdminSalesCampaignPage() {
 
       <KpiStrip
         items={[
-          { icon: Sparkles, label: "أي عميل جديد", value: <span dir="ltr">{formatRateBps(c.baseRateBps)}</span>, hint: "على أول اشتراك للعميل جوه الشهر" },
-          { icon: Pill, label: "صيدلية", value: <span dir="ltr">{formatRateBps(c.pharmacyRateBps)}</span>, hint: "التاجر اختار «صيدلية» وهو بيسجل" },
-          { icon: ShoppingCart, label: "باقة Scale (الكاشير)", value: <span dir="ltr">{formatRateBps(c.posRateBps)}</span>, hint: "أعلى نسبة بتغلب لو أكتر من واحدة" },
-          { icon: Gift, label: "البونص", value: fmtPounds(c.bonusAmount), hint: `مرة واحدة لما ${fmtNum(c.bonusTarget)} عملاء جداد يدفعوا جوه الشهر` },
+          { icon: Sparkles, label: tr("أي عميل جديد"), value: <span dir="ltr">{formatRateBps(c.baseRateBps)}</span>, hint: tr("على أول اشتراك للعميل جوه الشهر") },
+          { icon: Pill, label: tr("صيدلية"), value: <span dir="ltr">{formatRateBps(c.pharmacyRateBps)}</span>, hint: tr("التاجر اختار «صيدلية» وهو بيسجل") },
+          { icon: ShoppingCart, label: tr("باقة Scale (الكاشير)"), value: <span dir="ltr">{formatRateBps(c.posRateBps)}</span>, hint: tr("أعلى نسبة بتغلب لو أكتر من واحدة") },
+          { icon: Gift, label: tr("البونص"), value: fmtPounds(c.bonusAmount), hint: tr("مرة واحدة لما {0} عملاء جداد يدفعوا جوه الشهر", fmtNum(c.bonusTarget)) },
         ]}
       />
 
       <Card
         icon={Users}
-        title={`المندوبين في العرض · ${fmtNum(members.length)} من ${fmtNum(c.maxMembers)}`}
-        subtitle={seatsLeft > 0 ? `فاضل ${fmtNum(seatsLeft)} ${seatsLeft === 1 ? "مكان" : "أماكن"} — المندوب الجديد بيتضاف من «إضافة مندوب» أو من هنا` : "العرض كامل"}
+        title={tr("المندوبين في العرض · {0} من {1}", fmtNum(members.length), fmtNum(c.maxMembers))}
+        subtitle={seatsLeft > 0 ? tr("فاضل {0} {1} — المندوب الجديد بيتضاف من «إضافة مندوب» أو من هنا", fmtNum(seatsLeft), seatsLeft === 1 ? tr("مكان") : tr("أماكن")) : tr("العرض كامل")}
         action={
           seatsLeft > 0 && state !== "ended" ? (
             <AddCampaignMember campaignId={c.id} candidates={candidates.map((r) => ({ id: r.id, label: r.user.name ?? r.user.email }))} />
@@ -77,7 +78,7 @@ export default async function AdminSalesCampaignPage() {
         }
       >
         {members.length === 0 ? (
-          <p className="px-5 pb-5 text-[15px] text-muted-foreground">مفيش مندوبين في العرض لسه.</p>
+          <p className="px-5 pb-5 text-[15px] text-muted-foreground">{tr("مفيش مندوبين في العرض لسه.")}</p>
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:72px]">
             {members.map((m) => {
@@ -94,13 +95,13 @@ export default async function AdminSalesCampaignPage() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[15px] font-semibold">
                       {name}
-                      {m.salesRep.status === "DISABLED" && <StatusText tone="danger" className="ms-2 text-[12px]">موقوف</StatusText>}
+                      {m.salesRep.status === "DISABLED" && <StatusText tone="danger" className="ms-2 text-[12px]">{tr("موقوف")}</StatusText>}
                     </p>
-                    <p className="text-[13px] text-muted-foreground">انضم {fmtDayMonth(m.createdAt)} · كسب من العرض {fmtMoney(m.campaignEarned)}</p>
+                    <p className="text-[13px] text-muted-foreground">{tr("انضم {0} · كسب من العرض {1}", fmtDayMonth(m.createdAt), fmtMoney(m.campaignEarned))}</p>
                   </div>
                   <div className="w-full shrink-0 sm:w-56">
                     <div className="flex items-baseline justify-between text-[13px]">
-                      <span className="text-muted-foreground">عملاء جداد دفعوا</span>
+                      <span className="text-muted-foreground">{tr("عملاء جداد دفعوا")}</span>
                       <span className="font-semibold tabular-nums">
                         {fmtNum(m.acquiredInWindow)} / {fmtNum(c.bonusTarget)}
                       </span>
@@ -108,7 +109,7 @@ export default async function AdminSalesCampaignPage() {
                     <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-(--fill-3)">
                       <div className={cn("h-full rounded-full", m.bonusAwardedAt ? "bg-(--sys-green)" : "bg-primary")} style={{ width: `${pct * 100}%` }} />
                     </div>
-                    <p className="mt-1 text-[12px] text-muted-foreground">{m.bonusAwardedAt ? `البونص اتحسب ${fmtDayMonth(m.bonusAwardedAt)}` : "البونص لسه"}</p>
+                    <p className="mt-1 text-[12px] text-muted-foreground">{m.bonusAwardedAt ? tr("البونص اتحسب {0}", fmtDayMonth(m.bonusAwardedAt)) : tr("البونص لسه")}</p>
                   </div>
                   <RemoveCampaignMember memberId={m.id} name={name} />
                 </li>
@@ -118,13 +119,13 @@ export default async function AdminSalesCampaignPage() {
         )}
       </Card>
 
-      <Card title="إزاي العرض بيتحسب">
+      <Card title={tr("إزاي العرض بيتحسب")}>
         <ul className="list-disc space-y-1.5 px-5 ps-10 pb-5 text-[15px] leading-6 text-muted-foreground">
-          <li>أول اشتراك لأي عميل جديد بيجيبه المندوب جوه الشهر بياخد نسبة العرض بدل نسبة المستوى، لو أعلى منها.</li>
-          <li>التجديد مش داخل في العرض: بيفضل بنسبة التجديد العادية (6%) لمدة الأهلية زي أي عميل.</li>
-          <li>لو أكتر من نسبة تنفع (مثلًا صيدلية على Scale) بتتحسب الأعلى. ولو نسبة مستوى المندوب أعلى من العرض، بتفضل نسبته.</li>
-          <li>البونص بيتضاف مرة واحدة كعمولة «بونص» مع دفعة العميل اللي بيكمّل العدد، وبيتصرف مع باقي المستحق.</li>
-          <li>بعد آخر يوم العرض بيقفل لوحده. العمولات اللي اتحسبت بيه بتفضل زي ما هي، وتقدر تراجعها أو تلغيها من «العمولات».</li>
+          <li>{tr("أول اشتراك لأي عميل جديد بيجيبه المندوب جوه الشهر بياخد نسبة العرض بدل نسبة المستوى، لو أعلى منها.")}</li>
+          <li>{tr("التجديد مش داخل في العرض: بيفضل بنسبة التجديد العادية (6%) لمدة الأهلية زي أي عميل.")}</li>
+          <li>{tr("لو أكتر من نسبة تنفع (مثلًا صيدلية على Scale) بتتحسب الأعلى. ولو نسبة مستوى المندوب أعلى من العرض، بتفضل نسبته.")}</li>
+          <li>{tr("البونص بيتضاف مرة واحدة كعمولة «بونص» مع دفعة العميل اللي بيكمّل العدد، وبيتصرف مع باقي المستحق.")}</li>
+          <li>{tr("بعد آخر يوم العرض بيقفل لوحده. العمولات اللي اتحسبت بيه بتفضل زي ما هي، وتقدر تراجعها أو تلغيها من «العمولات».")}</li>
         </ul>
       </Card>
     </div>

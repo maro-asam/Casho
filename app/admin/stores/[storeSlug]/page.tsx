@@ -38,6 +38,7 @@ import { AssignPlanDialog, BalanceForm, ExtendSubscriptionDialog } from "./_comp
 import { adminDeleteStoreAction } from "@/actions/admin/admin-delete.actions";
 import { getStoreDeletionBlockers } from "@/lib/admin/deletion";
 import { DangerDelete } from "../../_components/danger-delete";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 type PageProps = { params: Promise<{ storeSlug: string }> };
 
@@ -45,18 +46,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   await requireAdminPage(); // the title names the account / store
   const { storeSlug } = await params;
   const store = await prisma.store.findUnique({ where: { slug: storeSlug }, select: { name: true } });
-  return { title: store?.name ?? "متجر" };
+  return { title: store?.name ?? tr("متجر") };
 }
 
 const AUDIT_LABELS: Record<string, string> = {
-  admin_subscription_extended: "مد مجاني للاشتراك",
-  admin_plan_assigned: "الأدمن غيّر الباقة",
-  subscription_upgraded: "ترقية الباقة",
-  subscription_downgraded: "تخفيض الباقة",
-  subscription_selected: "اختيار باقة",
-  subscription_activated: "تفعيل الاشتراك",
-  subscription_cycle_changed: "تغيير دورة الدفع",
-  subscription_canceled: "إلغاء الاشتراك",
+  get admin_subscription_extended() { return tr("مد مجاني للاشتراك"); },
+  get admin_plan_assigned() { return tr("الأدمن غيّر الباقة"); },
+  get subscription_upgraded() { return tr("ترقية الباقة"); },
+  get subscription_downgraded() { return tr("تخفيض الباقة"); },
+  get subscription_selected() { return tr("اختيار باقة"); },
+  get subscription_activated() { return tr("تفعيل الاشتراك"); },
+  get subscription_cycle_changed() { return tr("تغيير دورة الدفع"); },
+  get subscription_canceled() { return tr("إلغاء الاشتراك"); },
 };
 
 export default async function AdminStoreDetailsPage({ params }: PageProps) {
@@ -115,11 +116,11 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
   const hasSubscription = !!store.subscriptionEndsAt;
   const storeUrl = storePublicUrl(store);
   const whatsapp = store.user.phone_number?.replace(/[^\d]/g, "");
-  const cycleWord = store.billingCycle === "YEARLY" ? "سنوي" : "شهري";
+  const cycleWord = store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري");
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/stores">كل المتاجر</BackLink>
+      <BackLink href="/admin/stores">{tr("كل المتاجر")}</BackLink>
 
       {/* Header */}
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -133,28 +134,28 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             <a href={storeUrl} target="_blank" rel="noreferrer" className="font-mono hover:text-foreground hover:underline" dir="ltr">
               {storeUrl.replace(/^https?:\/\//, "")}
             </a>
-            {" · "}اتعمل {fmtDate(store.createdAt)}
+            {" · "}{tr("اتعمل")} {fmtDate(store.createdAt)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm">
             <a href={`mailto:${store.user.email}`}>
               <Mail className="size-3.5" />
-              راسل المالك
+              {tr("راسل المالك")}
             </a>
           </Button>
           {whatsapp && (
             <Button asChild variant="outline" size="sm">
               <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
                 <MessageCircle className="size-3.5" />
-                واتساب
+                {tr("واتساب")}
               </a>
             </Button>
           )}
           <Button asChild size="sm">
             <a href={storeUrl} target="_blank" rel="noreferrer">
               <ExternalLink className="size-3.5" />
-              زيارة المتجر
+              {tr("زيارة المتجر")}
             </a>
           </Button>
         </div>
@@ -162,14 +163,14 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
 
       <KpiStrip
         items={[
-          { label: "الرصيد", value: fmtMoney(store.balance), hint: enoughForRenewal ? "يكفي التجديد الجاي" : `ناقص ${fmtMoney(store.monthlyPrice - store.balance)} للتجديد` },
+          { label: tr("الرصيد"), value: fmtMoney(store.balance), hint: enoughForRenewal ? tr("يكفي التجديد الجاي") : tr("ناقص {0} للتجديد", fmtMoney(store.monthlyPrice - store.balance)) },
           {
-            label: store.subscriptionEndsAt && store.subscriptionEndsAt < now ? "انتهى الاشتراك" : "ينتهي الاشتراك",
+            label: store.subscriptionEndsAt && store.subscriptionEndsAt < now ? tr("انتهى الاشتراك") : tr("ينتهي الاشتراك"),
             value: fmtDate(store.subscriptionEndsAt),
-            hint: store.subscriptionEndsAt ? fmtRelative(store.subscriptionEndsAt, now) : "لسه ماتفعلش",
+            hint: store.subscriptionEndsAt ? fmtRelative(store.subscriptionEndsAt, now) : tr("لسه ماتفعلش"),
           },
-          { label: "سعر التجديد", value: fmtMoney(store.monthlyPrice), hint: `${cycleWord} · التجديد التلقائي ${store.autoRenew ? "شغال" : "متوقف"}` },
-          { label: "مبيعات المتجر", value: fmtMoney(gmv._sum.total ?? 0), hint: `${fmtNum(store._count.orders)} طلب · ${fmtNum(store._count.products)} منتج` },
+          { label: tr("سعر التجديد"), value: fmtMoney(store.monthlyPrice), hint: tr("{0} · التجديد التلقائي {1}", cycleWord, store.autoRenew ? tr("شغال") : tr("متوقف")) },
+          { label: tr("مبيعات المتجر"), value: fmtMoney(gmv._sum.total ?? 0), hint: tr("{0} طلب · {1} منتج", fmtNum(store._count.orders), fmtNum(store._count.products)) },
         ]}
       />
 
@@ -177,11 +178,11 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
         {/* Main column */}
         <div className="space-y-6 lg:col-span-2">
           <Panel
-            title="الاشتراك"
+            title={tr("الاشتراك")}
             description={
               store.subscriptionStatus === "GRACE_PERIOD" && store.gracePeriodEndsAt
-                ? `في فترة السماح لحد ${fmtDateTime(store.gracePeriodEndsAt)}.`
-                : "التجديد بيخصم سعر الفترة من رصيد المتجر. المد المجاني مش بيخصم حاجة."
+                ? tr("في فترة السماح لحد {0}.", fmtDateTime(store.gracePeriodEndsAt))
+                : tr("التجديد بيخصم سعر الفترة من رصيد المتجر. المد المجاني مش بيخصم حاجة.")
             }
           >
             <div className="flex flex-wrap gap-2">
@@ -191,13 +192,13 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                   variant="default"
                   disabled={!enoughForRenewal}
                   confirm={{
-                    title: "تجديد الاشتراك من الرصيد؟",
-                    description: `هيتخصم ${fmtMoney(store.monthlyPrice)} من رصيد المتجر (${fmtMoney(store.balance)}) وتتمد الفترة ${cycleWord === "سنوي" ? "سنة" : "شهر"}.`,
-                    confirmLabel: "جدّد",
+                    title: tr("تجديد الاشتراك من الرصيد؟"),
+                    description: tr("هيتخصم {0} من رصيد المتجر ({1}) وتتمد الفترة {2}.", fmtMoney(store.monthlyPrice), fmtMoney(store.balance), cycleWord === "سنوي" ? tr("سنة") : tr("شهر")),
+                    confirmLabel: tr("جدّد"),
                   }}
                 >
                   <RotateCw className="size-3.5" />
-                  جدّد من الرصيد
+                  {tr("جدّد من الرصيد")}
                 </ActionButton>
               ) : (
                 <ActionButton
@@ -205,13 +206,13 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                   variant="default"
                   disabled={!enoughForRenewal}
                   confirm={{
-                    title: "تفعيل أول اشتراك؟",
-                    description: `هيتخصم ${fmtMoney(store.monthlyPrice)} من رصيد المتجر ويبدأ اشتراك ${cycleWord}.`,
-                    confirmLabel: "فعّل",
+                    title: tr("تفعيل أول اشتراك؟"),
+                    description: tr("هيتخصم {0} من رصيد المتجر ويبدأ اشتراك {1}.", fmtMoney(store.monthlyPrice), cycleWord),
+                    confirmLabel: tr("فعّل"),
                   }}
                 >
                   <RotateCw className="size-3.5" />
-                  فعّل من الرصيد
+                  {tr("فعّل من الرصيد")}
                 </ActionButton>
               )}
               <ExtendSubscriptionDialog storeId={store.id} />
@@ -223,7 +224,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
               />
               <ActionButton action={adminRefreshStoreSubscriptionStatusAction.bind(null, store.id)} variant="ghost">
                 <RefreshCcw className="size-3.5" />
-                راجع الحالة
+                {tr("راجع الحالة")}
               </ActionButton>
               {store.autoRenew ? (
                 <ActionButton
@@ -231,50 +232,50 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                   variant="destructive"
                   className="ms-auto"
                   confirm={{
-                    title: "إلغاء اشتراك المتجر؟",
-                    description: "الاشتراك هيتلغي والتجديد التلقائي هيقف فورًا، والمتجر هيوقف عن العملاء. التاجر يقدر يرجعه بعدين.",
-                    confirmLabel: "ألغِ الاشتراك",
+                    title: tr("إلغاء اشتراك المتجر؟"),
+                    description: tr("الاشتراك هيتلغي والتجديد التلقائي هيقف فورًا، والمتجر هيوقف عن العملاء. التاجر يقدر يرجعه بعدين."),
+                    confirmLabel: tr("ألغِ الاشتراك"),
                     destructive: true,
                   }}
                 >
-                  إلغاء الاشتراك
+                  {bilingual({ ar: "إلغاء الاشتراك", en: "Cancel subscription" })}
                 </ActionButton>
               ) : (
                 <ActionButton action={adminResumeStoreSubscriptionAutoRenewAction.bind(null, store.id)} className="ms-auto">
-                  شغّل التجديد التلقائي
+                  {tr("شغّل التجديد التلقائي")}
                 </ActionButton>
               )}
             </div>
             {!enoughForRenewal && (
-              <p className="mt-3 text-xs text-muted-foreground">التجديد من الرصيد مقفول لأن الرصيد أقل من سعر التجديد. اشحن الأول أو استخدم المد المجاني.</p>
+              <p className="mt-3 text-xs text-muted-foreground">{tr("التجديد من الرصيد مقفول لأن الرصيد أقل من سعر التجديد. اشحن الأول أو استخدم المد المجاني.")}</p>
             )}
           </Panel>
 
-          <Panel title="الرصيد" description="كل عملية بتتسجل في دفتر المتجر وبتظهر للتاجر.">
+          <Panel title={tr("الرصيد")} description={tr("كل عملية بتتسجل في دفتر المتجر وبتظهر للتاجر.")}>
             <BalanceForm storeId={store.id} balance={store.balance} />
           </Panel>
 
           <Panel
-            title="الحركات المالية"
+            title={tr("الحركات المالية")}
             flush
             actions={
               <Link href={`/admin/transactions?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-                كل الحركات <ArrowUpRight className="size-3" />
+                {tr("كل الحركات")} <ArrowUpRight className="size-3" />
               </Link>
             }
           >
             {store.balanceTransactions.length === 0 ? (
-              <PanelEmpty>مفيش حركات على الرصيد لسه.</PanelEmpty>
+              <PanelEmpty>{tr("مفيش حركات على الرصيد لسه.")}</PanelEmpty>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={theadRow}>
-                      <th className={cn(th, "ps-4")}>النوع</th>
-                      <th className={cn(th, "hidden sm:table-cell")}>ملاحظة</th>
-                      <th className={cn(th, "text-left")}>المبلغ</th>
-                      <th className={cn(th, "hidden text-left md:table-cell")}>بعد العملية</th>
-                      <th className={cn(th, "pe-4 text-left")}>التاريخ</th>
+                      <th className={cn(th, "ps-4")}>{tr("النوع")}</th>
+                      <th className={cn(th, "hidden sm:table-cell")}>{tr("ملاحظة")}</th>
+                      <th className={cn(th, "text-end")}>{tr("المبلغ")}</th>
+                      <th className={cn(th, "hidden text-end md:table-cell")}>{tr("بعد العملية")}</th>
+                      <th className={cn(th, "pe-4 text-end")}>{tr("التاريخ")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -286,12 +287,15 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                         <td className="hidden max-w-64 truncate py-3 text-muted-foreground sm:table-cell" title={tx.note ?? undefined}>
                           {tx.note ?? "—"}
                         </td>
-                        <td className={cn("py-3 text-left font-medium tabular-nums", tx.amount > 0 && "text-emerald-700 dark:text-emerald-400")} dir="ltr">
-                          {tx.amount > 0 ? "+" : ""}
-                          {fmtMoney(tx.amount)}
+                        <td className={cn("py-3 text-end font-medium tabular-nums", tx.amount > 0 && "text-emerald-700 dark:text-emerald-400")}>
+                          {/* The sign stays before the number in both languages; the cell itself aligns with the page. */}
+                          <span dir="ltr">
+                            {tx.amount > 0 ? "+" : ""}
+                            {fmtMoney(tx.amount)}
+                          </span>
                         </td>
-                        <td className="hidden py-3 text-left tabular-nums text-muted-foreground md:table-cell">{fmtMoney(tx.balanceAfter)}</td>
-                        <td className="py-3 pe-4 text-left text-xs text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
+                        <td className="hidden py-3 text-end tabular-nums text-muted-foreground md:table-cell">{fmtMoney(tx.balanceAfter)}</td>
+                        <td className="py-3 pe-4 text-end text-xs text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -301,16 +305,16 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
           </Panel>
 
           <Panel
-            title="طلبات الشحن"
+            title={tr("طلبات الشحن")}
             flush
             actions={
               <Link href={`/admin/topup-requests?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-                كل الطلبات <ArrowUpRight className="size-3" />
+                {tr("كل الطلبات")} <ArrowUpRight className="size-3" />
               </Link>
             }
           >
             {store.topupRequests.length === 0 ? (
-              <PanelEmpty>المتجر مبعتش طلبات شحن.</PanelEmpty>
+              <PanelEmpty>{tr("المتجر مبعتش طلبات شحن.")}</PanelEmpty>
             ) : (
               <ul className="divide-y divide-border">
                 {store.topupRequests.map((r) => (
@@ -319,7 +323,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                       <StatusText tone={TOPUP_STATUS_META[r.status].tone}>{TOPUP_STATUS_META[r.status].label}</StatusText>
                       <span className="text-muted-foreground">{TOPUP_METHOD_LABELS[r.method]}</span>
                     </div>
-                    <div className="text-left">
+                    <div className="text-end">
                       <p className="font-medium tabular-nums">{fmtMoney(r.amount)}</p>
                       <p className="text-xs text-muted-foreground">{fmtRelative(r.createdAt, now)}</p>
                     </div>
@@ -333,65 +337,65 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
         {/* Side column */}
         <div className="space-y-6">
           <Panel
-            title="المالك"
+            title={tr("المالك")}
             actions={
               <Link href={`/admin/users/${store.user.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-                صفحة المستخدم <ArrowUpRight className="size-3" />
+                {tr("صفحة المستخدم")} <ArrowUpRight className="size-3" />
               </Link>
             }
           >
             <Fields
               rows={[
-                { label: "الاسم", value: store.user.name ?? "—" },
-                { label: "البريد", value: store.user.email, ltr: true },
-                { label: "الموبايل", value: store.user.phone_number ?? "—", ltr: true },
-                { label: "الدور", value: <StatusText tone={ROLE_META[store.user.role].tone}>{ROLE_META[store.user.role].label}</StatusText> },
-                { label: "البريد متأكد", value: store.user.emailVerified ? "أيوه" : "لأ" },
-                { label: "سجّل", value: fmtDate(store.user.createdAt) },
+                { label: tr("الاسم"), value: store.user.name ?? "—" },
+                { label: tr("البريد"), value: store.user.email, ltr: true },
+                { label: tr("الموبايل"), value: store.user.phone_number ?? "—", ltr: true },
+                { label: tr("الدور"), value: <StatusText tone={ROLE_META[store.user.role].tone}>{ROLE_META[store.user.role].label}</StatusText> },
+                { label: tr("البريد متأكد"), value: store.user.emailVerified ? tr("أيوه") : tr("لأ") },
+                { label: bilingual({ ar: "سجّل", en: "Joined" }), value: fmtDate(store.user.createdAt) },
               ]}
             />
           </Panel>
 
-          <Panel title="تفاصيل المتجر">
+          <Panel title={tr("تفاصيل المتجر")}>
             <Fields
               rows={[
-                { label: "الرابط", value: store.slug, ltr: true },
-                { label: "دومين مخصص", value: store.customDomain ? `${store.customDomain} (${store.customDomainStatus})` : "—", ltr: !!store.customDomain },
-                { label: "النشاط", value: store.businessCategory ?? "—" },
-                { label: "الإعداد الأولي", value: store.onboardingCompleted ? "خلص" : "لسه" },
-                { label: "نهاية التجربة", value: fmtDate(store.trialEndDate) },
-                { label: "العملاء", value: fmtNum(store._count.customers) },
-                { label: "أعضاء الفريق", value: fmtNum(store._count.members) },
+                { label: tr("الرابط"), value: store.slug, ltr: true },
+                { label: tr("دومين مخصص"), value: store.customDomain ? `${store.customDomain} (${store.customDomainStatus})` : "—", ltr: !!store.customDomain },
+                { label: tr("النشاط"), value: store.businessCategory ?? "—" },
+                { label: tr("الإعداد الأولي"), value: store.onboardingCompleted ? tr("خلص") : tr("لسه") },
+                { label: tr("نهاية التجربة"), value: fmtDate(store.trialEndDate) },
+                { label: tr("العملاء"), value: fmtNum(store._count.customers) },
+                { label: tr("أعضاء الفريق"), value: fmtNum(store._count.members) },
               ]}
             />
             <div className="mt-4 flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
               <div>
-                <p className="text-sm font-medium">علامة Powered by Casho</p>
-                <p className="text-xs text-muted-foreground">{store.poweredByRemovalEnabled ? "مسموح للتاجر يخفيها" : "ظاهرة في فوتر المتجر"}</p>
+                <p className="text-sm font-medium">{tr("علامة Powered by Casho")}</p>
+                <p className="text-xs text-muted-foreground">{store.poweredByRemovalEnabled ? tr("مسموح للتاجر يخفيها") : tr("ظاهرة في فوتر المتجر")}</p>
               </div>
               <ActionButton
                 action={adminSetPoweredByRemovalAction.bind(null, store.id, !store.poweredByRemovalEnabled)}
                 confirm={{
-                  title: store.poweredByRemovalEnabled ? "ترجّع العلامة؟" : "تشيل العلامة؟",
+                  title: store.poweredByRemovalEnabled ? tr("ترجّع العلامة؟") : tr("تشيل العلامة؟"),
                   description: store.poweredByRemovalEnabled
-                    ? "العلامة هترجع تظهر في فوتر المتجر والتاجر مش هيقدر يخفيها."
-                    : "العلامة هتختفي من فوتر المتجر فورًا.",
+                    ? tr("العلامة هترجع تظهر في فوتر المتجر والتاجر مش هيقدر يخفيها.")
+                    : tr("العلامة هتختفي من فوتر المتجر فورًا."),
                 }}
               >
-                {store.poweredByRemovalEnabled ? "رجّعها" : "شيلها"}
+                {store.poweredByRemovalEnabled ? tr("رجّعها") : tr("شيلها")}
               </ActionButton>
             </div>
           </Panel>
 
-          <Panel title="طلبات الخدمات والدعم" flush>
+          <Panel title={tr("طلبات الخدمات والدعم")} flush>
             {store.serviceRequests.length + store.supportRequests.length === 0 ? (
-              <PanelEmpty>مفيش طلبات من المتجر ده.</PanelEmpty>
+              <PanelEmpty>{tr("مفيش طلبات من المتجر ده.")}</PanelEmpty>
             ) : (
               <ul className="divide-y divide-border text-sm">
                 {store.serviceRequests.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                     <Link href={`/admin/service-requests?q=${encodeURIComponent(store.slug)}`} className="min-w-0 truncate hover:underline">
-                      خدمة: {r.serviceTitle}
+                      {tr("خدمة: {0}", r.serviceTitle)}
                     </Link>
                     <StatusText tone={SERVICE_STATUS_META[r.status].tone}>{SERVICE_STATUS_META[r.status].label}</StatusText>
                   </li>
@@ -399,7 +403,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                 {store.supportRequests.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                     <Link href={`/admin/support-requests?q=${encodeURIComponent(store.slug)}`} className="min-w-0 truncate hover:underline">
-                      دعم: {r.title}
+                      {tr("دعم: {0}", r.title)}
                     </Link>
                     <StatusText tone={SUPPORT_STATUS_META[r.status].tone}>{SUPPORT_STATUS_META[r.status].label}</StatusText>
                   </li>
@@ -408,16 +412,16 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             )}
           </Panel>
 
-          <Panel title="سجل الباقة والاشتراك" flush>
+          <Panel title={tr("سجل الباقة والاشتراك")} flush>
             {audit.length === 0 ? (
-              <PanelEmpty>مفيش تغييرات مسجلة.</PanelEmpty>
+              <PanelEmpty>{tr("مفيش تغييرات مسجلة.")}</PanelEmpty>
             ) : (
               <ol className="divide-y divide-border text-sm">
                 {audit.map((a) => (
                   <li key={a.id} className="px-4 py-2.5">
                     <p className="font-medium">{AUDIT_LABELS[a.action] ?? a.action}</p>
                     <p className="text-xs text-muted-foreground">
-                      {a.actor ? (a.actor.name ?? a.actor.email) : "النظام"} · {fmtRelative(a.createdAt, now)}
+                      {a.actor ? (a.actor.name ?? a.actor.email) : tr("النظام")} · {fmtRelative(a.createdAt, now)}
                     </p>
                     {a.note && <p className="mt-0.5 text-xs">{a.note}</p>}
                   </li>
@@ -427,23 +431,23 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
           </Panel>
 
           <DangerDelete
-            noun="المتجر"
+            noun={bilingual({ ar: "المتجر", en: "this store" })}
             confirmValue={store.slug}
-            confirmLabel="رابط المتجر"
+            confirmLabel={tr("رابط المتجر")}
             blockers={deleteBlockers}
             canForce={viewer.role === UserRole.SUPER_ADMIN}
             forceConsequences={[
-              "سجل الرصيد كله وعمولات المندوبين عليه — تقارير الإيرادات والأرباح والعمولات هتتحسب من غيره",
-              "الدومين اللي اشتراه من كاشو بيتفصل ويفضل على حساب كاشو في Vercel لحد ما يخلص",
-              "ملخص الفلوس اللي اتمسحت بيتسجل في سجل الأمان",
+              tr("سجل الرصيد كله وعمولات المندوبين عليه — تقارير الإيرادات والأرباح والعمولات هتتحسب من غيره"),
+              tr("الدومين اللي اشتراه من كاشو بيتفصل ويفضل على حساب كاشو في Vercel لحد ما يخلص"),
+              tr("ملخص الفلوس اللي اتمسحت بيتسجل في سجل الأمان"),
             ]}
-            alternative="بدل الحذف: ألغِ الاشتراك من فوق — المتجر بيقف عن العملاء وسجله المالي بيفضل."
+            alternative={tr("بدل الحذف: ألغِ الاشتراك من فوق — المتجر بيقف عن العملاء وسجله المالي بيفضل.")}
             consequences={[
-              `${fmtNum(store._count.products)} منتج و${fmtNum(store._count.orders)} طلب و${fmtNum(store._count.customers)} عميل`,
-              "الفروع والمخزون ونقطة البيع والكوبونات والبانرات",
-              "ربط إنستجرام والدومين المخصص",
-              "صوره وملفاته على Cloudinary (إلا اللي مستخدم في مكان تاني)",
-              "حساب المالك بيفضل موجود",
+              tr("{0} منتج و{1} طلب و{2} عميل", fmtNum(store._count.products), fmtNum(store._count.orders), fmtNum(store._count.customers)),
+              tr("الفروع والمخزون ونقطة البيع والكوبونات والبانرات"),
+              tr("ربط إنستجرام والدومين المخصص"),
+              tr("صوره وملفاته على Cloudinary (إلا اللي مستخدم في مكان تاني)"),
+              tr("حساب المالك بيفضل موجود"),
             ]}
             action={adminDeleteStoreAction.bind(null, store.id)}
             redirectTo="/admin/stores"

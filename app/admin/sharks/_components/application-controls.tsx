@@ -19,6 +19,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { APPLICATION_STATUS, RUBRIC, type RubricKey } from "@/lib/sharks/catalog";
 import { FieldError, useSharksAction } from "./use-sharks-action";
+import { tr, tdir, bilingual } from "@/lib/i18n/dashboard";
 
 /* ── Status ──────────────────────────────────────────────────────────────── */
 
@@ -33,7 +34,7 @@ export function StatusControls({ applicationId, next }: { applicationId: string;
     setMessage("");
   });
 
-  if (next.length === 0) return <p className="text-sm text-muted-foreground">مفيش انتقالات متاحة من الحالة دي.</p>;
+  if (next.length === 0) return <p className="text-sm text-muted-foreground">{tr("مفيش انتقالات متاحة من الحالة دي.")}</p>;
   const needsMessage = target === "INFO_REQUESTED";
 
   return (
@@ -41,34 +42,34 @@ export function StatusControls({ applicationId, next }: { applicationId: string;
       <div className="flex flex-wrap gap-2">
         {next.map((s) => (
           <Button key={s} type="button" size="sm" variant={s === "ACCEPTED" ? "default" : s === "REJECTED" ? "outline" : "secondary"} onClick={() => setTarget(s)}>
-            {s === "INFO_REQUESTED" ? "اطلب معلومات" : APPLICATION_STATUS[s].ar}
+            {s === "INFO_REQUESTED" ? tr("اطلب معلومات") : bilingual(APPLICATION_STATUS[s])}
           </Button>
         ))}
       </div>
       <Dialog open={!!target} onOpenChange={(o) => !pending && !o && setTarget(null)}>
-        <DialogContent dir="rtl">
+        <DialogContent dir={tdir()}>
           {target && (
             <>
               <DialogHeader>
-                <DialogTitle>{needsMessage ? "اطلب معلومات من التاجر" : `تحويل الطلب لـ «${APPLICATION_STATUS[target].ar}»`}</DialogTitle>
+                <DialogTitle>{needsMessage ? tr("اطلب معلومات من التاجر") : tr("تحويل الطلب لـ «{0}»", bilingual(APPLICATION_STATUS[target]))}</DialogTitle>
                 <DialogDescription>
                   {DECISIONS.includes(target)
-                    ? "ده قرار — هيتسجل باسمك ووقته، والتاجر هيوصله إشعار. القبول مش بيعمل أي التزام مالي، ولا بينشر أي حاجة."
-                    : "التاجر هيوصله إشعار بالحالة الجديدة."}
+                    ? tr("ده قرار — هيتسجل باسمك ووقته، والتاجر هيوصله إشعار. القبول مش بيعمل أي التزام مالي، ولا بينشر أي حاجة.")
+                    : tr("التاجر هيوصله إشعار بالحالة الجديدة.")}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-2">
-                <Label htmlFor="status-message">{needsMessage ? "السؤال (هيظهر للتاجر)" : "رسالة للتاجر (اختياري — هتظهر له)"}</Label>
+                <Label htmlFor="status-message">{needsMessage ? tr("السؤال (هيظهر للتاجر)") : tr("رسالة للتاجر (اختياري — هتظهر له)")}</Label>
                 <Textarea id="status-message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={2000} />
                 <FieldError message={errors.message} />
               </div>
               <DialogFooter>
                 <Button variant="ghost" onClick={() => setTarget(null)} disabled={pending}>
-                  رجوع
+                  {tr("رجوع")}
                 </Button>
                 <Button onClick={() => run({ applicationId, status: target, message })} disabled={pending || (needsMessage && message.trim().length < 2)}>
                   {pending && <Loader2 className="size-4 animate-spin" />}
-                  تأكيد
+                  {tr("تأكيد")}
                 </Button>
               </DialogFooter>
             </>
@@ -98,7 +99,7 @@ export function EvaluationForm({ applicationId, initial }: { applicationId: stri
       {RUBRIC.map((c) => (
         <div key={c.key} className="grid grid-cols-[1fr_auto] items-center gap-3">
           <Label htmlFor={`score-${c.key}`} className="text-sm font-normal leading-snug">
-            {c.ar}
+            {bilingual(c)}
           </Label>
           <div className="flex items-center gap-1.5">
             <Input
@@ -118,14 +119,14 @@ export function EvaluationForm({ applicationId, initial }: { applicationId: stri
         </div>
       ))}
       <div className="flex items-center justify-between border-t border-border pt-3 text-sm">
-        <span className="text-muted-foreground">الإجمالي</span>
+        <span className="text-muted-foreground">{tr("الإجمالي")}</span>
         <span className="text-lg font-bold tabular-nums">{total} / 100</span>
       </div>
-      <Textarea placeholder="ملاحظات التقييم (داخلية)" aria-label="ملاحظات التقييم" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
-      <p className="text-xs text-muted-foreground">التقييم أداة مساعدة للفريق، مش قرار تلقائي. التاجر مش بيشوفه.</p>
+      <Textarea placeholder={tr("ملاحظات التقييم (داخلية)")} aria-label={tr("ملاحظات التقييم")} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+      <p className="text-xs text-muted-foreground">{tr("التقييم أداة مساعدة للفريق، مش قرار تلقائي. التاجر مش بيشوفه.")}</p>
       <Button type="submit" size="sm" disabled={pending} className="w-full">
         {pending && <Loader2 className="size-4 animate-spin" />}
-        {initial ? "حدّث تقييمك" : "سجّل تقييمك"}
+        {initial ? tr("حدّث تقييمك") : tr("سجّل تقييمك")}
       </Button>
     </form>
   );
@@ -154,18 +155,18 @@ export function InterviewForm({ applicationId, at, location }: { applicationId: 
       }}
     >
       <div className="space-y-1.5">
-        <Label htmlFor="iv-at">الميعاد</Label>
+        <Label htmlFor="iv-at">{tr("الميعاد")}</Label>
         <Input id="iv-at" type="datetime-local" dir="ltr" value={when} onChange={(e) => setWhen(e.target.value)} />
         <FieldError message={errors.interviewAt} />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="iv-where">المكان أو الوسيلة</Label>
-        <Input id="iv-where" placeholder="مكالمة واتساب، Google Meet…" value={where} onChange={(e) => setWhere(e.target.value)} />
+        <Label htmlFor="iv-where">{tr("المكان أو الوسيلة")}</Label>
+        <Input id="iv-where" placeholder={tr("مكالمة واتساب، Google Meet…")} value={where} onChange={(e) => setWhere(e.target.value)} />
       </div>
-      <Textarea placeholder="ملاحظات المقابلة (داخلية)" aria-label="ملاحظات المقابلة" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
+      <Textarea placeholder={tr("ملاحظات المقابلة (داخلية)")} aria-label={tr("ملاحظات المقابلة")} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
       <Button type="submit" size="sm" variant="secondary" disabled={pending} className="w-full">
         {pending && <Loader2 className="size-4 animate-spin" />}
-        سجّل المقابلة
+        {tr("سجّل المقابلة")}
       </Button>
     </form>
   );
@@ -185,8 +186,8 @@ export function NoteForm({ applicationId, kind = "note" }: { applicationId: stri
       }}
     >
       <Textarea
-        aria-label={kind === "note" ? "ملاحظة داخلية" : "تحديث على التنفيذ"}
-        placeholder={kind === "note" ? "ملاحظة داخلية — التاجر مش بيشوفها" : "اتعمل إيه؟ إيه اللي جاي؟"}
+        aria-label={kind === "note" ? tr("ملاحظة داخلية") : tr("تحديث على التنفيذ")}
+        placeholder={kind === "note" ? tr("ملاحظة داخلية — التاجر مش بيشوفها") : tr("اتعمل إيه؟ إيه اللي جاي؟")}
         rows={3}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
@@ -194,7 +195,7 @@ export function NoteForm({ applicationId, kind = "note" }: { applicationId: stri
       <FieldError message={errors.message} />
       <Button type="submit" size="sm" variant="secondary" disabled={pending || message.trim().length < 2}>
         {pending && <Loader2 className="size-4 animate-spin" />}
-        {kind === "note" ? "أضف ملاحظة" : "سجّل التحديث"}
+        {kind === "note" ? tr("أضف ملاحظة") : tr("سجّل التحديث")}
       </Button>
     </form>
   );
@@ -207,7 +208,7 @@ export function CreateStoryButton({ applicationId }: { applicationId: string }) 
   return (
     <Button type="button" size="sm" variant="secondary" disabled={pending} onClick={() => run({ applicationId })}>
       {pending && <Loader2 className="size-4 animate-spin" />}
-      اقترح قصة
+      {tr("اقترح قصة")}
     </Button>
   );
 }

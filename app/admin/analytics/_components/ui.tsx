@@ -46,7 +46,7 @@ export function DataTable({ head, children, minWidth = 640 }: { head: ReactNode[
     <div className="overflow-x-auto pb-2">
       <table className="w-full text-[14px]" style={{ minWidth }}>
         <thead>
-          <tr className="border-b-[0.5px] border-border text-right">
+          <tr className="border-b-[0.5px] border-border text-start">
             {head.map((h, i) => (
               <th key={i} scope="col" className={cn("h-9 px-3 text-[12px] font-medium whitespace-nowrap text-muted-foreground first:ps-5 last:pe-5", i > 0 && "text-end")}>
                 {h}

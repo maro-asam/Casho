@@ -7,15 +7,16 @@
  *   completed  done (canceled ones only show in a lead's history)
  */
 import { cairoDayStart, SALES_TIMEZONE } from "@/lib/sales/rules";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const FOLLOW_UP_BUCKETS = ["overdue", "today", "upcoming", "completed"] as const;
 export type FollowUpBucket = (typeof FOLLOW_UP_BUCKETS)[number];
 
 export const BUCKET_LABELS: Record<FollowUpBucket, string> = {
-  overdue: "متأخرة",
-  today: "النهارده",
-  upcoming: "الجاية",
-  completed: "خلصت",
+  get overdue() { return tr("متأخرة"); },
+  get today() { return tr("النهارده"); },
+  get upcoming() { return tr("الجاية"); },
+  get completed() { return tr("خلصت"); },
 };
 
 const dayParts = new Intl.DateTimeFormat("en-US", { timeZone: SALES_TIMEZONE, year: "numeric", month: "numeric", day: "numeric" });

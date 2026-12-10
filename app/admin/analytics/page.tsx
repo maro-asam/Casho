@@ -14,6 +14,7 @@ import { Toolbar } from "./_components/toolbar";
 import { TrendChart, type TrendMetric } from "./_components/trend-chart";
 import { Note, Section } from "./_components/ui";
 import { channelLabel, deviceLabel, fmtDateTime, fmtDec, fmtDuration, fmtMoney, fmtNum, fmtPct, pathLabel } from "./_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +23,9 @@ type SP = Promise<Record<string, string | string[] | undefined>>;
 const perBucket = (a: number[], b: number[]) => a.map((v, i) => (b[i] ? v / b[i] : 0));
 
 function compareLabelOf(f: AnalyticsFilter) {
-  if (f.compare === "year") return "عن السنة اللي فاتت";
+  if (f.compare === "year") return tr("عن السنة اللي فاتت");
   if (f.compare === "none") return "";
-  return "عن الفترة اللي قبلها";
+  return tr("عن الفترة اللي قبلها");
 }
 
 export default async function AnalyticsOverviewPage({ searchParams }: { searchParams: SP }) {
@@ -50,91 +51,91 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
   const traffic: KpiSpec[] = [
     {
       id: "visitor-days",
-      label: "إجمالي الزوار",
+      label: tr("إجمالي الزوار"),
       value: fmtNum(c.visitorDays),
       current: c.visitorDays,
       previous: p?.visitorDays ?? null,
       spark: s.visitors,
       definition: (
         <>
-          <p>مجموع الزوار المختلفين في كل يوم من أيام الفترة. نفس الشخص لو جه يومين بيتحسب مرتين.</p>
-          <p>الزائر = متصفح عليه رقم عشوائي من كاشو (cookie)، مش شخص متأكدين منه.</p>
+          <p>{tr("مجموع الزوار المختلفين في كل يوم من أيام الفترة. نفس الشخص لو جه يومين بيتحسب مرتين.")}</p>
+          <p>{tr("الزائر = متصفح عليه رقم عشوائي من كاشو (cookie)، مش شخص متأكدين منه.")}</p>
         </>
       ),
     },
     {
       id: "visitors",
-      label: "زوار فريدين",
+      label: tr("زوار فريدين"),
       value: fmtNum(c.visitors),
       current: c.visitors,
       previous: p?.visitors ?? null,
       spark: s.visitors,
-      definition: <p>عدد المتصفحات المختلفة اللي زارت في الفترة كلها، كل متصفح مرة واحدة. لو حد مسح الـ cookies أو فتح من جهاز تاني بيتحسب زائر جديد.</p>,
+      definition: <p>{tr("عدد المتصفحات المختلفة اللي زارت في الفترة كلها، كل متصفح مرة واحدة. لو حد مسح الـ cookies أو فتح من جهاز تاني بيتحسب زائر جديد.")}</p>,
     },
     {
       id: "sessions",
-      label: "الزيارات (Sessions)",
+      label: tr("الزيارات (Sessions)"),
       value: fmtNum(c.sessions),
       current: c.sessions,
       previous: p?.sessions ?? null,
       spark: s.sessions,
-      definition: <p>زيارة = نشاط متصل من غير توقف أطول من مهلة الجلسة (٣٠ دقيقة افتراضيًا، من الإعدادات). بعد التوقف ده أي نشاط بيبدأ زيارة جديدة.</p>,
+      definition: <p>{tr("زيارة = نشاط متصل من غير توقف أطول من مهلة الجلسة (٣٠ دقيقة افتراضيًا، من الإعدادات). بعد التوقف ده أي نشاط بيبدأ زيارة جديدة.")}</p>,
     },
     {
       id: "new",
-      label: "زوار جداد",
+      label: tr("زوار جداد"),
       value: fmtNum(c.newVisitors),
       current: c.newVisitors,
       previous: p?.newVisitors ?? null,
       spark: s.newVisitors,
       hint: (
         <span className="text-[12px] text-muted-foreground tabular-nums">
-          {fmtNum(rc.returningVisitors)} راجعين · {fmtPct(ratio(c.newVisitors, c.visitors))} جداد
+          {tr("{0} راجعين · {1} جداد", fmtNum(rc.returningVisitors), fmtPct(ratio(c.newVisitors, c.visitors)))}
         </span>
       ),
       definition: (
         <>
-          <p>جديد = أول زيارة للمتصفح ده (مكانش عليه رقم كاشو قبل كده). راجع = كان زار قبل كده.</p>
-          <p>الراجعين = الزوار الفريدين − الجداد.</p>
+          <p>{tr("جديد = أول زيارة للمتصفح ده (مكانش عليه رقم كاشو قبل كده). راجع = كان زار قبل كده.")}</p>
+          <p>{tr("الراجعين = الزوار الفريدين − الجداد.")}</p>
         </>
       ),
     },
     {
       id: "pageviews",
-      label: "مشاهدات الصفحات",
+      label: tr("مشاهدات الصفحات"),
       value: fmtNum(c.pageviews),
       current: c.pageviews,
       previous: p?.pageviews ?? null,
       spark: s.pageviews,
-      definition: <p>كل فتح لصفحة، بما فيها التنقل جوه الموقع من غير reload. الصفحات المستبعدة من الإعدادات مش بتتحسب.</p>,
+      definition: <p>{tr("كل فتح لصفحة، بما فيها التنقل جوه الموقع من غير reload. الصفحات المستبعدة من الإعدادات مش بتتحسب.")}</p>,
     },
     {
       id: "pps",
-      label: "صفحات لكل زيارة",
+      label: tr("صفحات لكل زيارة"),
       value: fmtDec(rc.pagesPerSession),
       current: rc.pagesPerSession,
       previous: rp?.pagesPerSession ?? null,
       spark: perBucket(s.pageviews, s.sessions),
-      definition: <p>مشاهدات الصفحات ÷ عدد الزيارات.</p>,
+      definition: <p>{tr("مشاهدات الصفحات ÷ عدد الزيارات.")}</p>,
     },
     {
       id: "duration",
-      label: "متوسط مدة الزيارة",
+      label: tr("متوسط مدة الزيارة"),
       value: fmtDuration(rc.avgSessionMs),
       current: rc.avgSessionMs,
       previous: rp?.avgSessionMs ?? null,
       spark: perBucket(s.durationMs, s.sessions),
-      definition: <p>من أول حاجة اتسجلت في الزيارة لآخر حاجة اتسجلت فيها، في المتوسط. زيارة صفحة واحدة من غير أي نشاط بعدها مدتها تقريبًا صفر.</p>,
+      definition: <p>{tr("من أول حاجة اتسجلت في الزيارة لآخر حاجة اتسجلت فيها، في المتوسط. زيارة صفحة واحدة من غير أي نشاط بعدها مدتها تقريبًا صفر.")}</p>,
     },
     {
       id: "engagement-time",
-      label: "متوسط وقت التفاعل",
+      label: tr("متوسط وقت التفاعل"),
       value: fmtDuration(rc.avgEngagementMs),
       current: rc.avgEngagementMs,
       previous: rp?.avgEngagementMs ?? null,
       spark: perBucket(s.engagedMs, s.sessions),
       definition: (
-        <p>الوقت اللي الصفحة كانت فيه ظاهرة وفي المقدمة والزائر بيستخدمها (حرّك، سكرول، ضغط في آخر دقيقتين)، مجموع صفحات الزيارة ÷ عدد الزيارات.</p>
+        <p>{tr("الوقت اللي الصفحة كانت فيه ظاهرة وفي المقدمة والزائر بيستخدمها (حرّك، سكرول، ضغط في آخر دقيقتين)، مجموع صفحات الزيارة ÷ عدد الزيارات.")}</p>
       ),
     },
   ];
@@ -142,47 +143,47 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
   const engagement: KpiSpec[] = [
     {
       id: "engagement-rate",
-      label: "نسبة التفاعل",
+      label: tr("نسبة التفاعل"),
       value: fmtPct(rc.engagementRate),
       current: rc.engagementRate,
       previous: rp?.engagementRate ?? null,
       spark: perBucket(s.engagedSessions, s.sessions),
-      definition: <p>زيارة متفاعلة = فيها صفحتين أو أكتر، أو ١٠ ثواني تفاعل أو أكتر، أو تحويل ({storefront ? "طلب" : "تسجيل"}). النسبة = الزيارات المتفاعلة ÷ كل الزيارات (نفس تعريف Google Analytics 4).</p>,
+      definition: <p>{tr("زيارة متفاعلة = فيها صفحتين أو أكتر، أو ١٠ ثواني تفاعل أو أكتر، أو تحويل ({0}). النسبة = الزيارات المتفاعلة ÷ كل الزيارات (نفس تعريف Google Analytics 4).", storefront ? tr("طلب") : tr("تسجيل"))}</p>,
     },
     {
       id: "bounce",
-      label: "معدل الارتداد",
+      label: tr("معدل الارتداد"),
       value: fmtPct(rc.bounceRate),
       current: rc.bounceRate,
       previous: rp?.bounceRate ?? null,
       better: "down",
       spark: perBucket(s.sessions.map((v, i) => v - s.engagedSessions[i]), s.sessions),
-      definition: <p>الزيارات اللي مكانتش متفاعلة ÷ كل الزيارات = ١ − نسبة التفاعل. يعني صفحة واحدة، أقل من ١٠ ثواني تفاعل، ومن غير تحويل.</p>,
+      definition: <p>{tr("الزيارات اللي مكانتش متفاعلة ÷ كل الزيارات = ١ − نسبة التفاعل. يعني صفحة واحدة، أقل من ١٠ ثواني تفاعل، ومن غير تحويل.")}</p>,
     },
     {
       id: "conversion",
-      label: storefront ? "نسبة التحويل (طلبات)" : "نسبة التحويل (تسجيل)",
+      label: storefront ? tr("نسبة التحويل (طلبات)") : tr("نسبة التحويل (تسجيل)"),
       value: fmtPct(rc.conversionRate),
       current: rc.conversionRate,
       previous: rp?.conversionRate ?? null,
       spark: perBucket(s.convertedSessions, s.sessions),
       definition: storefront ? (
-        <p>زيارات اتعمل فيها طلب (طلب موجود فعلًا في المتجر) ÷ كل الزيارات.</p>
+        <p>{tr("زيارات اتعمل فيها طلب (طلب موجود فعلًا في المتجر) ÷ كل الزيارات.")}</p>
       ) : (
-        <p>زيارات اتعمل فيها حساب جديد (الحساب موجود فعلًا في قاعدة البيانات، مش بس ضغطة زرار) ÷ كل الزيارات.</p>
+        <p>{tr("زيارات اتعمل فيها حساب جديد (الحساب موجود فعلًا في قاعدة البيانات، مش بس ضغطة زرار) ÷ كل الزيارات.")}</p>
       ),
     },
     {
       id: "customers",
-      label: storefront ? "زوار اشتروا" : "زوار بقوا عملاء دافعين",
+      label: storefront ? tr("زوار اشتروا") : tr("زوار بقوا عملاء دافعين"),
       value: fmtPct(ratio(cb.customers, c.visitors)),
       current: ratio(cb.customers, c.visitors),
       previous: pb && p ? ratio(pb.customers, p.visitors) : null,
-      hint: <span className="text-[12px] text-muted-foreground tabular-nums">{fmtNum(cb.customers)} من {fmtNum(c.visitors)} زائر</span>,
+      hint: <span className="text-[12px] text-muted-foreground tabular-nums">{tr("{0} من {1} زائر", fmtNum(cb.customers), fmtNum(c.visitors))}</span>,
       definition: storefront ? (
-        <p>الزوار الفريدين اللي عملوا طلب متسجل ومش ملغي ÷ الزوار الفريدين.</p>
+        <p>{tr("الزوار الفريدين اللي عملوا طلب متسجل ومش ملغي ÷ الزوار الفريدين.")}</p>
       ) : (
-        <p>من زوار الفترة دي: كام واحد سجّل حساب ومتجره اتخصم منه اشتراك واحد على الأقل (لحد النهارده) ÷ الزوار الفريدين. بيعتمد على ربط المتصفح بالحساب وقت التسجيل.</p>
+        <p>{tr("من زوار الفترة دي: كام واحد سجّل حساب ومتجره اتخصم منه اشتراك واحد على الأقل (لحد النهارده) ÷ الزوار الفريدين. بيعتمد على ربط المتصفح بالحساب وقت التسجيل.")}</p>
       ),
     },
   ];
@@ -191,100 +192,100 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
     ? [
         {
           id: "orders",
-          label: "طلبات من زيارات متتبعة",
+          label: tr("طلبات من زيارات متتبعة"),
           value: fmtNum(cb.orders),
           current: cb.orders,
           previous: pb?.orders ?? null,
           spark: s.orders,
-          hint: <span className="text-[12px] text-muted-foreground tabular-nums">من {fmtNum(cb.allOrders)} طلب أونلاين في الفترة</span>,
-          definition: <p>طلبات المتجر اللي اتربطت بزيارة متتبعة (الطلب موجود ومش ملغي). الفرق عن إجمالي الطلبات = زوار رفضوا القياس، أو Do Not Track، أو طلبات من غير المتصفح.</p>,
+          hint: <span className="text-[12px] text-muted-foreground tabular-nums">{tr("من {0} طلب أونلاين في الفترة", fmtNum(cb.allOrders))}</span>,
+          definition: <p>{tr("طلبات المتجر اللي اتربطت بزيارة متتبعة (الطلب موجود ومش ملغي). الفرق عن إجمالي الطلبات = زوار رفضوا القياس، أو Do Not Track، أو طلبات من غير المتصفح.")}</p>,
         },
         {
           id: "order-revenue",
-          label: "قيمة الطلبات المتتبعة",
+          label: tr("قيمة الطلبات المتتبعة"),
           value: fmtMoney(cb.orderRevenue),
           current: cb.orderRevenue,
           previous: pb?.orderRevenue ?? null,
           spark: s.orderRevenue,
-          definition: <p>مجموع إجمالي الطلبات اللي فوق (من جدول الطلبات نفسه، مش من المتصفح).</p>,
+          definition: <p>{tr("مجموع إجمالي الطلبات اللي فوق (من جدول الطلبات نفسه، مش من المتصفح).")}</p>,
         },
       ]
     : [
         {
           id: "signups",
-          label: "حسابات جديدة",
+          label: tr("حسابات جديدة"),
           value: fmtNum(cb.signups),
           current: cb.signups,
           previous: pb?.signups ?? null,
           spark: s.signups,
-          definition: <p>كل الحسابات اللي اتعملت في الفترة (من جدول المستخدمين)، سواء الزائر كان متتبع أو لأ. حسابات الإدارة والمبيعات مش محسوبة.</p>,
+          definition: <p>{tr("كل الحسابات اللي اتعملت في الفترة (من جدول المستخدمين)، سواء الزائر كان متتبع أو لأ. حسابات الإدارة والمبيعات مش محسوبة.")}</p>,
         },
         {
           id: "verified",
-          label: "تسجيلات مكتملة",
+          label: tr("تسجيلات مكتملة"),
           value: fmtNum(cb.verifiedSignups),
           current: cb.verifiedSignups,
           previous: pb?.verifiedSignups ?? null,
           spark: s.verifiedSignups,
-          definition: <p>الحسابات الجديدة اللي أكدت الإيميل بالكود (أو سجلت بجوجل) — يعني تقدر تدخل الداشبورد فعلًا.</p>,
+          definition: <p>{tr("الحسابات الجديدة اللي أكدت الإيميل بالكود (أو سجلت بجوجل) — يعني تقدر تدخل الداشبورد فعلًا.")}</p>,
         },
         {
           id: "trials",
-          label: "تجارب مجانية بدأت",
+          label: tr("تجارب مجانية بدأت"),
           value: fmtNum(cb.trials),
           current: cb.trials,
           previous: pb?.trials ?? null,
           spark: s.trials,
-          definition: <p>متاجر بدأت فترة التجربة المجانية في الفترة (كل متجر جديد بياخد تجربة تلقائيًا).</p>,
+          definition: <p>{tr("متاجر بدأت فترة التجربة المجانية في الفترة (كل متجر جديد بياخد تجربة تلقائيًا).")}</p>,
         },
         {
           id: "paid",
-          label: "اشتراكات مدفوعة",
+          label: tr("اشتراكات مدفوعة"),
           value: fmtNum(cb.paidStores),
           current: cb.paidStores,
           previous: pb?.paidStores ?? null,
           spark: s.paidStores,
-          definition: <p>عدد المتاجر اللي اتخصم منها اشتراك في الفترة (قيد SUBSCRIPTION_CHARGE في دفتر الرصيد) — دفع مؤكد، مش ضغطة على زرار.</p>,
+          definition: <p>{tr("عدد المتاجر اللي اتخصم منها اشتراك في الفترة (قيد SUBSCRIPTION_CHARGE في دفتر الرصيد) — دفع مؤكد، مش ضغطة على زرار.")}</p>,
         },
         {
           id: "revenue",
-          label: "إيراد الاشتراكات",
+          label: tr("إيراد الاشتراكات"),
           value: fmtMoney(cb.revenue),
           current: cb.revenue,
           previous: pb?.revenue ?? null,
           spark: s.revenue,
-          definition: <p>خصومات الاشتراك − المرتجع في الفترة (نفس تعريف صفحة الأرباح).</p>,
+          definition: <p>{tr("خصومات الاشتراك − المرتجع في الفترة (نفس تعريف صفحة الأرباح).")}</p>,
         },
         {
           id: "attributed",
-          label: "إيراد من زيارات متتبعة",
+          label: tr("إيراد من زيارات متتبعة"),
           value: fmtMoney(cb.attributedRevenue),
           current: cb.attributedRevenue,
           previous: pb?.attributedRevenue ?? null,
-          hint: <span className="text-[12px] text-muted-foreground tabular-nums">{fmtPct(ratio(cb.attributedRevenue, cb.revenue))} من الإيراد</span>,
+          hint: <span className="text-[12px] text-muted-foreground tabular-nums">{tr("{0} من الإيراد", fmtPct(ratio(cb.attributedRevenue, cb.revenue)))}</span>,
           definition: (
-            <p>الجزء من إيراد الفترة اللي جه من متاجر صاحبها اتسجل من متصفح متتبع، وأول زيارة ليه (قبل التسجيل) مطابقة للفلتر (الجهاز). المتاجر القديمة اللي اتعملت قبل التتبع مش هتظهر هنا.</p>
+            <p>{tr("الجزء من إيراد الفترة اللي جه من متاجر صاحبها اتسجل من متصفح متتبع، وأول زيارة ليه (قبل التسجيل) مطابقة للفلتر (الجهاز). المتاجر القديمة اللي اتعملت قبل التتبع مش هتظهر هنا.")}</p>
           ),
         },
       ];
 
   const metrics: TrendMetric[] = [
-    { key: "visitors", label: "الزوار", format: "count", current: s.visitors, previous: data.prevSeries?.visitors ?? null },
-    { key: "sessions", label: "الزيارات", format: "count", current: s.sessions, previous: data.prevSeries?.sessions ?? null },
-    { key: "pageviews", label: "المشاهدات", format: "count", current: s.pageviews, previous: data.prevSeries?.pageviews ?? null },
+    { key: "visitors", label: tr("الزوار"), format: "count", current: s.visitors, previous: data.prevSeries?.visitors ?? null },
+    { key: "sessions", label: tr("الزيارات"), format: "count", current: s.sessions, previous: data.prevSeries?.sessions ?? null },
+    { key: "pageviews", label: tr("المشاهدات"), format: "count", current: s.pageviews, previous: data.prevSeries?.pageviews ?? null },
     {
       key: "engagement",
-      label: "التفاعل",
+      label: tr("التفاعل"),
       format: "pct",
       current: s.sessions.map((v, i) => (v ? s.engagedSessions[i] / v : null)),
       previous: data.prevSeries ? data.prevSeries.sessions.map((v, i) => (v ? data.prevSeries!.engagedSessions[i] / v : null)) : null,
     },
     storefront
-      ? { key: "orders", label: "الطلبات", format: "count", current: s.orders, previous: data.prevSeries?.orders ?? null }
-      : { key: "signups", label: "التسجيلات", format: "count", current: s.signups, previous: data.prevSeries?.signups ?? null },
+      ? { key: "orders", label: tr("الطلبات"), format: "count", current: s.orders, previous: data.prevSeries?.orders ?? null }
+      : { key: "signups", label: tr("التسجيلات"), format: "count", current: s.signups, previous: data.prevSeries?.signups ?? null },
     storefront
-      ? { key: "rev", label: "قيمة الطلبات", format: "money", current: s.orderRevenue, previous: data.prevSeries?.orderRevenue ?? null }
-      : { key: "rev", label: "الإيراد", format: "money", current: s.revenue, previous: data.prevSeries?.revenue ?? null },
+      ? { key: "rev", label: tr("قيمة الطلبات"), format: "money", current: s.orderRevenue, previous: data.prevSeries?.orderRevenue ?? null }
+      : { key: "rev", label: tr("الإيراد"), format: "money", current: s.revenue, previous: data.prevSeries?.revenue ?? null },
   ];
 
   const qs = filterParams(f);
@@ -298,15 +299,15 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
         <section className="apple-card">
           <Unavailable
             icon={Activity}
-            title={started ? "مفيش زيارات في الفترة دي" : "التتبع لسه مبدأش يجمع بيانات"}
+            title={started ? tr("مفيش زيارات في الفترة دي") : tr("التتبع لسه مبدأش يجمع بيانات")}
             description={
               started
-                ? `أول زيارة اتسجلت ${fmtDateTime(started)}. جرّب فترة تانية أو نطاق تاني من الفلتر.`
-                : "الأرقام هتبدأ تظهر مع أول زائر بعد نشر التحديث. زياراتك إنت (والفريق) مش بتتحسب — افتح الموقع من متصفح خاص عشان تجرب."
+                ? tr("أول زيارة اتسجلت {0}. جرّب فترة تانية أو نطاق تاني من الفلتر.", fmtDateTime(started))
+                : tr("الأرقام هتبدأ تظهر مع أول زائر بعد نشر التحديث. زياراتك إنت (والفريق) مش بتتحسب — افتح الموقع من متصفح خاص عشان تجرب.")
             }
             action={
               <Link href="/admin/analytics/realtime" className={appleButton.gray}>
-                شوف الزوار دلوقتي
+                {tr("شوف الزوار دلوقتي")}
               </Link>
             }
           />
@@ -314,41 +315,41 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
       )}
 
       <div className="space-y-3">
-        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">الزيارات</h2>
+        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">{tr("الزيارات")}</h2>
         <KpiGrid items={traffic} compareLabel={compareLabel} />
       </div>
       <div className="space-y-3">
-        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">التفاعل والتحويل</h2>
+        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">{tr("التفاعل والتحويل")}</h2>
         <KpiGrid items={engagement} compareLabel={compareLabel} />
       </div>
       <div className="space-y-3">
-        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">{storefront ? "المبيعات (طلبات مؤكدة)" : "النتايج (من سجلات كاشو المؤكدة)"}</h2>
+        <h2 className="px-1 text-[13px] font-semibold text-muted-foreground">{storefront ? tr("المبيعات (طلبات مؤكدة)") : tr("النتايج (من سجلات كاشو المؤكدة)")}</h2>
         <KpiGrid items={business} compareLabel={compareLabel} className={storefront ? "lg:grid-cols-2" : "lg:grid-cols-3"} />
       </div>
 
       <TrendChart
-        title="على مدار الفترة"
+        title={tr("على مدار الفترة")}
         labels={data.buckets.map((b) => b.label)}
         prevLabels={data.prevBuckets.map((b) => b.label)}
         metrics={metrics}
       />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Section title="منين جايين" subtitle="الزيارات حسب نوع المصدر" flush>
+        <Section title={tr("منين جايين")} subtitle={tr("الزيارات حسب نوع المصدر")} flush>
           <BarList
-            valueLabel="زيارات"
+            valueLabel={tr("زيارات")}
             items={channels.map((r) => ({
               key: r.key ?? "none",
               label: channelLabel(r.key),
               value: r.sessions,
-              extra: `${fmtPct(ratio(r.converted, r.sessions))} تحويل`,
+              extra: tr("{0} تحويل", fmtPct(ratio(r.converted, r.sessions))),
               href: `/admin/analytics/acquisition${qs}`,
             }))}
           />
         </Section>
-        <Section title="أكتر الصفحات" subtitle="حسب المشاهدات" flush>
+        <Section title={tr("أكتر الصفحات")} subtitle={tr("حسب المشاهدات")} flush>
           <BarList
-            valueLabel="مشاهدات"
+            valueLabel={tr("مشاهدات")}
             items={pages.slice(0, 8).map((r) => ({
               key: r.path,
               label: <span dir="auto">{pathLabel(r.path)}</span>,
@@ -357,21 +358,21 @@ export default async function AnalyticsOverviewPage({ searchParams }: { searchPa
             }))}
           />
         </Section>
-        <Section title="الأجهزة" subtitle="الزيارات حسب نوع الجهاز" flush>
+        <Section title={tr("الأجهزة")} subtitle={tr("الزيارات حسب نوع الجهاز")} flush>
           <BarList
-            valueLabel="زيارات"
+            valueLabel={tr("زيارات")}
             items={devices.map((r) => ({
               key: r.key ?? "none",
               label: deviceLabel(r.key),
               value: r.sessions,
-              extra: `${fmtPct(ratio(r.engaged, r.sessions))} تفاعل`,
+              extra: tr("{0} تفاعل", fmtPct(ratio(r.engaged, r.sessions))),
             }))}
           />
         </Section>
       </div>
 
       <Note className="px-1">
-        الزيارات من متصفحات الإدارة والمبيعات وأصحاب المتاجر على متاجرهم مش بتتحسب. اللي رفض القياس أو عنده Do Not Track مش بيتحسب برضه، فالأرقام دي أقل شوية من الحقيقة — بس كل رقم فيها حقيقي.
+        {tr("الزيارات من متصفحات الإدارة والمبيعات وأصحاب المتاجر على متاجرهم مش بتتحسب. اللي رفض القياس أو عنده Do Not Track مش بيتحسب برضه، فالأرقام دي أقل شوية من الحقيقة — بس كل رقم فيها حقيقي.")}
       </Note>
     </div>
   );

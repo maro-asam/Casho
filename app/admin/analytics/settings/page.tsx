@@ -7,6 +7,7 @@ import { getAnalyticsSettings } from "@/lib/analytics/settings";
 import { prisma } from "@/lib/prisma";
 import { fmtDateTime } from "../_lib/format";
 import { DataTools, SettingsForm } from "./settings-form";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -30,15 +31,14 @@ export default async function AnalyticsSettingsPage() {
     <div className="space-y-6">
       {!viewer.superAdmin && (
         <section className="apple-card">
-          <Unavailable icon={Lock} title="الإعدادات للسوبر أدمن" description="تقدر تشوفها بس مش تعدلها." className="py-8" />
+          <Unavailable icon={Lock} title={tr("الإعدادات للسوبر أدمن")} description={tr("تقدر تشوفها بس مش تعدلها.")} className="py-8" />
         </section>
       )}
       <SettingsForm initial={values} readOnly={!viewer.superAdmin} rows={counts[0] ?? null} />
       {viewer.superAdmin && <DataTools />}
       {updatedAt && (
         <p className="px-1 text-[12px] text-muted-foreground">
-          آخر تعديل {fmtDateTime(updatedAt)}
-          {editor ? ` — ${editor.name ?? editor.email}` : ""}
+          {tr("آخر تعديل {0}{1}", fmtDateTime(updatedAt), editor ? ` — ${editor.name ?? editor.email}` : "")}
         </p>
       )}
     </div>

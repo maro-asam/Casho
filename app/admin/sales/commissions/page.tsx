@@ -20,6 +20,7 @@ import { COMMISSION_STATUS_META, KIND_LABELS, fmtCohort, fmtMoney } from "@/lib/
 import { PAGE_SIZE, listCommissions, type SalesScope } from "@/lib/sales/queries";
 import { cairoMonthStart, cohortMonthOf } from "@/lib/sales/rules";
 import { CommissionActions } from "../_components/sales-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 const BASE_PATH = "/admin/sales/commissions";
 const STATUSES = Object.values(SalesCommissionStatus);
@@ -71,12 +72,12 @@ export default async function AdminSalesCommissionsPage({ searchParams }: { sear
   return (
     <div className="space-y-5">
       <Segmented
-        label="حالة العمولة"
+        label={tr("حالة العمولة")}
         param="status"
         basePath={BASE_PATH}
         searchParams={params}
         segments={[
-          { label: "الكل", count: countOf() },
+          { label: tr("الكل"), count: countOf() },
           ...STATUSES.map((s) => ({ label: COMMISSION_STATUS_META[s].label, value: s, count: countOf(s) })),
         ]}
       />
@@ -84,14 +85,14 @@ export default async function AdminSalesCommissionsPage({ searchParams }: { sear
       <ListCard
         toolbar={
           <>
-            <SearchInput placeholder="ابحث باسم العميل أو بريده أو المتجر" />
+            <SearchInput placeholder={tr("ابحث باسم العميل أو بريده أو المتجر")} />
             <div className="flex flex-col gap-2 sm:flex-row">
-              <SelectFilter param="rep" allLabel="كل المندوبين" label="المندوب" options={reps.map((r) => ({ value: r.id, label: r.user.name ?? r.user.email }))} />
-              <SelectFilter param="kind" allLabel="كل الأنواع" label="النوع" options={KINDS.map((k) => ({ value: k, label: KIND_LABELS[k] }))} />
+              <SelectFilter param="rep" allLabel={tr("كل المندوبين")} label={tr("المندوب")} options={reps.map((r) => ({ value: r.id, label: r.user.name ?? r.user.email }))} />
+              <SelectFilter param="kind" allLabel={tr("كل الأنواع")} label={tr("النوع")} options={KINDS.map((k) => ({ value: k, label: KIND_LABELS[k] }))} />
               <SelectFilter
                 param="month"
-                allLabel="كل الشهور"
-                label="شهر الدفع"
+                allLabel={tr("كل الشهور")}
+                label={tr("شهر الدفع")}
                 options={recentMonths().map((m) => ({ value: m, label: fmtCohort(m) }))}
               />
             </div>
@@ -102,12 +103,12 @@ export default async function AdminSalesCommissionsPage({ searchParams }: { sear
             {list.total > 0 && (
               <div className="flex items-baseline justify-between gap-3 border-b-[0.5px] border-border px-5 py-3">
                 <span className="text-[13px] text-muted-foreground">
-                  إجمالي النتيجة على أساس {fmtMoney(list.sumBasis)} — قبل التسويات
+                  {tr("إجمالي النتيجة على أساس {0} — قبل التسويات", fmtMoney(list.sumBasis))}
                 </span>
                 <span className="text-[17px] font-bold tabular-nums">{fmtMoney(list.sumAmount)}</span>
               </div>
             )}
-            <Pager page={list.page} pageSize={PAGE_SIZE} total={list.total} basePath={BASE_PATH} searchParams={params} noun="عمولة" />
+            <Pager page={list.page} pageSize={PAGE_SIZE} total={list.total} basePath={BASE_PATH} searchParams={params} noun={tr("عمولة")} />
           </>
         }
       >
@@ -115,15 +116,15 @@ export default async function AdminSalesCommissionsPage({ searchParams }: { sear
           filtered ? (
             <Unavailable
               icon={SearchX}
-              title="مفيش عمولات بالفلاتر دي"
+              title={tr("مفيش عمولات بالفلاتر دي")}
               action={
                 <Link href={BASE_PATH} className={appleButton.plain}>
-                  مسح الفلاتر
+                  {tr("مسح الفلاتر")}
                 </Link>
               }
             />
           ) : (
-            <Unavailable icon={BadgeDollarSign} title="مفيش عمولات لسه" description="أول ما عميل منسوب يدفع اشتراكه هتتسجل العمولة هنا تلقائيًا." />
+            <Unavailable icon={BadgeDollarSign} title={tr("مفيش عمولات لسه")} description={tr("أول ما عميل منسوب يدفع اشتراكه هتتسجل العمولة هنا تلقائيًا.")} />
           )
         ) : (
           <div className="border-t-[0.5px] border-border">
@@ -139,8 +140,7 @@ export default async function AdminSalesCommissionsPage({ searchParams }: { sear
       </ListCard>
 
       <p className="-mt-2 px-5 text-[13px] leading-[18px] text-muted-foreground">
-        كل عمولة صورة ثابتة وقت الدفع: الأساس مبلغ خصم الاشتراك، والنسبة والمستوى والقاعدة محفوظين معاها. العمولات بتتعتمد تلقائيًا، والتصحيح
-        بتعليق أو إلغاء أو تسوية مسجلة.
+        {tr("كل عمولة صورة ثابتة وقت الدفع: الأساس مبلغ خصم الاشتراك، والنسبة والمستوى والقاعدة محفوظين معاها. العمولات بتتعتمد تلقائيًا، والتصحيح بتعليق أو إلغاء أو تسوية مسجلة.")}
       </p>
     </div>
   );

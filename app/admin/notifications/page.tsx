@@ -7,8 +7,13 @@ import { Panel, PanelEmpty } from "../_components/admin-ui";
 import { fmtDateTime, fmtNum } from "../_lib/format";
 import { BroadcastForm } from "./_components/broadcast-form";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "الإشعارات" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("الإشعارات") };
+}
 
 export default async function AdminNotificationsPage() {
   await requireAdminPage();
@@ -32,16 +37,16 @@ export default async function AdminNotificationsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="الإشعارات" description="ابعت إعلان أو تنبيه يظهر في جرس الإشعارات عند التجار." />
+      <PageHeader title={tr("الإشعارات")} description={tr("ابعت إعلان أو تنبيه يظهر في جرس الإشعارات عند التجار.")} />
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <Panel title="إشعار جديد" className="lg:col-span-3">
+        <Panel title={tr("إشعار جديد")} className="lg:col-span-3">
           <BroadcastForm />
         </Panel>
 
-        <Panel title="اللي اتبعت قبل كده" description="آخر ٢٠ إرسال ونسبة القراءة." className="lg:col-span-2" flush>
+        <Panel title={tr("اللي اتبعت قبل كده")} description={tr("آخر ٢٠ إرسال ونسبة القراءة.")} className="lg:col-span-2" flush>
           {history.length === 0 ? (
-            <PanelEmpty>لسه مبعتش إشعارات جماعية.</PanelEmpty>
+            <PanelEmpty>{tr("لسه مبعتش إشعارات جماعية.")}</PanelEmpty>
           ) : (
             <ul className="divide-y divide-border">
               {history.map((h, i) => {
@@ -55,10 +60,10 @@ export default async function AdminNotificationsPage() {
                       <span>{fmtDateTime(h.createdAt)}</span>
                       <span>·</span>
                       <span>
-                        {fmtNum(sent)} متجر · قرأه {fmtNum(pct)}٪
+                        {tr("{0} متجر · قرأه {1}٪", fmtNum(sent), fmtNum(pct))}
                       </span>
                     </div>
-                    <div className="h-1 overflow-hidden rounded-full bg-muted" role="img" aria-label={`نسبة القراءة ${pct}٪`}>
+                    <div className="h-1 overflow-hidden rounded-full bg-muted" role="img" aria-label={tr("نسبة القراءة {0}٪", pct)}>
                       <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
                     </div>
                   </li>

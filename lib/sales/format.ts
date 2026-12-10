@@ -3,6 +3,7 @@ import type { PillTone } from "@/components/saas-page";
 import { toWhatsAppDigits } from "@/lib/conversion/conversion-config";
 import { intlLocale } from "@/lib/i18n/dashboard/runtime";
 import { SALES_TIMEZONE, cairoMonthStart } from "./rules";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 export { formatMoneyFromPiasters as fmtMoney } from "@/lib/subscriptions";
 
@@ -16,11 +17,11 @@ export function fmtSignedMoney(piasters: number) {
   }).format(piasters / 100);
 }
 
-const dateFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeZone: SALES_TIMEZONE });
-const dateTimeFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: SALES_TIMEZONE });
-const monthFmt = new Intl.DateTimeFormat("ar-EG", { month: "long", year: "numeric", timeZone: SALES_TIMEZONE });
-const numFmt = new Intl.NumberFormat("ar-EG");
-const pctFmt = new Intl.NumberFormat("ar-EG", { style: "percent", maximumFractionDigits: 1 });
+const dateFmt = lazyIntl.date({ dateStyle: "medium", timeZone: SALES_TIMEZONE });
+const dateTimeFmt = lazyIntl.date({ dateStyle: "medium", timeStyle: "short", timeZone: SALES_TIMEZONE });
+const monthFmt = lazyIntl.date({ month: "long", year: "numeric", timeZone: SALES_TIMEZONE });
+const numFmt = lazyIntl.number();
+const pctFmt = lazyIntl.number({ style: "percent", maximumFractionDigits: 1 });
 
 export const fmtDate = (d: Date | null | undefined) => (d ? dateFmt.format(d) : "—");
 export const fmtDateTime = (d: Date | null | undefined) => (d ? dateTimeFmt.format(d) : "—");
@@ -34,15 +35,15 @@ export function fmtCohort(cohortMonth: string | null | undefined) {
   return monthFmt.format(new Date(cairoMonthStart(y, m).getTime() + 12 * 3_600_000));
 }
 
-const monthNameFmt = new Intl.DateTimeFormat("ar-EG", { month: "long", timeZone: SALES_TIMEZONE });
-const dayMonthFmt = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", timeZone: SALES_TIMEZONE });
+const monthNameFmt = lazyIntl.date({ month: "long", timeZone: SALES_TIMEZONE });
+const dayMonthFmt = lazyIntl.date({ day: "numeric", month: "long", timeZone: SALES_TIMEZONE });
 
 /** "٨ ديسمبر" (Cairo). */
 export const fmtDayMonth = (d: Date) => dayMonthFmt.format(d);
 
 /** Whole pounds from piasters, no decimals: 100000 → "١٬٠٠٠ ج.م". */
 export const fmtPounds = (piasters: number) => `${numFmt.format(Math.round(piasters / 100))} ج.م`;
-const relativeFmt = new Intl.RelativeTimeFormat("ar-EG", { numeric: "auto" });
+const relativeFmt = lazyIntl.relative({ numeric: "auto" });
 
 /** "2026-10" → "أكتوبر" (chart axis labels). */
 export function fmtMonthName(month: string) {
@@ -79,22 +80,22 @@ export function fmtEligibleThrough(eligibleUntil: Date | null | undefined) {
 }
 
 export const COMMISSION_STATUS_META: Record<SalesCommissionStatus, { label: string; tone: PillTone }> = {
-  PENDING: { label: "قيد المراجعة", tone: "warning" },
-  APPROVED: { label: "معتمدة — مستحقة", tone: "info" },
-  ON_HOLD: { label: "معلّقة", tone: "accent" },
-  REJECTED: { label: "مرفوضة", tone: "danger" },
-  REVERSED: { label: "ملغاة", tone: "neutral" },
-  PAID: { label: "مدفوعة", tone: "success" },
+  PENDING: { get label() { return tr("قيد المراجعة"); }, tone: "warning" },
+  APPROVED: { get label() { return tr("معتمدة — مستحقة"); }, tone: "info" },
+  ON_HOLD: { get label() { return tr("معلّقة"); }, tone: "accent" },
+  REJECTED: { get label() { return tr("مرفوضة"); }, tone: "danger" },
+  REVERSED: { get label() { return tr("ملغاة"); }, tone: "neutral" },
+  PAID: { get label() { return tr("مدفوعة"); }, tone: "success" },
 };
 
-export const KIND_LABELS = { ACQUISITION: "اكتساب عميل", RENEWAL: "تجديد", BONUS: "بونص" } as const;
+export const KIND_LABELS = { get ACQUISITION() { return tr("اكتساب عميل"); }, get RENEWAL() { return tr("تجديد"); }, get BONUS() { return tr("بونص"); } } as const;
 
 export const SUBSCRIPTION_META: Record<SubscriptionStatus, { label: string; tone: PillTone }> = {
-  ACTIVE: { label: "نشط", tone: "success" },
-  GRACE_PERIOD: { label: "فترة سماح", tone: "warning" },
-  PAST_DUE: { label: "متأخر", tone: "danger" },
-  CANCELED: { label: "ملغي", tone: "neutral" },
-  INACTIVE: { label: "غير مفعل", tone: "neutral" },
+  ACTIVE: { get label() { return tr("نشط"); }, tone: "success" },
+  GRACE_PERIOD: { get label() { return tr("فترة سماح"); }, tone: "warning" },
+  PAST_DUE: { get label() { return tr("متأخر"); }, tone: "danger" },
+  CANCELED: { get label() { return tr("ملغي"); }, tone: "neutral" },
+  INACTIVE: { get label() { return tr("غير مفعل"); }, tone: "neutral" },
 };
 
 export type EligibilityState = "signup" | "eligible" | "expired";
@@ -105,7 +106,7 @@ export function eligibilityState(a: { acquiredAt: Date | null; eligibleUntil: Da
 }
 
 export const ELIGIBILITY_META: Record<EligibilityState, { label: string; tone: PillTone }> = {
-  signup: { label: "تسجيل — لم يدفع بعد", tone: "neutral" },
-  eligible: { label: "مؤهل حاليًا", tone: "success" },
-  expired: { label: "انتهت الأهلية", tone: "warning" },
+  signup: { get label() { return tr("تسجيل — لم يدفع بعد"); }, tone: "neutral" },
+  eligible: { get label() { return tr("مؤهل حاليًا"); }, tone: "success" },
+  expired: { get label() { return tr("انتهت الأهلية"); }, tone: "warning" },
 };

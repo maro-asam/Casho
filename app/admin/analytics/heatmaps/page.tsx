@@ -13,6 +13,7 @@ import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { fmtNum, fmtPct, pathLabel } from "../_lib/format";
 import { HeatmapViewer } from "./heatmap-viewer";
+import { intlLocale, tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -31,18 +32,18 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Pro
   let frameNote: string | undefined;
   if (path) {
     if (/:(id|token)\b/.test(path) || path === "/(excluded)") {
-      frameNote = "الصفحة دي مسارها فيه أرقام تعريف اتشالت للخصوصية، فمش هنقدر نفتحها — النقرات والعناصر متاحة في الجداول.";
+      frameNote = tr("الصفحة دي مسارها فيه أرقام تعريف اتشالت للخصوصية، فمش هنقدر نفتحها — النقرات والعناصر متاحة في الجداول.");
     } else if (f.scope === "all") {
-      frameNote = "اختار نطاق واحد من الفلتر (موقع كاشو، لوحة التاجر، أو متجر) عشان نعرض صفحته.";
+      frameNote = tr("اختار نطاق واحد من الفلتر (موقع كاشو، لوحة التاجر، أو متجر) عشان نعرض صفحته.");
     } else if (f.scope === "storefront" && !f.storeId) {
-      frameNote = "اختار متجر من الفلتر — كل متجر شكله مختلف، فالـ heatmap لازم يبقى لمتجر واحد.";
+      frameNote = tr("اختار متجر من الفلتر — كل متجر شكله مختلف، فالـ heatmap لازم يبقى لمتجر واحد.");
     } else if (f.scope === "storefront") {
       const store = stores.find((s) => s.id === f.storeId);
       frameSrc = store ? `/store/${encodeURIComponent(store.slug)}${path === "/" ? "" : path}` : null;
-      if (!store) frameNote = "المتجر ده مش موجود.";
+      if (!store) frameNote = tr("المتجر ده مش موجود.");
     } else if (f.scope === "app") {
       if (settings.heatmapPrivatePages) frameSrc = path;
-      else frameNote = "صفحات لوحة التاجر خاصة، والـ heatmaps بتاعتها مقفولة من الإعدادات.";
+      else frameNote = tr("صفحات لوحة التاجر خاصة، والـ heatmaps بتاعتها مقفولة من الإعدادات.");
     } else {
       frameSrc = `/_site${path === "/" ? "" : path}`;
     }
@@ -56,14 +57,14 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Pro
 
       {heatmapsOff && (
         <p className="apple-card px-5 py-3 text-[14px] text-muted-foreground">
-          جمع أماكن النقرات واقف من الإعدادات — البيانات اللي هنا من قبل ما يتقفل.
+          {tr("جمع أماكن النقرات واقف من الإعدادات — البيانات اللي هنا من قبل ما يتقفل.")}
         </p>
       )}
 
       {data && path ? (
         <>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[13px] text-muted-foreground">الصفحة:</span>
+            <span className="text-[13px] text-muted-foreground">{tr("الصفحة:")}</span>
             <span className="text-[17px] font-semibold" dir="auto">
               {pathLabel(path)}
             </span>
@@ -72,13 +73,13 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Pro
         </>
       ) : (
         <section className="apple-card">
-          <Unavailable icon={Flame} title="لسه مفيش نقرات متسجلة" description="أول ما الزوار يتصفحوا الصفحات هتلاقي هنا خريطة لكل صفحة: فين بيضغطوا، لحد فين بينزلوا، وأنهي عناصر محدش بيلمسها." />
+          <Unavailable icon={Flame} title={tr("لسه مفيش نقرات متسجلة")} description={tr("أول ما الزوار يتصفحوا الصفحات هتلاقي هنا خريطة لكل صفحة: فين بيضغطوا، لحد فين بينزلوا، وأنهي عناصر محدش بيلمسها.")} />
         </section>
       )}
 
-      <Section title="قارن الصفحات" subtitle="اختار صفحة عشان تفتح الخريطة بتاعتها" flush>
+      <Section title={tr("قارن الصفحات")} subtitle={tr("اختار صفحة عشان تفتح الخريطة بتاعتها")} flush>
         {pages.length ? (
-          <DataTable minWidth={720} head={["الصفحة", "مشاهدات", "نقرات", "نقرات/مشاهدة", "ميتة", "غضب", "متوسط السكرول"]}>
+          <DataTable minWidth={720} head={[tr("الصفحة"), tr("مشاهدات"), tr("نقرات"), tr("نقرات/مشاهدة"), tr("ميتة"), tr("غضب"), tr("متوسط السكرول")]}>
             {pages.slice(0, 60).map((p) => (
               <tr key={p.path} className={cn("hover:bg-muted/40", p.path === path && "bg-muted/50")}>
                 <td className="max-w-80">
@@ -94,7 +95,7 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Pro
                 </td>
                 <td>{fmtNum(p.views)}</td>
                 <td>{fmtNum(p.clicks)}</td>
-                <td>{(ratio(p.clicks, p.views) ?? 0).toLocaleString("ar-EG", { maximumFractionDigits: 1 })}</td>
+                <td>{(ratio(p.clicks, p.views) ?? 0).toLocaleString(intlLocale(), { maximumFractionDigits: 1 })}</td>
                 <td>{fmtPct(ratio(p.deadClicks, p.clicks))}</td>
                 <td>{fmtNum(p.rageClicks)}</td>
                 <td>{fmtPct(p.avgScroll / 100)}</td>
@@ -102,13 +103,13 @@ export default async function HeatmapsPage({ searchParams }: { searchParams: Pro
             ))}
           </DataTable>
         ) : (
-          <p className="px-5 pb-6 text-[14px] text-muted-foreground">مفيش صفحات عليها زيارات في الفترة دي.</p>
+          <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("مفيش صفحات عليها زيارات في الفترة دي.")}</p>
         )}
       </Section>
 
       <Note className="px-1">
-        بنسجل مكان النقرة (العنصر + مكانها جواه + مكانها في الصفحة) وعمق السكرول بس — مفيش تسجيل شاشة ولا كتابة ولا قيم حقول. الكمبيوتر = عرض ١٠٢٤px وأكتر، التابلت ٧٦٨–١٠٢٣، الموبايل أقل من ٧٦٨، وكل جهاز بيتعرض لوحده عشان الـ layout بيختلف.
-        {settings.heatmapSampleRate < 100 && ` بنجمع النقرات من ${fmtNum(settings.heatmapSampleRate)}٪ من الزيارات بس (من الإعدادات).`}
+        {tr("بنسجل مكان النقرة (العنصر + مكانها جواه + مكانها في الصفحة) وعمق السكرول بس — مفيش تسجيل شاشة ولا كتابة ولا قيم حقول. الكمبيوتر = عرض ١٠٢٤px وأكتر، التابلت ٧٦٨–١٠٢٣، الموبايل أقل من ٧٦٨، وكل جهاز بيتعرض لوحده عشان الـ layout بيختلف.")}
+        {settings.heatmapSampleRate < 100 && tr(" بنجمع النقرات من {0}٪ من الزيارات بس (من الإعدادات).", fmtNum(settings.heatmapSampleRate))}
       </Note>
     </div>
   );

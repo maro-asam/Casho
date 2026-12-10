@@ -9,6 +9,7 @@ import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { appleButton } from "@/components/saas-page";
 import type { LeadActionResult } from "@/lib/leads/service";
 import { cn } from "@/lib/utils";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 /** Runs a lead action from a form: toast, refresh, field errors. Duplicates come back for the caller to show. */
 export function useLeadAction(action: (input: unknown) => Promise<LeadActionResult>, onDone?: (result: LeadActionResult) => void) {
@@ -24,14 +25,14 @@ export function useLeadAction(action: (input: unknown) => Promise<LeadActionResu
         setLast(res);
         setErrors(res.fieldErrors ?? {});
         if (!res.success) {
-          toast.error(res.message);
+          toast.error(trv(res.message));
           return;
         }
-        toast.success(res.message);
+        toast.success(trv(res.message));
         onDone?.(res);
         router.refresh();
       } catch {
-        toast.error("مش مسموح أو حصلت مشكلة — جرّب تاني");
+        toast.error(tr("مش مسموح أو حصلت مشكلة — جرّب تاني"));
       }
     });
   }
@@ -50,7 +51,7 @@ export function Field({ label, name, error, hint, children }: { label: string; n
         {label}
       </Label>
       {children}
-      {error ? <p className="text-[13px] text-(--sys-red)">{error}</p> : hint ? <p className="text-[12px] text-muted-foreground">{hint}</p> : null}
+      {error ? <p className="text-[13px] text-(--sys-red)">{trv(error)}</p> : hint ? <p className="text-[12px] text-muted-foreground">{hint}</p> : null}
     </div>
   );
 }
@@ -60,7 +61,7 @@ export function SubmitRow({ pending, label, destructive }: { pending: boolean; l
     <DialogFooter className="gap-2 pt-2">
       <DialogClose asChild>
         <button type="button" className={cn(appleButton.tinted, "h-11 px-5")}>
-          إلغاء
+          {tr("إلغاء")}
         </button>
       </DialogClose>
       <button
@@ -83,13 +84,13 @@ export const toLocalInput = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() 
 export const localInputToIso = (v: string) => (v ? new Date(v).toISOString() : "");
 
 /** Due date field with quick picks (tomorrow 11:00, in 3 days, next week). */
-export function DueAtInput({ name, defaultValue, error, label = "الميعاد" }: { name: string; defaultValue?: Date; error?: string; label?: string }) {
+export function DueAtInput({ name, defaultValue, error, label = tr("الميعاد") }: { name: string; defaultValue?: Date; error?: string; label?: string }) {
   const [value, setValue] = useState(() => toLocalInput(defaultValue ?? nextMorning(1)));
   const picks: [string, () => Date][] = [
-    ["بعد ساعتين", () => new Date(Date.now() + 2 * 3_600_000)],
-    ["بكرة ١١ص", () => nextMorning(1)],
-    ["بعد ٣ أيام", () => nextMorning(3)],
-    ["الأسبوع الجاي", () => nextMorning(7)],
+    [tr("بعد ساعتين"), () => new Date(Date.now() + 2 * 3_600_000)],
+    [tr("بكرة ١١ص"), () => nextMorning(1)],
+    [tr("بعد ٣ أيام"), () => nextMorning(3)],
+    [tr("الأسبوع الجاي"), () => nextMorning(7)],
   ];
   return (
     <Field label={label} name={name} error={error}>

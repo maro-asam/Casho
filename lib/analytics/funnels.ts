@@ -6,15 +6,16 @@
  */
 import { z } from "zod";
 import { EVENT_NAME_PATTERN, PROP_KEY_PATTERN } from "./constants";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const VERIFIED_STEPS = {
-  signup: { label: "سجّل حساب", source: "حساب اتعمل في جدول المستخدمين" },
-  store_created: { label: "اتعمل له متجر", source: "متجر اتسجل في جدول المتاجر" },
-  plan_selected: { label: "اختار باقة", source: "المتجر عليه باقة مختارة (planSelected)" },
-  payment_initiated: { label: "بدأ دفع", source: "طلب شحن رصيد اتعمل (أونلاين أو تحويل)" },
-  payment_completed: { label: "دفع بنجاح", source: "شحن رصيد اتقيد في دفتر الرصيد" },
-  paid_subscription: { label: "اشتراك مدفوع", source: "خصم اشتراك اتقيد في دفتر الرصيد" },
-  order_placed: { label: "عمل طلب في المتجر", source: "طلب موجود ومش ملغي" },
+  signup: { get label() { return tr("سجّل حساب"); }, get source() { return tr("حساب اتعمل في جدول المستخدمين"); } },
+  store_created: { get label() { return tr("اتعمل له متجر"); }, get source() { return tr("متجر اتسجل في جدول المتاجر"); } },
+  plan_selected: { get label() { return tr("اختار باقة"); }, get source() { return tr("المتجر عليه باقة مختارة (planSelected)"); } },
+  payment_initiated: { get label() { return tr("بدأ دفع"); }, get source() { return tr("طلب شحن رصيد اتعمل (أونلاين أو تحويل)"); } },
+  payment_completed: { get label() { return tr("دفع بنجاح"); }, get source() { return tr("شحن رصيد اتقيد في دفتر الرصيد"); } },
+  paid_subscription: { get label() { return tr("اشتراك مدفوع"); }, get source() { return tr("خصم اشتراك اتقيد في دفتر الرصيد"); } },
+  order_placed: { get label() { return tr("عمل طلب في المتجر"); }, get source() { return tr("طلب موجود ومش ملغي"); } },
 } as const;
 export type VerifiedStep = keyof typeof VERIFIED_STEPS;
 
@@ -38,37 +39,37 @@ export type FunnelDefinition = {
 /** The Casho acquisition funnel (built in, not editable). */
 export const CASHO_FUNNEL: FunnelDefinition = {
   id: "casho-acquisition",
-  name: "رحلة الاشتراك في كاشو",
-  description: "من أول زيارة لموقع كاشو لحد أول دفعة مؤكدة.",
+  get name() { return tr("رحلة الاشتراك في كاشو"); },
+  get description() { return tr("من أول زيارة لموقع كاشو لحد أول دفعة مؤكدة."); },
   scope: "MARKETING",
   windowDays: 30,
   builtIn: true,
   steps: [
-    { type: "page", value: "*", label: "زار موقع كاشو" },
-    { type: "event", value: "cta_clicked", propKey: "cta", propValue: "signup", label: "ضغط زرار التسجيل" },
-    { type: "page", value: "/register*", label: "فتح صفحة التسجيل" },
-    { type: "verified", value: "signup", label: "خلّص التسجيل" },
-    { type: "verified", value: "store_created", label: "اتعمل له متجر" },
-    { type: "verified", value: "plan_selected", label: "اختار باقة" },
-    { type: "verified", value: "payment_initiated", label: "بدأ دفع" },
-    { type: "verified", value: "payment_completed", label: "دفع بنجاح" },
+    { type: "page", value: "*", get label() { return tr("زار موقع كاشو"); } },
+    { type: "event", value: "cta_clicked", propKey: "cta", propValue: "signup", get label() { return tr("ضغط زرار التسجيل"); } },
+    { type: "page", value: "/register*", get label() { return tr("فتح صفحة التسجيل"); } },
+    { type: "verified", value: "signup", get label() { return tr("خلّص التسجيل"); } },
+    { type: "verified", value: "store_created", get label() { return tr("اتعمل له متجر"); } },
+    { type: "verified", value: "plan_selected", get label() { return tr("اختار باقة"); } },
+    { type: "verified", value: "payment_initiated", get label() { return tr("بدأ دفع"); } },
+    { type: "verified", value: "payment_completed", get label() { return tr("دفع بنجاح"); } },
   ],
 };
 
 /** A storefront funnel every store has (built in). */
 export const STORE_FUNNEL: FunnelDefinition = {
   id: "store-purchase",
-  name: "رحلة الشراء في المتاجر",
-  description: "من زيارة المتجر لحد طلب مؤكد. اختار متجر من الفلتر عشان تشوف متجر واحد.",
+  get name() { return tr("رحلة الشراء في المتاجر"); },
+  get description() { return tr("من زيارة المتجر لحد طلب مؤكد. اختار متجر من الفلتر عشان تشوف متجر واحد."); },
   scope: "STOREFRONT",
   windowDays: 7,
   builtIn: true,
   steps: [
-    { type: "page", value: "*", label: "زار المتجر" },
-    { type: "page", value: "/products/*", label: "فتح صفحة منتج" },
-    { type: "event", value: "add_to_cart", label: "أضاف للسلة" },
-    { type: "page", value: "/checkout*", label: "فتح صفحة الدفع" },
-    { type: "verified", value: "order_placed", label: "عمل طلب" },
+    { type: "page", value: "*", get label() { return tr("زار المتجر"); } },
+    { type: "page", value: "/products/*", get label() { return tr("فتح صفحة منتج"); } },
+    { type: "event", value: "add_to_cart", get label() { return tr("أضاف للسلة"); } },
+    { type: "page", value: "/checkout*", get label() { return tr("فتح صفحة الدفع"); } },
+    { type: "verified", value: "order_placed", get label() { return tr("عمل طلب"); } },
   ],
 };
 

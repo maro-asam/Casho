@@ -31,6 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), {
   ssr: false,
@@ -60,9 +61,9 @@ const CreateBlogRoute = () => {
       setIsUploadingImage(true);
       const url = await uploadToCloudinary(file);
       setCoverImage(url);
-      toast.success("تم رفع الصورة بنجاح");
+      toast.success(tr("تم رفع الصورة بنجاح"));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "فشل رفع الصورة");
+      toast.error(trv(err instanceof Error ? err.message : tr("فشل رفع الصورة")));
     } finally {
       setIsUploadingImage(false);
       e.target.value = "";
@@ -79,17 +80,17 @@ const CreateBlogRoute = () => {
 
   const handleSubmit = () => {
     if (!title.trim()) {
-      alert("اكتب عنوان المقال");
+      alert(tr("اكتب عنوان المقال"));
       return;
     }
 
     if (!slug.trim()) {
-      alert("اكتب slug للمقال");
+      alert(tr("اكتب slug للمقال"));
       return;
     }
 
     if (!content.trim()) {
-      alert("اكتب محتوى المقال");
+      alert(tr("اكتب محتوى المقال"));
       return;
     }
 
@@ -128,14 +129,14 @@ const CreateBlogRoute = () => {
     <div className="space-y-6">
       {/* Header */}
 
-      <BackLink href="/admin/blog">كل المقالات</BackLink>
+      <BackLink href="/admin/blog">{tr("كل المقالات")}</BackLink>
 
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight">مقال جديد</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{tr("مقال جديد")}</h1>
 
           <p className="text-sm text-muted-foreground">
-            اكتب المقال واحفظه كمسودة أو انشره على مدونة كاشو.
+            {tr("اكتب المقال واحفظه كمسودة أو انشره على مدونة كاشو.")}
           </p>
         </div>
 
@@ -145,7 +146,7 @@ const CreateBlogRoute = () => {
           ) : (
             <Save className="me-2 size-4" />
           )}
-          حفظ المقال
+          {tr("حفظ المقال")}
         </Button>
       </div>
 
@@ -155,16 +156,16 @@ const CreateBlogRoute = () => {
         <div className="space-y-6 lg:col-span-2">
           <Card className="rounded-xl">
             <CardHeader>
-              <CardTitle>بيانات المقال</CardTitle>
+              <CardTitle>{tr("بيانات المقال")}</CardTitle>
 
-              <CardDescription>العنوان والمحتوى الأساسي</CardDescription>
+              <CardDescription>{tr("العنوان والمحتوى الأساسي")}</CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-5">
               <Input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="عنوان المقال"
+                placeholder={tr("عنوان المقال")}
               />
 
               <Input
@@ -177,11 +178,11 @@ const CreateBlogRoute = () => {
                 rows={4}
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value)}
-                placeholder="وصف مختصر"
+                placeholder={tr("وصف مختصر")}
               />
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">محتوى المقال</label>
+                <label className="text-sm font-medium">{tr("محتوى المقال")}</label>
 
                 <div
                   data-color-mode="light"
@@ -194,15 +195,14 @@ const CreateBlogRoute = () => {
                     preview="edit"
                     visibleDragbar={false}
                     textareaProps={{
-                      placeholder: "اكتب محتوى المقال هنا...",
+                      placeholder: tr("اكتب محتوى المقال هنا..."),
                       dir: "rtl",
                     }}
                   />
                 </div>
 
                 <p className="text-xs leading-6 text-muted-foreground">
-                  تقدر تستخدم Markdown زي: ## عنوان، **نص عريض**، - نقاط،
-                  وروابط.
+                  {tr("تقدر تستخدم Markdown زي: ## عنوان، **نص عريض**، - نقاط، وروابط.")}
                 </p>
               </div>
             </CardContent>
@@ -212,7 +212,7 @@ const CreateBlogRoute = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="size-4" />
-                إعدادات SEO
+                {tr("إعدادات SEO")}
               </CardTitle>
             </CardHeader>
 
@@ -244,7 +244,7 @@ const CreateBlogRoute = () => {
         <div className="space-y-6">
           <Card className="rounded-xl">
             <CardHeader>
-              <CardTitle>النشر</CardTitle>
+              <CardTitle>{tr("النشر")}</CardTitle>
             </CardHeader>
 
             <CardContent className="space-y-5">
@@ -257,11 +257,11 @@ const CreateBlogRoute = () => {
                 </SelectTrigger>
 
                 <SelectContent>
-                  <SelectItem value={BlogStatus.DRAFT}>مسودة</SelectItem>
+                  <SelectItem value={BlogStatus.DRAFT}>{tr("مسودة")}</SelectItem>
 
-                  <SelectItem value={BlogStatus.PUBLISHED}>منشور</SelectItem>
+                  <SelectItem value={BlogStatus.PUBLISHED}>{tr("منشور")}</SelectItem>
 
-                  <SelectItem value={BlogStatus.ARCHIVED}>مؤرشف</SelectItem>
+                  <SelectItem value={BlogStatus.ARCHIVED}>{tr("مؤرشف")}</SelectItem>
                 </SelectContent>
               </Select>
 
@@ -271,7 +271,7 @@ const CreateBlogRoute = () => {
                   onCheckedChange={(value) => setFeatured(Boolean(value))}
                 />
 
-                <label className="text-sm font-medium">مقال مميز</label>
+                <label className="text-sm font-medium">{tr("مقال مميز")}</label>
               </div>
             </CardContent>
           </Card>
@@ -280,7 +280,7 @@ const CreateBlogRoute = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ImagePlus className="size-4" />
-                صورة المقال
+                {tr("صورة المقال")}
               </CardTitle>
             </CardHeader>
 
@@ -293,7 +293,7 @@ const CreateBlogRoute = () => {
                   className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${imageInputMode === "upload" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Upload className="size-3.5" />
-                  رفع صورة
+                  {tr("رفع صورة")}
                 </button>
                 <button
                   type="button"
@@ -301,7 +301,7 @@ const CreateBlogRoute = () => {
                   className={`flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${imageInputMode === "link" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   <Link2 className="size-3.5" />
-                  رابط
+                  {tr("رابط")}
                 </button>
               </div>
 
@@ -313,7 +313,7 @@ const CreateBlogRoute = () => {
                     <Upload className="size-6 text-muted-foreground" />
                   )}
                   <span className="text-sm text-muted-foreground">
-                    {isUploadingImage ? "جاري الرفع..." : "اضغط لاختيار صورة"}
+                    {isUploadingImage ? tr("جاري الرفع...") : tr("اضغط لاختيار صورة")}
                   </span>
                   <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isUploadingImage} />
                 </label>
@@ -347,14 +347,14 @@ const CreateBlogRoute = () => {
 
           <Card className="rounded-xl">
             <CardHeader>
-              <CardTitle>ملاحظات</CardTitle>
+              <CardTitle>{tr("ملاحظات")}</CardTitle>
             </CardHeader>
 
             <CardContent className="space-y-3 text-sm leading-7 text-muted-foreground">
-              <p>• يمكنك حفظه كمسودة</p>
-              <p>• المقال المنشور يظهر مباشرة</p>
-              <p>• استخدم صورة جذابة</p>
-              <p>• اجعل العنوان قوي</p>
+              <p>{tr("• يمكنك حفظه كمسودة")}</p>
+              <p>{tr("• المقال المنشور يظهر مباشرة")}</p>
+              <p>{tr("• استخدم صورة جذابة")}</p>
+              <p>{tr("• اجعل العنوان قوي")}</p>
             </CardContent>
           </Card>
         </div>

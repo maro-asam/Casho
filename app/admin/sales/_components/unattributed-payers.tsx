@@ -5,6 +5,7 @@ import { Monogram } from "@/components/sales/sales-summary";
 import { fmtDate, fmtMoney } from "@/lib/sales/format";
 import type { listUnattributedPayers } from "@/lib/sales/queries";
 import { AssignCustomerDialog, type CreditChoices } from "./sales-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Payers = Awaited<ReturnType<typeof listUnattributedPayers>>;
 
@@ -28,11 +29,11 @@ export function UnattributedPayers({
   if (!payers.rows.length) return null;
   return (
     <Card
-      title="دفعوا ومن غير مندوب"
+      title={tr("دفعوا ومن غير مندوب")}
       subtitle={
         credit
-          ? "تجار دفعوا اشتراك من أول الشهر اللي فات ومش منسوبين لحد. انسب العميل للمندوب اللي جابه، والعمولة بتتحسب على الدفعة اللي فاتت."
-          : "تجار دفعوا اشتراك من أول الشهر اللي فات ومش منسوبين لحد. حساب العمولة على الدفعات اللي فاتت للسوبر أدمن بس."
+          ? tr("تجار دفعوا اشتراك من أول الشهر اللي فات ومش منسوبين لحد. انسب العميل للمندوب اللي جابه، والعمولة بتتحسب على الدفعة اللي فاتت.")
+          : tr("تجار دفعوا اشتراك من أول الشهر اللي فات ومش منسوبين لحد. حساب العمولة على الدفعات اللي فاتت للسوبر أدمن بس.")
       }
       icon={Wallet}
     >
@@ -57,8 +58,8 @@ export function UnattributedPayers({
                     )}
                   </p>
                   <p className="text-[13px] text-muted-foreground">
-                    آخر دفعة {fmtDate(p.lastPaidAt)} · {fmtMoney(p.paid)}
-                    {p.payments > 1 && ` على ${p.payments} دفعات`}
+                    {tr("آخر دفعة")} {fmtDate(p.lastPaidAt)} · {fmtMoney(p.paid)}
+                    {p.payments > 1 && tr(" على {0} دفعات", p.payments)}
                   </p>
                 </div>
               </div>
@@ -67,7 +68,7 @@ export function UnattributedPayers({
                   reps={reps}
                   customerUserId={p.customer.id}
                   customerLabel={`${label} — ${p.customer.email}`}
-                  triggerLabel="نسب لمندوب"
+                  triggerLabel={tr("نسب لمندوب")}
                   trigger="row"
                   credit={credit}
                   defaultCredit={p.firstPaidAt >= thisMonthStart ? "thisMonth" : "lastMonth"}
@@ -79,7 +80,7 @@ export function UnattributedPayers({
       </ul>
       {payers.total > payers.rows.length && (
         <p className="px-5 pb-4 text-[13px] text-muted-foreground">
-          ظاهر {payers.rows.length} من {payers.total} — ابحث بالاسم أو البريد فوق عشان توصل للباقي.
+          {tr("ظاهر {0} من {1} — ابحث بالاسم أو البريد فوق عشان توصل للباقي.", payers.rows.length, payers.total)}
         </p>
       )}
     </Card>

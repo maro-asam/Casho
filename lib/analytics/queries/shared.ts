@@ -7,6 +7,7 @@ import { Prisma } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 import { addDaysToKey, cairoDayKey, cairoParts } from "@/app/(merchant)/dashboard/reports/_lib/range";
 import type { AnalyticsFilter, Granularity } from "../filters";
+import { lazyIntl } from "@/lib/i18n/dashboard";
 
 export const ANALYTICS_CACHE_TAG = "analytics";
 
@@ -28,8 +29,8 @@ export function bucketSql(col: Prisma.Sql, g: Granularity): Prisma.Sql {
   return Prisma.sql`to_char(${local}, 'YYYY-MM-DD')`;
 }
 
-const dayLabel = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "short", timeZone: "UTC" });
-const hourLabel = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", timeZone: "UTC" });
+const dayLabel = lazyIntl.date({ day: "numeric", month: "short", timeZone: "UTC" });
+const hourLabel = lazyIntl.date({ hour: "numeric", timeZone: "UTC" });
 
 export type Bucket = { key: string; label: string };
 

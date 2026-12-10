@@ -12,14 +12,19 @@ import { cn } from "@/lib/utils";
 import { KpiStrip, Panel, PanelEmpty, th, theadRow } from "../_components/admin-ui";
 import { fmtDate, fmtMoney, fmtNum, fmtRelative } from "../_lib/format";
 import { DomainSettingsForm } from "./_components/domain-settings-form";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "الدومينات" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("الدومينات") };
+}
 
 const STATUS: Record<DomainRegistrationStatus, { label: string; tone: "success" | "warning" | "danger" | "neutral" }> = {
-  ACTIVE: { label: "شغّال", tone: "success" },
-  PENDING: { label: "بيتسجّل", tone: "warning" },
-  FAILED: { label: "فشل — اترجع", tone: "danger" },
-  EXPIRED: { label: "خلص", tone: "neutral" },
+  ACTIVE: { get label() { return tr("شغّال"); }, tone: "success" },
+  PENDING: { get label() { return tr("بيتسجّل"); }, tone: "warning" },
+  FAILED: { get label() { return tr("فشل — اترجع"); }, tone: "danger" },
+  EXPIRED: { get label() { return tr("خلص"); }, tone: "neutral" },
 };
 
 const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -64,18 +69,18 @@ export default async function AdminDomainsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="الدومينات"
-        description="التجار بيشتروا دومينات من Vercel بالجنيه من رصيدهم. التسجيل على حساب Vercel بتاع كاشو، والتجديد بيتخصم من رصيد التاجر قبل ما الدومين يخلص بشهر."
+        title={tr("الدومينات")}
+        description={tr("التجار بيشتروا دومينات من Vercel بالجنيه من رصيدهم. التسجيل على حساب Vercel بتاع كاشو، والتجديد بيتخصم من رصيد التاجر قبل ما الدومين يخلص بشهر.")}
       />
 
       <KpiStrip
         items={[
-          { label: "دومينات شغّالة", value: fmtNum(count("ACTIVE")), icon: Globe },
-          { label: "بتتسجّل دلوقتي", value: fmtNum(count("PENDING")), icon: Hourglass },
+          { label: tr("دومينات شغّالة"), value: fmtNum(count("ACTIVE")), icon: Globe },
+          { label: tr("بتتسجّل دلوقتي"), value: fmtNum(count("PENDING")), icon: Hourglass },
           {
-            label: "صافي المدفوع من التجار",
+            label: tr("صافي المدفوع من التجار"),
             value: fmtMoney(net),
-            hint: "شراء + تجديد − مرتجع",
+            hint: tr("شراء + تجديد − مرتجع"),
             icon: Wallet,
             href: "/admin/transactions?type=DOMAIN_CHARGE",
           },
@@ -88,18 +93,18 @@ export default async function AdminDomainsPage() {
           initial={{ enabled: settings.enabled, usdRate: settings.usdRate, markupBps: settings.markupBps, registrant: settings.registrant }}
         />
 
-        <Panel title="آخر الدومينات" description="أحدث ٥٠ عملية. السعر بالدولار هو اللي Vercel بتاخده." flush>
+        <Panel title={tr("آخر الدومينات")} description={tr("أحدث ٥٠ عملية. السعر بالدولار هو اللي Vercel بتاخده.")} flush>
           {registrations.length === 0 ? (
-            <PanelEmpty>لسه محدش اشترى دومين.</PanelEmpty>
+            <PanelEmpty>{tr("لسه محدش اشترى دومين.")}</PanelEmpty>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className={theadRow}>
-                    <th className={cn(th, "ps-5")}>الدومين</th>
-                    <th className={th}>الحالة</th>
-                    <th className={cn(th, "text-left")}>المدفوع</th>
-                    <th className={cn(th, "pe-5")}>بيخلص</th>
+                    <th className={cn(th, "ps-5")}>{tr("الدومين")}</th>
+                    <th className={th}>{tr("الحالة")}</th>
+                    <th className={cn(th, "text-end")}>{tr("المدفوع")}</th>
+                    <th className={cn(th, "pe-5")}>{tr("بيخلص")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -115,14 +120,14 @@ export default async function AdminDomainsPage() {
                       </td>
                       <td className="py-3">
                         <StatusText tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StatusText>
-                        {r.renewalOrderId && <p className="mt-1 text-xs text-muted-foreground">تجديد شغّال</p>}
+                        {r.renewalOrderId && <p className="mt-1 text-xs text-muted-foreground">{tr("تجديد شغّال")}</p>}
                         {r.lastError && r.status !== "ACTIVE" && (
                           <p className="mt-1 max-w-40 truncate font-mono text-xs text-muted-foreground" dir="ltr" title={r.lastError}>
                             {r.lastError}
                           </p>
                         )}
                       </td>
-                      <td className="py-3 text-left tabular-nums">
+                      <td className="py-3 text-end tabular-nums">
                         <p className="font-semibold">{fmtMoney(r.pricePaid)}</p>
                         <p className="text-xs text-muted-foreground" dir="ltr">
                           {usd(r.costUsdCents)} · renew {usd(r.renewalCostUsdCents)}
@@ -131,7 +136,7 @@ export default async function AdminDomainsPage() {
                       <td className="py-3 pe-5">
                         <p>{fmtDate(r.expiresAt)}</p>
                         <p className="text-xs text-muted-foreground">
-                          {r.status === "ACTIVE" ? (r.autoRenew ? "تجديد تلقائي" : "التجديد مقفول") : fmtRelative(r.updatedAt, now)}
+                          {r.status === "ACTIVE" ? (r.autoRenew ? tr("تجديد تلقائي") : tr("التجديد مقفول")) : fmtRelative(r.updatedAt, now)}
                         </p>
                       </td>
                     </tr>

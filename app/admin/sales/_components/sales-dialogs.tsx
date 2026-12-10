@@ -45,6 +45,7 @@ import { appleButton, appleMenu } from "@/components/saas-page";
 import { COMMISSION_ACTIONS, availableCommissionActions, type CommissionAction } from "@/lib/sales/workflow";
 import { formatMoneyFromPiasters } from "@/lib/subscriptions";
 import { cn } from "@/lib/utils";
+import { dateTimeFormat, tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
 
 /** Runs an admin sales action from a form: toast, refresh, field errors. */
 export function useSalesForm(action: (input: unknown) => Promise<SalesActionResult>, onDone?: () => void) {
@@ -58,14 +59,14 @@ export function useSalesForm(action: (input: unknown) => Promise<SalesActionResu
         const res = await action(input);
         setErrors(res.fieldErrors ?? {});
         if (!res.success) {
-          toast.error(res.message);
+          toast.error(trv(res.message));
           return;
         }
-        toast.success(res.message);
+        toast.success(trv(res.message));
         onDone?.();
         router.refresh();
       } catch {
-        toast.error("مش مسموح أو حصلت مشكلة — جرّب تاني");
+        toast.error(tr("مش مسموح أو حصلت مشكلة — جرّب تاني"));
       }
     });
   }
@@ -85,7 +86,7 @@ export function Field({ label, name, error, children }: { label: string; name: s
         {label}
       </Label>
       {children}
-      {error && <p className="text-[13px] text-(--sys-red)">{error}</p>}
+      {error && <p className="text-[13px] text-(--sys-red)">{trv(error)}</p>}
     </div>
   );
 }
@@ -96,7 +97,7 @@ export function SubmitRow({ pending, label, destructive }: { pending: boolean; l
     <DialogFooter className="gap-2 pt-2">
       <DialogClose asChild>
         <button type="button" className={cn(appleButton.tinted, "h-11 px-5")}>
-          إلغاء
+          {tr("إلغاء")}
         </button>
       </DialogClose>
       <button
@@ -123,45 +124,45 @@ export function CreateRepDialog({ campaign }: { campaign?: { name: string; seats
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.filled, "h-9 px-4")}>
           <Plus className="size-4" strokeWidth={2.4} />
-          إضافة مندوب
+          {tr("إضافة مندوب")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>مندوب مبيعات جديد</DialogTitle>
+          <DialogTitle>{tr("مندوب مبيعات جديد")}</DialogTitle>
           <DialogDescription>
-            حساب مبيعات بس — مالوش متجر. بعد الإنشاء ابعتله <strong>رابط الدخول</strong> من صفحته مع البريد وكلمة المرور المؤقتة (يقدر يغيرها من &quot;نسيت كلمة المرور&quot;). رابط الإحالة ده للتجار مش ليه.
+            {tr("حساب مبيعات بس — مالوش متجر. بعد الإنشاء ابعتله")} <strong>{tr("رابط الدخول")}</strong> {tr("من صفحته مع البريد وكلمة المرور المؤقتة (يقدر يغيرها من \"نسيت كلمة المرور\"). رابط الإحالة ده للتجار مش ليه.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit(formValues(e))}>
-          <Field label="الاسم" name="name" error={errors.name}>
+          <Field label={tr("الاسم")} name="name" error={errors.name}>
             <Input id="name" name="name" required />
           </Field>
-          <Field label="البريد الإلكتروني" name="email" error={errors.email}>
+          <Field label={tr("البريد الإلكتروني")} name="email" error={errors.email}>
             <Input id="email" name="email" type="email" dir="ltr" required />
           </Field>
-          <Field label="الموبايل (اختياري)" name="phone" error={errors.phone}>
+          <Field label={tr("الموبايل (اختياري)")} name="phone" error={errors.phone}>
             <Input id="phone" name="phone" dir="ltr" placeholder="01xxxxxxxxx" />
           </Field>
-          <Field label="كلمة مرور مؤقتة" name="password" error={errors.password}>
+          <Field label={tr("كلمة مرور مؤقتة")} name="password" error={errors.password}>
             <Input id="password" name="password" type="text" dir="ltr" required minLength={8} autoComplete="new-password" />
           </Field>
-          <Field label="ملاحظات داخلية (اختياري)" name="notes" error={errors.notes}>
+          <Field label={tr("ملاحظات داخلية (اختياري)")} name="notes" error={errors.notes}>
             <Textarea id="notes" name="notes" rows={2} />
           </Field>
           {campaign && campaign.seatsLeft > 0 && (
             <label className="flex cursor-pointer items-center gap-3 rounded-[12px] bg-(--fill-3) px-3.5 py-3">
               <span className="min-w-0 flex-1 text-[15px]">
-                <span className="block font-medium">ضمّه لـ{campaign.name}</span>
+                <span className="block font-medium">{tr("ضمّه لـ{0}", campaign.name)}</span>
                 <span className="text-[13px] text-muted-foreground">
-                  فاضل {campaign.seatsLeft} {campaign.seatsLeft === 1 ? "مكان" : "أماكن"} في العرض.
+                  {tr("فاضل {0} {1} في العرض.", campaign.seatsLeft, campaign.seatsLeft === 1 ? tr("مكان") : tr("أماكن"))}
                 </span>
               </span>
-              <Switch checked={join} onCheckedChange={setJoin} aria-label={`ضمّه لـ${campaign.name}`} className="apple-switch" />
+              <Switch checked={join} onCheckedChange={setJoin} aria-label={tr("ضمّه لـ{0}", campaign.name)} className="apple-switch" />
               {join && <input type="hidden" name="joinCampaign" value="on" />}
             </label>
           )}
-          <SubmitRow pending={pending} label="إنشاء الحساب" />
+          <SubmitRow pending={pending} label={tr("إنشاء الحساب")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -180,30 +181,30 @@ export function EditRepDialog({
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.tinted, "text-primary")}>
           <Pencil className="size-4" />
-          تعديل البيانات
+          {tr("تعديل البيانات")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>تعديل بيانات المندوب</DialogTitle>
+          <DialogTitle>{tr("تعديل بيانات المندوب")}</DialogTitle>
           <DialogDescription>
-            لو غيّرت البريد، المندوب هيدخل بالبريد الجديد بنفس كلمة المرور من دلوقتي. كود الإحالة ثابت ومبيتغيرش.
+            {tr("لو غيّرت البريد، المندوب هيدخل بالبريد الجديد بنفس كلمة المرور من دلوقتي. كود الإحالة ثابت ومبيتغيرش.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), salesRepId: rep.id })}>
-          <Field label="الاسم" name="name" error={errors.name}>
+          <Field label={tr("الاسم")} name="name" error={errors.name}>
             <Input id="name" name="name" defaultValue={rep.name ?? ""} required />
           </Field>
-          <Field label="البريد الإلكتروني (بيدخل بيه)" name="email" error={errors.email}>
+          <Field label={tr("البريد الإلكتروني (بيدخل بيه)")} name="email" error={errors.email}>
             <Input id="email" name="email" type="email" dir="ltr" defaultValue={rep.email} required autoComplete="off" />
           </Field>
-          <Field label="الموبايل" name="phone" error={errors.phone}>
+          <Field label={tr("الموبايل")} name="phone" error={errors.phone}>
             <Input id="phone" name="phone" dir="ltr" defaultValue={rep.phone ?? ""} />
           </Field>
-          <Field label="ملاحظات داخلية" name="notes" error={errors.notes}>
+          <Field label={tr("ملاحظات داخلية")} name="notes" error={errors.notes}>
             <Textarea id="notes" name="notes" rows={3} defaultValue={rep.notes ?? ""} />
           </Field>
-          <SubmitRow pending={pending} label="حفظ" />
+          <SubmitRow pending={pending} label={tr("حفظ")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -218,23 +219,23 @@ export function RepStatusDialog({ salesRepId, status }: { salesRepId: string; st
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button type="button" className={next === "DISABLED" ? appleButton.destructive : cn(appleButton.tinted, "text-primary")}>
-          {next === "DISABLED" ? "إيقاف الحساب" : "إعادة التفعيل"}
+          {next === "DISABLED" ? tr("إيقاف الحساب") : tr("إعادة التفعيل")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{next === "DISABLED" ? "إيقاف المندوب" : "إعادة تفعيل المندوب"}</DialogTitle>
+          <DialogTitle>{next === "DISABLED" ? tr("إيقاف المندوب") : tr("إعادة تفعيل المندوب")}</DialogTitle>
           <DialogDescription>
             {next === "DISABLED"
-              ? "هيتقفل دخوله فورًا ورابط الإحالة هيبطل ينسب تسجيلات جديدة. عملاؤه وعمولاته السابقة محفوظة، وأي عمولة جديدة هتتسجل معلّقة لحد ما تقرر."
-              : "هيقدر يدخل تاني ورابطه هيرجع يشتغل."}
+              ? tr("هيتقفل دخوله فورًا ورابط الإحالة هيبطل ينسب تسجيلات جديدة. عملاؤه وعمولاته السابقة محفوظة، وأي عمولة جديدة هتتسجل معلّقة لحد ما تقرر.")
+              : tr("هيقدر يدخل تاني ورابطه هيرجع يشتغل.")}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), salesRepId, status: next })}>
-          <Field label="السبب" name="reason" error={errors.reason}>
+          <Field label={tr("السبب")} name="reason" error={errors.reason}>
             <Textarea id="reason" name="reason" rows={2} required minLength={5} />
           </Field>
-          <SubmitRow pending={pending} label={next === "DISABLED" ? "إيقاف الحساب" : "إعادة التفعيل"} destructive={next === "DISABLED"} />
+          <SubmitRow pending={pending} label={next === "DISABLED" ? tr("إيقاف الحساب") : tr("إعادة التفعيل")} destructive={next === "DISABLED"} />
         </form>
       </DialogContent>
     </Dialog>
@@ -250,7 +251,7 @@ export type CreditChoices = { thisMonth: string; lastMonth: string; today: strin
 type CreditPick = "thisMonth" | "lastMonth" | "custom" | "none";
 
 const dayLabel = (key: string) =>
-  new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
+  dateTimeFormat({ day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${key}T00:00:00Z`));
 
 export function AssignCustomerDialog({
   reps,
@@ -310,11 +311,11 @@ export function AssignCustomerDialog({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{moving ? "نقل العميل لمندوب تاني" : "نسب عميل لمندوب"}</DialogTitle>
+          <DialogTitle>{moving ? tr("نقل العميل لمندوب تاني") : tr("نسب عميل لمندوب")}</DialogTitle>
           <DialogDescription>
             {credit
-              ? "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب."
-              : "العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب."}
+              ? tr("تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب.")
+              : tr("العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب.")}
           </DialogDescription>
         </DialogHeader>
         <form
@@ -326,43 +327,43 @@ export function AssignCustomerDialog({
         >
           {customerLabel && <p className="rounded-xl bg-(--fill-3) px-3.5 py-2.5 text-[15px] font-medium">{customerLabel}</p>}
           {!customerUserId && (
-            <Field label="بريد التاجر" name="customerEmail" error={errors.customerEmail}>
+            <Field label={tr("بريد التاجر")} name="customerEmail" error={errors.customerEmail}>
               <Input id="customerEmail" name="customerEmail" type="email" dir="ltr" required />
             </Field>
           )}
-          <Field label="المندوب" name="toSalesRepId" error={errors.toSalesRepId}>
-            <Select value={repId} onValueChange={setRepId} dir="rtl">
+          <Field label={tr("المندوب")} name="toSalesRepId" error={errors.toSalesRepId}>
+            <Select value={repId} onValueChange={setRepId} dir={tdir()}>
               <SelectTrigger id="toSalesRepId" className="w-full">
-                <SelectValue placeholder="اختار مندوب نشط" />
+                <SelectValue placeholder={tr("اختار مندوب نشط")} />
               </SelectTrigger>
               <SelectContent>
                 {choices.map((r) => (
                   <SelectItem key={r.id} value={r.id}>
                     {r.label}
-                    {r.id === currentRepId ? " (الحالي)" : ""}
+                    {r.id === currentRepId ? tr(" (الحالي)") : ""}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </Field>
           {credit && (
-            <Field label="الدفعات تتحسب له من" name="creditFrom" error={errors.creditFrom}>
-              <Select value={pick} onValueChange={(v) => setPick(v as CreditPick)} dir="rtl">
+            <Field label={tr("الدفعات تتحسب له من")} name="creditFrom" error={errors.creditFrom}>
+              <Select value={pick} onValueChange={(v) => setPick(v as CreditPick)} dir={tdir()}>
                 <SelectTrigger id="creditFrom" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="thisMonth">من أول الشهر ده ({dayLabel(credit.thisMonth)})</SelectItem>
-                  <SelectItem value="lastMonth">من أول الشهر اللي فات ({dayLabel(credit.lastMonth)})</SelectItem>
-                  <SelectItem value="custom">من تاريخ تاني</SelectItem>
-                  <SelectItem value="none">الدفعات الجاية بس</SelectItem>
+                  <SelectItem value="thisMonth">{tr("من أول الشهر ده ({0})", dayLabel(credit.thisMonth))}</SelectItem>
+                  <SelectItem value="lastMonth">{tr("من أول الشهر اللي فات ({0})", dayLabel(credit.lastMonth))}</SelectItem>
+                  <SelectItem value="custom">{tr("من تاريخ تاني")}</SelectItem>
+                  <SelectItem value="none">{tr("الدفعات الجاية بس")}</SelectItem>
                 </SelectContent>
               </Select>
               {pick === "custom" && (
                 <Input
                   type="date"
                   dir="ltr"
-                  aria-label="تاريخ بداية الحساب"
+                  aria-label={tr("تاريخ بداية الحساب")}
                   value={customDay}
                   max={credit.today}
                   onChange={(e) => setCustomDay(e.target.value)}
@@ -372,10 +373,10 @@ export function AssignCustomerDialog({
               )}
             </Field>
           )}
-          <Field label="سبب القرار" name="reason" error={errors.reason}>
+          <Field label={tr("سبب القرار")} name="reason" error={errors.reason}>
             <Textarea id="reason" name="reason" rows={3} required minLength={5} />
           </Field>
-          <SubmitRow pending={pending} label={moving ? "نقل العميل" : "نسب العميل"} />
+          <SubmitRow pending={pending} label={moving ? tr("نقل العميل") : tr("نسب العميل")} />
         </form>
       </DialogContent>
     </Dialog>
@@ -400,9 +401,9 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
 
   return (
     <>
-      <DropdownMenu dir="rtl">
+      <DropdownMenu dir={tdir()}>
         <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="إجراءات العمولة" className={appleButton.more}>
+          <button type="button" aria-label={tr("إجراءات العمولة")} className={appleButton.more}>
             <MoreHorizontal className="size-[18px]" />
           </button>
         </DropdownMenuTrigger>
@@ -410,14 +411,14 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
           {/* Safe changes first, then the adjustment, destructive ones last behind a separator. */}
           {safe.map((a) => (
             <DropdownMenuItem key={a} onSelect={() => setDialog(a)}>
-              {COMMISSION_ACTIONS[a].label}
+              {trv(COMMISSION_ACTIONS[a].label)}
             </DropdownMenuItem>
           ))}
-          {canAdjust && <DropdownMenuItem onSelect={() => setDialog("adjust")}>تسوية (+/−)</DropdownMenuItem>}
+          {canAdjust && <DropdownMenuItem onSelect={() => setDialog("adjust")}>{tr("تسوية (+/−)")}</DropdownMenuItem>}
           {destructive.length > 0 && (safe.length > 0 || canAdjust) && <DropdownMenuSeparator />}
           {destructive.map((a) => (
             <DropdownMenuItem key={a} variant="destructive" onSelect={() => setDialog(a)}>
-              {a === "reverse" ? "إلغاء العمولة" : COMMISSION_ACTIONS[a].label}
+              {a === "reverse" ? tr("إلغاء العمولة") : trv(COMMISSION_ACTIONS[a].label)}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
@@ -426,20 +427,20 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
       <Dialog open={!!current} onOpenChange={(o) => !o && close()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{dialog === "reverse" ? "إلغاء العمولة" : `${current?.label ?? ""} العمولة`}</DialogTitle>
+            <DialogTitle>{dialog === "reverse" ? tr("إلغاء العمولة") : tr("{0} العمولة", trv(current?.label ?? ""))}</DialogTitle>
             <DialogDescription>
               {dialog === "reverse"
-                ? "العمولة هتتلغي وتفضل في السجل. العمولة المدفوعة مينفعش تتلغي — استخدم تسوية بالسالب وهتتخصم من الصرف الجاي."
-                : "التغيير بيتسجل باسمك في سجل الإجراءات."}
+                ? tr("العمولة هتتلغي وتفضل في السجل. العمولة المدفوعة مينفعش تتلغي — استخدم تسوية بالسالب وهتتخصم من الصرف الجاي.")
+                : tr("التغيير بيتسجل باسمك في سجل الإجراءات.")}
             </DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => statusForm.submit({ ...formValues(e), commissionId, action: dialog })}>
-            <Field label={current?.reasonRequired ? "السبب" : "ملاحظة (اختياري)"} name="reason" error={statusForm.errors.reason}>
+            <Field label={current?.reasonRequired ? tr("السبب") : tr("ملاحظة (اختياري)")} name="reason" error={statusForm.errors.reason}>
               <Textarea id="reason" name="reason" rows={2} required={current?.reasonRequired} minLength={current?.reasonRequired ? 5 : undefined} />
             </Field>
             <SubmitRow
               pending={statusForm.pending}
-              label={dialog === "reverse" ? "إلغاء العمولة" : current ? `${current.label} العمولة` : "تأكيد"}
+              label={dialog === "reverse" ? tr("إلغاء العمولة") : current ? tr("{0} العمولة", trv(current.label)) : tr("تأكيد")}
               destructive={dialog === "reject" || dialog === "reverse"}
             />
           </form>
@@ -449,19 +450,19 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
       <Dialog open={dialog === "adjust"} onOpenChange={(o) => !o && close()}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>تسوية على العمولة</DialogTitle>
+            <DialogTitle>{tr("تسوية على العمولة")}</DialogTitle>
             <DialogDescription>
-              الصافي الحالي {formatMoneyFromPiasters(net)}. اكتب مبلغ موجب للإضافة أو سالب للخصم — الصافي مينفعش يقل عن صفر. العمولة الأصلية بتفضل زي ما هي.
+              {tr("الصافي الحالي {0}. اكتب مبلغ موجب للإضافة أو سالب للخصم — الصافي مينفعش يقل عن صفر. العمولة الأصلية بتفضل زي ما هي.", formatMoneyFromPiasters(net))}
             </DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => adjustForm.submit({ ...formValues(e), commissionId })}>
-            <Field label="المبلغ بالجنيه" name="amountEgp" error={adjustForm.errors.amountEgp}>
+            <Field label={tr("المبلغ بالجنيه")} name="amountEgp" error={adjustForm.errors.amountEgp}>
               <Input id="amountEgp" name="amountEgp" type="number" step="0.01" dir="ltr" required />
             </Field>
-            <Field label="السبب" name="reason" error={adjustForm.errors.reason}>
+            <Field label={tr("السبب")} name="reason" error={adjustForm.errors.reason}>
               <Textarea id="reason" name="reason" rows={2} required minLength={5} />
             </Field>
-            <SubmitRow pending={adjustForm.pending} label="تسجيل التسوية" />
+            <SubmitRow pending={adjustForm.pending} label={tr("تسجيل التسوية")} />
           </form>
         </DialogContent>
       </Dialog>
@@ -473,16 +474,16 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
 
 const REP_ADJUSTMENT_COPY = {
   BONUS: {
-    trigger: "مكافأة",
-    title: "مكافأة لـ",
-    description: "هتتضاف على المستحق وتتصرف مع التحويل الجاي. المندوب هيشوفها في صفحة عمولاته بالسبب اللي هتكتبه.",
-    submit: "إضافة المكافأة",
+    get trigger() { return tr("مكافأة"); },
+    get title() { return tr("مكافأة لـ"); },
+    get description() { return tr("هتتضاف على المستحق وتتصرف مع التحويل الجاي. المندوب هيشوفها في صفحة عمولاته بالسبب اللي هتكتبه."); },
+    get submit() { return tr("إضافة المكافأة"); },
   },
   DEDUCTION: {
-    trigger: "خصم",
-    title: "خصم من ",
-    description: "هيتخصم من المستحق في التحويل الجاي — ولو أكبر من المستحق دلوقتي، الباقي بيتخصم من اللي بعده. المندوب هيشوف الخصم والسبب.",
-    submit: "تسجيل الخصم",
+    get trigger() { return bilingual({ ar: "خصم", en: "Deduction" }); },
+    get title() { return tr("خصم من "); },
+    get description() { return tr("هيتخصم من المستحق في التحويل الجاي — ولو أكبر من المستحق دلوقتي، الباقي بيتخصم من اللي بعده. المندوب هيشوف الخصم والسبب."); },
+    get submit() { return tr("تسجيل الخصم"); },
   },
 } as const;
 
@@ -509,17 +510,17 @@ export function RepAdjustmentDialog({ salesRepId, repName, kind }: { salesRepId:
           <DialogDescription>{copy.description}</DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), salesRepId, kind })}>
-          <Field label="المبلغ بالجنيه" name="amountEgp" error={errors.amountEgp}>
+          <Field label={tr("المبلغ بالجنيه")} name="amountEgp" error={errors.amountEgp}>
             <Input id="amountEgp" name="amountEgp" type="number" min="0.01" step="0.01" inputMode="decimal" dir="ltr" required />
           </Field>
-          <Field label="السبب (المندوب هيشوفه)" name="reason" error={errors.reason}>
+          <Field label={tr("السبب (المندوب هيشوفه)")} name="reason" error={errors.reason}>
             <Textarea
               id="reason"
               name="reason"
               rows={2}
               required
               minLength={5}
-              placeholder={bonus ? "مثلاً: أفضل مندوب في الشهر" : "مثلاً: سلفة اتصرفت مقدمًا"}
+              placeholder={bonus ? tr("مثلاً: أفضل مندوب في الشهر") : tr("مثلاً: سلفة اتصرفت مقدمًا")}
             />
           </Field>
           <SubmitRow pending={pending} label={copy.submit} destructive={!bonus} />
@@ -533,21 +534,21 @@ export function RepAdjustmentDialog({ salesRepId, repName, kind }: { salesRepId:
 export function CancelRepAdjustmentButton({ adjustmentId, kind }: { adjustmentId: string; kind: "BONUS" | "DEDUCTION" }) {
   const [open, setOpen] = useState(false);
   const { submit, pending, errors } = useSalesForm(cancelRepAdjustmentAction, () => setOpen(false));
-  const label = kind === "BONUS" ? "إلغاء المكافأة" : "إلغاء الخصم";
+  const label = kind === "BONUS" ? tr("إلغاء المكافأة") : tr("إلغاء الخصم");
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button type="button" className={cn(appleButton.tinted, "h-8 shrink-0 px-3 text-[13px]")}>
-          إلغاء
+          {tr("إلغاء")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{label}</DialogTitle>
-          <DialogDescription>هيطلع من المستحق ويفضل في السجل كملغي. المندوب هيشوفه ملغي بالسبب.</DialogDescription>
+          <DialogDescription>{tr("هيطلع من المستحق ويفضل في السجل كملغي. المندوب هيشوفه ملغي بالسبب.")}</DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), adjustmentId })}>
-          <Field label="السبب" name="reason" error={errors.reason}>
+          <Field label={tr("السبب")} name="reason" error={errors.reason}>
             <Textarea id="reason" name="reason" rows={2} required minLength={5} />
           </Field>
           <SubmitRow pending={pending} label={label} destructive />
@@ -581,45 +582,45 @@ export function RecordPayoutDialog({
       <DialogTrigger asChild>
         <button type="button" disabled={payable <= 0} className={cn(appleButton.tinted, "text-primary")}>
           <Banknote className="size-4" />
-          تسجيل صرف
+          {tr("تسجيل صرف")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>تسجيل صرف لـ {repName}</DialogTitle>
+          <DialogTitle>{tr("تسجيل صرف لـ {0}", repName)}</DialogTitle>
           <DialogDescription>
-            سجّل التحويل بعد ما يتم فعلًا. هيتسوّى كل المستحق ({formatMoneyFromPiasters(payable)}) — العمولات المعتمدة هتتحول لـ &quot;مدفوعة&quot;، والمكافآت والخصومات المفتوحة هتتقفل معاه.
+            {tr("سجّل التحويل بعد ما يتم فعلًا. هيتسوّى كل المستحق ({0}) — العمولات المعتمدة هتتحول لـ \"مدفوعة\"، والمكافآت والخصومات المفتوحة هتتقفل معاه.", formatMoneyFromPiasters(payable))}
           </DialogDescription>
         </DialogHeader>
         {request && (
           <div className="space-y-0.5 rounded-[12px] bg-(--fill-3) p-3 text-[14px] leading-6">
             <p className="font-semibold">
-              طالب سحب {formatMoneyFromPiasters(request.amount)} على {request.method}
+              {tr("طالب سحب {0} على {1}", formatMoneyFromPiasters(request.amount), request.method)}
             </p>
             <p dir="auto" className="font-mono text-[13px] select-all">
               {request.account}
             </p>
             {request.note && <p className="text-[13px] text-muted-foreground">{request.note}</p>}
             {request.amount !== payable && (
-              <p className="text-[13px] text-muted-foreground">المستحق اتغيّر من وقت الطلب — الصرف بيتسجّل بالمستحق دلوقتي.</p>
+              <p className="text-[13px] text-muted-foreground">{tr("المستحق اتغيّر من وقت الطلب — الصرف بيتسجّل بالمستحق دلوقتي.")}</p>
             )}
-            <p className="text-[13px] text-muted-foreground">تسجيل الصرف بيقفل الطلب ويبعتله إشعار.</p>
+            <p className="text-[13px] text-muted-foreground">{tr("تسجيل الصرف بيقفل الطلب ويبعتله إشعار.")}</p>
           </div>
         )}
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), salesRepId, expectedTotal: payable })}>
-          <Field label="تاريخ التحويل" name="paidAt" error={errors.paidAt}>
+          <Field label={tr("تاريخ التحويل")} name="paidAt" error={errors.paidAt}>
             <Input id="paidAt" name="paidAt" type="date" dir="ltr" defaultValue={today} max={today} required />
           </Field>
-          <Field label="طريقة الدفع" name="method" error={errors.method}>
-            <Input id="method" name="method" placeholder="تحويل بنكي / فودافون كاش / إنستا باي" defaultValue={request?.method} required />
+          <Field label={tr("طريقة الدفع")} name="method" error={errors.method}>
+            <Input id="method" name="method" placeholder={tr("تحويل بنكي / فودافون كاش / إنستا باي")} defaultValue={request?.method} required />
           </Field>
-          <Field label="رقم مرجعي للتحويل" name="reference" error={errors.reference}>
+          <Field label={tr("رقم مرجعي للتحويل")} name="reference" error={errors.reference}>
             <Input id="reference" name="reference" dir="ltr" />
           </Field>
-          <Field label="ملاحظة" name="note" error={errors.note}>
+          <Field label={tr("ملاحظة")} name="note" error={errors.note}>
             <Textarea id="note" name="note" rows={2} />
           </Field>
-          <SubmitRow pending={pending} label={`تأكيد صرف ${formatMoneyFromPiasters(payable)}`} />
+          <SubmitRow pending={pending} label={tr("تأكيد صرف {0}", formatMoneyFromPiasters(payable))} />
         </form>
       </DialogContent>
     </Dialog>
@@ -634,21 +635,21 @@ export function RejectWithdrawalDialog({ requestId, repName, amount }: { request
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button type="button" className={appleButton.destructive}>
-          رفض
+          {tr("رفض")}
         </button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>رفض طلب سحب {repName}</DialogTitle>
+          <DialogTitle>{tr("رفض طلب سحب {0}", repName)}</DialogTitle>
           <DialogDescription>
-            طلب سحب {formatMoneyFromPiasters(amount)}. مستحقاته مش هتتغيّر، والمندوب هيشوف السبب ويقدر يطلب تاني.
+            {tr("طلب سحب {0}. مستحقاته مش هتتغيّر، والمندوب هيشوف السبب ويقدر يطلب تاني.", formatMoneyFromPiasters(amount))}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={(e) => submit({ ...formValues(e), requestId })}>
-          <Field label="السبب" name="reason" error={errors.reason}>
-            <Textarea id="reason" name="reason" rows={3} placeholder="مثلًا: رقم المحفظة مش صحيح، ابعته تاني" required />
+          <Field label={tr("السبب")} name="reason" error={errors.reason}>
+            <Textarea id="reason" name="reason" rows={3} placeholder={tr("مثلًا: رقم المحفظة مش صحيح، ابعته تاني")} required />
           </Field>
-          <SubmitRow pending={pending} label="رفض الطلب" destructive />
+          <SubmitRow pending={pending} label={tr("رفض الطلب")} destructive />
         </form>
       </DialogContent>
     </Dialog>

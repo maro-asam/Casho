@@ -25,11 +25,12 @@ import {
 } from "@/lib/leads/import";
 import { cn } from "@/lib/utils";
 import type { RepOption } from "./admin-lead-actions";
+import { lazyIntl, dateTimeFormat, tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 type Parsed = { fileName: string; fileType: ImportFileType; hash: string; headers: string[]; rows: Record<string, string>[] };
 
 const NONE = "__none";
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 async function sha256(buf: ArrayBuffer) {
   const digest = await crypto.subtle.digest("SHA-256", buf);
@@ -39,9 +40,9 @@ async function sha256(buf: ArrayBuffer) {
 /** Parse in the browser — the server never runs a spreadsheet parser on an uploaded file. */
 async function parseFile(file: File): Promise<Parsed> {
   const fileType = fileTypeOf(file.name);
-  if (!fileType) throw new Error("نوع الملف لازم يكون CSV أو XLSX أو XLS");
-  if (file.size > IMPORT_LIMITS.maxFileSize) throw new Error("الملف أكبر من ٥ ميجا — قسّمه لملفات أصغر");
-  if (file.size === 0) throw new Error("الملف فاضي");
+  if (!fileType) throw new Error(tr("نوع الملف لازم يكون CSV أو XLSX أو XLS"));
+  if (file.size > IMPORT_LIMITS.maxFileSize) throw new Error(tr("الملف أكبر من ٥ ميجا — قسّمه لملفات أصغر"));
+  if (file.size === 0) throw new Error(tr("الملف فاضي"));
 
   const buf = await file.arrayBuffer();
   const XLSX = await import("xlsx");
@@ -50,23 +51,23 @@ async function parseFile(file: File): Promise<Parsed> {
       ? XLSX.read(new TextDecoder("utf-8").decode(buf).replace(/^﻿/, ""), { type: "string", raw: true, cellFormula: false, cellHTML: false })
       : XLSX.read(buf, { type: "array", cellFormula: false, cellHTML: false, cellStyles: false, bookVBA: false });
   const sheet = wb.Sheets[wb.SheetNames[0]];
-  if (!sheet) throw new Error("الملف مفيهوش شيتات");
+  if (!sheet) throw new Error(tr("الملف مفيهوش شيتات"));
 
   const grid = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: false, blankrows: false });
-  if (grid.length < 2) throw new Error("الملف لازم يكون فيه صف عناوين وصف بيانات واحد على الأقل");
+  if (grid.length < 2) throw new Error(tr("الملف لازم يكون فيه صف عناوين وصف بيانات واحد على الأقل"));
   const rawHeaders = (grid[0] ?? []).map((h) => String(h ?? "").trim());
-  if (rawHeaders.length > IMPORT_LIMITS.maxColumns) throw new Error(`أعمدة كتير (${rawHeaders.length}) — الحد ${IMPORT_LIMITS.maxColumns}`);
+  if (rawHeaders.length > IMPORT_LIMITS.maxColumns) throw new Error(tr("أعمدة كتير ({0}) — الحد {1}", rawHeaders.length, IMPORT_LIMITS.maxColumns));
   // Unique, non-empty headers ("عمود 3" for blanks, "الاسم (2)" for repeats).
   const seen = new Map<string, number>();
   const headers = rawHeaders.map((h, i) => {
-    const base = h.slice(0, 80) || `عمود ${i + 1}`;
+    const base = h.slice(0, 80) || tr("عمود {0}", i + 1);
     const n = (seen.get(base) ?? 0) + 1;
     seen.set(base, n);
     return n === 1 ? base : `${base} (${n})`;
   });
   const body = grid.slice(1).filter((r) => r.some((c) => String(c ?? "").trim() !== ""));
-  if (body.length === 0) throw new Error("مفيش صفوف بيانات تحت العناوين");
-  if (body.length > IMPORT_LIMITS.maxRows) throw new Error(`الملف فيه ${nf.format(body.length)} صف — الحد ${nf.format(IMPORT_LIMITS.maxRows)}. قسّمه.`);
+  if (body.length === 0) throw new Error(tr("مفيش صفوف بيانات تحت العناوين"));
+  if (body.length > IMPORT_LIMITS.maxRows) throw new Error(tr("الملف فيه {0} صف — الحد {1}. قسّمه.", nf.format(body.length), nf.format(IMPORT_LIMITS.maxRows)));
   const rows = body.map((r) => Object.fromEntries(headers.map((h, i) => [h, String(r[i] ?? "").slice(0, IMPORT_LIMITS.maxCellLength)])));
 
   return { fileName: file.name, fileType, hash: await sha256(buf), headers, rows };
@@ -94,7 +95,7 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
       setMapping(autoMapColumns(p.headers));
       setRepeatOf(null);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "مقدرناش نقرا الملف — اتأكد إنه CSV أو Excel سليم");
+      toast.error(trv(e instanceof Error ? e.message : tr("مقدرناش نقرا الملف — اتأكد إنه CSV أو Excel سليم")));
     } finally {
       setParsing(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -119,7 +120,7 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
 
   async function upload(confirmRepeat = false) {
     if (!parsed || problems.length) return;
-    setProgress({ done: 0, total: parsed.rows.length, stage: "بنجهّز الاستيراد…" });
+    setProgress({ done: 0, total: parsed.rows.length, stage: tr("بنجهّز الاستيراد…") });
     try {
       const created = await createLeadImportAction({
         fileName: parsed.fileName,
@@ -134,7 +135,7 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
       });
       if (!created.success || !created.importId) {
         if (created.repeatOf) setRepeatOf(created.repeatOf);
-        else toast.error(created.message);
+        else toast.error(trv(created.message));
         setProgress(null);
         return;
       }
@@ -145,14 +146,14 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
         let res = await appendLeadImportRowsAction({ importId, rows: chunk });
         if (!res.success) res = await appendLeadImportRowsAction({ importId, rows: chunk });
         if (!res.success) throw new Error(res.message);
-        setProgress({ done: Math.min(parsed.rows.length, i + chunk.length), total: parsed.rows.length, stage: "بنرفع الصفوف…" });
+        setProgress({ done: Math.min(parsed.rows.length, i + chunk.length), total: parsed.rows.length, stage: tr("بنرفع الصفوف…") });
       }
-      setProgress({ done: parsed.rows.length, total: parsed.rows.length, stage: "بنشوف المكرر…" });
+      setProgress({ done: parsed.rows.length, total: parsed.rows.length, stage: tr("بنشوف المكرر…") });
       const analyzed = await analyzeLeadImportAction({ importId });
       if (!analyzed.success) throw new Error(analyzed.message);
       router.push(`/admin/leads/imports/${importId}`);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "الرفع وقف — جرّب تاني");
+      toast.error(trv(e instanceof Error ? e.message : tr("الرفع وقف — جرّب تاني")));
       setProgress(null);
     }
   }
@@ -175,17 +176,17 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
         >
           <FileSpreadsheet className="size-10 text-(--label-3)" strokeWidth={1.4} />
           <div className="space-y-1">
-            <p className="text-[17px] font-semibold">ارفع ملف الليدز</p>
-            <p className="text-[14px] text-muted-foreground">CSV أو Excel (xlsx / xls) — لحد {nf.format(IMPORT_LIMITS.maxRows)} صف و٥ ميجا. أول شيت بس.</p>
+            <p className="text-[17px] font-semibold">{tr("ارفع ملف الليدز")}</p>
+            <p className="text-[14px] text-muted-foreground">{tr("CSV أو Excel (xlsx / xls) — لحد {0} صف و٥ ميجا. أول شيت بس.", nf.format(IMPORT_LIMITS.maxRows))}</p>
           </div>
           <input ref={inputRef} type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" className="sr-only" id="lead-file" onChange={(e) => void onFile(e.target.files?.[0])} />
           <label htmlFor="lead-file" className={cn(appleButton.filled, "cursor-pointer")}>
             {parsing ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-            {parsing ? "بنقرا الملف…" : "اختار ملف"}
+            {parsing ? tr("بنقرا الملف…") : tr("اختار ملف")}
           </label>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[14px]">
-          <span className="text-muted-foreground">قالب كاشو للاستيراد:</span>
+          <span className="text-muted-foreground">{tr("قالب كاشو للاستيراد:")}</span>
           <a href="/api/admin/leads/template?format=xlsx" className={appleButton.plain}>
             <Download className="size-4" />
             Excel
@@ -211,19 +212,19 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
             {parsed.fileName}
           </p>
           <p className="text-[13px] text-muted-foreground">
-            {nf.format(parsed.rows.length)} صف · {nf.format(parsed.headers.length)} عمود
+            {tr("{0} صف · {1} عمود", nf.format(parsed.rows.length), nf.format(parsed.headers.length))}
           </p>
         </div>
         <button type="button" onClick={() => setParsed(null)} disabled={!!progress} className={appleButton.tinted}>
           <X className="size-4" />
-          ملف تاني
+          {tr("ملف تاني")}
         </button>
       </section>
 
       <section className="apple-card overflow-hidden">
         <div className="px-5 pt-5 pb-3">
-          <h2 className="text-[17px] font-semibold">١. وصّل الأعمدة</h2>
-          <p className="text-[13px] text-muted-foreground">خمّنا من أسماء الأعمدة. غيّر اللي محتاج، أو سيبه «متجاهل».</p>
+          <h2 className="text-[17px] font-semibold">{tr("١. وصّل الأعمدة")}</h2>
+          <p className="text-[13px] text-muted-foreground">{tr("خمّنا من أسماء الأعمدة. غيّر اللي محتاج، أو سيبه «متجاهل».")}</p>
         </div>
         <ul className="apple-rows border-t-[0.5px] border-border">
           {parsed.headers.map((h) => (
@@ -233,15 +234,15 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
                   {h}
                 </p>
                 <p className="truncate text-[12px] text-muted-foreground" dir="auto">
-                  مثال: {sample(h) || "—"}
+                  {tr("مثال: {0}", sample(h) || "—")}
                 </p>
               </div>
-              <Select value={mapping[h] || NONE} onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v === NONE ? "" : (v as ImportFieldKey) }))} dir="rtl">
-                <SelectTrigger aria-label={`حقل العمود ${h}`} className={cn("h-10 w-full rounded-[10px] sm:w-56", !mapping[h] && "text-muted-foreground")}>
+              <Select value={mapping[h] || NONE} onValueChange={(v) => setMapping((m) => ({ ...m, [h]: v === NONE ? "" : (v as ImportFieldKey) }))} dir={tdir()}>
+                <SelectTrigger aria-label={tr("حقل العمود {0}", h)} className={cn("h-10 w-full rounded-[10px] sm:w-56", !mapping[h] && "text-muted-foreground")}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={NONE}>متجاهل</SelectItem>
+                  <SelectItem value={NONE}>{tr("متجاهل")}</SelectItem>
                   {IMPORT_FIELDS.map((f) => (
                     <SelectItem key={f.key} value={f.key}>
                       {f.label}
@@ -262,8 +263,8 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
       </section>
 
       <section className="apple-card space-y-4 p-5">
-        <h2 className="text-[17px] font-semibold">٢. الإعدادات</h2>
-        <div role="radiogroup" aria-label="المكرر" className="grid gap-2 sm:grid-cols-2">
+        <h2 className="text-[17px] font-semibold">{tr("٢. الإعدادات")}</h2>
+        <div role="radiogroup" aria-label={tr("المكرر")} className="grid gap-2 sm:grid-cols-2">
           {(Object.keys(DUPLICATE_MODE_LABELS) as LeadDuplicateMode[]).map((m) => (
             <button
               key={m}
@@ -280,13 +281,13 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <p className="text-[13px] font-medium text-muted-foreground">المصدر للصفوف اللي مفيهاش مصدر</p>
-            <Select value={source || NONE} onValueChange={(v) => setSource(v === NONE ? "" : v)} dir="rtl">
-              <SelectTrigger className="h-11 w-full rounded-[10px]" aria-label="المصدر الافتراضي">
+            <p className="text-[13px] font-medium text-muted-foreground">{tr("المصدر للصفوف اللي مفيهاش مصدر")}</p>
+            <Select value={source || NONE} onValueChange={(v) => setSource(v === NONE ? "" : v)} dir={tdir()}>
+              <SelectTrigger className="h-11 w-full rounded-[10px]" aria-label={tr("المصدر الافتراضي")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={NONE}>من غير مصدر</SelectItem>
+                <SelectItem value={NONE}>{tr("من غير مصدر")}</SelectItem>
                 {LEAD_SOURCES.map((s) => (
                   <SelectItem key={s} value={s}>
                     {SOURCE_LABELS[s]}
@@ -296,13 +297,13 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
             </Select>
           </div>
           <div className="space-y-1.5">
-            <p className="text-[13px] font-medium text-muted-foreground">اسند الليدز الجديدة لمندوب (اختياري)</p>
-            <Select value={rep || NONE} onValueChange={(v) => setRep(v === NONE ? "" : v)} dir="rtl">
-              <SelectTrigger className="h-11 w-full rounded-[10px]" aria-label="المندوب">
+            <p className="text-[13px] font-medium text-muted-foreground">{tr("اسند الليدز الجديدة لمندوب (اختياري)")}</p>
+            <Select value={rep || NONE} onValueChange={(v) => setRep(v === NONE ? "" : v)} dir={tdir()}>
+              <SelectTrigger className="h-11 w-full rounded-[10px]" aria-label={tr("المندوب")}>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value={NONE}>من غير مندوب</SelectItem>
+                <SelectItem value={NONE}>{tr("من غير مندوب")}</SelectItem>
                 {reps
                   .filter((r) => r.active)
                   .map((r) => (
@@ -319,15 +320,15 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
       <section className="apple-card overflow-hidden">
         <div className="flex flex-col gap-2 px-5 pt-5 pb-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-[17px] font-semibold">٣. معاينة</h2>
-            <p className="text-[13px] text-muted-foreground">أول ٨ صفوف. التكرار مع ليدز كاشو الموجودة بيبان بعد الرفع.</p>
+            <h2 className="text-[17px] font-semibold">{tr("٣. معاينة")}</h2>
+            <p className="text-[13px] text-muted-foreground">{tr("أول ٨ صفوف. التكرار مع ليدز كاشو الموجودة بيبان بعد الرفع.")}</p>
           </div>
           <p className="text-[14px] tabular-nums">
-            <span className="text-(--sys-green)">{nf.format(preview!.valid)} سليم</span>
+            <span className="text-(--sys-green)">{tr("{0} سليم", nf.format(preview!.valid))}</span>
             <span className="text-muted-foreground"> · </span>
-            <span className={preview!.invalid ? "text-(--sys-red)" : "text-muted-foreground"}>{nf.format(preview!.invalid)} فيه غلط</span>
+            <span className={preview!.invalid ? "text-(--sys-red)" : "text-muted-foreground"}>{tr("{0} فيه غلط", nf.format(preview!.invalid))}</span>
             <span className="text-muted-foreground"> · </span>
-            <span className={preview!.fileDupes ? "text-(--sys-orange)" : "text-muted-foreground"}>{nf.format(preview!.fileDupes)} متكرر</span>
+            <span className={preview!.fileDupes ? "text-(--sys-orange)" : "text-muted-foreground"}>{tr("{0} متكرر", nf.format(preview!.fileDupes))}</span>
           </p>
         </div>
         <ul className="apple-rows border-t-[0.5px] border-border">
@@ -343,8 +344,8 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
                 <p className="truncate font-medium" dir="auto">
                   {values.businessName || "—"} <span className="font-normal text-muted-foreground" dir="ltr">{values.phone}</span>
                 </p>
-                {!c.ok && <p className="text-[13px] text-(--sys-red)">{c.errors.join(" · ")}</p>}
-                {c.ok && preview!.dupes.has(i) && <p className="text-[13px] text-(--sys-orange)">متكرر مع صف قبله في الملف</p>}
+                {!c.ok && <p className="text-[13px] text-(--sys-red)">{c.errors.map(trv).join(" · ")}</p>}
+                {c.ok && preview!.dupes.has(i) && <p className="text-[13px] text-(--sys-orange)">{tr("متكرر مع صف قبله في الملف")}</p>}
               </div>
             </li>
           ))}
@@ -354,10 +355,10 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
       {repeatOf && (
         <div role="alert" className="apple-card flex flex-col gap-3 border-s-4 border-(--sys-orange) p-4 sm:flex-row sm:items-center">
           <p className="flex-1 text-[14px]">
-            <span className="font-semibold">الملف ده نفسه اترفع قبل كده</span> ({new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(new Date(repeatOf.createdAt))}). الليدز المكررة مش هتتضاف تاني في كل الأحوال.
+            <span className="font-semibold">{tr("الملف ده نفسه اترفع قبل كده")}</span> ({dateTimeFormat({ dateStyle: "medium" }).format(new Date(repeatOf.createdAt))}{tr("). الليدز المكررة مش هتتضاف تاني في كل الأحوال.")}
           </p>
           <button type="button" onClick={() => upload(true)} className={appleButton.tinted}>
-            ارفعه تاني برضه
+            {tr("ارفعه تاني برضه")}
           </button>
         </div>
       )}
@@ -372,11 +373,11 @@ export function ImportWizard({ reps }: { reps: RepOption[] }) {
               <Progress value={(100 * progress.done) / Math.max(1, progress.total)} />
             </div>
           ) : (
-            <p className="min-w-0 flex-1 px-2 text-[14px] text-muted-foreground">بعد الرفع هتشوف الملخص الكامل وتأكد قبل ما أي ليد يتضاف.</p>
+            <p className="min-w-0 flex-1 px-2 text-[14px] text-muted-foreground">{tr("بعد الرفع هتشوف الملخص الكامل وتأكد قبل ما أي ليد يتضاف.")}</p>
           )}
           <button type="button" onClick={() => upload(false)} disabled={!!progress || problems.length > 0 || preview!.valid === 0} className={appleButton.filled}>
             {progress ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-            ارفع وحلّل
+            {tr("ارفع وحلّل")}
           </button>
         </div>
       </div>

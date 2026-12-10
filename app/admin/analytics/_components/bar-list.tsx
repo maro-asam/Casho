@@ -4,6 +4,7 @@ import { BarChart3 } from "lucide-react";
 import { Unavailable } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import { fmtNum, fmtPct } from "../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export type BarItem = {
   key: string;
@@ -22,7 +23,7 @@ export function BarList({
   items,
   total,
   valueLabel,
-  empty = "مفيش بيانات للفترة دي",
+  empty = tr("مفيش بيانات للفترة دي"),
   max = 10,
 }: {
   items: BarItem[];

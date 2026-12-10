@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { isRtl, tdir, tr } from "@/lib/i18n/dashboard";
 import { findAdminNav, type AdminBadges } from "./admin-nav";
 import AdminSidebar from "./admin-sidebar";
 import AdminTopbar, { type AdminViewer } from "./admin-topbar";
@@ -56,12 +57,12 @@ export default function AdminShell({
   const mobileMenu = (
     <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="فتح القائمة" className="-ms-2 size-10 rounded-full md:hidden">
+        <Button variant="ghost" size="icon" aria-label={tr("فتح القائمة")} className="-ms-2 size-10 rounded-full md:hidden">
           <Menu className="size-5" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="apple-ui w-72 border-none bg-transparent p-3 shadow-none [&>button]:hidden">
-        <SheetTitle className="sr-only">قائمة الإدارة</SheetTitle>
+      <SheetContent side={isRtl() ? "right" : "left"} className="apple-ui w-72 border-none bg-transparent p-3 shadow-none [&>button]:hidden">
+        <SheetTitle className="sr-only">{tr("قائمة الإدارة")}</SheetTitle>
         <AdminSidebar activeHref={active?.href ?? null} badges={badges} role={viewer.role} analyticsOnly={analyticsOnly} onNavigate={() => setMobileOpen(false)} />
       </SheetContent>
     </Sheet>
@@ -69,7 +70,7 @@ export default function AdminShell({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div dir="rtl" className="apple-ui min-h-screen bg-background text-foreground">
+      <div dir={tdir()} className="apple-ui min-h-screen bg-background text-foreground">
         {/* Desktop sidebar — a floating glass island; content scrolls beside it. */}
         <aside
           className={cn(

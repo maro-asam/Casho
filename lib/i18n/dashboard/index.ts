@@ -3,6 +3,7 @@ export {
   trv,
   lazyList,
   trIn,
+  bilingual,
   tdir,
   isRtl,
   currentLocale,

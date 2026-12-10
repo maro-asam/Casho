@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { sellPrice } from "@/lib/domains/pricing";
 import type { Registrant } from "@/lib/domains/registrant";
+import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
 type Initial = {
   enabled: boolean;
@@ -22,25 +23,25 @@ type Initial = {
 };
 
 const CONTACT_FIELDS: { key: keyof Registrant; label: string; placeholder?: string; ltr?: boolean; optional?: boolean }[] = [
-  { key: "firstName", label: "الاسم الأول", placeholder: "Mohamed", ltr: true },
-  { key: "lastName", label: "اسم العائلة", placeholder: "Ali", ltr: true },
-  { key: "companyName", label: "اسم الشركة", placeholder: "Casho", ltr: true, optional: true },
-  { key: "email", label: "البريد", placeholder: "domains@casho.store", ltr: true },
-  { key: "phone", label: "الموبايل (دولي)", placeholder: "+201001234567", ltr: true },
-  { key: "address1", label: "العنوان", placeholder: "12 Street, District", ltr: true },
-  { key: "city", label: "المدينة", placeholder: "Cairo", ltr: true },
-  { key: "state", label: "المحافظة", placeholder: "Cairo", ltr: true },
-  { key: "zip", label: "الرمز البريدي", placeholder: "11511", ltr: true },
-  { key: "country", label: "الدولة (كود)", placeholder: "EG", ltr: true },
+  { key: "firstName", get label() { return tr("الاسم الأول"); }, placeholder: "Mohamed", ltr: true },
+  { key: "lastName", get label() { return tr("اسم العائلة"); }, placeholder: "Ali", ltr: true },
+  { key: "companyName", get label() { return tr("اسم الشركة"); }, placeholder: "Casho", ltr: true, optional: true },
+  { key: "email", get label() { return tr("البريد"); }, placeholder: "domains@casho.store", ltr: true },
+  { key: "phone", get label() { return tr("الموبايل (دولي)"); }, placeholder: "+201001234567", ltr: true },
+  { key: "address1", get label() { return tr("العنوان"); }, placeholder: "12 Street, District", ltr: true },
+  { key: "city", get label() { return tr("المدينة"); }, placeholder: "Cairo", ltr: true },
+  { key: "state", get label() { return tr("المحافظة"); }, placeholder: "Cairo", ltr: true },
+  { key: "zip", get label() { return tr("الرمز البريدي"); }, placeholder: "11511", ltr: true },
+  { key: "country", get label() { return tr("الدولة (كود)"); }, placeholder: "EG", ltr: true },
 ];
 
-const egp = new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 });
+const egp = lazyIntl.number({ style: "currency", currency: "EGP", maximumFractionDigits: 0 });
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
     <p role="alert" className="text-xs text-destructive">
-      {message}
+      {trv(message)}
     </p>
   );
 }
@@ -75,13 +76,13 @@ export function DomainSettingsForm({ initial, registrarReady }: { initial: Initi
         });
         setErrors(res.fieldErrors ?? {});
         if (!res.success) {
-          toast.error(res.message);
+          toast.error(trv(res.message));
           return;
         }
-        toast.success(res.message);
+        toast.success(trv(res.message));
         router.refresh();
       } catch (error) {
-        toast.error(error instanceof Error && error.message !== "Unauthorized" ? error.message : "حصل خطأ، جرّب تاني");
+        toast.error(trv(error instanceof Error && error.message !== "Unauthorized" ? error.message : tr("حصل خطأ، جرّب تاني")));
       }
     });
   }
@@ -91,32 +92,32 @@ export function DomainSettingsForm({ initial, registrarReady }: { initial: Initi
       <section className="apple-card apple-rows overflow-hidden [--row-inset:20px]">
         <label className="flex cursor-pointer items-start justify-between gap-6 px-5 py-4">
           <span>
-            <span className="block text-[15px] font-medium">التجار يقدروا يشتروا دومينات</span>
+            <span className="block text-[15px] font-medium">{tr("التجار يقدروا يشتروا دومينات")}</span>
             <span className="mt-1 block text-[13px] leading-[18px] text-muted-foreground">
-              بيظهر «اشتري دومين» في صفحة الدومين. التجديد للدومينات اللي اتباعت بيكمّل حتى لو قفلته.
-              {!registrarReady && " — VERCEL_API_TOKEN مش متظبط على السيرفر، فالبيع مش هيظهر لحد ما يتظبط."}
+              {tr("بيظهر «اشتري دومين» في صفحة الدومين. التجديد للدومينات اللي اتباعت بيكمّل حتى لو قفلته.")}
+              {!registrarReady && tr(" — VERCEL_API_TOKEN مش متظبط على السيرفر، فالبيع مش هيظهر لحد ما يتظبط.")}
             </span>
           </span>
-          <Switch aria-label="التجار يقدروا يشتروا دومينات" checked={enabled} onCheckedChange={setEnabled} />
+          <Switch aria-label={tr("التجار يقدروا يشتروا دومينات")} checked={enabled} onCheckedChange={setEnabled} />
         </label>
 
         <div className="grid gap-4 px-5 py-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="usdRate">سعر الدولار (جنيه)</Label>
+            <Label htmlFor="usdRate">{tr("سعر الدولار (جنيه)")}</Label>
             <Input id="usdRate" inputMode="decimal" dir="ltr" value={rate} onChange={(e) => setRate(e.target.value)} />
             <FieldError message={errors.usdRate} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="markup">الهامش فوق سعر Vercel (%)</Label>
+            <Label htmlFor="markup">{tr("الهامش فوق سعر Vercel (%)")}</Label>
             <Input id="markup" inputMode="decimal" dir="ltr" value={markup} onChange={(e) => setMarkup(e.target.value)} />
             <FieldError message={errors.markupPercent} />
           </div>
           <p className="text-[13px] leading-[18px] text-muted-foreground sm:col-span-2">
-            الهامش بيغطي عمولة البنك على الدفع بالدولار وأي حركة في السعر. السعر بيتقرّب لأقرب ٥ جنيه لفوق.
+            {tr("الهامش بيغطي عمولة البنك على الدفع بالدولار وأي حركة في السعر. السعر بيتقرّب لأقرب ٥ جنيه لفوق.")}
             {sample !== null && (
               <>
                 {" "}
-                مثال: <span dir="ltr">.com</span> بـ 12.03$ هيتباع بـ <span className="font-semibold text-foreground">{egp.format(sample / 100)}</span>.
+                {tr("مثال:")} <span dir="ltr">.com</span> {tr("بـ 12.03$ هيتباع بـ")} <span className="font-semibold text-foreground">{egp.format(sample / 100)}</span>.
               </>
             )}
           </p>
@@ -125,9 +126,9 @@ export function DomainSettingsForm({ initial, registrarReady }: { initial: Initi
 
       <section className="apple-card space-y-4 p-5">
         <div className="space-y-0.5">
-          <h2 className="text-[17px] font-semibold">بيانات المسجّل</h2>
+          <h2 className="text-[17px] font-semibold">{tr("بيانات المسجّل")}</h2>
           <p className="text-[13px] leading-[18px] text-muted-foreground">
-            بتتبعت للـ registry مع كل دومين (بيانات كاشو، مش التاجر). بالإنجليزي، ولازم تكون حقيقية — الـ registry ممكن يبعت إيميل تأكيد.
+            {tr("بتتبعت للـ registry مع كل دومين (بيانات كاشو، مش التاجر). بالإنجليزي، ولازم تكون حقيقية — الـ registry ممكن يبعت إيميل تأكيد.")}
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -135,7 +136,7 @@ export function DomainSettingsForm({ initial, registrarReady }: { initial: Initi
             <div key={f.key} className="space-y-1.5">
               <Label htmlFor={`registrant-${f.key}`}>
                 {f.label}
-                {f.optional && <span className="font-normal text-muted-foreground"> (اختياري)</span>}
+                {f.optional && <span className="font-normal text-muted-foreground"> {tr("(اختياري)")}</span>}
               </Label>
               <Input
                 id={`registrant-${f.key}`}
@@ -152,7 +153,7 @@ export function DomainSettingsForm({ initial, registrarReady }: { initial: Initi
 
       <Button onClick={save} disabled={pending}>
         {pending && <Loader2 className="size-4 animate-spin" />}
-        احفظ الإعدادات
+        {tr("احفظ الإعدادات")}
       </Button>
     </div>
   );

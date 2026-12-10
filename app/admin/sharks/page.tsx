@@ -18,6 +18,7 @@ import {
 } from "@/components/saas-page";
 import { APPLICATION_STATUS, TRACKS } from "@/lib/sharks/catalog";
 import { fmtDateTime, fmtRelative, pickEnum } from "../_lib/format";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 const PAGE_SIZE = 20;
 const BASE_PATH = "/admin/sharks";
@@ -76,43 +77,43 @@ export default async function AdminSharksApplicationsPage({ searchParams }: { se
   return (
     <div className="space-y-4">
       <Segmented
-        label="حالة الطلب"
+        label={tr("حالة الطلب")}
         param="status"
         basePath={BASE_PATH}
         searchParams={params}
         segments={[
-          { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
-          ...STATUSES.map((s) => ({ label: APPLICATION_STATUS[s].ar, value: s, count: counts[s] ?? 0 })),
+          { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
+          ...STATUSES.map((s) => ({ label: bilingual(APPLICATION_STATUS[s]), value: s, count: counts[s] ?? 0 })),
         ]}
       />
       <ListCard
         toolbar={
           <>
-            <SearchInput placeholder="ابحث باسم البيزنس أو المتجر أو إيميل التاجر" />
+            <SearchInput placeholder={tr("ابحث باسم البيزنس أو المتجر أو إيميل التاجر")} />
             <SelectFilter
               param="track"
-              allLabel="كل المسارات"
-              label="المسار المطلوب"
+              allLabel={tr("كل المسارات")}
+              label={tr("المسار المطلوب")}
               options={(Object.keys(TRACKS) as SharksTrack[]).map((t) => ({ value: t, label: TRACKS[t].name.en }))}
               className="sm:w-48"
             />
           </>
         }
-        footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="طلب" />}
+        footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("طلب")} />}
       >
         {rows.length === 0 ? (
           filtered ? (
             <Unavailable
               icon={SearchX}
-              title="مفيش طلبات بالفلاتر دي"
+              title={tr("مفيش طلبات بالفلاتر دي")}
               action={
                 <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                  مسح الفلاتر
+                  {tr("مسح الفلاتر")}
                 </Link>
               }
             />
           ) : (
-            <Unavailable icon={Telescope} title="مفيش طلبات لسه" description="لما تاجر يقدّم من لوحة التحكم (Casho Sharks) هيظهر طلبه هنا." />
+            <Unavailable icon={Telescope} title={tr("مفيش طلبات لسه")} description={tr("لما تاجر يقدّم من لوحة التحكم (Casho Sharks) هيظهر طلبه هنا.")} />
           )
         ) : (
           <ul className="divide-y divide-border">
@@ -134,16 +135,16 @@ export default async function AdminSharksApplicationsPage({ searchParams }: { se
                   </p>
                   <div className="text-sm tabular-nums">
                     {avg !== null ? (
-                      <span title={`${r.evaluations.length} تقييم`}>{avg} / 100</span>
+                      <span title={tr("{0} تقييم", r.evaluations.length)}>{avg} / 100</span>
                     ) : (
-                      <span className="text-muted-foreground">بدون تقييم</span>
+                      <span className="text-muted-foreground">{tr("بدون تقييم")}</span>
                     )}
                   </div>
                   <div className="flex items-center gap-3 md:justify-end">
                     <span className="text-xs text-muted-foreground" title={fmtDateTime(r.createdAt)}>
                       {fmtRelative(r.createdAt, now)}
                     </span>
-                    <StatusText tone={APPLICATION_STATUS[r.status].tone}>{APPLICATION_STATUS[r.status].ar}</StatusText>
+                    <StatusText tone={APPLICATION_STATUS[r.status].tone}>{bilingual(APPLICATION_STATUS[r.status])}</StatusText>
                   </div>
                 </li>
               );

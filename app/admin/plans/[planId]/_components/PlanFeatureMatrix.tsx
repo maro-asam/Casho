@@ -12,6 +12,7 @@ import { UpsertPlanFeatureAction } from "@/actions/admin/admin-plans.actions";
 import type { Feature, PlanFeature } from "@prisma/client";
 import { cn } from "@/lib/utils";
 import { Panel, th, theadRow } from "../../../_components/admin-ui";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Row = { feature: Feature; planFeature: PlanFeature | null };
 type Value = { enabled: boolean; limitValue: number | null; isUnlimited: boolean };
@@ -45,11 +46,11 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
     try {
       const results = await Promise.all(dirty.map((id) => UpsertPlanFeatureAction(planId, id, state.get(id)!)));
       const failed = results.filter((r) => !r.success).length;
-      if (failed) toast.error(`${failed} ميزة متحفظتش، جرّب تاني`);
-      else toast.success(`اتحفظ ${dirty.length} تعديل`);
+      if (failed) toast.error(tr("{0} ميزة متحفظتش، جرّب تاني", failed));
+      else toast.success(tr("اتحفظ {0} تعديل", dirty.length));
       router.refresh();
     } catch {
-      toast.error("حصل خطأ أثناء الحفظ");
+      toast.error(tr("حصل خطأ أثناء الحفظ"));
     } finally {
       setSaving(false);
     }
@@ -57,19 +58,19 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
 
   return (
     <Panel
-      title="مميزات الباقة"
-      description="فعّل الميزة وحدد الحد الأقصى لو ليها حد. التغيير بيطبق على كل المتاجر اللي على الباقة دي."
+      title={tr("مميزات الباقة")}
+      description={tr("فعّل الميزة وحدد الحد الأقصى لو ليها حد. التغيير بيطبق على كل المتاجر اللي على الباقة دي.")}
       flush
       actions={
         <div className="flex items-center gap-2">
           {dirty.length > 0 && (
             <Button size="sm" variant="ghost" onClick={() => setState(initial)} disabled={saving}>
-              تراجع
+              {tr("تراجع")}
             </Button>
           )}
           <Button size="sm" onClick={saveAll} disabled={saving || dirty.length === 0}>
             {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
-            {dirty.length ? `احفظ ${dirty.length} تعديل` : "مفيش تعديلات"}
+            {dirty.length ? tr("احفظ {0} تعديل", dirty.length) : tr("مفيش تعديلات")}
           </Button>
         </div>
       }
@@ -78,10 +79,10 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
         <table className="w-full text-sm">
           <thead>
             <tr className={theadRow}>
-              <th className={cn(th, "ps-4")}>الميزة</th>
-              <th className={cn(th, "w-24")}>مفعّلة</th>
-              <th className={cn(th, "w-28")}>غير محدود</th>
-              <th className={cn(th, "w-36 pe-4")}>الحد الأقصى</th>
+              <th className={cn(th, "ps-4")}>{tr("الميزة")}</th>
+              <th className={cn(th, "w-24")}>{tr("مفعّلة")}</th>
+              <th className={cn(th, "w-28")}>{tr("غير محدود")}</th>
+              <th className={cn(th, "w-36 pe-4")}>{tr("الحد الأقصى")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -94,13 +95,13 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
                   <td className="py-3 ps-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{feature.name}</span>
-                      {!feature.isActive && <StatusText tone="neutral">مخفية من المقارنة</StatusText>}
-                      {changed && <StatusText tone="warning">متغيرة</StatusText>}
+                      {!feature.isActive && <StatusText tone="neutral">{tr("مخفية من المقارنة")}</StatusText>}
+                      {changed && <StatusText tone="warning">{tr("متغيرة")}</StatusText>}
                     </div>
                     {feature.description && <p className="mt-0.5 max-w-md text-xs text-muted-foreground">{feature.description}</p>}
                   </td>
                   <td className="py-3">
-                    <Switch checked={row.enabled} onCheckedChange={(v) => update(feature.id, { enabled: v })} aria-label={`تفعيل ${feature.name}`} />
+                    <Switch checked={row.enabled} onCheckedChange={(v) => update(feature.id, { enabled: v })} aria-label={tr("تفعيل {0}", feature.name)} />
                   </td>
                   <td className="py-3">
                     {numeric ? (
@@ -108,7 +109,7 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
                         checked={row.isUnlimited}
                         disabled={!row.enabled}
                         onCheckedChange={(v) => update(feature.id, { isUnlimited: v, limitValue: v ? null : row.limitValue })}
-                        aria-label={`${feature.name} غير محدود`}
+                        aria-label={tr("{0} غير محدود", feature.name)}
                       />
                     ) : (
                       <span className="text-muted-foreground">—</span>
@@ -125,7 +126,7 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
                           disabled={!row.enabled || row.isUnlimited}
                           value={row.limitValue ?? ""}
                           onChange={(e) => update(feature.id, { limitValue: e.target.value ? Math.max(0, Math.floor(Number(e.target.value))) : null })}
-                          aria-label={`حد ${feature.name}`}
+                          aria-label={tr("حد {0}", feature.name)}
                         />
                         {feature.unit && <span className="text-xs text-muted-foreground">{feature.unit}</span>}
                       </div>

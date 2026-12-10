@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FEATURE_TYPE_LABELS } from "./feature-meta";
+import { tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 export function CreateFeatureDialog({ nextSortOrder }: { nextSortOrder: number }) {
   const router = useRouter();
@@ -39,14 +40,14 @@ export function CreateFeatureDialog({ nextSortOrder }: { nextSortOrder: number }
         sortOrder: nextSortOrder,
       });
       if (result.success) {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         setOpen(false);
         setKey("");
         setName("");
         setDescription("");
         setUnit("");
         router.refresh();
-      } else toast.error(result.message);
+      } else toast.error(trv(result.message));
     });
 
   return (
@@ -54,10 +55,10 @@ export function CreateFeatureDialog({ nextSortOrder }: { nextSortOrder: number }
       <DialogTrigger asChild>
         <Button size="sm">
           <Plus className="size-4" />
-          ميزة جديدة
+          {tr("ميزة جديدة")}
         </Button>
       </DialogTrigger>
-      <DialogContent dir="rtl" className="sm:max-w-md">
+      <DialogContent dir={tdir()} className="sm:max-w-md">
         <form
           className="space-y-4"
           onSubmit={(e) => {
@@ -66,18 +67,18 @@ export function CreateFeatureDialog({ nextSortOrder }: { nextSortOrder: number }
           }}
         >
           <DialogHeader>
-            <DialogTitle>ميزة جديدة</DialogTitle>
-            <DialogDescription>المفتاح هو اللي الكود بيستخدمه للتحقق من الصلاحية، ومينفعش يتغير بعدين. الميزة بتتعمل مخفية.</DialogDescription>
+            <DialogTitle>{tr("ميزة جديدة")}</DialogTitle>
+            <DialogDescription>{tr("المفتاح هو اللي الكود بيستخدمه للتحقق من الصلاحية، ومينفعش يتغير بعدين. الميزة بتتعمل مخفية.")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="ft-key">المفتاح</Label>
+                <Label htmlFor="ft-key">{tr("المفتاح")}</Label>
                 <Input id="ft-key" dir="ltr" value={key} onChange={(e) => setKey(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))} placeholder="custom_domain" />
               </div>
               <div className="space-y-1.5">
-                <Label>النوع</Label>
-                <Select value={type} onValueChange={(v) => setType(v as FeatureType)} dir="rtl">
+                <Label>{tr("النوع")}</Label>
+                <Select value={type} onValueChange={(v) => setType(v as FeatureType)} dir={tdir()}>
                   <SelectTrigger className="w-full">
                     <SelectValue />
                   </SelectTrigger>
@@ -92,27 +93,27 @@ export function CreateFeatureDialog({ nextSortOrder }: { nextSortOrder: number }
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ft-name">الاسم (بيظهر للتاجر)</Label>
-              <Input id="ft-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="دومين مخصص" />
+              <Label htmlFor="ft-name">{tr("الاسم (بيظهر للتاجر)")}</Label>
+              <Input id="ft-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={tr("دومين مخصص")} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="ft-desc">الوصف (اختياري)</Label>
+              <Label htmlFor="ft-desc">{tr("الوصف (اختياري)")}</Label>
               <Input id="ft-desc" value={description} onChange={(e) => setDescription(e.target.value)} />
             </div>
             {type !== "BOOLEAN" && (
               <div className="space-y-1.5">
-                <Label htmlFor="ft-unit">الوحدة</Label>
-                <Input id="ft-unit" value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="منتج" />
+                <Label htmlFor="ft-unit">{tr("الوحدة")}</Label>
+                <Input id="ft-unit" value={unit} onChange={(e) => setUnit(e.target.value)} placeholder={tr("منتج")} />
               </div>
             )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={pending}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button type="submit" disabled={!valid || pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
-              أضف الميزة
+              {tr("أضف الميزة")}
             </Button>
           </DialogFooter>
         </form>

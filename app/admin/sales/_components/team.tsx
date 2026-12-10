@@ -10,21 +10,22 @@ import { fmtMoney, fmtNum, fmtPct } from "@/lib/sales/format";
 import type { MonthlyTrend, SalesSummary, listSalesReps } from "@/lib/sales/queries";
 import { cn } from "@/lib/utils";
 import { CreateRepDialog } from "./sales-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Rep = Awaited<ReturnType<typeof listSalesReps>>[number] & { payable: number };
 
 /* ── Team commissions, month by month ─────────────────────────────────────── */
 
-export function TeamTrendCard({ trend, title = "عمولات الفريق", className }: { trend: MonthlyTrend; title?: string; className?: string }) {
+export function TeamTrendCard({ trend, title = tr("عمولات الفريق"), className }: { trend: MonthlyTrend; title?: string; className?: string }) {
   const total = trend.reduce((s, t) => s + t.commissions, 0);
   const average = total / Math.max(trend.length, 1);
   return (
-    <Card title={title} subtitle={`آخر ${fmtNum(trend.length)} شهور، حسب شهر دفع العميل`} className={className}>
+    <Card title={title} subtitle={tr("آخر {0} شهور، حسب شهر دفع العميل", fmtNum(trend.length))} className={className}>
       <div className="px-5 pb-5">
         <p className="text-[34px] leading-[41px] font-bold tabular-nums">{fmtMoney(total)}</p>
         <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
           <span aria-hidden className="w-4 border-t border-dashed border-(--sys-gray)" />
-          متوسط {fmtMoney(Math.round(average))} في الشهر
+          {tr("متوسط {0} في الشهر", fmtMoney(Math.round(average)))}
         </p>
         <div className="mt-6">
           <MonthBars trend={trend} />
@@ -39,17 +40,17 @@ export function TeamTrendCard({ trend, title = "عمولات الفريق", clas
 export function TeamFunnelCard({ summary, className }: { summary: SalesSummary; className?: string }) {
   const base = Math.max(summary.signups, 1);
   const stages = [
-    { label: "سجّلوا من روابط الفريق", value: summary.signups, fill: "bg-primary/35", note: null },
-    { label: "دفعوا أول اشتراك", value: summary.acquired, fill: "bg-primary/65", note: `${fmtPct(summary.conversionRate)} من التسجيلات` },
+    { label: tr("سجّلوا من روابط الفريق"), value: summary.signups, fill: "bg-primary/35", note: null },
+    { label: tr("دفعوا أول اشتراك"), value: summary.acquired, fill: "bg-primary/65", note: tr("{0} من التسجيلات", fmtPct(summary.conversionRate)) },
     {
-      label: "مؤهلين دلوقتي",
+      label: tr("مؤهلين دلوقتي"),
       value: summary.eligible,
       fill: "bg-primary",
-      note: summary.expired > 0 ? `${fmtNum(summary.expired)} خلصت أهليتهم` : null,
+      note: summary.expired > 0 ? tr("{0} خلصت أهليتهم", fmtNum(summary.expired)) : null,
     },
   ];
   return (
-    <Card title="رحلة العملاء" subtitle="من أول تسجيل لحد الدفع — من أول يوم" className={className}>
+    <Card title={tr("رحلة العملاء")} subtitle={tr("من أول تسجيل لحد الدفع — من أول يوم")} className={className}>
       <ol className="space-y-4 px-5 pb-5">
         {stages.map((stage, i) => (
           <li key={stage.label}>
@@ -85,19 +86,19 @@ export function RepsCard({ reps, campaign }: { reps: Rep[]; campaign: { name: st
   return (
     <Card
       id="reps"
-      title="المندوبين"
+      title={tr("المندوبين")}
       subtitle={
         reps.length === 0
-          ? "كل مندوب ليه رابط إحالة للتجار، وكل تاجر يسجل منه بيتنسب له."
-          : `${fmtNum(active)} نشط${disabled ? ` · ${fmtNum(disabled)} موقوف` : ""} — الأعلى عمولات الأول`
+          ? tr("كل مندوب ليه رابط إحالة للتجار، وكل تاجر يسجل منه بيتنسب له.")
+          : tr("{0} نشط{1} — الأعلى عمولات الأول", fmtNum(active), disabled ? tr(" · {0} موقوف", fmtNum(disabled)) : "")
       }
       action={reps.length > 0 && <CreateRepDialog campaign={campaign} />}
     >
       {reps.length === 0 ? (
         <Unavailable
           icon={Users}
-          title="مفيش مندوبين لسه"
-          description="ضيف أول مندوب، وبعدها ابعتله رابط الدخول من صفحته."
+          title={tr("مفيش مندوبين لسه")}
+          description={tr("ضيف أول مندوب، وبعدها ابعتله رابط الدخول من صفحته.")}
           action={<CreateRepDialog campaign={campaign} />}
           className="py-12"
         />
@@ -120,11 +121,11 @@ export function RepsCard({ reps, campaign }: { reps: Rep[]; campaign: { name: st
                     </Link>
                     {off && (
                       <StatusText tone="danger" className="text-[12px]">
-                        موقوف
+                        {tr("موقوف")}
                       </StatusText>
                     )}
                   </div>
-                  <p dir="ltr" className="truncate text-right text-[13px] text-muted-foreground">
+                  <p dir="ltr" className="truncate text-start text-[13px] text-muted-foreground">
                     {rep.user.email}
                   </p>
                 </div>
@@ -135,35 +136,35 @@ export function RepsCard({ reps, campaign }: { reps: Rep[]; campaign: { name: st
 
                 <div className="hidden w-36 shrink-0 lg:block">
                   <p className="text-[15px] tabular-nums">
-                    <span className="font-semibold">{fmtNum(rep.eligible)}</span> مؤهل
+                    <span className="font-semibold">{fmtNum(rep.eligible)}</span> {tr("مؤهل")}
                   </p>
                   <p className="truncate text-[12px] text-muted-foreground tabular-nums">
-                    {fmtNum(rep.acquired)} دفعوا · {fmtNum(rep.signups)} سجّلوا
+                    {tr("{0} دفعوا · {1} سجّلوا", fmtNum(rep.acquired), fmtNum(rep.signups))}
                   </p>
                 </div>
 
                 <div className="hidden w-20 shrink-0 xl:block">
                   <p className="text-[15px] font-semibold tabular-nums">{fmtPct(rep.conversionRate)}</p>
-                  <p className="text-[12px] text-muted-foreground">تحويل</p>
+                  <p className="text-[12px] text-muted-foreground">{tr("تحويل")}</p>
                 </div>
 
                 <div className="shrink-0 text-end sm:w-32">
                   <p className="text-[15px] font-semibold tabular-nums">{fmtMoney(earnedOf(rep))}</p>
                   <p className="truncate text-[12px] text-muted-foreground tabular-nums">
                     {rep.payable > 0 ? (
-                      <span className="text-foreground/80">مستحق {fmtMoney(rep.payable)}</span>
+                      <span className="text-foreground/80">{tr("مستحق {0}", fmtMoney(rep.payable))}</span>
                     ) : (
-                      `إيراد ${fmtMoney(rep.revenueNet)}`
+                      tr("إيراد {0}", fmtMoney(rep.revenueNet))
                     )}
                   </p>
                 </div>
 
                 {rep.user.referralCode ? (
-                  <CopyButton value={buildReferralLink(rep.user.referralCode)} label={`نسخ رابط إحالة ${name}`} iconOnly className="hidden sm:inline-flex" />
+                  <CopyButton value={buildReferralLink(rep.user.referralCode)} label={tr("نسخ رابط إحالة {0}", name)} iconOnly className="hidden sm:inline-flex" />
                 ) : (
                   <span aria-hidden className="hidden size-9 sm:block" />
                 )}
-                <ChevronLeft aria-hidden className="size-4 shrink-0 text-(--label-3)" strokeWidth={2.2} />
+                <ChevronLeft aria-hidden className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" strokeWidth={2.2} />
               </li>
             );
           })}

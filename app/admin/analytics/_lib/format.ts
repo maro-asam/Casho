@@ -1,16 +1,17 @@
-// Formatting + labels for the Analytics Center (Arabic, Cairo time).
+// Formatting + labels for the Analytics Center (the admin's language, Cairo time).
 import { CHANNEL_LABELS, type Channel } from "@/lib/analytics/channel";
 import { KNOWN_EVENTS } from "@/lib/analytics/constants";
+import { currentLocale, lazyIntl, tr } from "@/lib/i18n/dashboard";
 
-const nf = new Intl.NumberFormat("ar-EG");
-const nf1 = new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 1 });
-const compact = new Intl.NumberFormat("ar-EG", { notation: "compact", maximumFractionDigits: 1 });
-const pct0 = new Intl.NumberFormat("ar-EG", { style: "percent", maximumFractionDigits: 0 });
-const pct1 = new Intl.NumberFormat("ar-EG", { style: "percent", maximumFractionDigits: 1 });
-const money = new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 });
-const timeFmt = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" });
-const dateTimeFmt = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" });
-const rangeDate = new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const nf = lazyIntl.number();
+const nf1 = lazyIntl.number({ maximumFractionDigits: 1 });
+const compact = lazyIntl.number({ notation: "compact", maximumFractionDigits: 1 });
+const pct0 = lazyIntl.number({ style: "percent", maximumFractionDigits: 0 });
+const pct1 = lazyIntl.number({ style: "percent", maximumFractionDigits: 1 });
+const money = lazyIntl.number({ style: "currency", currency: "EGP", maximumFractionDigits: 0 });
+const timeFmt = lazyIntl.date({ hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" });
+const dateTimeFmt = lazyIntl.date({ dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Cairo" });
+const rangeDate = lazyIntl.date({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export const fmtNum = (n: number) => nf.format(Math.round(n));
 export const fmtDec = (n: number | null) => (n === null ? "—" : nf1.format(n));
@@ -26,19 +27,19 @@ export const fmtDateTime = (iso: string | Date) => dateTimeFmt.format(new Date(i
 export function fmtDuration(ms: number | null): string {
   if (ms === null || !Number.isFinite(ms)) return "—";
   const s = Math.round(ms / 1000);
-  if (s < 60) return `${nf.format(s)} ث`;
+  if (s < 60) return tr("{0} ث", nf.format(s));
   const m = Math.floor(s / 60);
-  if (m < 60) return `${nf.format(m)} د ${nf.format(s % 60)} ث`;
-  return `${nf.format(Math.floor(m / 60))} س ${nf.format(m % 60)} د`;
+  if (m < 60) return tr("{0} د {1} ث", nf.format(m), nf.format(s % 60));
+  return tr("{0} س {1} د", nf.format(Math.floor(m / 60)), nf.format(m % 60));
 }
 
 /** "منذ ٣ د" — for live sessions. */
 export function fmtSince(iso: string, now = Date.now()) {
   const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
-  if (s < 60) return `${nf.format(s)} ث`;
+  if (s < 60) return tr("{0} ث", nf.format(s));
   const m = Math.floor(s / 60);
-  if (m < 60) return `${nf.format(m)} د`;
-  return `${nf.format(Math.floor(m / 60))} س ${nf.format(m % 60)} د`;
+  if (m < 60) return tr("{0} د", nf.format(m));
+  return tr("{0} س {1} د", nf.format(Math.floor(m / 60)), nf.format(m % 60));
 }
 
 export function fmtRangeKeys(fromKey: string, toKey: string) {
@@ -49,31 +50,35 @@ export function fmtRangeKeys(fromKey: string, toKey: string) {
 
 export const channelLabel = (c: string | null) => (c ? (CHANNEL_LABELS[c as Channel] ?? c) : "—");
 
-export const DEVICE_LABELS: Record<string, string> = { desktop: "كمبيوتر", tablet: "تابلت", mobile: "موبايل" };
+export const DEVICE_LABELS: Record<string, string> = { get desktop() { return tr("كمبيوتر"); }, get tablet() { return tr("تابلت"); }, get mobile() { return tr("موبايل"); } };
 export const deviceLabel = (d: string | null) => (d ? (DEVICE_LABELS[d] ?? d) : "—");
 
-export const SCOPE_LABELS: Record<string, string> = { MARKETING: "موقع كاشو", APP: "لوحة التاجر", STOREFRONT: "متجر" };
+export const SCOPE_LABELS: Record<string, string> = { get MARKETING() { return tr("موقع كاشو"); }, get APP() { return tr("لوحة التاجر"); }, get STOREFRONT() { return tr("متجر"); } };
 
 export const eventLabel = (name: string) => KNOWN_EVENTS[name as keyof typeof KNOWN_EVENTS] ?? name;
 
-let regionNames: Intl.DisplayNames | null = null;
-let languageNames: Intl.DisplayNames | null = null;
+// One DisplayNames per language: the panel shows names in the admin's language.
+const displayNames = new Map<string, Intl.DisplayNames>();
+function displayName(type: "region" | "language", code: string) {
+  const key = `${currentLocale()}:${type}`;
+  let names = displayNames.get(key);
+  if (!names) displayNames.set(key, (names = new Intl.DisplayNames([currentLocale()], { type })));
+  return names.of(code) ?? code;
+}
 
 export function countryName(code: string | null) {
-  if (!code) return "غير معروف";
+  if (!code) return tr("غير معروف");
   try {
-    regionNames ??= new Intl.DisplayNames(["ar"], { type: "region" });
-    return regionNames.of(code) ?? code;
+    return displayName("region", code);
   } catch {
     return code;
   }
 }
 
 export function languageName(code: string | null) {
-  if (!code) return "غير معروف";
+  if (!code) return tr("غير معروف");
   try {
-    languageNames ??= new Intl.DisplayNames(["ar"], { type: "language" });
-    return languageNames.of(code) ?? code;
+    return displayName("language", code);
   } catch {
     return code;
   }
@@ -86,4 +91,4 @@ export function flagOf(code: string | null) {
 }
 
 /** Path shown in tables: "/" as "الرئيسية /". */
-export const pathLabel = (p: string | null) => (p === null ? "—" : p === "/" ? "/ (الرئيسية)" : p);
+export const pathLabel = (p: string | null) => (p === null ? "—" : p === "/" ? tr("/ (الرئيسية)") : p);

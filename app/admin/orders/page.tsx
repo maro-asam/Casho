@@ -21,13 +21,18 @@ import { cn } from "@/lib/utils";
 import { KpiStrip, th, theadRow } from "../_components/admin-ui";
 import { ORDER_STATUS_META, fmtDateTime, fmtMoney, fmtNum, fmtRelative, pickEnum } from "../_lib/format";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "طلبات المتاجر" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("طلبات المتاجر") };
+}
 
 const PAGE_SIZE = 25;
 const BASE_PATH = "/admin/orders";
-const SOURCE_LABELS: Record<OrderSource, string> = { ONLINE: "أونلاين", POS: "نقطة البيع", INSTAGRAM: "إنستجرام" };
-const RANGES = { "7": "آخر ٧ أيام", "30": "آخر ٣٠ يوم", "90": "آخر ٩٠ يوم" } as const;
+const SOURCE_LABELS: Record<OrderSource, string> = { get ONLINE() { return tr("أونلاين"); }, get POS() { return tr("نقطة البيع"); }, get INSTAGRAM() { return tr("إنستجرام"); } };
+const RANGES = { get "7"() { return tr("آخر ٧ أيام"); }, get "30"() { return tr("آخر ٣٠ يوم"); }, get "90"() { return tr("آخر ٩٠ يوم"); } } as const;
 
 export default async function AdminOrdersPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await requireAdminPage();
@@ -88,25 +93,25 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
 
   return (
     <div className="space-y-6">
-      <PageHeader title="طلبات المتاجر" description="كل الطلبات على المنصة للمتابعة والدعم. إدارة الطلب نفسه بتبقى من لوحة التاجر." />
+      <PageHeader title={tr("طلبات المتاجر")} description={tr("كل الطلبات على المنصة للمتابعة والدعم. إدارة الطلب نفسه بتبقى من لوحة التاجر.")} />
 
       <KpiStrip
         items={[
-          { label: "قيمة الطلبات", value: fmtMoney(totals._sum.total ?? 0), hint: status === "CANCELED" ? "الملغية بس" : "من غير الملغي" },
-          { label: "عدد الطلبات", value: fmtNum(totals._count._all) },
-          { label: "متوسط الطلب", value: fmtMoney(Math.round(totals._avg.total ?? 0)) },
-          { label: "متاجر عليها طلبات", value: fmtNum(activeStores.length), hint: range ? RANGES[range] : "من البداية" },
+          { label: tr("قيمة الطلبات"), value: fmtMoney(totals._sum.total ?? 0), hint: status === "CANCELED" ? tr("الملغية بس") : tr("من غير الملغي") },
+          { label: tr("عدد الطلبات"), value: fmtNum(totals._count._all) },
+          { label: tr("متوسط الطلب"), value: fmtMoney(Math.round(totals._avg.total ?? 0)) },
+          { label: tr("متاجر عليها طلبات"), value: fmtNum(activeStores.length), hint: range ? RANGES[range] : tr("من البداية") },
         ]}
       />
 
       <div className="space-y-4">
         <Segmented
-          label="حالة الطلب"
+          label={tr("حالة الطلب")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
             ...(Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((s) => ({ label: ORDER_STATUS_META[s].label, value: s, count: counts[s] ?? 0 })),
           ]}
         />
@@ -114,28 +119,28 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث برقم الطلب أو العميل أو الموبايل أو المتجر" className="sm:max-w-sm" />
+              <SearchInput placeholder={tr("ابحث برقم الطلب أو العميل أو الموبايل أو المتجر")} className="sm:max-w-sm" />
               <div className="flex gap-2">
-                <SelectFilter param="source" allLabel="كل القنوات" label="القناة" options={Object.entries(SOURCE_LABELS).map(([value, label]) => ({ value, label }))} />
-                <SelectFilter param="range" allLabel="كل الوقت" label="الفترة" options={Object.entries(RANGES).map(([value, label]) => ({ value, label }))} />
+                <SelectFilter param="source" allLabel={tr("كل القنوات")} label={tr("القناة")} options={Object.entries(SOURCE_LABELS).map(([value, label]) => ({ value, label }))} />
+                <SelectFilter param="range" allLabel={tr("كل الوقت")} label={tr("الفترة")} options={Object.entries(RANGES).map(([value, label]) => ({ value, label }))} />
               </div>
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="طلب" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("طلب")} />}
         >
           {orders.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش طلبات بالفلاتر دي"
+                title={tr("مفيش طلبات بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={ShoppingCart} title="مفيش طلبات على المنصة لسه" />
+              <Unavailable icon={ShoppingCart} title={tr("مفيش طلبات على المنصة لسه")} />
             )
           ) : (
             <>
@@ -143,12 +148,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={theadRow}>
-                      <th className={cn(th, "ps-4")}>الطلب</th>
-                      <th className={th}>المتجر</th>
-                      <th className={cn(th, "hidden lg:table-cell")}>القناة</th>
-                      <th className={th}>الحالة</th>
-                      <th className={cn(th, "text-left")}>الإجمالي</th>
-                      <th className={cn(th, "hidden pe-4 text-left xl:table-cell")}>التاريخ</th>
+                      <th className={cn(th, "ps-4")}>{tr("الطلب")}</th>
+                      <th className={th}>{tr("المتجر")}</th>
+                      <th className={cn(th, "hidden lg:table-cell")}>{tr("القناة")}</th>
+                      <th className={th}>{tr("الحالة")}</th>
+                      <th className={cn(th, "text-end")}>{tr("الإجمالي")}</th>
+                      <th className={cn(th, "hidden pe-4 text-end xl:table-cell")}>{tr("التاريخ")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -160,7 +165,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                             <span className="font-mono" dir="ltr">
                               #{o.id.slice(0, 8)}
                             </span>{" "}
-                            · {fmtNum(o._count.items)} صنف
+                            · {fmtNum(o._count.items)} {tr("صنف")}
                           </p>
                         </td>
                         <td className="py-3">
@@ -172,8 +177,8 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                         <td className="py-3">
                           <StatusText tone={ORDER_STATUS_META[o.status].tone}>{ORDER_STATUS_META[o.status].label}</StatusText>
                         </td>
-                        <td className="py-3 text-left font-medium tabular-nums">{fmtMoney(o.total)}</td>
-                        <td className="hidden py-3 pe-4 text-left text-xs text-muted-foreground xl:table-cell" title={fmtDateTime(o.createdAt)}>
+                        <td className="py-3 text-end font-medium tabular-nums">{fmtMoney(o.total)}</td>
+                        <td className="hidden py-3 pe-4 text-end text-xs text-muted-foreground xl:table-cell" title={fmtDateTime(o.createdAt)}>
                           {fmtRelative(o.createdAt, now)}
                         </td>
                       </tr>

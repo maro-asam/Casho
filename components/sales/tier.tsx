@@ -1,12 +1,13 @@
 import type { SalesTier } from "@/lib/sales/rules";
 import { cn } from "@/lib/utils";
+import { tr } from "@/lib/i18n/dashboard";
 
 /* Tiers: one hue each, used on marks only (text stays in label colors).
    `color` sets `--tier` so dots, rings and fills can read it. */
 export const TIER: Record<SalesTier, { name: string; number: string; color: string }> = {
-  STARTER: { name: "Starter", number: "المستوى ١", color: "[--tier:var(--sys-teal)]" },
-  GROWTH: { name: "Growth", number: "المستوى ٢", color: "[--tier:var(--primary)]" },
-  PRO: { name: "Pro", number: "المستوى ٣", color: "[--tier:#cb30e0] dark:[--tier:#db34f2]" },
+  STARTER: { name: "Starter", get number() { return tr("المستوى ١"); }, color: "[--tier:var(--sys-teal)]" },
+  GROWTH: { name: "Growth", get number() { return tr("المستوى ٢"); }, color: "[--tier:var(--primary)]" },
+  PRO: { name: "Pro", get number() { return tr("المستوى ٣"); }, color: "[--tier:#cb30e0] dark:[--tier:#db34f2]" },
 };
 
 export const TIER_ORDER: SalesTier[] = ["STARTER", "GROWTH", "PRO"];

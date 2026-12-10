@@ -4,8 +4,13 @@ import { assertLeadAdmin } from "@/lib/leads/access";
 import { BackLink } from "@/app/admin/_components/admin-ui";
 import { LeadForm } from "@/components/leads/lead-form";
 import { prisma } from "@/lib/prisma";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata = { title: "تعديل ليد" };
+export async function generateMetadata() {
+  await loadDashboardLocale();
+  return { title: tr("تعديل ليد") };
+}
 
 export default async function EditLeadPage({ params }: { params: Promise<{ leadId: string }> }) {
   assertLeadAdmin(await requireAdminPage());
@@ -17,8 +22,8 @@ export default async function EditLeadPage({ params }: { params: Promise<{ leadI
     <div className="mx-auto max-w-3xl space-y-4">
       <BackLink href={`/admin/leads/${lead.id}`}>{lead.businessName}</BackLink>
       <div className="space-y-1">
-        <h2 className="text-[22px] font-bold">تعديل البيانات</h2>
-        <p className="text-[15px] text-muted-foreground">كل تعديل بيتسجل في تاريخ الليد (قبل وبعد). المندوب مبيقدرش يعدّل البيانات دي.</p>
+        <h2 className="text-[22px] font-bold">{tr("تعديل البيانات")}</h2>
+        <p className="text-[15px] text-muted-foreground">{tr("كل تعديل بيتسجل في تاريخ الليد (قبل وبعد). المندوب مبيقدرش يعدّل البيانات دي.")}</p>
       </div>
       <LeadForm
         mode="edit"

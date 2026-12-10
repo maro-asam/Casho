@@ -3,25 +3,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 /** One-word section names; the team page also owns the rep detail pages. */
 const TABS = [
-  { href: "/admin/sales", label: "الفريق" },
-  { href: "/admin/sales/customers", label: "العملاء" },
-  { href: "/admin/sales/commissions", label: "العمولات", badge: "review" as const },
-  { href: "/admin/sales/payouts", label: "الصرف", badge: "pay" as const },
-  { href: "/admin/sales/campaign", label: "العرض" },
-  { href: "/admin/sales/announcements", label: "الإعلانات" },
-  { href: "/admin/sales/rules", label: "القواعد" },
+  { href: "/admin/sales", get label() { return tr("الفريق"); } },
+  { href: "/admin/sales/customers", get label() { return tr("العملاء"); } },
+  { href: "/admin/sales/commissions", get label() { return tr("العمولات"); }, badge: "review" as const },
+  { href: "/admin/sales/payouts", get label() { return tr("الصرف"); }, badge: "pay" as const },
+  { href: "/admin/sales/campaign", get label() { return tr("العرض"); } },
+  { href: "/admin/sales/announcements", get label() { return tr("الإعلانات"); } },
+  { href: "/admin/sales/rules", get label() { return tr("القواعد"); } },
 ];
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 /** iPad-style top tab bar: a capsule track, the current section lifted onto a white thumb. */
 export function SalesAdminNav({ toReview = 0, toPay = 0 }: { toReview?: number; toPay?: number }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="أقسام المبيعات" className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+    <nav aria-label={tr("أقسام المبيعات")} className="relative -mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
       <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px]">
         {TABS.map((tab) => {
           const active =
@@ -48,7 +49,7 @@ export function SalesAdminNav({ toReview = 0, toPay = 0 }: { toReview?: number; 
                     >
                       {nf.format(count)}
                     </span>
-                    <span className="sr-only">، {nf.format(count)} محتاجة قرار</span>
+                    <span className="sr-only">{tr("، {0} محتاجة قرار", nf.format(count))}</span>
                   </>
                 )}
               </Link>

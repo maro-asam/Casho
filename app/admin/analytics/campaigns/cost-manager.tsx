@@ -7,8 +7,9 @@ import { toast } from "sonner";
 import { appleButton } from "@/components/saas-page";
 import { DeleteCampaignCostAction, SaveCampaignCostAction } from "@/actions/admin/analytics.actions";
 import type { CampaignCostRow } from "@/lib/analytics/queries/campaigns";
+import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
-const money = new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 });
+const money = lazyIntl.number({ style: "currency", currency: "EGP", maximumFractionDigits: 0 });
 const field = "apple-field h-10 w-full px-3 text-[14px] text-foreground";
 
 export function CostManager({ costs, canEdit }: { costs: CampaignCostRow[]; canEdit: boolean }) {
@@ -21,8 +22,8 @@ export function CostManager({ costs, canEdit }: { costs: CampaignCostRow[]; canE
     e.preventDefault();
     start(async () => {
       const res = await SaveCampaignCostAction({ ...form, amountEgp: Number(form.amountEgp) });
-      if (!res.ok) return void toast.error(res.error);
-      toast.success("اتضافت التكلفة");
+      if (!res.ok) return void toast.error(trv(res.error));
+      toast.success(tr("اتضافت التكلفة"));
       setForm({ campaign: "", source: "", startDate: "", endDate: "", amountEgp: "", note: "" });
       router.refresh();
     });
@@ -31,18 +32,18 @@ export function CostManager({ costs, canEdit }: { costs: CampaignCostRow[]; canE
   return (
     <section className="apple-card overflow-hidden">
       <div className="px-5 pt-5 pb-3">
-        <h2 className="text-[17px] font-semibold">صرف الحملات</h2>
-        <p className="text-[13px] text-muted-foreground">اكتب المبلغ اللي اتصرف فعلًا (من مدير الإعلانات) عشان تظهر تكلفة العميل والعائد. اسم الحملة لازم يطابق utm_campaign.</p>
+        <h2 className="text-[17px] font-semibold">{tr("صرف الحملات")}</h2>
+        <p className="text-[13px] text-muted-foreground">{tr("اكتب المبلغ اللي اتصرف فعلًا (من مدير الإعلانات) عشان تظهر تكلفة العميل والعائد. اسم الحملة لازم يطابق utm_campaign.")}</p>
       </div>
       {canEdit && (
         <form onSubmit={save} className="apple-form grid gap-2 px-5 pb-4 sm:grid-cols-2 lg:grid-cols-6">
-          <input className={field} value={form.campaign} onChange={set("campaign")} placeholder="utm_campaign" dir="ltr" required aria-label="اسم الحملة" />
-          <input className={field} value={form.source} onChange={set("source")} placeholder="المصدر (اختياري)" dir="ltr" aria-label="المصدر" />
-          <input className={field} type="date" value={form.startDate} onChange={set("startDate")} required aria-label="من" />
-          <input className={field} type="date" value={form.endDate} onChange={set("endDate")} required aria-label="إلى" />
-          <input className={field} type="number" min="1" step="0.01" value={form.amountEgp} onChange={set("amountEgp")} placeholder="المبلغ بالجنيه" required aria-label="المبلغ" />
+          <input className={field} value={form.campaign} onChange={set("campaign")} placeholder="utm_campaign" dir="ltr" required aria-label={tr("اسم الحملة")} />
+          <input className={field} value={form.source} onChange={set("source")} placeholder={tr("المصدر (اختياري)")} dir="ltr" aria-label={tr("المصدر")} />
+          <input className={field} type="date" value={form.startDate} onChange={set("startDate")} required aria-label={tr("من")} />
+          <input className={field} type="date" value={form.endDate} onChange={set("endDate")} required aria-label={tr("إلى")} />
+          <input className={field} type="number" min="1" step="0.01" value={form.amountEgp} onChange={set("amountEgp")} placeholder={tr("المبلغ بالجنيه")} required aria-label={tr("المبلغ")} />
           <button type="submit" disabled={pending} className={appleButton.filled}>
-            إضافة
+            {tr("إضافة")}
           </button>
         </form>
       )}
@@ -63,13 +64,13 @@ export function CostManager({ costs, canEdit }: { costs: CampaignCostRow[]; canE
               {canEdit && (
                 <button
                   type="button"
-                  aria-label="مسح"
+                  aria-label={tr("مسح")}
                   disabled={pending}
                   onClick={() => {
-                    if (!confirm("تمسح التكلفة دي؟")) return;
+                    if (!confirm(tr("تمسح التكلفة دي؟"))) return;
                     start(async () => {
                       const res = await DeleteCampaignCostAction(c.id);
-                      if (!res.ok) return void toast.error(res.error);
+                      if (!res.ok) return void toast.error(trv(res.error));
                       router.refresh();
                     });
                   }}
@@ -82,7 +83,7 @@ export function CostManager({ costs, canEdit }: { costs: CampaignCostRow[]; canE
           ))}
         </ol>
       ) : (
-        <p className="px-5 pb-5 text-[13px] text-muted-foreground">لسه مفيش صرف متسجل.</p>
+        <p className="px-5 pb-5 text-[13px] text-muted-foreground">{tr("لسه مفيش صرف متسجل.")}</p>
       )}
     </section>
   );

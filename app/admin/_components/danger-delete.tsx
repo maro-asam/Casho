@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { tr, tdir, trv } from "@/lib/i18n/dashboard";
 
 type Props = {
   /** What gets deleted, e.g. "المتجر" / "الحساب". */
@@ -62,39 +63,39 @@ export function DangerDelete({
     start(async () => {
       const result = await action(typed, forcing);
       if (result.success) {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         setOpen(false);
         router.replace(redirectTo);
         router.refresh();
-      } else toast.error(result.message);
+      } else toast.error(trv(result.message));
     });
 
   return (
     <section className="apple-card p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-1">
-          <h2 className="text-[17px] leading-[22px] font-semibold text-(--sys-red)">حذف {noun} نهائيًا</h2>
+          <h2 className="text-[17px] leading-[22px] font-semibold text-(--sys-red)">{tr("حذف {0} نهائيًا", noun)}</h2>
           {hardBlockers.length ? (
             <>
-              <p className="text-[13px] leading-[18px] text-muted-foreground">مينفعش يتحذف:</p>
+              <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("مينفعش يتحذف:")}</p>
               <ReasonList items={[...hardBlockers, ...blockers]} />
               {alternative && <p className="pt-1 text-[13px] leading-[18px] text-muted-foreground">{alternative}</p>}
             </>
           ) : forcing ? (
             <>
-              <p className="text-[13px] leading-[18px] text-muted-foreground">عليه سجل مالي — كسوبر أدمن تقدر تحذفه إجباري، والسجل ده هيتمسح معاه:</p>
+              <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("عليه سجل مالي — كسوبر أدمن تقدر تحذفه إجباري، والسجل ده هيتمسح معاه:")}</p>
               <ReasonList items={blockers} />
               {alternative && <p className="pt-1 text-[13px] leading-[18px] text-muted-foreground">{alternative}</p>}
             </>
           ) : blockers.length ? (
             <>
-              <p className="text-[13px] leading-[18px] text-muted-foreground">مينفعش يتحذف عشان سجل الإيرادات والعمولات يفضل صحيح:</p>
+              <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("مينفعش يتحذف عشان سجل الإيرادات والعمولات يفضل صحيح:")}</p>
               <ReasonList items={blockers} />
               {alternative && <p className="pt-1 text-[13px] leading-[18px] text-muted-foreground">{alternative}</p>}
-              <p className="text-[13px] leading-[18px] text-muted-foreground">الحذف الإجباري متاح للسوبر أدمن بس.</p>
+              <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("الحذف الإجباري متاح للسوبر أدمن بس.")}</p>
             </>
           ) : (
-            <p className="text-[13px] leading-[18px] text-muted-foreground">بيمسح {noun} وكل بياناته من قاعدة البيانات. مفيش رجوع.</p>
+            <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("بيمسح {0} وكل بياناته من قاعدة البيانات. مفيش رجوع.", noun)}</p>
           )}
         </div>
 
@@ -109,10 +110,10 @@ export function DangerDelete({
           <DialogTrigger asChild>
             <Button variant="destructive" size="sm" disabled={disabled} className="shrink-0">
               <Trash2 className="size-3.5" />
-              {forcing ? `حذف إجباري` : `حذف ${noun}`}
+              {forcing ? tr("حذف إجباري") : tr("حذف {0}", noun)}
             </Button>
           </DialogTrigger>
-          <DialogContent dir="rtl" className="sm:max-w-md">
+          <DialogContent dir={tdir()} className="sm:max-w-md">
             <form
               className="space-y-4"
               onSubmit={(e) => {
@@ -121,14 +122,14 @@ export function DangerDelete({
               }}
             >
               <DialogHeader>
-                <DialogTitle>{forcing ? `حذف ${noun} إجباري؟` : `حذف ${noun} نهائيًا؟`}</DialogTitle>
-                <DialogDescription>الحاجات دي هتتمسح ومينفعش ترجع:</DialogDescription>
+                <DialogTitle>{forcing ? tr("حذف {0} إجباري؟", noun) : tr("حذف {0} نهائيًا؟", noun)}</DialogTitle>
+                <DialogDescription>{tr("الحاجات دي هتتمسح ومينفعش ترجع:")}</DialogDescription>
               </DialogHeader>
               {forcing && (
                 <div className="space-y-1.5 rounded-[12px] border border-destructive/30 bg-destructive/10 p-3 text-sm leading-6">
                   <p className="flex items-center gap-1.5 font-semibold text-destructive">
                     <AlertTriangle className="size-4 shrink-0" />
-                    السجل المالي هيتمسح كمان
+                    {tr("السجل المالي هيتمسح كمان")}
                   </p>
                   <ul className="list-disc space-y-0.5 ps-5">
                     {[...blockers, ...forceConsequences].map((c) => (
@@ -144,17 +145,17 @@ export function DangerDelete({
               </ul>
               <div className="space-y-1.5">
                 <Label htmlFor="danger-confirm">
-                  للتأكيد اكتب {confirmLabel}: <span className="font-mono font-semibold" dir="ltr">{confirmValue}</span>
+                  {tr("للتأكيد اكتب")} {confirmLabel}: <span className="font-mono font-semibold" dir="ltr">{confirmValue}</span>
                 </Label>
                 <Input id="danger-confirm" dir="ltr" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
               </div>
               <DialogFooter>
                 <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={pending}>
-                  رجوع
+                  {tr("رجوع")}
                 </Button>
                 <Button type="submit" variant="destructive" disabled={!matches || pending}>
                   {pending ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
-                  {forcing ? "احذف إجباري" : "احذف نهائيًا"}
+                  {forcing ? tr("احذف إجباري") : tr("احذف نهائيًا")}
                 </Button>
               </DialogFooter>
             </form>
@@ -169,7 +170,7 @@ function ReasonList({ items }: { items: string[] }) {
   return (
     <ul className="list-disc space-y-0.5 ps-5 text-[13px] leading-[18px]">
       {items.map((b) => (
-        <li key={b}>{b}</li>
+        <li key={b}>{trv(b)}</li>
       ))}
     </ul>
   );

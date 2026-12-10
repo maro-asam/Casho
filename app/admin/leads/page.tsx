@@ -9,8 +9,9 @@ import { getLeadOverview, getLeadTrend, getRepLeadPerformance, type OverviewRang
 import { fmtNum, fmtPct } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
 import { LeadTrend } from "./_components/lead-trend";
+import { tr } from "@/lib/i18n/dashboard";
 
-const RANGES: Record<OverviewRange, string> = { "30d": "٣٠ يوم", "90d": "٩٠ يوم", "12m": "١٢ شهر" };
+const RANGES: Record<OverviewRange, string> = { get "30d"() { return tr("٣٠ يوم"); }, get "90d"() { return tr("٩٠ يوم"); }, get "12m"() { return tr("١٢ شهر"); } };
 
 /** Ranked bars with the value written next to each — the label carries the number, the bar is a glance. */
 function BarList({ rows, href }: { rows: { key: string; label: string; count: number }[]; href: (key: string) => string | null }) {
@@ -60,15 +61,15 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
       <div className="apple-card">
         <Unavailable
           icon={Inbox}
-          title="مفيش ليدز لسه"
-          description="ضيف أول ليد بإيدك، أو ارفع ملف Excel / CSV فيه قايمة التجار اللي عايز فريق المبيعات يكلمهم."
+          title={tr("مفيش ليدز لسه")}
+          description={tr("ضيف أول ليد بإيدك، أو ارفع ملف Excel / CSV فيه قايمة التجار اللي عايز فريق المبيعات يكلمهم.")}
           action={
             <div className="flex flex-wrap justify-center gap-2">
               <Link href="/admin/leads/new" className={appleButton.filled}>
-                ليد جديد
+                {tr("ليد جديد")}
               </Link>
               <Link href="/admin/leads/imports" className={appleButton.tinted}>
-                استيراد من ملف
+                {tr("استيراد من ملف")}
               </Link>
             </div>
           }
@@ -84,23 +85,23 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
     <div className="space-y-6">
       <KpiStrip
         items={[
-          { label: "كل الليدز", value: fmtNum(o.total), hint: `${fmtNum(o.newThisWeek)} اتضافوا آخر ٧ أيام`, icon: Users, href: "/admin/leads/list" },
-          { label: "اتحوّلوا لعملاء", value: fmtNum(o.status.CONVERTED), hint: "دفعوا أول اشتراك", icon: CircleCheckBig, href: list("status=CONVERTED") },
+          { label: tr("كل الليدز"), value: fmtNum(o.total), hint: tr("{0} اتضافوا آخر ٧ أيام", fmtNum(o.newThisWeek)), icon: Users, href: "/admin/leads/list" },
+          { label: tr("اتحوّلوا لعملاء"), value: fmtNum(o.status.CONVERTED), hint: tr("دفعوا أول اشتراك"), icon: CircleCheckBig, href: list("status=CONVERTED") },
           {
-            label: "نسبة التحويل",
+            label: tr("نسبة التحويل"),
             value: fmtPct(o.conversionRate),
-            hint: o.winRate === null ? "من كل الليدز" : `من كل الليدز · ${fmtPct(o.winRate)} من اللي اتحسموا`,
+            hint: o.winRate === null ? tr("من كل الليدز") : tr("من كل الليدز · {0} من اللي اتحسموا", fmtPct(o.winRate)),
             icon: Percent,
           },
-          { label: "متابعات متأخرة", value: fmtNum(o.overdue), hint: `${fmtNum(o.dueToday)} النهارده`, icon: AlarmClock, href: "/admin/leads/follow-ups?bucket=overdue" },
+          { label: tr("متابعات متأخرة"), value: fmtNum(o.overdue), hint: tr("{0} النهارده", fmtNum(o.dueToday)), icon: AlarmClock, href: "/admin/leads/follow-ups?bucket=overdue" },
         ]}
       />
       <KpiStrip
         items={[
-          { label: "جديد", value: fmtNum(o.status.NEW), hint: "محدش استلمه", icon: Sparkles, href: list("status=NEW") },
-          { label: "متسند لمندوب", value: fmtNum(o.assigned), hint: `${fmtNum(o.status.ASSIGNED)} لسه متكلموش`, icon: UserCheck, href: list("status=ASSIGNED") },
-          { label: "في تواصل", value: fmtNum(o.contacted), hint: `${fmtNum(o.status.INTERESTED)} مهتمين · ${fmtNum(o.status.DEMO_SCHEDULED)} ديمو`, icon: Contact, href: list("status=CONTACTED") },
-          { label: "خسرناهم", value: fmtNum(o.status.LOST), hint: "بسبب متسجل", icon: XCircle, href: list("status=LOST") },
+          { label: tr("جديد"), value: fmtNum(o.status.NEW), hint: tr("محدش استلمه"), icon: Sparkles, href: list("status=NEW") },
+          { label: tr("متسند لمندوب"), value: fmtNum(o.assigned), hint: tr("{0} لسه متكلموش", fmtNum(o.status.ASSIGNED)), icon: UserCheck, href: list("status=ASSIGNED") },
+          { label: tr("في تواصل"), value: fmtNum(o.contacted), hint: tr("{0} مهتمين · {1} ديمو", fmtNum(o.status.INTERESTED), fmtNum(o.status.DEMO_SCHEDULED)), icon: Contact, href: list("status=CONTACTED") },
+          { label: tr("خسرناهم"), value: fmtNum(o.status.LOST), hint: tr("بسبب متسجل"), icon: XCircle, href: list("status=LOST") },
         ]}
       />
 
@@ -110,7 +111,7 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
             <Link href={list("rep=inactive")} className="apple-card apple-press flex items-center gap-3 px-5 py-4 hover:bg-card/80">
               <Target className="size-5 shrink-0 text-(--sys-orange)" />
               <p className="text-[15px]">
-                <span className="font-semibold">{fmtNum(o.orphaned)} ليد</span> مع مندوب موقوف — محتاجين يتسندوا لحد تاني.
+                <span className="font-semibold">{tr("{0} ليد", fmtNum(o.orphaned))}</span> {tr("مع مندوب موقوف — محتاجين يتسندوا لحد تاني.")}
               </p>
             </Link>
           )}
@@ -118,7 +119,7 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
             <Link href="/admin/leads/matches" className="apple-card apple-press flex items-center gap-3 px-5 py-4 hover:bg-card/80">
               <Handshake className="size-5 shrink-0 text-(--sys-orange)" />
               <p className="text-[15px]">
-                <span className="font-semibold">{fmtNum(o.openMatches)} تاجر دفع</span> وممكن يكون ليد عندنا — محتاج قرارك.
+                <span className="font-semibold">{tr("{0} تاجر دفع", fmtNum(o.openMatches))}</span> {tr("وممكن يكون ليد عندنا — محتاج قرارك.")}
               </p>
             </Link>
           )}
@@ -130,7 +131,7 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
         unit={trend.unit}
         rangeControl={
           <Segmented
-            label="الفترة"
+            label={tr("الفترة")}
             param="range"
             basePath="/admin/leads"
             searchParams={params}
@@ -140,33 +141,33 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
       />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="حسب المرحلة" description="كل الليدز اللي مش ممسوحة">
+        <Panel title={tr("حسب المرحلة")} description={tr("كل الليدز اللي مش ممسوحة")}>
           <BarList rows={statusRows} href={(k) => list(`status=${k}`)} />
         </Panel>
-        <Panel title="حسب المصدر" description="الليدز جت منين">
+        <Panel title={tr("حسب المصدر")} description={tr("الليدز جت منين")}>
           {o.bySource.length ? (
-            <BarList rows={o.bySource.map((b) => ({ ...b, label: b.key ? SOURCE_LABELS[b.key as keyof typeof SOURCE_LABELS] : "مش محدد" }))} href={(k) => (k ? list(`source=${k}`) : null)} />
+            <BarList rows={o.bySource.map((b) => ({ ...b, label: b.key ? SOURCE_LABELS[b.key as keyof typeof SOURCE_LABELS] : tr("مش محدد") }))} href={(k) => (k ? list(`source=${k}`) : null)} />
           ) : (
-            <PanelEmpty>مفيش مصادر متسجلة.</PanelEmpty>
+            <PanelEmpty>{tr("مفيش مصادر متسجلة.")}</PanelEmpty>
           )}
         </Panel>
-        <Panel title="حسب المجال" description="أكبر ٨ مجالات">
-          <BarList rows={o.byCategory.map((b) => ({ ...b, label: b.key || "مش محدد" }))} href={(k) => (k ? list(`category=${encodeURIComponent(k)}`) : null)} />
+        <Panel title={tr("حسب المجال")} description={tr("أكبر ٨ مجالات")}>
+          <BarList rows={o.byCategory.map((b) => ({ ...b, label: b.key || tr("مش محدد") }))} href={(k) => (k ? list(`category=${encodeURIComponent(k)}`) : null)} />
         </Panel>
-        <Panel title="حسب المدينة" description="أكبر ٨ مدن">
-          <BarList rows={o.byCity.map((b) => ({ ...b, label: b.key || "مش محدد" }))} href={(k) => (k ? list(`city=${encodeURIComponent(k)}`) : null)} />
+        <Panel title={tr("حسب المدينة")} description={tr("أكبر ٨ مدن")}>
+          <BarList rows={o.byCity.map((b) => ({ ...b, label: b.key || tr("مش محدد") }))} href={(k) => (k ? list(`city=${encodeURIComponent(k)}`) : null)} />
         </Panel>
       </div>
 
-      <Panel title="أداء المندوبين" description="الليدز اللي عند كل مندوب. «تواصل» = مكالمات وواتساب وإيميلات ومقابلات آخر ٣٠ يوم." flush>
+      <Panel title={tr("أداء المندوبين")} description={tr("الليدز اللي عند كل مندوب. «تواصل» = مكالمات وواتساب وإيميلات ومقابلات آخر ٣٠ يوم.")} flush>
         {reps.length === 0 ? (
-          <PanelEmpty>مفيش مندوبين.</PanelEmpty>
+          <PanelEmpty>{tr("مفيش مندوبين.")}</PanelEmpty>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[40rem] text-[14px]">
               <thead>
                 <tr className={theadRow}>
-                  {["المندوب", "عنده", "شغالين", "لسه متكلموش", "اتحوّلوا", "خسرهم", "نسبة الكسب", "متأخرة", "تواصل ٣٠ يوم"].map((h, i) => (
+                  {[tr("المندوب"), tr("عنده"), tr("شغالين"), tr("لسه متكلموش"), tr("اتحوّلوا"), tr("خسرهم"), tr("نسبة الكسب"), tr("متأخرة"), tr("تواصل ٣٠ يوم")].map((h, i) => (
                     <th key={h} className={cn(th, "px-3 text-start", i === 0 && "ps-5")}>
                       {h}
                     </th>
@@ -198,7 +199,7 @@ export default async function LeadsOverviewPage({ searchParams }: { searchParams
       </Panel>
       <p className="-mt-2 flex items-center gap-1.5 px-5 text-[13px] text-muted-foreground">
         <CalendarCheck className="size-3.5" />
-        التحويل = الليد اترابط بحساب تاجر ودفع أول اشتراك. العمولات مش بتتحسب من هنا — بتمشي برابط الإحالة زي ما هي.
+        {tr("التحويل = الليد اترابط بحساب تاجر ودفع أول اشتراك. العمولات مش بتتحسب من هنا — بتمشي برابط الإحالة زي ما هي.")}
       </p>
     </div>
   );

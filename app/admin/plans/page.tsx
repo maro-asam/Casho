@@ -9,8 +9,13 @@ import { Button } from "@/components/ui/button";
 import { SUBSCRIPTION_META, fmtMoney, fmtNum } from "../_lib/format";
 import { CreatePlanDialog } from "./_components/create-plan-dialog";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "الباقات" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("الباقات") };
+}
 
 export default async function AdminPlansPage() {
   await requireAdminPage();
@@ -32,14 +37,14 @@ export default async function AdminPlansPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="الباقات"
-        description="الأسعار والمميزات اللي التجار بيشتركوا عليها. أي تعديل بيتسجل في سجل الباقات."
+        title={tr("الباقات")}
+        description={tr("الأسعار والمميزات اللي التجار بيشتركوا عليها. أي تعديل بيتسجل في سجل الباقات.")}
         actions={
           <>
             <Button asChild variant="outline" size="sm">
               <Link href="/admin/features">
                 <ListChecks className="size-4" />
-                الميزات
+                {tr("الميزات")}
               </Link>
             </Button>
             <CreatePlanDialog nextSortOrder={nextSortOrder} />
@@ -49,7 +54,7 @@ export default async function AdminPlansPage() {
 
       {plans.length === 0 ? (
         <div className="apple-card">
-          <Unavailable icon={Layers} title="مفيش باقات لسه" description="اعمل أول باقة وبعدين حدّد مميزاتها." />
+          <Unavailable icon={Layers} title={tr("مفيش باقات لسه")} description={tr("اعمل أول باقة وبعدين حدّد مميزاتها.")} />
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -68,22 +73,21 @@ export default async function AdminPlansPage() {
                         </Link>
                       </h2>
                       <p className="font-mono text-xs text-muted-foreground" dir="ltr">
-                        <span className="block text-right">{plan.key}</span>
+                        <span className="block text-start">{plan.key}</span>
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                      <StatusText tone={plan.isActive ? "success" : "neutral"}>{plan.isActive ? "ظاهرة" : "مخفية"}</StatusText>
-                      {!plan.pricingConfigured && <StatusText tone="warning">السعر مش مؤكد</StatusText>}
+                      <StatusText tone={plan.isActive ? "success" : "neutral"}>{plan.isActive ? tr("ظاهرة") : tr("مخفية")}</StatusText>
+                      {!plan.pricingConfigured && <StatusText tone="warning">{tr("السعر مش مؤكد")}</StatusText>}
                     </div>
                   </div>
 
                   <div className="flex items-baseline gap-2">
                     <span className="text-[28px] leading-[34px] font-bold tabular-nums">{fmtMoney(plan.monthlyPrice)}</span>
-                    <span className="text-[15px] text-muted-foreground">/ شهر</span>
+                    <span className="text-[15px] text-muted-foreground">{tr("/ شهر")}</span>
                   </div>
                   <p className="text-[13px] text-muted-foreground">
-                    {fmtMoney(plan.yearlyPrice)} / سنة
-                    {plan.discountPercent ? ` · خصم ${fmtNum(plan.discountPercent)}٪` : ""}
+                    {tr("{0} / سنة{1}", fmtMoney(plan.yearlyPrice), plan.discountPercent ? tr(" · خصم {0}٪", fmtNum(plan.discountPercent)) : "")}
                   </p>
                   {plan.description && <p className="line-clamp-2 text-[15px] leading-[21px] text-muted-foreground">{plan.description}</p>}
                 </div>
@@ -94,18 +98,18 @@ export default async function AdminPlansPage() {
                     <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">{fmtNum(active)}</dd>
                   </div>
                   <div className="p-3">
-                    <dt className="text-[12px] text-muted-foreground">منهم سنوي</dt>
+                    <dt className="text-[12px] text-muted-foreground">{tr("منهم سنوي")}</dt>
                     <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">{fmtNum(stats?.yearly ?? 0)}</dd>
                   </div>
                   <div className="p-3">
-                    <dt className="text-[12px] text-muted-foreground">متعثرين</dt>
+                    <dt className="text-[12px] text-muted-foreground">{tr("متعثرين")}</dt>
                     <dd className="mt-0.5 text-[17px] font-semibold tabular-nums">{fmtNum(atRisk)}</dd>
                   </div>
                 </dl>
                 <div className="mx-5 flex items-center justify-between border-t-[0.5px] border-border py-3 text-[13px] text-muted-foreground">
-                  <span>{fmtNum(plan._count.stores)} متجر إجمالًا · ترتيب {fmtNum(plan.sortOrder)}</span>
+                  <span>{tr("{0} متجر إجمالًا · ترتيب {1}", fmtNum(plan._count.stores), fmtNum(plan.sortOrder))}</span>
                   <span className="inline-flex items-center gap-0.5 text-primary">
-                    تعديل <ChevronLeft className="size-4" strokeWidth={2.2} />
+                    {tr("تعديل")} <ChevronLeft className="size-4 ltr:-scale-x-100" strokeWidth={2.2} />
                   </span>
                 </div>
               </article>

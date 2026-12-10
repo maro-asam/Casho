@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { adminNavFor, type AdminBadges, type AdminNavItem } from "./admin-nav";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 type Props = {
   activeHref: string | null;
@@ -21,7 +22,7 @@ type Props = {
   onNavigate?: () => void;
 };
 
-const nf = new Intl.NumberFormat("ar-EG");
+const nf = lazyIntl.number();
 
 // macOS sidebar rows: monochrome glyphs, tinted glyph + soft fill on the current page.
 const itemBase =
@@ -89,8 +90,8 @@ export default function AdminSidebar({ activeHref, badges, role, analyticsOnly =
         </div>
         {!collapsed && (
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold leading-tight">كاشو</p>
-            <p className="truncate text-[11px] font-normal text-muted-foreground">{analyticsOnly ? "مركز التحليلات" : "لوحة الإدارة"}</p>
+            <p className="truncate text-sm font-semibold leading-tight">{tr("كاشو")}</p>
+            <p className="truncate text-[11px] font-normal text-muted-foreground">{analyticsOnly ? tr("مركز التحليلات") : tr("لوحة الإدارة")}</p>
           </div>
         )}
         {onToggleCollapsed && !collapsed && (
@@ -98,7 +99,7 @@ export default function AdminSidebar({ activeHref, badges, role, analyticsOnly =
             variant="ghost"
             size="icon"
             onClick={onToggleCollapsed}
-            aria-label="طي القائمة"
+            aria-label={tr("طي القائمة")}
             className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
           >
             <PanelRightClose className="size-4" />
@@ -108,7 +109,7 @@ export default function AdminSidebar({ activeHref, badges, role, analyticsOnly =
 
       {/* Navigation */}
       <nav
-        aria-label="قائمة الإدارة"
+        aria-label={tr("قائمة الإدارة")}
         className="scrollbar-hide flex-1 overflow-y-auto px-2 pt-1 pb-3 mask-[linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-16px),transparent)]"
       >
         {onToggleCollapsed && collapsed && (
@@ -116,7 +117,7 @@ export default function AdminSidebar({ activeHref, badges, role, analyticsOnly =
             variant="ghost"
             size="icon"
             onClick={onToggleCollapsed}
-            aria-label="توسيع القائمة"
+            aria-label={tr("توسيع القائمة")}
             className="mb-2 h-9 w-full rounded-[10px] text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground"
           >
             <PanelRightOpen className="size-4" />
@@ -141,7 +142,7 @@ export default function AdminSidebar({ activeHref, badges, role, analyticsOnly =
       {/* Footer */}
       <div className="mx-2 shrink-0 border-t-[0.5px] border-sidebar-border py-2">
         {/* Absolute: on the app host "/" is the merchant dashboard. */}
-        {renderItem({ name: "الموقع الرئيسي", href: process.env.NEXT_PUBLIC_APP_URL || "https://casho.store", icon: ExternalLink })}
+        {renderItem({ name: tr("الموقع الرئيسي"), href: process.env.NEXT_PUBLIC_APP_URL || "https://casho.store", icon: ExternalLink })}
       </div>
     </div>
   );

@@ -16,6 +16,7 @@ import { displayHost } from "@/helpers/BuildStoreURL";
 import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
 import { SHOWCASE_CATEGORIES, SHOWCASE_CATEGORY_KEYS } from "@/lib/showcase/catalog";
 import { cn } from "@/lib/utils";
+import { tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
 
 export type ShowcaseFormValues = {
   name: string;
@@ -78,7 +79,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
     try {
       set("imageUrl", await uploadImageToCloudinary(file, "casho/uploads/showcase", 10));
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "فشل رفع الصورة");
+      toast.error(trv(error instanceof Error ? error.message : tr("فشل رفع الصورة")));
     } finally {
       setUploading(false);
     }
@@ -96,10 +97,10 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
       });
       if (!result.success) {
         setErrors(result.fieldErrors ?? {});
-        toast.error(result.message);
+        toast.error(trv(result.message));
         return;
       }
-      toast.success(result.message);
+      toast.success(trv(result.message));
       setOpen(false);
       if (!id) reset();
       router.refresh();
@@ -117,7 +118,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
       }}
     >
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent dir="rtl" className="max-h-[92svh] overflow-y-auto sm:max-w-lg">
+      <DialogContent dir={tdir()} className="max-h-[92svh] overflow-y-auto sm:max-w-lg">
         <form
           className="space-y-5"
           onSubmit={(e) => {
@@ -126,26 +127,26 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
           }}
         >
           <DialogHeader>
-            <DialogTitle>{id ? "تعديل المثال" : "مثال جديد"}</DialogTitle>
-            <DialogDescription>بيظهر في سكشن «مبني بكاشو» في الصفحة الرئيسية، والزائر بيفتح الموقع بضغطة.</DialogDescription>
+            <DialogTitle>{id ? tr("تعديل المثال") : tr("مثال جديد")}</DialogTitle>
+            <DialogDescription>{tr("بيظهر في سكشن «مبني بكاشو» في الصفحة الرئيسية، والزائر بيفتح الموقع بضغطة.")}</DialogDescription>
           </DialogHeader>
 
           {/* Linked store */}
           <div className="space-y-1.5">
-            <Label htmlFor="sc-store">متجر على كاشو (اختياري)</Label>
+            <Label htmlFor="sc-store">{tr("متجر على كاشو (اختياري)")}</Label>
             {form.store ? (
               <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium" dir="ltr">
-                    <span className="block text-right">{displayHost(form.store.url)}</span>
+                    <span className="block text-start">{displayHost(form.store.url)}</span>
                   </p>
                   <p className={cn("text-xs", form.store.open ? "text-muted-foreground" : "text-(--sys-orange)")}>
-                    {form.store.open ? "المتجر مفتوح · الرابط بيتحدّث لوحده لو غيّر الدومين" : "المتجر مقفول دلوقتي — المثال مش هيظهر لحد ما يتفتح"}
+                    {form.store.open ? tr("المتجر مفتوح · الرابط بيتحدّث لوحده لو غيّر الدومين") : tr("المتجر مقفول دلوقتي — المثال مش هيظهر لحد ما يتفتح")}
                   </p>
                 </div>
                 <Button type="button" variant="ghost" size="sm" onClick={() => set("store", null)}>
                   <Unlink className="size-3.5" />
-                  فك الربط
+                  {tr("فك الربط")}
                 </Button>
               </div>
             ) : (
@@ -165,36 +166,36 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                         if (storeRef.trim()) linkStore();
                       }
                     }}
-                    placeholder="nour.casho.store أو nour"
+                    placeholder={tr("nour.casho.store أو nour")}
                     aria-invalid={!!errors.storeSlug}
                   />
                   <Button type="button" variant="outline" onClick={linkStore} disabled={!storeRef.trim() || looking}>
                     {looking ? <Loader2 className="size-4 animate-spin" /> : <Link2 className="size-4" />}
-                    اربط
+                    {tr("اربط")}
                   </Button>
                 </div>
                 <FieldError message={errors.storeSlug} />
-                <p className="text-xs text-muted-foreground">لو مربوط بمتجر، الرابط بيمشي ورا دومين المتجر، والمثال بيستخبى لوحده لو المتجر اتقفل.</p>
+                <p className="text-xs text-muted-foreground">{tr("لو مربوط بمتجر، الرابط بيمشي ورا دومين المتجر، والمثال بيستخبى لوحده لو المتجر اتقفل.")}</p>
               </>
             )}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sc-name">اسم المتجر</Label>
+              <Label htmlFor="sc-name">{tr("اسم المتجر")}</Label>
               <Input id="sc-name" value={form.name} onChange={(e) => set("name", e.target.value)} maxLength={60} aria-invalid={!!errors.name} />
               <FieldError message={errors.name} />
             </div>
             <div className="space-y-1.5">
-              <Label>المجال</Label>
-              <Select value={form.category} onValueChange={(v) => set("category", v)} dir="rtl">
+              <Label>{tr("المجال")}</Label>
+              <Select value={form.category} onValueChange={(v) => set("category", v)} dir={tdir()}>
                 <SelectTrigger className="w-full" aria-invalid={!!errors.category}>
-                  <SelectValue placeholder="اختار" />
+                  <SelectValue placeholder={tr("اختار")} />
                 </SelectTrigger>
                 <SelectContent>
                   {SHOWCASE_CATEGORY_KEYS.map((key) => (
                     <SelectItem key={key} value={key}>
-                      {SHOWCASE_CATEGORIES[key].ar}
+                      {bilingual(SHOWCASE_CATEGORIES[key])}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -205,7 +206,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
 
           {!form.store && (
             <div className="space-y-1.5">
-              <Label htmlFor="sc-url">رابط الموقع</Label>
+              <Label htmlFor="sc-url">{tr("رابط الموقع")}</Label>
               <Input id="sc-url" dir="ltr" value={form.url} onChange={(e) => set("url", e.target.value)} placeholder="https://" aria-invalid={!!errors.url} />
               <FieldError message={errors.url} />
             </div>
@@ -214,7 +215,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
           {/* Screenshot */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <Label>سكرين شوت الموقع</Label>
+              <Label>{tr("سكرين شوت الموقع")}</Label>
               <div className="flex rounded-lg bg-muted p-0.5 text-xs">
                 {(["upload", "link"] as const).map((mode) => (
                   <button
@@ -223,7 +224,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                     onClick={() => setImageMode(mode)}
                     className={cn("rounded-md px-2.5 py-1", imageMode === mode ? "bg-background font-medium shadow-sm" : "text-muted-foreground")}
                   >
-                    {mode === "upload" ? "رفع" : "رابط"}
+                    {mode === "upload" ? tr("رفع") : tr("رابط")}
                   </button>
                 ))}
               </div>
@@ -234,7 +235,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={form.imageUrl} alt="" className="aspect-[16/10] w-full object-cover object-top" />
                 <Button type="button" size="sm" variant="secondary" className="absolute end-2 top-2" onClick={() => set("imageUrl", "")} disabled={busy}>
-                  غيّر الصورة
+                  {tr("غيّر الصورة")}
                 </Button>
               </div>
             ) : imageMode === "upload" ? (
@@ -248,7 +249,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                 )}
               >
                 {uploading ? <Loader2 className="size-6 animate-spin" /> : <ImagePlus className="size-6" strokeWidth={1.6} />}
-                {uploading ? "بترفع…" : "اختار صورة (لحد ١٠ ميجا)"}
+                {uploading ? tr("بترفع…") : tr("اختار صورة (لحد ١٠ ميجا)")}
               </button>
             ) : (
               <Input dir="ltr" placeholder="https://…png" onChange={(e) => set("imageUrl", e.target.value.trim())} aria-invalid={!!errors.imageUrl} />
@@ -256,25 +257,25 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
             <FieldError message={errors.imageUrl} />
             <p className="text-xs leading-5 text-muted-foreground">
-              صوّر الصفحة الرئيسية بعرض ديسكتوب (١٤٤٠ مثلًا). لو الصورة طويلة (Full page) هتنزل لوحدها لتحت لما الزائر يقف على الكارت.
+              {tr("صوّر الصفحة الرئيسية بعرض ديسكتوب (١٤٤٠ مثلًا). لو الصورة طويلة (Full page) هتنزل لوحدها لتحت لما الزائر يقف على الكارت.")}
             </p>
           </div>
 
           <label className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5 text-sm">
             <span>
-              <span className="block font-medium">ظاهر في الصفحة الرئيسية</span>
-              <span className="text-xs text-muted-foreground">اقفله لو عايز تجهّزه وتنشره بعدين.</span>
+              <span className="block font-medium">{tr("ظاهر في الصفحة الرئيسية")}</span>
+              <span className="text-xs text-muted-foreground">{tr("اقفله لو عايز تجهّزه وتنشره بعدين.")}</span>
             </span>
             <Switch checked={form.published} onCheckedChange={(v) => set("published", v)} />
           </label>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={busy}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button type="submit" disabled={busy || looking}>
               {saving && <Loader2 className="size-4 animate-spin" />}
-              {id ? "احفظ" : "أضف المثال"}
+              {id ? tr("احفظ") : tr("أضف المثال")}
             </Button>
           </DialogFooter>
         </form>
@@ -285,5 +286,5 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="text-xs text-(--sys-red)">{message}</p>;
+  return <p className="text-xs text-(--sys-red)">{trv(message)}</p>;
 }

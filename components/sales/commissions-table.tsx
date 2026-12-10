@@ -7,6 +7,7 @@ import { formatRateBps, type SalesTier } from "@/lib/sales/rules";
 import { COMMISSION_STATUS_META, KIND_LABELS, fmtCohort, fmtDate, fmtEligibleThrough, fmtMoney, fmtNum } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
 import { TIER } from "./tier";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 type Row = Awaited<ReturnType<typeof listCommissions>>["rows"][number];
 
@@ -37,9 +38,9 @@ export function CommissionsTable({ rows, showRep = false, actions }: { rows: Row
         const dead = row.status === "REJECTED" || row.status === "REVERSED";
         const repName = row.salesRep.user.name ?? row.salesRep.user.email;
         const notes = [
-          row.payout && `اتصرفت ${fmtDate(row.payout.paidAt)}`,
-          row.adjustments.length > 0 && `أصلية ${fmtMoney(row.amount)} و${fmtNum(row.adjustments.length)} تسوية`,
-          row.statusReason,
+          row.payout && tr("اتصرفت {0}", fmtDate(row.payout.paidAt)),
+          row.adjustments.length > 0 && tr("أصلية {0} و{1} تسوية", fmtMoney(row.amount), fmtNum(row.adjustments.length)),
+          row.statusReason && trv(row.statusReason),
         ].filter(Boolean);
 
         return (
@@ -52,10 +53,10 @@ export function CommissionsTable({ rows, showRep = false, actions }: { rows: Row
               <p className="truncate text-[15px] font-semibold">{bonus ? (campaignLabel ?? KIND_LABELS.BONUS) : title}</p>
               <p className="truncate text-[13px] text-muted-foreground">
                 {bonus ? (
-                  <>اتحقق مع دفعة {title}</>
+                  <>{tr("اتحقق مع دفعة {0}", title)}</>
                 ) : (
                   <>
-                    {KIND_LABELS[row.kind]} · <span dir="ltr">{formatRateBps(row.rateBps)}</span> من {fmtMoney(row.basisAmount)}
+                    {KIND_LABELS[row.kind]} · <span dir="ltr">{formatRateBps(row.rateBps)}</span> {tr("من")} {fmtMoney(row.basisAmount)}
                   </>
                 )}
                 {" · "}
@@ -81,16 +82,16 @@ export function CommissionsTable({ rows, showRep = false, actions }: { rows: Row
                 {row.tier && (
                   <p className={cn("flex items-center gap-1.5 truncate text-[12px] text-muted-foreground", TIER[row.tier as SalesTier].color)}>
                     <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-(--tier)" />
-                    {TIER[row.tier as SalesTier].number} · العميل {fmtNum(row.customerPosition ?? 0)}
+                    {TIER[row.tier as SalesTier].number} {tr("· العميل")} {fmtNum(row.customerPosition ?? 0)}
                   </p>
                 )}
               </div>
             )}
 
             <div className="hidden w-44 shrink-0 lg:block">
-              <p className="truncate text-[13px] text-foreground/80">دفعة {fmtCohort(row.cohortMonth)}</p>
-              <p className="truncate text-[12px] text-muted-foreground">مؤهل لحد {fmtEligibleThrough(row.eligibleUntil)}</p>
-              <p dir="ltr" className="text-right font-mono text-[11px] text-(--label-3)" title="مرجع حركة الرصيد (SUBSCRIPTION_CHARGE)">
+              <p className="truncate text-[13px] text-foreground/80">{tr("دفعة {0}", fmtCohort(row.cohortMonth))}</p>
+              <p className="truncate text-[12px] text-muted-foreground">{tr("مؤهل لحد {0}", fmtEligibleThrough(row.eligibleUntil))}</p>
+              <p dir="ltr" className="text-start font-mono text-[11px] text-(--label-3)" title={tr("مرجع حركة الرصيد (SUBSCRIPTION_CHARGE)")}>
                 {row.balanceTransactionId.slice(0, 8)}
               </p>
             </div>

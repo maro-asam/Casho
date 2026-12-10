@@ -3,11 +3,12 @@ import { Megaphone, Pin, Sparkles, TriangleAlert, type LucideIcon } from "lucide
 import type { Announcement } from "@/lib/sales/campaign-queries";
 import { fmtDayMonth, fmtRelativeDays } from "@/lib/sales/format";
 import { cn } from "@/lib/utils";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 export const ANNOUNCEMENT_TONE: Record<string, { label: string; icon: LucideIcon; tile: string }> = {
-  INFO: { label: "معلومة", icon: Megaphone, tile: "bg-linear-to-b from-primary/85 to-primary" },
-  PROMO: { label: "عرض", icon: Sparkles, tile: "bg-linear-to-b from-[#a855f7] to-[#7c3aed]" },
-  ALERT: { label: "تنبيه", icon: TriangleAlert, tile: "bg-linear-to-b from-(--sys-orange)/85 to-(--sys-orange)" },
+  INFO: { get label() { return tr("معلومة"); }, icon: Megaphone, tile: "bg-linear-to-b from-primary/85 to-primary" },
+  PROMO: { get label() { return bilingual({ ar: "عرض", en: "Offer" }); }, icon: Sparkles, tile: "bg-linear-to-b from-[#a855f7] to-[#7c3aed]" },
+  ALERT: { get label() { return tr("تنبيه"); }, icon: TriangleAlert, tile: "bg-linear-to-b from-(--sys-orange)/85 to-(--sys-orange)" },
 };
 
 const NEW_FOR_MS = 3 * 86_400_000;
@@ -56,16 +57,16 @@ export function AnnouncementCard({
             {isNew && (
               <span className="inline-flex items-center gap-1 font-semibold text-foreground/80">
                 <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-                جديد
+                {tr("جديد")}
               </span>
             )}
             {a.pinned && (
               <span className="inline-flex items-center gap-1">
                 <Pin className="size-3" strokeWidth={2.2} />
-                مثبّت
+                {tr("مثبّت")}
               </span>
             )}
-            {a.expiresAt && <span>{expired ? "انتهى" : `ظاهر لحد ${fmtDayMonth(new Date(a.expiresAt.getTime() - 1))}`}</span>}
+            {a.expiresAt && <span>{expired ? tr("انتهى") : tr("ظاهر لحد {0}", fmtDayMonth(new Date(a.expiresAt.getTime() - 1)))}</span>}
           </div>
         )}
         {actions && <div className="mt-3 flex flex-wrap items-center gap-2">{actions}</div>}

@@ -1,9 +1,10 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Under the section title and tabs (the layout stays): tiles, then a list card in the pages' shape. */
 export default function Loading() {
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="جاري التحميل">
+    <div className="space-y-6" aria-busy="true" aria-label={tr("جاري التحميل")}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="apple-card space-y-3 px-5 py-4">

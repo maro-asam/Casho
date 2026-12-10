@@ -16,6 +16,7 @@ import { DangerDelete } from "../../_components/danger-delete";
 import { adminDeleteUserAction } from "@/actions/admin/admin-delete.actions";
 import { getUserDeletionCheck } from "@/lib/admin/deletion";
 import { ROLE_META, SUBSCRIPTION_META, deviceLabel, fmtDate, fmtDateTime, fmtMoney, fmtRelative, securityEventMeta } from "../../_lib/format";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
 
 type PageProps = { params: Promise<{ userId: string }> };
 
@@ -23,10 +24,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   await requireAdminPage(); // the title names the account / store
   const { userId } = await params;
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, email: true } });
-  return { title: user ? (user.name ?? user.email) : "مستخدم" };
+  return { title: user ? (user.name ?? user.email) : tr("مستخدم") };
 }
 
-const ROLE_OPTIONS = ([UserRole.USER, UserRole.MEDIA_BUYER, UserRole.ADMIN, UserRole.SUPER_ADMIN] as const).map((value) => ({ value, ...ROLE_META[value] }));
+const roleOptions = () => ([UserRole.USER, UserRole.MEDIA_BUYER, UserRole.ADMIN, UserRole.SUPER_ADMIN] as const).map((value) => ({ value, ...ROLE_META[value] }));
 
 export default async function AdminUserPage({ params }: PageProps) {
   const { userId } = await params;
@@ -68,27 +69,27 @@ export default async function AdminUserPage({ params }: PageProps) {
   const activeSessions = user.sessions.filter((s) => s.expiresAt > now);
   const isSelf = viewer.id === user.id;
   const canEditRole = viewer.role === UserRole.SUPER_ADMIN && !isSelf && user.role !== UserRole.SALES;
-  const signIn = [user.password && "كلمة مرور", user.googleId && "Google"].filter(Boolean).join(" + ") || "—";
+  const signIn = [user.password && tr("كلمة مرور"), user.googleId && "Google"].filter(Boolean).join(" + ") || "—";
   // Stores they work in as a team member (not owner).
   const memberships = user.storeMembers.filter((m) => !user.stores.some((s) => s.slug === m.store.slug));
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/users">كل المستخدمين</BackLink>
+      <BackLink href="/admin/users">{tr("كل المستخدمين")}</BackLink>
 
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight">{user.name ?? "بدون اسم"}</h1>
-            {isSelf && <StatusText tone="info">ده حسابك</StatusText>}
+            <h1 className="text-2xl font-bold tracking-tight">{user.name ?? tr("بدون اسم")}</h1>
+            {isSelf && <StatusText tone="info">{tr("ده حسابك")}</StatusText>}
           </div>
           <p className="text-sm text-muted-foreground">
-            <span dir="ltr">{user.email}</span> · سجّل {fmtDate(user.createdAt)}
+            <span dir="ltr">{user.email}</span> {tr("· سجّل")} {fmtDate(user.createdAt)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {canEditRole ? (
-            <StatusMenu value={user.role} options={ROLE_OPTIONS} action={setUserRoleAction.bind(null, user.id)} label="تغيير الصلاحية" />
+            <StatusMenu value={user.role} options={roleOptions()} action={setUserRoleAction.bind(null, user.id)} label={tr("تغيير الصلاحية")} />
           ) : (
             <StatusText tone={ROLE_META[user.role].tone}>{ROLE_META[user.role].label}</StatusText>
           )}
@@ -98,14 +99,14 @@ export default async function AdminUserPage({ params }: PageProps) {
               variant="destructive"
               disabled={activeSessions.length === 0}
               confirm={{
-                title: "تسجيل خروج من كل الأجهزة؟",
-                description: `هيتقفل ${activeSessions.length} جلسة مفتوحة، والمستخدم هيحتاج يسجّل دخول تاني. استخدمها لو الحساب ممكن يكون اتسرق.`,
-                confirmLabel: "اقفل الجلسات",
+                title: tr("تسجيل خروج من كل الأجهزة؟"),
+                description: tr("هيتقفل {0} جلسة مفتوحة، والمستخدم هيحتاج يسجّل دخول تاني. استخدمها لو الحساب ممكن يكون اتسرق.", activeSessions.length),
+                confirmLabel: tr("اقفل الجلسات"),
                 destructive: true,
               }}
             >
               <LogOut className="size-3.5" />
-              اقفل كل الجلسات
+              {tr("اقفل كل الجلسات")}
             </ActionButton>
           )}
         </div>
@@ -113,17 +114,17 @@ export default async function AdminUserPage({ params }: PageProps) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <Panel title="المتاجر" description="المتاجر اللي الحساب ده مالكها." flush>
+          <Panel title={tr("المتاجر")} description={tr("المتاجر اللي الحساب ده مالكها.")} flush>
             {user.stores.length === 0 ? (
-              <PanelEmpty>الحساب ده معندوش متجر.</PanelEmpty>
+              <PanelEmpty>{tr("الحساب ده معندوش متجر.")}</PanelEmpty>
             ) : (
               <table className="w-full text-sm">
                 <thead>
                   <tr className={theadRow}>
-                    <th className={cn(th, "ps-4")}>المتجر</th>
-                    <th className={th}>الاشتراك</th>
-                    <th className={cn(th, "hidden sm:table-cell")}>الباقة</th>
-                    <th className={cn(th, "pe-4 text-left")}>الرصيد</th>
+                    <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
+                    <th className={th}>{tr("الاشتراك")}</th>
+                    <th className={cn(th, "hidden sm:table-cell")}>{tr("الباقة")}</th>
+                    <th className={cn(th, "pe-4 text-end")}>{tr("الرصيد")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -141,7 +142,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                         <StatusText tone={SUBSCRIPTION_META[s.subscriptionStatus].tone}>{SUBSCRIPTION_META[s.subscriptionStatus].label}</StatusText>
                       </td>
                       <td className="hidden py-3 sm:table-cell">{s.plan?.name ?? "—"}</td>
-                      <td className="py-3 pe-4 text-left tabular-nums">{fmtMoney(s.balance)}</td>
+                      <td className="py-3 pe-4 text-end tabular-nums">{fmtMoney(s.balance)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -149,7 +150,7 @@ export default async function AdminUserPage({ params }: PageProps) {
             )}
             {memberships.length > 0 && (
               <div className="border-t border-border px-4 py-3 text-sm">
-                <p className="mb-1 text-xs text-muted-foreground">عضو في فريق:</p>
+                <p className="mb-1 text-xs text-muted-foreground">{tr("عضو في فريق:")}</p>
                 <div className="flex flex-wrap gap-2">
                   {memberships.map((m) => (
                     <Link key={m.store.slug} href={`/admin/stores/${m.store.slug}`} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">
@@ -161,9 +162,9 @@ export default async function AdminUserPage({ params }: PageProps) {
             )}
           </Panel>
 
-          <Panel title="الجلسات المفتوحة" description="الأجهزة اللي مسجّلة دخول دلوقتي." flush>
+          <Panel title={tr("الجلسات المفتوحة")} description={tr("الأجهزة اللي مسجّلة دخول دلوقتي.")} flush>
             {activeSessions.length === 0 ? (
-              <PanelEmpty>مفيش جلسات مفتوحة.</PanelEmpty>
+              <PanelEmpty>{tr("مفيش جلسات مفتوحة.")}</PanelEmpty>
             ) : (
               <ul className="divide-y divide-border">
                 {activeSessions.map((s) => (
@@ -174,7 +175,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">{deviceLabel(s.userAgent)}</p>
                       <p className="text-xs text-muted-foreground">
-                        <span dir="ltr">{s.ipAddress ?? "IP غير معروف"}</span> · بدأت {fmtDate(s.createdAt)}
+                        <span dir="ltr">{s.ipAddress ?? tr("IP غير معروف")}</span> {tr("· بدأت")} {fmtDate(s.createdAt)}
                       </p>
                     </div>
                     <span className="shrink-0 text-xs text-muted-foreground">{fmtRelative(s.lastUsedAt, now)}</span>
@@ -185,16 +186,16 @@ export default async function AdminUserPage({ params }: PageProps) {
           </Panel>
 
           <Panel
-            title="سجل الأمان"
+            title={tr("سجل الأمان")}
             flush
             actions={
               <Link href={`/admin/security?q=${encodeURIComponent(user.email)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-                السجل كامل <ArrowUpRight className="size-3" />
+                {tr("السجل كامل")} <ArrowUpRight className="size-3" />
               </Link>
             }
           >
             {user.securityLogs.length === 0 ? (
-              <PanelEmpty>مفيش أحداث مسجّلة.</PanelEmpty>
+              <PanelEmpty>{tr("مفيش أحداث مسجّلة.")}</PanelEmpty>
             ) : (
               <ul className="divide-y divide-border">
                 {user.securityLogs.map((log) => {
@@ -214,38 +215,38 @@ export default async function AdminUserPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-6">
-          <Panel title="بيانات الحساب">
+          <Panel title={tr("بيانات الحساب")}>
             <Fields
               rows={[
-                { label: "البريد", value: user.email, ltr: true },
+                { label: tr("البريد"), value: user.email, ltr: true },
                 {
-                  label: "البريد متأكد",
+                  label: tr("البريد متأكد"),
                   value: user.emailVerified ? (
-                    "أيوه"
+                    tr("أيوه")
                   ) : (
                     <span className="inline-flex items-center gap-2">
-                      لأ
+                      {tr("لأ")}
                       <ActionButton action={markUserEmailVerifiedAction.bind(null, user.id)} size="xs" variant="ghost" className="h-6 px-1.5 text-xs">
                         <MailCheck className="size-3" />
-                        أكّده
+                        {tr("أكّده")}
                       </ActionButton>
                     </span>
                   ),
                 },
-                { label: "الموبايل", value: user.phone_number ?? "—", ltr: !!user.phone_number },
-                { label: "طريقة الدخول", value: signIn },
-                { label: "الدولة", value: user.country ?? "—" },
-                { label: "نوع النشاط", value: user.businessType ?? "—" },
-                { label: "كود الإحالة", value: user.referralCode ?? "—", ltr: !!user.referralCode },
+                { label: tr("الموبايل"), value: user.phone_number ?? "—", ltr: !!user.phone_number },
+                { label: tr("طريقة الدخول"), value: signIn },
+                { label: tr("الدولة"), value: user.country ?? "—" },
+                { label: tr("نوع النشاط"), value: user.businessType ?? "—" },
+                { label: tr("كود الإحالة"), value: user.referralCode ?? "—", ltr: !!user.referralCode },
               ]}
             />
           </Panel>
 
-          <Panel title="مصدر التسجيل">
+          <Panel title={tr("مصدر التسجيل")}>
             <Fields
               rows={[
                 {
-                  label: "مندوب المبيعات",
+                  label: tr("مندوب المبيعات"),
                   value: user.salesAttribution ? (
                     <Link href={`/admin/sales/reps/${user.salesAttribution.salesRep.id}`} className="text-primary hover:underline">
                       {user.salesAttribution.salesRep.user.name ?? user.salesAttribution.salesRep.user.email}
@@ -255,7 +256,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                   ),
                 },
                 {
-                  label: "دعوة من تاجر",
+                  label: tr("دعوة من تاجر"),
                   value: user.referredBy ? (
                     <Link href={`/admin/users/${user.referredBy.id}`} className="text-primary hover:underline">
                       {user.referredBy.name ?? user.referredBy.email}
@@ -268,29 +269,29 @@ export default async function AdminUserPage({ params }: PageProps) {
             />
             {user.salesRep && (
               <Link href={`/admin/sales/reps/${user.salesRep.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
-                ملف المندوب <ArrowUpRight className="size-3" />
+                {tr("ملف المندوب")} <ArrowUpRight className="size-3" />
               </Link>
             )}
           </Panel>
 
           <DangerDelete
-            noun="الحساب"
+            noun={bilingual({ ar: "الحساب", en: "this account" })}
             confirmValue={user.email}
-            confirmLabel="البريد"
+            confirmLabel={tr("البريد")}
             blockers={deletion.blockers}
             hardBlockers={deletion.hardBlockers}
             canForce={viewer.role === UserRole.SUPER_ADMIN}
             forceConsequences={[
-              "سجل رصيد متاجره وعمولات المندوب ومكافآت الإحالة — التقارير هتتحسب من غيرها",
-              "ملخص الفلوس اللي اتمسحت بيتسجل في سجل الأمان",
+              tr("سجل رصيد متاجره وعمولات المندوب ومكافآت الإحالة — التقارير هتتحسب من غيرها"),
+              tr("ملخص الفلوس اللي اتمسحت بيتسجل في سجل الأمان"),
             ]}
-            alternative="بدل الحذف: اقفل كل الجلسات، وألغِ اشتراك متاجره من صفحة المتجر."
+            alternative={tr("بدل الحذف: اقفل كل الجلسات، وألغِ اشتراك متاجره من صفحة المتجر.")}
             consequences={[
-              "الحساب وجلساته وإشعاراته",
+              tr("الحساب وجلساته وإشعاراته"),
               deletion.stores.length
-                ? `متاجره (${deletion.stores.map((s) => s.name).join("، ")}) بكل بياناتها وصورها على Cloudinary`
-                : "مفيش متاجر مملوكة للحساب",
-              "عضويته في فرق المتاجر التانية",
+                ? tr("متاجره ({0}) بكل بياناتها وصورها على Cloudinary", deletion.stores.map((s) => s.name).join(tr("، ")))
+                : tr("مفيش متاجر مملوكة للحساب"),
+              tr("عضويته في فرق المتاجر التانية"),
             ]}
             action={adminDeleteUserAction.bind(null, user.id)}
             redirectTo="/admin/users"
@@ -298,11 +299,11 @@ export default async function AdminUserPage({ params }: PageProps) {
 
           {user.role === UserRole.SALES && (
             <p className="rounded-[12px] bg-(--fill-3) p-3 text-xs leading-5 text-muted-foreground">
-              صلاحية المندوب وإيقافه بيتداروا من صفحة فريق المبيعات.
+              {tr("صلاحية المندوب وإيقافه بيتداروا من صفحة فريق المبيعات.")}
             </p>
           )}
           {viewer.role !== UserRole.SUPER_ADMIN && user.role !== UserRole.SALES && (
-            <p className="rounded-[12px] bg-(--fill-3) p-3 text-xs leading-5 text-muted-foreground">تغيير الصلاحيات متاح للسوبر أدمن بس.</p>
+            <p className="rounded-[12px] bg-(--fill-3) p-3 text-xs leading-5 text-muted-foreground">{tr("تغيير الصلاحيات متاح للسوبر أدمن بس.")}</p>
           )}
         </div>
       </div>

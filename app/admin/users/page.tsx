@@ -21,12 +21,17 @@ import { cn } from "@/lib/utils";
 import { th, theadRow } from "../_components/admin-ui";
 import { ROLE_META, fmtDate, fmtRelative, pickEnum } from "../_lib/format";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr, bilingual } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "المستخدمين" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("المستخدمين") };
+}
 
 const PAGE_SIZE = 25;
 const BASE_PATH = "/admin/users";
-const STORE_FILTER = { with: "عنده متجر", without: "من غير متجر", unverified: "بريد مش متأكد" } as const;
+const STORE_FILTER = { get with() { return tr("عنده متجر"); }, get without() { return tr("من غير متجر"); }, get unverified() { return tr("بريد مش متأكد"); } } as const;
 
 export default async function AdminUsersPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await requireAdminPage();
@@ -83,16 +88,16 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
 
   return (
     <div className="space-y-6">
-      <PageHeader title="المستخدمين" description="كل الحسابات على المنصة: تجار، أدمن، ومندوبين. افتح الحساب عشان تشوف جلساته ونشاطه." />
+      <PageHeader title={tr("المستخدمين")} description={tr("كل الحسابات على المنصة: تجار، أدمن، ومندوبين. افتح الحساب عشان تشوف جلساته ونشاطه.")} />
 
       <div className="space-y-4">
         <Segmented
-          label="الدور"
+          label={tr("الدور")}
           param="role"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
             ...(Object.keys(ROLE_META) as UserRole[]).map((r) => ({ label: ROLE_META[r].label, value: r, count: counts[r] ?? 0 })),
           ]}
         />
@@ -100,25 +105,25 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
         <ListCard
           toolbar={
             <>
-              <SearchInput placeholder="ابحث بالاسم أو البريد أو الموبايل أو المتجر" className="sm:max-w-sm" />
-              <SelectFilter param="has" allLabel="كل الحسابات" label="فلتر الحساب" options={Object.entries(STORE_FILTER).map(([value, label]) => ({ value, label }))} />
+              <SearchInput placeholder={tr("ابحث بالاسم أو البريد أو الموبايل أو المتجر")} className="sm:max-w-sm" />
+              <SelectFilter param="has" allLabel={tr("كل الحسابات")} label={tr("فلتر الحساب")} options={Object.entries(STORE_FILTER).map(([value, label]) => ({ value, label }))} />
             </>
           }
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="مستخدم" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("مستخدم")} />}
         >
           {users.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش مستخدمين بالفلاتر دي"
+                title={tr("مفيش مستخدمين بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={Users} title="مفيش مستخدمين لسه" />
+              <Unavailable icon={Users} title={tr("مفيش مستخدمين لسه")} />
             )
           ) : (
             <>
@@ -126,12 +131,12 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={theadRow}>
-                      <th className={cn(th, "ps-4")}>المستخدم</th>
-                      <th className={cn(th, "hidden lg:table-cell")}>الموبايل</th>
-                      <th className={th}>الدور</th>
-                      <th className={th}>المتاجر</th>
-                      <th className={cn(th, "hidden xl:table-cell")}>آخر نشاط</th>
-                      <th className={cn(th, "pe-4 text-left")}>سجّل</th>
+                      <th className={cn(th, "ps-4")}>{tr("المستخدم")}</th>
+                      <th className={cn(th, "hidden lg:table-cell")}>{tr("الموبايل")}</th>
+                      <th className={th}>{tr("الدور")}</th>
+                      <th className={th}>{tr("المتاجر")}</th>
+                      <th className={cn(th, "hidden xl:table-cell")}>{tr("آخر نشاط")}</th>
+                      <th className={cn(th, "pe-4 text-end")}>{bilingual({ ar: "سجّل", en: "Joined" })}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -139,15 +144,15 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                       <tr key={u.id} className="relative transition-colors hover:bg-muted/40">
                         <td className="max-w-72 py-3 ps-4">
                           <Link href={`${BASE_PATH}/${u.id}`} className="block truncate font-medium after:absolute after:inset-0">
-                            {u.name ?? "بدون اسم"}
+                            {u.name ?? tr("بدون اسم")}
                           </Link>
                           <p className="truncate text-xs text-muted-foreground" dir="ltr">
                             {u.email}
-                            {!u.emailVerified && <span className="ms-1 text-amber-600 dark:text-amber-400">• غير متأكد</span>}
+                            {!u.emailVerified && <span className="ms-1 text-amber-600 dark:text-amber-400">{tr("• غير متأكد")}</span>}
                           </p>
                         </td>
                         <td className="hidden py-3 text-muted-foreground lg:table-cell" dir="ltr">
-                          <span className="block text-right">{u.phone_number ?? "—"}</span>
+                          <span className="block text-start">{u.phone_number ?? "—"}</span>
                         </td>
                         <td className="py-3">
                           <StatusText tone={ROLE_META[u.role].tone}>{ROLE_META[u.role].label}</StatusText>
@@ -163,7 +168,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                           )}
                         </td>
                         <td className="hidden py-3 text-muted-foreground xl:table-cell">{u.sessions[0] ? fmtRelative(u.sessions[0].lastUsedAt, now) : "—"}</td>
-                        <td className="py-3 pe-4 text-left text-muted-foreground">{fmtDate(u.createdAt)}</td>
+                        <td className="py-3 pe-4 text-end text-muted-foreground">{fmtDate(u.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -175,7 +180,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                   <li key={u.id} className="relative px-4 py-3">
                     <div className="flex items-start justify-between gap-3">
                       <Link href={`${BASE_PATH}/${u.id}`} className="min-w-0 truncate font-medium after:absolute after:inset-0">
-                        {u.name ?? "بدون اسم"}
+                        {u.name ?? tr("بدون اسم")}
                       </Link>
                       <StatusText tone={ROLE_META[u.role].tone}>{ROLE_META[u.role].label}</StatusText>
                     </div>
@@ -183,7 +188,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                       {u.email}
                     </p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {u.stores[0]?.name ?? "من غير متجر"} · سجّل {fmtDate(u.createdAt)}
+                      {tr("{0} · سجّل {1}", u.stores[0]?.name ?? tr("من غير متجر"), fmtDate(u.createdAt))}
                     </p>
                   </li>
                 ))}

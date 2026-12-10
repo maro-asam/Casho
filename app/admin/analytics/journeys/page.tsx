@@ -9,12 +9,13 @@ import { BarList } from "../_components/bar-list";
 import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { channelLabel, countryName, deviceLabel, eventLabel, flagOf, fmtDateTime, fmtDuration, fmtNum, pathLabel } from "../_lib/format";
+import { tr, isRtl, bilingual } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
 /** "⚑ cta_clicked:signup" → "ضغط زرار التسجيل"-style label; pages stay paths. */
 function stepLabel(step: string) {
-  if (step === "(exit)") return "خرج";
+  if (step === "(exit)") return tr("خرج");
   if (!step.startsWith("⚑ ")) return pathLabel(step);
   const [name, detail] = step.slice(2).split(":");
   return `${eventLabel(name)}${detail ? ` (${detail})` : ""}`;
@@ -33,9 +34,9 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
       <Toolbar filter={f} report="journeys" />
 
       <Section
-        title="أشهر المسارات"
-        subtitle={`أول ٥ خطوات من كل زيارة · محسوبة على ${fmtNum(j.sampled)} زيارة${j.capped ? " (آخر ٥٬٠٠٠ في الفترة)" : ""}`}
-        info={<p>الخطوة = صفحة اتفتحت أو حاجة مهمة اتعملت (ضغط CTA، إرسال فورم، تسجيل، طلب…). الصفحة لو اتكررت ورا بعض بتتحسب مرة. «خرج» = الزيارة خلصت قبل ٥ خطوات.</p>}
+        title={tr("أشهر المسارات")}
+        subtitle={tr("أول ٥ خطوات من كل زيارة · محسوبة على {0} زيارة{1}", fmtNum(j.sampled), j.capped ? tr(" (آخر ٥٬٠٠٠ في الفترة)") : "")}
+        info={<p>{tr("الخطوة = صفحة اتفتحت أو حاجة مهمة اتعملت (ضغط CTA، إرسال فورم، تسجيل، طلب…). الصفحة لو اتكررت ورا بعض بتتحسب مرة. «خرج» = الزيارة خلصت قبل ٥ خطوات.")}</p>}
         flush
       >
         {j.paths.length ? (
@@ -46,7 +47,7 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
                 <span className="flex min-w-0 flex-wrap items-center gap-1.5 text-[13px]">
                   {p.steps.map((s, k) => (
                     <span key={k} className="flex items-center gap-1.5">
-                      {k > 0 && <span className="text-(--label-3)">←</span>}
+                      {k > 0 && <span className="text-(--label-3)">{isRtl() ? "←" : "→"}</span>}
                       <span
                         dir="auto"
                         className={
@@ -66,18 +67,18 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
             ))}
           </ol>
         ) : (
-          <Unavailable icon={Route} title="مفيش زيارات في الفترة دي" className="py-12" />
+          <Unavailable icon={Route} title={tr("مفيش زيارات في الفترة دي")} className="py-12" />
         )}
       </Section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Section title="أول صفحة" subtitle="الزيارات بدأت منين" flush>
-          <BarList valueLabel="زيارات" items={j.entries.map((e) => ({ key: e.key, label: <span dir="auto">{pathLabel(e.key)}</span>, value: e.sessions }))} />
+        <Section title={tr("أول صفحة")} subtitle={tr("الزيارات بدأت منين")} flush>
+          <BarList valueLabel={tr("زيارات")} items={j.entries.map((e) => ({ key: e.key, label: <span dir="auto">{pathLabel(e.key)}</span>, value: e.sessions }))} />
         </Section>
-        <Section title="آخر صفحة قبل ما يمشوا" flush>
-          <BarList valueLabel="زيارات" items={j.exits.map((e) => ({ key: e.key, label: <span dir="auto">{pathLabel(e.key)}</span>, value: e.sessions }))} />
+        <Section title={tr("آخر صفحة قبل ما يمشوا")} flush>
+          <BarList valueLabel={tr("زيارات")} items={j.exits.map((e) => ({ key: e.key, label: <span dir="auto">{pathLabel(e.key)}</span>, value: e.sessions }))} />
         </Section>
-        <Section title="بعد أول صفحة راحوا فين" subtitle="لأكتر ٣ صفحات دخول" flush>
+        <Section title={tr("بعد أول صفحة راحوا فين")} subtitle={tr("لأكتر ٣ صفحات دخول")} flush>
           <div className="space-y-3 px-5 pb-5">
             {j.firstSteps.map((fs) => (
               <div key={fs.from} className="space-y-1">
@@ -88,7 +89,7 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
                   {fs.next.map((n) => (
                     <li key={n.to} className="flex justify-between gap-2">
                       <span className="truncate" dir="auto">
-                        ← {stepLabel(n.to)}
+                        {isRtl() ? "←" : "→"} {stepLabel(n.to)}
                       </span>
                       <span className="tabular-nums">{fmtNum(n.count)}</span>
                     </li>
@@ -101,36 +102,36 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
       </div>
 
       <Section
-        title="زيارات بعينها"
-        subtitle={viewer.superAdmin ? "كل فتح لزيارة بيتسجل في سجل الأمان" : undefined}
+        title={tr("زيارات بعينها")}
+        subtitle={viewer.superAdmin ? tr("كل فتح لزيارة بيتسجل في سجل الأمان") : undefined}
         flush
         actions={
           viewer.superAdmin ? (
             <Segmented
-              label="القائمة"
+              label={tr("القائمة")}
               param="list"
               basePath="/admin/analytics/journeys"
               searchParams={sp}
               segments={[
-                { label: "كل الزيارات", value: undefined },
-                { label: "اللي حوّلت", value: "converted" },
+                { label: tr("كل الزيارات"), value: undefined },
+                { label: tr("اللي حوّلت"), value: "converted" },
               ]}
             />
           ) : null
         }
       >
         {!viewer.superAdmin || !list ? (
-          <Unavailable icon={Lock} title="للسوبر أدمن بس" description="الرحلات الفردية بيانات حساسة، فمتاحة للسوبر أدمن، وكل فتح بيتسجل." className="py-10" />
+          <Unavailable icon={Lock} title={tr("للسوبر أدمن بس")} description={tr("الرحلات الفردية بيانات حساسة، فمتاحة للسوبر أدمن، وكل فتح بيتسجل.")} className="py-10" />
         ) : list.rows.length ? (
           <>
-            <DataTable minWidth={900} head={["البداية", "دخل من", "خرج من", "صفحات", "تفاعل", "المصدر", "الجهاز", "المكان"]}>
+            <DataTable minWidth={900} head={[tr("البداية"), tr("دخل من"), tr("خرج من"), tr("صفحات"), tr("تفاعل"), tr("المصدر"), tr("الجهاز"), bilingual({ ar: "المكان", en: "Location" })]}>
               {list.rows.map((r) => (
                 <tr key={r.id} className="hover:bg-muted/40">
                   <td className="whitespace-nowrap">
                     <Link href={`/admin/analytics/journeys/${r.id}${filterParams(f)}`} className="font-medium text-primary">
                       {fmtDateTime(r.startedAt)}
                     </Link>
-                    {r.converted && <span className="ms-1.5 text-[11px] text-(--sys-green)">● حوّل</span>}
+                    {r.converted && <span className="ms-1.5 text-[11px] text-(--sys-green)">{tr("● حوّل")}</span>}
                     {r.storeName && <span className="block text-[12px] text-muted-foreground">{r.storeName}</span>}
                   </td>
                   <td className="max-w-48 truncate" dir="auto">
@@ -149,15 +150,15 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
                 </tr>
               ))}
             </DataTable>
-            <Pager page={page} pageSize={list.pageSize} total={list.total} basePath="/admin/analytics/journeys" searchParams={sp} noun="زيارة" />
+            <Pager page={page} pageSize={list.pageSize} total={list.total} basePath="/admin/analytics/journeys" searchParams={sp} noun={tr("زيارة")} />
           </>
         ) : (
-          <p className="px-5 pb-6 text-[14px] text-muted-foreground">مفيش زيارات بالفلتر ده.</p>
+          <p className="px-5 pb-6 text-[14px] text-muted-foreground">{tr("مفيش زيارات بالفلتر ده.")}</p>
         )}
       </Section>
 
       <Note className="px-1">
-        الرحلات الفردية بتتمسح تلقائيًا بعد {fmtNum(settings.rawRetentionDays)} يوم (تفاصيل الصفحات والأحداث) و{fmtNum(settings.sessionRetentionDays)} يوم (ملخص الزيارة). الزائر رقم عشوائي — مفيش اسم ولا إيميل ولا IP.
+        {tr("الرحلات الفردية بتتمسح تلقائيًا بعد {0} يوم (تفاصيل الصفحات والأحداث) و{1} يوم (ملخص الزيارة). الزائر رقم عشوائي — مفيش اسم ولا إيميل ولا IP.", fmtNum(settings.rawRetentionDays), fmtNum(settings.sessionRetentionDays))}
       </Note>
     </div>
   );

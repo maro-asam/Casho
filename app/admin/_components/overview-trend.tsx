@@ -7,20 +7,21 @@ import { LineChart } from "lucide-react";
 import { SegmentedButtons, Unavailable } from "@/components/saas-page";
 import { fmtMoney, fmtMoneyCompact, fmtNum } from "../_lib/format";
 import type { MonthPoint } from "../_lib/overview-data";
+import { tr, tdir } from "@/lib/i18n/dashboard";
 
 type Metric = "subscriptions" | "profit" | "topups" | "newStores";
 
 const METRICS: Record<Metric, { label: string; format: (v: number) => string; axis: (v: number) => string; note: string }> = {
-  subscriptions: { label: "إيراد الاشتراكات", format: fmtMoney, axis: fmtMoneyCompact, note: "خصومات الاشتراك ناقص المرتجع" },
-  profit: { label: "صافي الربح", format: fmtMoney, axis: fmtMoneyCompact, note: "الإيراد ناقص عمولات فريق المبيعات" },
-  topups: { label: "شحن الرصيد", format: fmtMoney, axis: fmtMoneyCompact, note: "كل الشحنات اللي دخلت أرصدة المتاجر" },
-  newStores: { label: "متاجر جديدة", format: fmtNum, axis: fmtNum, note: "متاجر اتعملت في الشهر" },
+  subscriptions: { get label() { return tr("إيراد الاشتراكات"); }, format: fmtMoney, axis: fmtMoneyCompact, get note() { return tr("خصومات الاشتراك ناقص المرتجع"); } },
+  profit: { get label() { return tr("صافي الربح"); }, format: fmtMoney, axis: fmtMoneyCompact, get note() { return tr("الإيراد ناقص عمولات فريق المبيعات"); } },
+  topups: { get label() { return tr("شحن الرصيد"); }, format: fmtMoney, axis: fmtMoneyCompact, get note() { return tr("كل الشحنات اللي دخلت أرصدة المتاجر"); } },
+  newStores: { get label() { return tr("متاجر جديدة"); }, format: fmtNum, axis: fmtNum, get note() { return tr("متاجر اتعملت في الشهر"); } },
 };
 
 function ChartTooltip({ active, payload, label, metric }: { active?: boolean; payload?: { value?: number }[]; label?: string; metric: Metric }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="min-w-32 rounded-xl bg-popover px-3 py-2 text-right text-[13px] shadow-[0_10px_40px_rgba(0,0,0,0.14),0_0_0_0.5px_var(--border)]" dir="rtl">
+    <div className="min-w-32 rounded-xl bg-popover px-3 py-2 text-start text-[13px] shadow-[0_10px_40px_rgba(0,0,0,0.14),0_0_0_0.5px_var(--border)]" dir={tdir()}>
       <p className="text-muted-foreground">{label}</p>
       <p className="mt-1 font-semibold tabular-nums">{METRICS[metric].format(Number(payload[0].value ?? 0))}</p>
     </div>
@@ -37,12 +38,12 @@ export function OverviewTrend({ months }: { months: MonthPoint[] }) {
     <section className="apple-card overflow-hidden">
       <div className="flex flex-col gap-4 px-5 pt-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-0.5">
-          <h2 className="text-[13px] font-semibold text-muted-foreground">{config.label} — آخر ١٢ شهر</h2>
+          <h2 className="text-[13px] font-semibold text-muted-foreground">{tr("{0} — آخر ١٢ شهر", config.label)}</h2>
           <p className="text-[34px] leading-[41px] font-bold tabular-nums">{config.format(total)}</p>
           <p className="text-[13px] text-muted-foreground">{config.note}</p>
         </div>
         <SegmentedButtons
-          label="المؤشر"
+          label={tr("المؤشر")}
           value={metric}
           onChange={setMetric}
           options={(Object.keys(METRICS) as Metric[]).map((key) => [key, METRICS[key].label] as const)}
@@ -52,7 +53,7 @@ export function OverviewTrend({ months }: { months: MonthPoint[] }) {
 
       <div className="px-3 pt-4 pb-4 sm:px-5">
         {hasData ? (
-          <div className="h-72 w-full" dir="ltr" role="img" aria-label={`${config.label} شهريًا`}>
+          <div className="h-72 w-full" dir="ltr" role="img" aria-label={tr("{0} شهريًا", config.label)}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={months} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
                 <defs>
@@ -94,7 +95,7 @@ export function OverviewTrend({ months }: { months: MonthPoint[] }) {
             </ResponsiveContainer>
           </div>
         ) : (
-          <Unavailable icon={LineChart} title="مفيش بيانات للمؤشر ده لسه" description="أول ما يحصل نشاط هيظهر هنا شهر بشهر." className="h-72" />
+          <Unavailable icon={LineChart} title={tr("مفيش بيانات للمؤشر ده لسه")} description={tr("أول ما يحصل نشاط هيظهر هنا شهر بشهر.")} className="h-72" />
         )}
       </div>
     </section>

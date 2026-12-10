@@ -9,8 +9,13 @@ import { th, theadRow } from "../_components/admin-ui";
 import { CreateFeatureDialog } from "./_components/create-feature-dialog";
 import { FeatureRow } from "./_components/FeatureRow";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "الميزات" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("الميزات") };
+}
 
 export default async function AdminFeaturesPage() {
   await requireAdminPage();
@@ -24,25 +29,25 @@ export default async function AdminFeaturesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="الميزات"
-        description="كل ميزة بتتحكم فيها الباقات. الميزة المخفية مش بتظهر في مقارنة الباقات — اظهرها بعد ما تتبني فعلًا في المنتج."
+        title={tr("الميزات")}
+        description={tr("كل ميزة بتتحكم فيها الباقات. الميزة المخفية مش بتظهر في مقارنة الباقات — اظهرها بعد ما تتبني فعلًا في المنتج.")}
         actions={<CreateFeatureDialog nextSortOrder={nextSortOrder} />}
       />
 
       <section className="apple-card overflow-hidden">
         {features.length === 0 ? (
-          <Unavailable icon={ListChecks} title="مفيش ميزات لسه" description="أضف أول ميزة وبعدين فعّلها في الباقات." />
+          <Unavailable icon={ListChecks} title={tr("مفيش ميزات لسه")} description={tr("أضف أول ميزة وبعدين فعّلها في الباقات.")} />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className={theadRow}>
-                  <th className={cn(th, "ps-4")}>المفتاح</th>
-                  <th className={th}>الاسم</th>
-                  <th className={cn(th, "hidden lg:table-cell")}>الوصف</th>
-                  <th className={th}>الوحدة</th>
-                  <th className={th}>ظاهرة</th>
-                  <th className={th}>الترتيب</th>
+                  <th className={cn(th, "ps-4")}>{tr("المفتاح")}</th>
+                  <th className={th}>{tr("الاسم")}</th>
+                  <th className={cn(th, "hidden lg:table-cell")}>{tr("الوصف")}</th>
+                  <th className={th}>{tr("الوحدة")}</th>
+                  <th className={th}>{tr("ظاهرة")}</th>
+                  <th className={th}>{tr("الترتيب")}</th>
                   <th className={cn(th, "pe-4")} />
                 </tr>
               </thead>

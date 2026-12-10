@@ -5,6 +5,7 @@ import { Monogram } from "@/components/sales/sales-summary";
 import { fmtDateTime, fmtMoney } from "@/lib/sales/format";
 import type { listPendingWithdrawals } from "@/lib/sales/queries";
 import { RecordPayoutDialog, RejectWithdrawalDialog } from "./sales-dialogs";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Pending = Awaited<ReturnType<typeof listPendingWithdrawals>>[number];
 
@@ -17,8 +18,8 @@ export function WithdrawalRequests({ requests, payables, showRep = true }: { req
   if (!requests.length) return null;
   return (
     <Card
-      title="طلبات سحب مستنية"
-      subtitle="حوّل على الحساب اللي المندوب كتبه، وبعدين سجّل الصرف — ده بيقفل الطلب ويبعتله إشعار."
+      title={tr("طلبات سحب مستنية")}
+      subtitle={tr("حوّل على الحساب اللي المندوب كتبه، وبعدين سجّل الصرف — ده بيقفل الطلب ويبعتله إشعار.")}
       icon={HandCoins}
     >
       <ul className="apple-rows pb-2 [--row-inset:72px]">
@@ -36,7 +37,7 @@ export function WithdrawalRequests({ requests, payables, showRep = true }: { req
                         {name}
                       </Link>
                     )}
-                    <StatusText tone="warning">طلب {fmtMoney(r.amount)}</StatusText>
+                    <StatusText tone="warning">{tr("طلب {0}", fmtMoney(r.amount))}</StatusText>
                   </div>
                   <p className="text-[14px]">
                     {r.method}:{" "}
@@ -47,7 +48,7 @@ export function WithdrawalRequests({ requests, payables, showRep = true }: { req
                   {r.note && <p className="text-[13px] text-foreground/75">{r.note}</p>}
                   <p className="text-[12px] text-muted-foreground">
                     {fmtDateTime(r.createdAt)}
-                    {payable !== r.amount && ` · المستحق دلوقتي ${fmtMoney(payable)}`}
+                    {payable !== r.amount && tr(" · المستحق دلوقتي {0}", fmtMoney(payable))}
                   </p>
                 </div>
               </div>

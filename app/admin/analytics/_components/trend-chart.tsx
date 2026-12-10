@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { LineChart } from "lucide-react";
 import { SegmentedButtons, Unavailable } from "@/components/saas-page";
+import { lazyIntl, tr, tdir } from "@/lib/i18n/dashboard";
 
 export type TrendMetric = {
   key: string;
@@ -14,15 +15,15 @@ export type TrendMetric = {
   previous: (number | null)[] | null;
 };
 
-const nf = new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 0 });
-const compact = new Intl.NumberFormat("ar-EG", { notation: "compact", maximumFractionDigits: 1 });
-const pct = new Intl.NumberFormat("ar-EG", { style: "percent", maximumFractionDigits: 0 });
-const money = new Intl.NumberFormat("ar-EG", { style: "currency", currency: "EGP", maximumFractionDigits: 0 });
+const nf = lazyIntl.number({ maximumFractionDigits: 0 });
+const compact = lazyIntl.number({ notation: "compact", maximumFractionDigits: 1 });
+const pct = lazyIntl.number({ style: "percent", maximumFractionDigits: 0 });
+const money = lazyIntl.number({ style: "currency", currency: "EGP", maximumFractionDigits: 0 });
 
 function format(kind: TrendMetric["format"], v: number | null, axis = false) {
   if (v === null || !Number.isFinite(v)) return "—";
   if (kind === "pct") return pct.format(v);
-  if (kind === "ms") return `${nf.format(Math.round(v / 1000))} ث`;
+  if (kind === "ms") return tr("{0} ث", nf.format(Math.round(v / 1000)));
   if (kind === "money") return axis ? compact.format(v / 100) : money.format(v / 100);
   return axis && Math.abs(v) >= 10_000 ? compact.format(v) : nf.format(v);
 }
@@ -33,7 +34,7 @@ function ChartTooltip({ active, payload, metric }: { active?: boolean; payload?:
   if (!active || !payload?.length) return null;
   const row = payload[0].payload;
   return (
-    <div className="min-w-40 rounded-xl bg-popover px-3 py-2 text-right text-[13px] shadow-[0_10px_40px_rgba(0,0,0,0.14),0_0_0_0.5px_var(--border)]" dir="rtl">
+    <div className="min-w-40 rounded-xl bg-popover px-3 py-2 text-start text-[13px] shadow-[0_10px_40px_rgba(0,0,0,0.14),0_0_0_0.5px_var(--border)]" dir={tdir()}>
       <div className="flex items-center justify-between gap-4">
         <span className="flex items-center gap-1.5 text-muted-foreground">
           <span aria-hidden className="h-0.5 w-3 rounded-full bg-(--viz-1)" />
@@ -45,7 +46,7 @@ function ChartTooltip({ active, payload, metric }: { active?: boolean; payload?:
         <div className="mt-1 flex items-center justify-between gap-4">
           <span className="flex items-center gap-1.5 text-muted-foreground">
             <span aria-hidden className="h-0 w-3 border-t-2 border-dashed border-(--viz-prev)" />
-            {row.prevLabel ?? "قبلها"}
+            {row.prevLabel ?? tr("قبلها")}
           </span>
           <span className="tabular-nums text-muted-foreground">{format(metric.format, row.previous)}</span>
         </div>
@@ -76,18 +77,18 @@ export function TrendChart({ labels, prevLabels, metrics, title }: { labels: str
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[12px] text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <span aria-hidden className="h-0.5 w-4 rounded-full bg-(--viz-1)" />
-              الفترة دي
+              {tr("الفترة دي")}
             </span>
             {metric.previous && (
               <span className="flex items-center gap-1.5">
                 <span aria-hidden className="w-4 border-t-2 border-dashed border-(--viz-prev)" />
-                فترة المقارنة
+                {tr("فترة المقارنة")}
               </span>
             )}
           </div>
         </div>
         <SegmentedButtons
-          label="المؤشر"
+          label={tr("المؤشر")}
           value={metric.key}
           onChange={setKey}
           options={metrics.map((m) => [m.key, m.label] as const)}
@@ -96,7 +97,7 @@ export function TrendChart({ labels, prevLabels, metrics, title }: { labels: str
       </div>
       <div className="px-2 pt-3 pb-4 sm:px-4">
         {hasData ? (
-          <div className="h-64 w-full sm:h-72" dir="ltr" role="img" aria-label={`${metric.label} على مدار الفترة`}>
+          <div className="h-64 w-full sm:h-72" dir="ltr" role="img" aria-label={tr("{0} على مدار الفترة", metric.label)}>
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={data} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
                 <CartesianGrid stroke="var(--border)" vertical={false} />
@@ -147,7 +148,7 @@ export function TrendChart({ labels, prevLabels, metrics, title }: { labels: str
             </ResponsiveContainer>
           </div>
         ) : (
-          <Unavailable icon={LineChart} title="مفيش بيانات للفترة دي" description="أول ما الزوار يوصلوا هتظهر الأرقام هنا." className="h-64" />
+          <Unavailable icon={LineChart} title={tr("مفيش بيانات للفترة دي")} description={tr("أول ما الزوار يوصلوا هتظهر الأرقام هنا.")} className="h-64" />
         )}
       </div>
     </section>

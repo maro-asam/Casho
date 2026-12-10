@@ -9,6 +9,7 @@ import { BarList } from "../_components/bar-list";
 import { Toolbar } from "../_components/toolbar";
 import { DataTable, Note, Section } from "../_components/ui";
 import { fmtMoney, fmtNum, fmtPct } from "../_lib/format";
+import { tr } from "@/lib/i18n/dashboard";
 
 export const dynamic = "force-dynamic";
 
@@ -45,21 +46,21 @@ export default async function StoresAnalyticsPage({ searchParams }: { searchPara
       <Toolbar filter={f} report="stores" hideScope />
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <Section title="أكتر المتاجر زيارات" flush>
-          <BarList valueLabel="زيارات" items={rows.slice(0, 8).map((r) => ({ key: r.storeId, label: r.name, value: r.sessions, extra: `${fmtNum(r.orders)} طلب`, href: open(r) }))} empty="مفيش زيارات للمتاجر في الفترة دي" />
+        <Section title={tr("أكتر المتاجر زيارات")} flush>
+          <BarList valueLabel={tr("زيارات")} items={rows.slice(0, 8).map((r) => ({ key: r.storeId, label: r.name, value: r.sessions, extra: tr("{0} طلب", fmtNum(r.orders)), href: open(r) }))} empty={tr("مفيش زيارات للمتاجر في الفترة دي")} />
         </Section>
-        <Section title="أعلى تحويل" subtitle="بين المتاجر اللي عليها ٢٠ زيارة أو أكتر" info={<p>التحويل = طلبات مؤكدة (مش ملغية) من زيارات متتبعة ÷ زيارات المتجر.</p>} flush>
+        <Section title={tr("أعلى تحويل")} subtitle={tr("بين المتاجر اللي عليها ٢٠ زيارة أو أكتر")} info={<p>{tr("التحويل = طلبات مؤكدة (مش ملغية) من زيارات متتبعة ÷ زيارات المتجر.")}</p>} flush>
           <BarList
-            valueLabel="طلبات"
-            items={bestConversion.map((r) => ({ key: r.storeId, label: r.name, value: r.orders, extra: `${fmtPct(ratio(r.orders, r.sessions))} تحويل`, href: open(r) }))}
-            empty="لسه مفيش متاجر عليها زيارات كفاية"
+            valueLabel={tr("طلبات")}
+            items={bestConversion.map((r) => ({ key: r.storeId, label: r.name, value: r.orders, extra: tr("{0} تحويل", fmtPct(ratio(r.orders, r.sessions))), href: open(r) }))}
+            empty={tr("لسه مفيش متاجر عليها زيارات كفاية")}
           />
         </Section>
       </div>
 
-      <Section title="قارن المتاجر" subtitle="اضغط على متجر عشان تفتح كل التحليلات بتاعته" flush>
+      <Section title={tr("قارن المتاجر")} subtitle={tr("اضغط على متجر عشان تفتح كل التحليلات بتاعته")} flush>
         {sorted.length ? (
-          <DataTable minWidth={860} head={["المتجر", head("sessions", "زيارات"), head("visitors", "زوار"), "مشاهدات", head("engagement", "تفاعل"), head("orders", "طلبات"), head("conversion", "تحويل"), head("revenue", "قيمة الطلبات")]}>
+          <DataTable minWidth={860} head={[tr("المتجر"), head("sessions", tr("زيارات")), head("visitors", tr("زوار")), tr("مشاهدات"), head("engagement", tr("تفاعل")), head("orders", tr("طلبات")), head("conversion", tr("تحويل")), head("revenue", tr("قيمة الطلبات"))]}>
             {sorted.map((r) => (
               <tr key={r.storeId} className="hover:bg-muted/40">
                 <td className="max-w-64">
@@ -81,12 +82,12 @@ export default async function StoresAnalyticsPage({ searchParams }: { searchPara
             ))}
           </DataTable>
         ) : (
-          <Unavailable icon={Store} title="مفيش زيارات للمتاجر في الفترة دي" className="py-12" />
+          <Unavailable icon={Store} title={tr("مفيش زيارات للمتاجر في الفترة دي")} className="py-12" />
         )}
       </Section>
 
       <Note className="px-1">
-        كل متجر بياناته معزولة: زوار المتجر ليهم أرقام عشوائية خاصة بالمتجر ده بس (مش بنقدر نتابع شخص من متجر لمتجر)، وكل حدث بيتربط بالمتجر من عنوان الصفحة نفسه، مش من اللي المتصفح بيقوله. زيارات صاحب المتجر وفريقه على متجرهم مش بتتحسب.
+        {tr("كل متجر بياناته معزولة: زوار المتجر ليهم أرقام عشوائية خاصة بالمتجر ده بس (مش بنقدر نتابع شخص من متجر لمتجر)، وكل حدث بيتربط بالمتجر من عنوان الصفحة نفسه، مش من اللي المتصفح بيقوله. زيارات صاحب المتجر وفريقه على متجرهم مش بتتحسب.")}
       </Note>
     </div>
   );

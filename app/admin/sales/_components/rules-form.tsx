@@ -12,6 +12,7 @@ import { TIER } from "@/components/sales/tier";
 import { updateCommissionRulesAction } from "@/actions/admin/sales.actions";
 import type { SalesTier } from "@/lib/sales/rules";
 import { cn } from "@/lib/utils";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 type Rule = {
   starterRateBps: number;
@@ -28,37 +29,37 @@ type FieldDef = { name: string; label: string; step?: string; from: (r: Rule) =>
 /** One group per tier (rate + where it ends), then renewal; each group reads as a Settings section. */
 const GROUPS: { title: string; tier?: SalesTier; fields: FieldDef[] }[] = [
   {
-    title: "المستوى ١",
+    get title() { return tr("المستوى ١"); },
     tier: "STARTER",
     fields: [
-      { name: "starterRate", label: "النسبة %", step: "0.01", from: (r) => r.starterRateBps / 100 },
-      { name: "starterMaxPosition", label: "لحد العميل رقم", from: (r) => r.starterMaxPosition },
+      { name: "starterRate", get label() { return tr("النسبة %"); }, step: "0.01", from: (r) => r.starterRateBps / 100 },
+      { name: "starterMaxPosition", get label() { return tr("لحد العميل رقم"); }, from: (r) => r.starterMaxPosition },
     ],
   },
   {
-    title: "المستوى ٢",
+    get title() { return tr("المستوى ٢"); },
     tier: "GROWTH",
     fields: [
-      { name: "growthRate", label: "النسبة %", step: "0.01", from: (r) => r.growthRateBps / 100 },
-      { name: "growthMaxPosition", label: "لحد العميل رقم", from: (r) => r.growthMaxPosition },
+      { name: "growthRate", get label() { return tr("النسبة %"); }, step: "0.01", from: (r) => r.growthRateBps / 100 },
+      { name: "growthMaxPosition", get label() { return tr("لحد العميل رقم"); }, from: (r) => r.growthMaxPosition },
     ],
   },
   {
-    title: "المستوى ٣",
+    get title() { return tr("المستوى ٣"); },
     tier: "PRO",
-    fields: [{ name: "proRate", label: "النسبة % (كل اللي بعده)", step: "0.01", from: (r) => r.proRateBps / 100 }],
+    fields: [{ name: "proRate", get label() { return tr("النسبة % (كل اللي بعده)"); }, step: "0.01", from: (r) => r.proRateBps / 100 }],
   },
   {
-    title: "التجديد",
+    get title() { return tr("التجديد"); },
     fields: [
-      { name: "renewalRate", label: "النسبة %", step: "0.01", from: (r) => r.renewalRateBps / 100 },
-      { name: "eligibilityMonths", label: "مدة الأهلية (شهور)", from: (r) => r.eligibilityMonths },
+      { name: "renewalRate", get label() { return tr("النسبة %"); }, step: "0.01", from: (r) => r.renewalRateBps / 100 },
+      { name: "eligibilityMonths", get label() { return tr("مدة الأهلية (شهور)"); }, from: (r) => r.eligibilityMonths },
     ],
   },
 ];
 
 function FieldError({ message }: { message?: string }) {
-  return message ? <p className="text-[13px] text-(--sys-red)">{message}</p> : null;
+  return message ? <p className="text-[13px] text-(--sys-red)">{trv(message)}</p> : null;
 }
 
 export function RulesForm({ rule }: { rule: Rule }) {
@@ -73,10 +74,10 @@ export function RulesForm({ rule }: { rule: Rule }) {
         e.preventDefault();
         const input = Object.fromEntries(new FormData(e.currentTarget).entries());
         startTransition(async () => {
-          const res = await updateCommissionRulesAction(input).catch(() => ({ success: false, message: "مش مسموح أو حصلت مشكلة", fieldErrors: undefined }));
+          const res = await updateCommissionRulesAction(input).catch(() => ({ success: false, message: tr("مش مسموح أو حصلت مشكلة"), fieldErrors: undefined }));
           setErrors(res.fieldErrors ?? {});
-          if (!res.success) return void toast.error(res.message);
-          toast.success(res.message);
+          if (!res.success) return void toast.error(trv(res.message));
+          toast.success(trv(res.message));
           router.refresh();
         });
       }}
@@ -105,19 +106,19 @@ export function RulesForm({ rule }: { rule: Rule }) {
 
       <div className="space-y-1.5">
         <Label htmlFor="note" className="text-[13px] font-medium text-muted-foreground">
-          سبب التغيير
+          {tr("سبب التغيير")}
         </Label>
-        <Textarea id="note" name="note" rows={2} required minLength={5} placeholder="مثلًا: رفع نسبة المستوى ٢ لشهر رمضان" />
+        <Textarea id="note" name="note" rows={2} required minLength={5} placeholder={tr("مثلًا: رفع نسبة المستوى ٢ لشهر رمضان")} />
         <FieldError message={errors.note} />
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[13px] leading-[18px] text-muted-foreground">
-          بتنطبق على الدفعات اللي بعد الحفظ بس. العمولات المسجلة وأهلية العملاء الحاليين مبتتغيرش.
+          {tr("بتنطبق على الدفعات اللي بعد الحفظ بس. العمولات المسجلة وأهلية العملاء الحاليين مبتتغيرش.")}
         </p>
         <button type="submit" disabled={pending} className={appleButton.filled}>
           {pending && <Loader2 className="size-4 animate-spin" />}
-          {pending ? "بيتحفظ…" : "حفظ كنسخة جديدة"}
+          {pending ? tr("بيتحفظ…") : tr("حفظ كنسخة جديدة")}
         </button>
       </div>
     </form>

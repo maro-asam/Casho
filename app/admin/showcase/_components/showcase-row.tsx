@@ -13,6 +13,7 @@ import { displayHost } from "@/helpers/BuildStoreURL";
 import { SHOWCASE_CATEGORIES, showcaseCategory } from "@/lib/showcase/catalog";
 import { ActionButton } from "../../_components/action-button";
 import { ShowcaseFormDialog, type ShowcaseFormValues } from "./showcase-form-dialog";
+import { tr, trv, bilingual } from "@/lib/i18n/dashboard";
 
 export type ShowcaseAdminRow = ShowcaseFormValues & { id: string; thumbUrl: string };
 
@@ -27,9 +28,9 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
       const result = await setShowcasePublishedAction(site.id, next);
       if (!result.success) {
         setPublished(!next);
-        toast.error(result.message);
+        toast.error(trv(result.message));
       } else {
-        toast.success(result.message);
+        toast.success(trv(result.message));
         router.refresh();
       }
     });
@@ -37,16 +38,16 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
   const move = (direction: "up" | "down") =>
     start(async () => {
       const result = await moveShowcaseSiteAction(site.id, direction);
-      if (!result.success) toast.error(result.message);
+      if (!result.success) toast.error(trv(result.message));
       else router.refresh();
     });
 
   const closed = site.store && !site.store.open;
   const status = !published
-    ? { tone: "neutral" as const, label: "مخفي" }
+    ? { tone: "neutral" as const, label: tr("مخفي") }
     : closed
-      ? { tone: "warning" as const, label: "المتجر مقفول — مش ظاهر" }
-      : { tone: "success" as const, label: "ظاهر" };
+      ? { tone: "warning" as const, label: tr("المتجر مقفول — مش ظاهر") }
+      : { tone: "success" as const, label: tr("ظاهر") };
 
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-3 px-4 py-4 md:grid-cols-[auto_minmax(0,1fr)_15rem_auto] md:items-center md:gap-x-6">
@@ -55,7 +56,7 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
 
       <div className="min-w-0 space-y-0.5">
         <p className="truncate font-semibold">{site.name}</p>
-        <p className="text-sm text-muted-foreground">{SHOWCASE_CATEGORIES[showcaseCategory(site.category)].ar}</p>
+        <p className="text-sm text-muted-foreground">{bilingual(SHOWCASE_CATEGORIES[showcaseCategory(site.category)])}</p>
         <a href={site.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 text-sm text-primary hover:underline" dir="ltr">
           <span className="truncate">{displayHost(site.url)}</span>
           <ExternalLink className="size-3.5 shrink-0" />
@@ -63,15 +64,15 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
       </div>
 
       <div className="col-span-2 flex items-center gap-3 md:col-span-1">
-        <Switch checked={published} onCheckedChange={togglePublished} disabled={pending} aria-label="ظاهر في الصفحة الرئيسية" />
+        <Switch checked={published} onCheckedChange={togglePublished} disabled={pending} aria-label={tr("ظاهر في الصفحة الرئيسية")} />
         <StatusText tone={status.tone}>{status.label}</StatusText>
       </div>
 
       <div className="col-span-2 flex items-center gap-1 md:col-span-1 md:justify-self-end">
-        <Button size="icon" variant="ghost" className="size-8" onClick={() => move("up")} disabled={pending || first} aria-label="لفوق">
+        <Button size="icon" variant="ghost" className="size-8" onClick={() => move("up")} disabled={pending || first} aria-label={tr("لفوق")}>
           <ArrowUp className="size-4" />
         </Button>
-        <Button size="icon" variant="ghost" className="size-8" onClick={() => move("down")} disabled={pending || last} aria-label="لتحت">
+        <Button size="icon" variant="ghost" className="size-8" onClick={() => move("down")} disabled={pending || last} aria-label={tr("لتحت")}>
           <ArrowDown className="size-4" />
         </Button>
         <ShowcaseFormDialog
@@ -80,7 +81,7 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
           trigger={
             <Button size="sm" variant="ghost">
               <Pencil className="size-3.5" />
-              تعديل
+              {tr("تعديل")}
             </Button>
           }
         />
@@ -89,14 +90,14 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
           variant="ghost"
           className="text-(--sys-red) hover:text-(--sys-red)"
           confirm={{
-            title: `مسح «${site.name}»؟`,
-            description: "هيختفي من الصفحة الرئيسية. المتجر نفسه مش هيتأثر.",
-            confirmLabel: "امسح",
+            title: tr("مسح «{0}»؟", site.name),
+            description: tr("هيختفي من الصفحة الرئيسية. المتجر نفسه مش هيتأثر."),
+            confirmLabel: tr("امسح"),
             destructive: true,
           }}
         >
           <Trash2 className="size-3.5" />
-          مسح
+          {tr("مسح")}
         </ActionButton>
       </div>
     </li>

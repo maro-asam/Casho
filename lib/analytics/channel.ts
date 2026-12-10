@@ -1,3 +1,4 @@
+import { tr } from "@/lib/i18n/dashboard";
 /**
  * Traffic source classification (GA4-style default channel groups), from the
  * landing URL's UTM tags / click-id markers and the referrer's host. Pure.
@@ -16,25 +17,25 @@ export const CHANNELS = [
 export type Channel = (typeof CHANNELS)[number];
 
 export const CHANNEL_LABELS: Record<Channel, string> = {
-  direct: "مباشر",
-  organic_search: "بحث مجاني",
-  paid_search: "بحث مدفوع",
-  organic_social: "سوشيال مجاني",
-  paid_social: "سوشيال مدفوع",
-  email: "إيميل",
-  referral: "مواقع أخرى (إحالة)",
-  campaign: "حملات أخرى",
+  get direct() { return tr("مباشر"); },
+  get organic_search() { return tr("بحث مجاني"); },
+  get paid_search() { return tr("بحث مدفوع"); },
+  get organic_social() { return tr("سوشيال مجاني"); },
+  get paid_social() { return tr("سوشيال مدفوع"); },
+  get email() { return tr("إيميل"); },
+  get referral() { return tr("مواقع أخرى (إحالة)"); },
+  get campaign() { return tr("حملات أخرى"); },
 };
 
 export const CHANNEL_DESCRIPTIONS: Record<Channel, string> = {
-  direct: "من غير مصدر معروف: كتب العنوان، bookmark، أو تطبيق مبيبعتش المصدر.",
-  organic_search: "جه من Google أو Bing أو أي محرك بحث من غير إعلان.",
-  paid_search: "إعلان بحث: utm_medium = cpc/ppc/paid_search من محرك بحث، أو gclid/msclkid.",
-  organic_social: "رابط من فيسبوك، إنستجرام، تيك توك، واتساب… من غير إعلان.",
-  paid_social: "إعلان سوشيال: utm_medium مدفوع (paid/cpc/cpm/paid_social) من مصدر سوشيال، أو ttclid.",
-  email: "utm_medium = email أو newsletter.",
-  referral: "رابط من موقع تاني.",
-  campaign: "عليه UTM بس مش من الأنواع اللي فوق.",
+  get direct() { return tr("من غير مصدر معروف: كتب العنوان، bookmark، أو تطبيق مبيبعتش المصدر."); },
+  get organic_search() { return tr("جه من Google أو Bing أو أي محرك بحث من غير إعلان."); },
+  get paid_search() { return tr("إعلان بحث: utm_medium = cpc/ppc/paid_search من محرك بحث، أو gclid/msclkid."); },
+  get organic_social() { return tr("رابط من فيسبوك، إنستجرام، تيك توك، واتساب… من غير إعلان."); },
+  get paid_social() { return tr("إعلان سوشيال: utm_medium مدفوع (paid/cpc/cpm/paid_social) من مصدر سوشيال، أو ttclid."); },
+  get email() { return tr("utm_medium = email أو newsletter."); },
+  get referral() { return tr("رابط من موقع تاني."); },
+  get campaign() { return tr("عليه UTM بس مش من الأنواع اللي فوق."); },
 };
 
 const SEARCH_HOSTS = /(^|\.)(google|bing|yahoo|duckduckgo|yandex|baidu|ecosia|ask|aol|naver|seznam|qwant|brave|startpage|sogou)\./i;

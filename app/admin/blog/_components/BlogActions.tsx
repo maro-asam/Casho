@@ -8,6 +8,7 @@ import { deleteBlogPostAction } from "@/actions/blog/blog.actions";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ActionButton } from "../../_components/action-button";
+import { tr, tdir } from "@/lib/i18n/dashboard";
 
 type BlogActionsProps = { blog: { id: string; slug: string; title: string; published: boolean } };
 
@@ -17,14 +18,14 @@ const BlogActions = ({ blog }: BlogActionsProps) => {
 
   return (
     <div className="relative z-10 flex items-center justify-end gap-1">
-      <Button asChild variant="ghost" size="icon-sm" aria-label={`تعديل ${blog.title}`}>
+      <Button asChild variant="ghost" size="icon-sm" aria-label={tr("تعديل {0}", blog.title)}>
         <Link href={`/admin/blog/${blog.slug}/edit`}>
           <Pencil className="size-4" />
         </Link>
       </Button>
-      <DropdownMenu dir="rtl" modal={false}>
+      <DropdownMenu dir={tdir()} modal={false}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label="إجراءات أكتر">
+          <Button variant="ghost" size="icon-sm" aria-label={tr("إجراءات أكتر")}>
             <MoreHorizontal className="size-4" />
           </Button>
         </DropdownMenuTrigger>
@@ -34,7 +35,7 @@ const BlogActions = ({ blog }: BlogActionsProps) => {
               <DropdownMenuItem asChild>
                 <a href={`${process.env.NEXT_PUBLIC_APP_URL || "https://casho.store"}/blog/${blog.slug}`} target="_blank" rel="noreferrer">
                   <ExternalLink />
-                  شوفه على المدونة
+                  {tr("شوفه على المدونة")}
                 </a>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -42,7 +43,7 @@ const BlogActions = ({ blog }: BlogActionsProps) => {
           )}
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
             <Trash2 />
-            حذف
+            {tr("حذف")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -51,9 +52,9 @@ const BlogActions = ({ blog }: BlogActionsProps) => {
         action={deleteBlogPostAction.bind(null, blog.id)}
         open={confirmDelete}
         onOpenChange={setConfirmDelete}
-        confirm={{ title: "تحذف المقال؟", description: `«${blog.title}» هيتحذف نهائيًا من المدونة ومينفعش ترجّعه.`, confirmLabel: "احذف", destructive: true }}
+        confirm={{ title: tr("تحذف المقال؟"), description: tr("«{0}» هيتحذف نهائيًا من المدونة ومينفعش ترجّعه.", blog.title), confirmLabel: tr("احذف"), destructive: true }}
       >
-        حذف
+        {tr("حذف")}
       </ActionButton>
     </div>
   );

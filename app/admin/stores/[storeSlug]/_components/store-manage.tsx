@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { fmtMoney } from "../../../_lib/format";
+import { tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
 
 type Result = { success: boolean; message: string };
 
@@ -30,12 +31,12 @@ function useSubmit() {
       try {
         const result = await fn();
         if (result.success) {
-          toast.success(result.message);
+          toast.success(trv(result.message));
           onSuccess?.();
           router.refresh();
-        } else toast.error(result.message);
+        } else toast.error(trv(result.message));
       } catch {
-        toast.error("حصل خطأ، جرّب تاني");
+        toast.error(tr("حصل خطأ، جرّب تاني"));
       }
     });
   return { pending, submit };
@@ -74,29 +75,29 @@ export function BalanceForm({ storeId, balance }: { storeId: string; balance: nu
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)} dir="rtl">
+      <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)} dir={tdir()}>
         <TabsList className="w-full">
           <TabsTrigger value="topup" className="flex-1 text-xs">
-            شحن رصيد
+            {tr("شحن رصيد")}
           </TabsTrigger>
           <TabsTrigger value="add" className="flex-1 text-xs">
-            إضافة تعويض
+            {tr("إضافة تعويض")}
           </TabsTrigger>
           <TabsTrigger value="deduct" className="flex-1 text-xs">
-            خصم
+            {bilingual({ ar: "خصم", en: "Deduct" })}
           </TabsTrigger>
         </TabsList>
       </Tabs>
       <p className="text-xs leading-5 text-muted-foreground">
         {mode === "topup"
-          ? "بيتسجّل كـ«شحن» وبيحاول يجدد الاشتراك لو منتهي. استخدمه للتحويلات اللي اتأكدت خارج النظام."
+          ? tr("بيتسجّل كـ«شحن» وبيحاول يجدد الاشتراك لو منتهي. استخدمه للتحويلات اللي اتأكدت خارج النظام.")
           : mode === "add"
-            ? "تعديل يدوي بالزيادة (تعويض، تصحيح خطأ). مش بيتحسب كإيراد شحن."
-            : "تعديل يدوي بالنقص. مينفعش الرصيد يبقى سالب."}
+            ? tr("تعديل يدوي بالزيادة (تعويض، تصحيح خطأ). مش بيتحسب كإيراد شحن.")
+            : tr("تعديل يدوي بالنقص. مينفعش الرصيد يبقى سالب.")}
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="balance-amount">المبلغ (جنيه)</Label>
+          <Label htmlFor="balance-amount">{tr("المبلغ (جنيه)")}</Label>
           <Input
             id="balance-amount"
             inputMode="decimal"
@@ -108,23 +109,23 @@ export function BalanceForm({ storeId, balance }: { storeId: string; balance: nu
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="balance-note">ملاحظة (بتظهر في سجل التاجر)</Label>
-          <Input id="balance-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="مثال: تحويل إنستا باي رقم ..." />
+          <Label htmlFor="balance-note">{tr("ملاحظة (بتظهر في سجل التاجر)")}</Label>
+          <Input id="balance-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tr("مثال: تحويل إنستا باي رقم ...")} />
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">
           {amount !== "" && !valid
             ? mode === "deduct" && Number.isFinite(piasters) && piasters > balance
-              ? "المبلغ أكبر من الرصيد الحالي."
-              : "اكتب مبلغ صحيح (رقم موجب، لحد قرشين عشريين)."
+              ? tr("المبلغ أكبر من الرصيد الحالي.")
+              : tr("اكتب مبلغ صحيح (رقم موجب، لحد قرشين عشريين).")
             : after !== null
-              ? `الرصيد بعد العملية: ${fmtMoney(after)}`
-              : `الرصيد الحالي: ${fmtMoney(balance)}`}
+              ? tr("الرصيد بعد العملية: {0}", fmtMoney(after))
+              : tr("الرصيد الحالي: {0}", fmtMoney(balance))}
         </p>
         <Button type="submit" size="sm" disabled={!valid || pending} variant={mode === "deduct" ? "destructive" : "default"}>
           {pending ? <Loader2 className="size-3.5 animate-spin" /> : mode === "deduct" ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
-          {mode === "topup" ? "اشحن" : mode === "add" ? "أضف" : "اخصم"}
+          {mode === "topup" ? tr("اشحن") : mode === "add" ? tr("أضف") : tr("اخصم")}
         </Button>
       </div>
     </form>
@@ -157,7 +158,7 @@ function FormDialog({
   return (
     <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent dir="rtl" className="sm:max-w-md">
+      <DialogContent dir={tdir()} className="sm:max-w-md">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -172,7 +173,7 @@ function FormDialog({
           {children}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
-              رجوع
+              {tr("رجوع")}
             </Button>
             <Button type="submit" disabled={!canSubmit || pending}>
               {pending && <Loader2 className="size-4 animate-spin" />}
@@ -200,12 +201,12 @@ export function ExtendSubscriptionDialog({ storeId }: { storeId: string }) {
       trigger={
         <Button variant="outline" size="sm">
           <CalendarPlus className="size-3.5" />
-          مد مجاني
+          {tr("مد مجاني")}
         </Button>
       }
-      title="مد الاشتراك مجانًا"
-      description="الأيام بتتضاف على نهاية الفترة الحالية (أو من النهارده لو منتهية) والمتجر بيتفعل. مفيش خصم من الرصيد."
-      submitLabel="مد الاشتراك"
+      title={tr("مد الاشتراك مجانًا")}
+      description={tr("الأيام بتتضاف على نهاية الفترة الحالية (أو من النهارده لو منتهية) والمتجر بيتفعل. مفيش خصم من الرصيد.")}
+      submitLabel={tr("مد الاشتراك")}
       canSubmit={valid}
       pending={pending}
       onSubmit={() => submit(() => adminExtendStoreSubscriptionAction({ storeId, days: n, note }), () => setOpen(false))}
@@ -214,17 +215,17 @@ export function ExtendSubscriptionDialog({ storeId }: { storeId: string }) {
         <div className="flex flex-wrap gap-2">
           {[7, 14, 30, 90].map((d) => (
             <Button key={d} type="button" size="sm" variant={days === String(d) ? "default" : "outline"} onClick={() => setDays(String(d))}>
-              {d} يوم
+              {tr("{0} يوم", d)}
             </Button>
           ))}
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="extend-days">عدد الأيام</Label>
+          <Label htmlFor="extend-days">{tr("عدد الأيام")}</Label>
           <Input id="extend-days" inputMode="numeric" dir="ltr" value={days} onChange={(e) => setDays(e.target.value)} aria-invalid={!valid} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="extend-note">السبب (للسجل الداخلي)</Label>
-          <Input id="extend-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="تعويض عن عطل، عرض خاص…" />
+          <Label htmlFor="extend-note">{tr("السبب (للسجل الداخلي)")}</Label>
+          <Input id="extend-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={tr("تعويض عن عطل، عرض خاص…")} />
         </div>
       </div>
     </FormDialog>
@@ -256,42 +257,42 @@ export function AssignPlanDialog({
       trigger={
         <Button variant="outline" size="sm">
           <Layers className="size-3.5" />
-          تغيير الباقة
+          {tr("تغيير الباقة")}
         </Button>
       }
-      title="تغيير باقة المتجر"
-      description="التغيير بيسري فورًا على المميزات، والسعر الجديد بيتخصم من التجديد الجاي. مفيش خصم دلوقتي."
-      submitLabel="حفظ الباقة"
+      title={tr("تغيير باقة المتجر")}
+      description={tr("التغيير بيسري فورًا على المميزات، والسعر الجديد بيتخصم من التجديد الجاي. مفيش خصم دلوقتي.")}
+      submitLabel={tr("حفظ الباقة")}
       canSubmit={!!plan && !unchanged}
       pending={pending}
       onSubmit={() => submit(() => adminAssignStorePlanAction({ storeId, planId, billingCycle: cycle }), () => setOpen(false))}
     >
       <div className="space-y-3">
         <div className="space-y-1.5">
-          <Label>الباقة</Label>
-          <Select value={planId} onValueChange={setPlanId} dir="rtl">
+          <Label>{tr("الباقة")}</Label>
+          <Select value={planId} onValueChange={setPlanId} dir={tdir()}>
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="اختار باقة" />
+              <SelectValue placeholder={tr("اختار باقة")} />
             </SelectTrigger>
             <SelectContent>
               {plans.map((p) => (
                 <SelectItem key={p.id} value={p.id}>
                   {p.name}
-                  {!p.isActive && " (معطّلة)"}
+                  {!p.isActive && tr(" (معطّلة)")}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label>دورة الدفع</Label>
-          <Tabs value={cycle} onValueChange={(v) => setCycle(v as typeof cycle)} dir="rtl">
+          <Label>{tr("دورة الدفع")}</Label>
+          <Tabs value={cycle} onValueChange={(v) => setCycle(v as typeof cycle)} dir={tdir()}>
             <TabsList className="w-full">
               <TabsTrigger value="MONTHLY" className="flex-1">
-                شهري {plan && `· ${fmtMoney(plan.monthlyPrice)}`}
+                {tr("شهري {0}", plan && `· ${fmtMoney(plan.monthlyPrice)}`)}
               </TabsTrigger>
               <TabsTrigger value="YEARLY" className="flex-1">
-                سنوي {plan && `· ${fmtMoney(plan.yearlyPrice)}`}
+                {tr("سنوي {0}", plan && `· ${fmtMoney(plan.yearlyPrice)}`)}
               </TabsTrigger>
             </TabsList>
           </Tabs>

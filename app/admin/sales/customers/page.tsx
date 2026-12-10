@@ -26,6 +26,7 @@ import {
 import { cairoDayFromKey, creditStartChoices } from "@/lib/sales/rules";
 import { AssignCustomerDialog } from "../_components/sales-dialogs";
 import { UnattributedPayers } from "../_components/unattributed-payers";
+import { tr } from "@/lib/i18n/dashboard";
 
 const BASE_PATH = "/admin/sales/customers";
 const FILTERS: CustomerFilter[] = ["signup", "eligible", "expired"];
@@ -56,7 +57,7 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
     repId || state ? null : listUnattributedPayers({ since: cairoDayFromKey(choices.lastMonth)!, q }),
   ]);
 
-  const repOptions = reps.map((r) => ({ id: r.id, label: `${r.user.name ?? r.user.email}${r.status === "DISABLED" ? " (موقوف)" : ""}` }));
+  const repOptions = reps.map((r) => ({ id: r.id, label: `${r.user.name ?? r.user.email}${r.status === "DISABLED" ? tr(" (موقوف)") : ""}` }));
   const activeReps = repOptions.filter((_, i) => reps[i].status === "ACTIVE");
   const filtered = !!(q || state || repId);
 
@@ -64,18 +65,18 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Segmented
-          label="حالة العملاء"
+          label={tr("حالة العملاء")}
           param="state"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: counts.all },
-            { label: "سجّل ولم يدفع", value: "signup", count: counts.signup },
-            { label: "مؤهل حاليًا", value: "eligible", count: counts.eligible },
-            { label: "انتهت الأهلية", value: "expired", count: counts.expired },
+            { label: tr("الكل"), count: counts.all },
+            { label: tr("سجّل ولم يدفع"), value: "signup", count: counts.signup },
+            { label: tr("مؤهل حاليًا"), value: "eligible", count: counts.eligible },
+            { label: tr("انتهت الأهلية"), value: "expired", count: counts.expired },
           ]}
         />
-        <AssignCustomerDialog reps={activeReps} triggerLabel="نسب عميل بالبريد" trigger="page" credit={credit} defaultCredit={credit ? "thisMonth" : "none"} />
+        <AssignCustomerDialog reps={activeReps} triggerLabel={tr("نسب عميل بالبريد")} trigger="page" credit={credit} defaultCredit={credit ? "thisMonth" : "none"} />
       </div>
 
       {payers && <UnattributedPayers payers={payers} reps={activeReps} credit={credit} thisMonthStart={thisMonthStart} />}
@@ -83,25 +84,25 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
       <ListCard
         toolbar={
           <>
-            <SearchInput placeholder="ابحث بالاسم أو البريد أو الموبايل أو المتجر" />
-            <SelectFilter param="rep" allLabel="كل المندوبين" label="المندوب" options={repOptions.map((r) => ({ value: r.id, label: r.label }))} />
+            <SearchInput placeholder={tr("ابحث بالاسم أو البريد أو الموبايل أو المتجر")} />
+            <SelectFilter param="rep" allLabel={tr("كل المندوبين")} label={tr("المندوب")} options={repOptions.map((r) => ({ value: r.id, label: r.label }))} />
           </>
         }
-        footer={<Pager page={list.page} pageSize={PAGE_SIZE} total={list.total} basePath={BASE_PATH} searchParams={params} noun="عميل" />}
+        footer={<Pager page={list.page} pageSize={PAGE_SIZE} total={list.total} basePath={BASE_PATH} searchParams={params} noun={tr("عميل")} />}
       >
         {list.rows.length === 0 ? (
           filtered ? (
             <Unavailable
               icon={SearchX}
-              title="مفيش عملاء بالفلاتر دي"
+              title={tr("مفيش عملاء بالفلاتر دي")}
               action={
                 <Link href={BASE_PATH} className={appleButton.plain}>
-                  مسح الفلاتر
+                  {tr("مسح الفلاتر")}
                 </Link>
               }
             />
           ) : (
-            <Unavailable icon={Users} title="مفيش عملاء منسوبين لسه" description="أول ما تاجر يسجل من رابط مندوب هيظهر هنا." />
+            <Unavailable icon={Users} title={tr("مفيش عملاء منسوبين لسه")} description={tr("أول ما تاجر يسجل من رابط مندوب هيظهر هنا.")} />
           )
         ) : (
           <CustomersTable
@@ -114,7 +115,7 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
                 reps={activeReps}
                 customerUserId={row.customer.id}
                 currentRepId={row.salesRepId}
-                triggerLabel="نقل"
+                triggerLabel={tr("نقل")}
                 trigger="row"
                 credit={credit}
               />
@@ -124,7 +125,7 @@ export default async function AdminSalesCustomersPage({ searchParams }: { search
       </ListCard>
 
       {/* Group footer, Settings style: the rule that defines the list, under it. */}
-      <p className="-mt-2 px-5 text-[13px] text-muted-foreground">العميل = حساب التاجر، وبيتحسب «مكتسب» مرة واحدة مع أول خصم اشتراك موثّق.</p>
+      <p className="-mt-2 px-5 text-[13px] text-muted-foreground">{tr("العميل = حساب التاجر، وبيتحسب «مكتسب» مرة واحدة مع أول خصم اشتراك موثّق.")}</p>
     </div>
   );
 }

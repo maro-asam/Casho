@@ -20,12 +20,18 @@ import {
 import { StatusMenu } from "../_components/status-menu";
 import { SUPPORT_STATUS_META, fmtDateTime, fmtRelative, pickEnum } from "../_lib/format";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-export const metadata: Metadata = { title: "الدعم الفني" };
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("الدعم الفني") };
+}
 
 const PAGE_SIZE = 15;
 const BASE_PATH = "/admin/support-requests";
-const STATUS_OPTIONS = (Object.keys(SUPPORT_STATUS_META) as SupportRequestStatus[]).map((value) => ({ value, ...SUPPORT_STATUS_META[value] }));
+/** Read at render: spreading the labels copies them in the language of the moment. */
+const statusOptions = () => (Object.keys(SUPPORT_STATUS_META) as SupportRequestStatus[]).map((value) => ({ value, ...SUPPORT_STATUS_META[value] }));
 
 export default async function AdminSupportPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await requireAdminPage();
@@ -69,37 +75,37 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
 
   return (
     <div className="space-y-6">
-      <PageHeader title="الدعم الفني" description="تذاكر الدعم من التجار. التاجر بيوصله إشعار لما التذكرة تبقى قيد المتابعة أو تتحل." />
+      <PageHeader title={tr("الدعم الفني")} description={tr("تذاكر الدعم من التجار. التاجر بيوصله إشعار لما التذكرة تبقى قيد المتابعة أو تتحل.")} />
 
       <div className="space-y-4">
         <Segmented
-          label="حالة التذكرة"
+          label={tr("حالة التذكرة")}
           param="status"
           basePath={BASE_PATH}
           searchParams={params}
           segments={[
-            { label: "الكل", count: grouped.reduce((s, g) => s + g._count._all, 0) },
-            ...STATUS_OPTIONS.map((o) => ({ label: o.label, value: o.value, count: counts[o.value] ?? 0 })),
+            { label: tr("الكل"), count: grouped.reduce((s, g) => s + g._count._all, 0) },
+            ...statusOptions().map((o) => ({ label: o.label, value: o.value, count: counts[o.value] ?? 0 })),
           ]}
         />
 
         <ListCard
-          toolbar={<SearchInput placeholder="ابحث في العنوان أو الرسالة أو البريد أو المتجر" className="sm:max-w-sm" />}
-          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun="تذكرة" />}
+          toolbar={<SearchInput placeholder={tr("ابحث في العنوان أو الرسالة أو البريد أو المتجر")} className="sm:max-w-sm" />}
+          footer={total > 0 && <Pager page={page} pageSize={PAGE_SIZE} total={total} basePath={BASE_PATH} searchParams={params} noun={tr("تذكرة")} />}
         >
           {tickets.length === 0 ? (
             filtered ? (
               <Unavailable
                 icon={SearchX}
-                title="مفيش تذاكر بالفلاتر دي"
+                title={tr("مفيش تذاكر بالفلاتر دي")}
                 action={
                   <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
-                    مسح الفلاتر
+                    {tr("مسح الفلاتر")}
                   </Link>
                 }
               />
             ) : (
-              <Unavailable icon={Headset} title="مفيش تذاكر دعم" description="لما تاجر يبعت طلب من صفحة الدعم هيظهر هنا." />
+              <Unavailable icon={Headset} title={tr("مفيش تذاكر دعم")} description={tr("لما تاجر يبعت طلب من صفحة الدعم هيظهر هنا.")} />
             )
           ) : (
             <ul className="divide-y divide-border">
@@ -111,7 +117,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                       {isAccountDeletionRequest(t.title) && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
                           <UserX className="size-3" />
-                          حذف حساب
+                          {tr("حذف حساب")}
                         </span>
                       )}
                       <span className="text-xs text-muted-foreground" title={fmtDateTime(t.createdAt)}>
@@ -143,19 +149,19 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                         className="inline-flex h-8 items-center gap-1.5 rounded-md border border-destructive/30 px-2.5 text-xs text-destructive hover:bg-destructive/5"
                       >
                         <UserX className="size-3.5" />
-                        مراجعة الحذف
+                        {tr("مراجعة الحذف")}
                       </Link>
                     )}
                     {t.user && (
                       <a
-                        href={`mailto:${t.user.email}?subject=${encodeURIComponent(`بخصوص: ${t.title}`)}`}
+                        href={`mailto:${t.user.email}?subject=${encodeURIComponent(tr("بخصوص: {0}", t.title))}`}
                         className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs hover:bg-muted"
                       >
                         <Mail className="size-3.5" />
-                        رد بالبريد
+                        {tr("رد بالبريد")}
                       </a>
                     )}
-                    <StatusMenu value={t.status} options={STATUS_OPTIONS} action={setSupportRequestStatusAction.bind(null, t.id)} />
+                    <StatusMenu value={t.status} options={statusOptions()} action={setSupportRequestStatusAction.bind(null, t.id)} />
                   </div>
                 </li>
               ))}

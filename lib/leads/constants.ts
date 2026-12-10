@@ -16,6 +16,7 @@ import type {
 } from "@prisma/client";
 import type { PillTone } from "@/components/saas-page";
 import { EGYPT_GOVERNORATES } from "@/constants/egypt-governorates";
+import { tr } from "@/lib/i18n/dashboard";
 
 type Meta = { label: string; tone: PillTone };
 
@@ -35,23 +36,23 @@ export const LEAD_STATUSES: LeadStatus[] = [
 export const OPEN_STATUSES: LeadStatus[] = ["NEW", "ASSIGNED", "CONTACTED", "INTERESTED", "DEMO_SCHEDULED", "NEGOTIATION"];
 
 export const STATUS_META: Record<LeadStatus, Meta & { hint: string }> = {
-  NEW: { label: "جديد", tone: "neutral", hint: "لسه محدش استلمه" },
-  ASSIGNED: { label: "متسند لمندوب", tone: "info", hint: "عند مندوب ولسه متكلمش معاه" },
-  CONTACTED: { label: "اتواصلنا", tone: "info", hint: "أول تواصل حصل" },
-  INTERESTED: { label: "مهتم", tone: "accent", hint: "عايز يعرف أكتر" },
-  DEMO_SCHEDULED: { label: "ديمو متحدد", tone: "accent", hint: "في ميعاد عرض للمنصة" },
-  NEGOTIATION: { label: "تفاوض", tone: "warning", hint: "بيتكلم في السعر والباقة" },
-  CONVERTED: { label: "اتحوّل لعميل", tone: "success", hint: "فتح متجر ودفع اشتراك" },
-  LOST: { label: "خسرناه", tone: "danger", hint: "مش هيكمل — بسبب" },
+  NEW: { get label() { return tr("جديد"); }, tone: "neutral", get hint() { return tr("لسه محدش استلمه"); } },
+  ASSIGNED: { get label() { return tr("متسند لمندوب"); }, tone: "info", get hint() { return tr("عند مندوب ولسه متكلمش معاه"); } },
+  CONTACTED: { get label() { return tr("اتواصلنا"); }, tone: "info", get hint() { return tr("أول تواصل حصل"); } },
+  INTERESTED: { get label() { return tr("مهتم"); }, tone: "accent", get hint() { return tr("عايز يعرف أكتر"); } },
+  DEMO_SCHEDULED: { get label() { return tr("ديمو متحدد"); }, tone: "accent", get hint() { return tr("في ميعاد عرض للمنصة"); } },
+  NEGOTIATION: { get label() { return tr("تفاوض"); }, tone: "warning", get hint() { return tr("بيتكلم في السعر والباقة"); } },
+  CONVERTED: { get label() { return tr("اتحوّل لعميل"); }, tone: "success", get hint() { return tr("فتح متجر ودفع اشتراك"); } },
+  LOST: { get label() { return tr("خسرناه"); }, tone: "danger", get hint() { return tr("مش هيكمل — بسبب"); } },
 };
 
 export const PRIORITIES: LeadPriority[] = ["HOT", "HIGH", "MEDIUM", "LOW"];
 
 export const PRIORITY_META: Record<LeadPriority, Meta> = {
-  HOT: { label: "ساخن", tone: "danger" },
-  HIGH: { label: "عالي", tone: "warning" },
-  MEDIUM: { label: "متوسط", tone: "info" },
-  LOW: { label: "منخفض", tone: "neutral" },
+  HOT: { get label() { return tr("ساخن"); }, tone: "danger" },
+  HIGH: { get label() { return tr("عالي"); }, tone: "warning" },
+  MEDIUM: { get label() { return tr("متوسط"); }, tone: "info" },
+  LOW: { get label() { return tr("منخفض"); }, tone: "neutral" },
 };
 
 export const LEAD_SOURCES: LeadSource[] = [
@@ -68,28 +69,29 @@ export const LEAD_SOURCES: LeadSource[] = [
 ];
 
 export const SOURCE_LABELS: Record<LeadSource, string> = {
-  INSTAGRAM: "إنستجرام",
-  FACEBOOK: "فيسبوك",
-  TIKTOK: "تيك توك",
-  GOOGLE_MAPS: "خرائط جوجل",
-  WEBSITE: "موقع كاشو",
-  REFERRAL: "ترشيح",
-  EVENT: "معرض / إيفنت",
-  COLD_OUTREACH: "تواصل مباشر",
-  WALK_IN: "زيارة ميدانية",
-  OTHER: "مصدر تاني",
+  get INSTAGRAM() { return tr("إنستجرام"); },
+  get FACEBOOK() { return tr("فيسبوك"); },
+  get TIKTOK() { return tr("تيك توك"); },
+  get GOOGLE_MAPS() { return tr("خرائط جوجل"); },
+  get WEBSITE() { return tr("موقع كاشو"); },
+  get REFERRAL() { return tr("ترشيح"); },
+  get EVENT() { return tr("معرض / إيفنت"); },
+  get COLD_OUTREACH() { return tr("تواصل مباشر"); },
+  get WALK_IN() { return tr("زيارة ميدانية"); },
+  get OTHER() { return tr("مصدر تاني"); },
 };
 
 export const BUSINESS_SIZES: LeadBusinessSize[] = ["STARTING", "SMALL", "MEDIUM", "LARGE"];
 
 export const SIZE_LABELS: Record<LeadBusinessSize, string> = {
-  STARTING: "لسه بادئ / أونلاين بس",
-  SMALL: "محل واحد",
-  MEDIUM: "نشاط ثابت (فريق أو فرعين)",
-  LARGE: "سلسلة / براند كبير",
+  get STARTING() { return tr("لسه بادئ / أونلاين بس"); },
+  get SMALL() { return tr("محل واحد"); },
+  get MEDIUM() { return tr("نشاط ثابت (فريق أو فرعين)"); },
+  get LARGE() { return tr("سلسلة / براند كبير"); },
 };
 
 /** Same list merchants pick from at signup (register form), so leads and accounts speak the same categories. */
+// i18n-ignore: suggestions for a free-text field (Lead.category), stored and shown as typed in either language.
 export const BUSINESS_CATEGORIES = [
   "ملابس وأزياء",
   "إلكترونيات وتقنية",
@@ -111,14 +113,14 @@ export const CITIES = EGYPT_GOVERNORATES.map((g) => g.name);
 
 /** Predefined reasons for LOST; "OTHER" needs a note. */
 export const LOST_REASONS = {
-  PRICE: "السعر غالي عليه",
-  COMPETITOR: "اختار منصة تانية",
-  NOT_READY: "مش جاهز دلوقتي",
-  NO_NEED: "مش محتاج متجر أونلاين",
-  NO_RESPONSE: "مبيردش خالص",
-  WRONG_CONTACT: "الرقم أو البيانات غلط",
-  CLOSED_BUSINESS: "النشاط اتقفل",
-  OTHER: "سبب تاني",
+  get PRICE() { return tr("السعر غالي عليه"); },
+  get COMPETITOR() { return tr("اختار منصة تانية"); },
+  get NOT_READY() { return tr("مش جاهز دلوقتي"); },
+  get NO_NEED() { return tr("مش محتاج متجر أونلاين"); },
+  get NO_RESPONSE() { return tr("مبيردش خالص"); },
+  get WRONG_CONTACT() { return tr("الرقم أو البيانات غلط"); },
+  get CLOSED_BUSINESS() { return tr("النشاط اتقفل"); },
+  get OTHER() { return tr("سبب تاني"); },
 } as const;
 export type LostReason = keyof typeof LOST_REASONS;
 export const LOST_REASON_KEYS = Object.keys(LOST_REASONS) as LostReason[];
@@ -132,71 +134,71 @@ export type InteractionType = (typeof INTERACTION_TYPES)[number];
 export const REACHABLE_INTERACTIONS: InteractionType[] = ["CALL", "WHATSAPP", "EMAIL"];
 
 export const ACTIVITY_LABELS: Record<LeadActivityType, string> = {
-  CREATED: "اتضاف الليد",
-  IMPORTED: "اتضاف من ملف",
-  UPDATED: "اتعدلت البيانات",
-  ASSIGNED: "اتسند لمندوب",
-  REASSIGNED: "اتنقل لمندوب تاني",
-  UNASSIGNED: "اتشال من المندوب",
-  STATUS_CHANGED: "الحالة اتغيرت",
-  PRIORITY_CHANGED: "الأولوية اتغيرت",
-  CALL: "مكالمة",
-  WHATSAPP: "واتساب",
-  EMAIL: "إيميل",
-  MEETING: "مقابلة",
-  DEMO: "ديمو",
-  NOTE: "ملاحظة",
-  FOLLOW_UP_SCHEDULED: "متابعة اتحددت",
-  FOLLOW_UP_COMPLETED: "متابعة خلصت",
-  FOLLOW_UP_RESCHEDULED: "متابعة اتأجلت",
-  FOLLOW_UP_CANCELED: "متابعة اتلغت",
-  LINKED: "اترابط بحساب كاشو",
-  UNLINKED: "اتفك الربط بحساب كاشو",
-  CONVERTED: "اتحوّل لعميل",
-  LOST: "خسرناه",
-  REOPENED: "اتفتح تاني",
-  ARCHIVED: "اتأرشف",
-  RESTORED: "رجع من الأرشيف",
-  DELETED: "اتمسح",
+  get CREATED() { return tr("اتضاف الليد"); },
+  get IMPORTED() { return tr("اتضاف من ملف"); },
+  get UPDATED() { return tr("اتعدلت البيانات"); },
+  get ASSIGNED() { return tr("اتسند لمندوب"); },
+  get REASSIGNED() { return tr("اتنقل لمندوب تاني"); },
+  get UNASSIGNED() { return tr("اتشال من المندوب"); },
+  get STATUS_CHANGED() { return tr("الحالة اتغيرت"); },
+  get PRIORITY_CHANGED() { return tr("الأولوية اتغيرت"); },
+  get CALL() { return tr("مكالمة"); },
+  get WHATSAPP() { return tr("واتساب"); },
+  get EMAIL() { return tr("إيميل"); },
+  get MEETING() { return tr("مقابلة"); },
+  get DEMO() { return tr("ديمو"); },
+  get NOTE() { return tr("ملاحظة"); },
+  get FOLLOW_UP_SCHEDULED() { return tr("متابعة اتحددت"); },
+  get FOLLOW_UP_COMPLETED() { return tr("متابعة خلصت"); },
+  get FOLLOW_UP_RESCHEDULED() { return tr("متابعة اتأجلت"); },
+  get FOLLOW_UP_CANCELED() { return tr("متابعة اتلغت"); },
+  get LINKED() { return tr("اترابط بحساب كاشو"); },
+  get UNLINKED() { return tr("اتفك الربط بحساب كاشو"); },
+  get CONVERTED() { return tr("اتحوّل لعميل"); },
+  get LOST() { return tr("خسرناه"); },
+  get REOPENED() { return tr("اتفتح تاني"); },
+  get ARCHIVED() { return tr("اتأرشف"); },
+  get RESTORED() { return tr("رجع من الأرشيف"); },
+  get DELETED() { return tr("اتمسح"); },
 };
 
 export const FOLLOW_UP_STATUS_META: Record<LeadFollowUpStatus, Meta> = {
-  PENDING: { label: "مستنية", tone: "info" },
-  DONE: { label: "خلصت", tone: "success" },
-  CANCELED: { label: "اتلغت", tone: "neutral" },
+  PENDING: { get label() { return tr("مستنية"); }, tone: "info" },
+  DONE: { get label() { return tr("خلصت"); }, tone: "success" },
+  CANCELED: { get label() { return tr("اتلغت"); }, tone: "neutral" },
 };
 
 export const LINK_SOURCE_LABELS: Record<LeadLinkSource, string> = {
-  AUTO_EMAIL: "تلقائي — الإيميل المتأكد منه",
-  AUTO_PHONE: "تلقائي — رقم التسجيل",
-  ADMIN: "يدوي — من الإدارة",
+  get AUTO_EMAIL() { return tr("تلقائي — الإيميل المتأكد منه"); },
+  get AUTO_PHONE() { return tr("تلقائي — رقم التسجيل"); },
+  get ADMIN() { return tr("يدوي — من الإدارة"); },
 };
 
 export const IMPORT_STATUS_META: Record<LeadImportStatus, Meta> = {
-  DRAFT: { label: "بيترفع", tone: "neutral" },
-  READY: { label: "مستني التأكيد", tone: "warning" },
-  RUNNING: { label: "شغال", tone: "info" },
-  COMPLETED: { label: "خلص", tone: "success" },
-  CANCELED: { label: "اتلغى", tone: "neutral" },
+  DRAFT: { get label() { return tr("بيترفع"); }, tone: "neutral" },
+  READY: { get label() { return tr("مستني التأكيد"); }, tone: "warning" },
+  RUNNING: { get label() { return tr("شغال"); }, tone: "info" },
+  COMPLETED: { get label() { return tr("خلص"); }, tone: "success" },
+  CANCELED: { get label() { return tr("اتلغى"); }, tone: "neutral" },
 };
 
 export const IMPORT_ROW_META: Record<LeadImportRowStatus, Meta> = {
-  VALID: { label: "سليم", tone: "info" },
-  INVALID: { label: "فيه غلط", tone: "danger" },
-  DUPLICATE_FILE: { label: "متكرر في الملف", tone: "warning" },
-  DUPLICATE_EXISTING: { label: "موجود قبل كده", tone: "warning" },
-  IMPORTED: { label: "اتضاف", tone: "success" },
-  UPDATED: { label: "كمّلنا بياناته", tone: "success" },
-  SKIPPED: { label: "اتساب", tone: "neutral" },
-  FAILED: { label: "فشل", tone: "danger" },
+  VALID: { get label() { return tr("سليم"); }, tone: "info" },
+  INVALID: { get label() { return tr("فيه غلط"); }, tone: "danger" },
+  DUPLICATE_FILE: { get label() { return tr("متكرر في الملف"); }, tone: "warning" },
+  DUPLICATE_EXISTING: { get label() { return tr("موجود قبل كده"); }, tone: "warning" },
+  IMPORTED: { get label() { return tr("اتضاف"); }, tone: "success" },
+  UPDATED: { get label() { return tr("كمّلنا بياناته"); }, tone: "success" },
+  SKIPPED: { get label() { return tr("اتساب"); }, tone: "neutral" },
+  FAILED: { get label() { return tr("فشل"); }, tone: "danger" },
 };
 
 export const DUPLICATE_MODE_LABELS: Record<LeadDuplicateMode, { label: string; hint: string }> = {
-  SKIP: { label: "سيب المكرر", hint: "الليدز الموجودة قبل كده متتلمسش — يتضاف الجديد السليم بس." },
+  SKIP: { get label() { return tr("سيب المكرر"); }, get hint() { return tr("الليدز الموجودة قبل كده متتلمسش — يتضاف الجديد السليم بس."); } },
   FILL_BLANKS: {
-    label: "كمّل بيانات الموجود",
-    hint: "الليد الموجود ياخد من الملف الخانات اللي فاضية عنده بس. عمره ما يكتب فوق بيانات موجودة.",
+    get label() { return tr("كمّل بيانات الموجود"); },
+    get hint() { return tr("الليد الموجود ياخد من الملف الخانات اللي فاضية عنده بس. عمره ما يكتب فوق بيانات موجودة."); },
   },
 };
 
-export const ACTOR_ROLE_LABELS: Record<string, string> = { ADMIN: "الإدارة", SALES: "مندوب", SYSTEM: "النظام" };
+export const ACTOR_ROLE_LABELS: Record<string, string> = { get ADMIN() { return tr("الإدارة"); }, get SALES() { return tr("مندوب"); }, get SYSTEM() { return tr("النظام"); } };

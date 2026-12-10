@@ -38,13 +38,14 @@ import {
 } from "../../_components/sales-dialogs";
 import { TeamTrendCard } from "../../_components/team";
 import { WithdrawalRequests } from "../../_components/withdrawal-requests";
+import { tr } from "@/lib/i18n/dashboard";
 
 /** Card header action: "See All" in the tint, chevron trailing. */
 function SeeAll({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} className={appleButton.plain}>
       {children}
-      <ChevronLeft className="size-4" strokeWidth={2.2} />
+      <ChevronLeft className="size-4 ltr:-scale-x-100" strokeWidth={2.2} />
     </Link>
   );
 }
@@ -86,12 +87,12 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
   const ra = summary.repAdjustments;
   const adjustmentsSubtitle =
     ra.bonusCount || ra.deductionCount
-      ? `مكافآت ${fmtMoney(ra.bonuses)} · خصومات ${fmtMoney(Math.abs(ra.deductions))} — من أول يوم، من غير الملغي`
-      : "مبلغ ثابت تضيفه أو تخصمه من حسابه — بيدخل في الصرف الجاي";
+      ? tr("مكافآت {0} · خصومات {1} — من أول يوم، من غير الملغي", fmtMoney(ra.bonuses), fmtMoney(Math.abs(ra.deductions)))
+      : tr("مبلغ ثابت تضيفه أو تخصمه من حسابه — بيدخل في الصرف الجاي");
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/sales">الفريق</BackLink>
+      <BackLink href="/admin/sales">{tr("الفريق")}</BackLink>
 
       {/* Hero: who the rep is, where they stand, and the two account actions. */}
       <section aria-labelledby="rep-name" className="apple-card relative isolate -mt-3 overflow-hidden p-5 sm:p-6">
@@ -107,7 +108,7 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
                 <h2 id="rep-name" className="truncate text-[28px] leading-[34px] font-bold">
                   {repName}
                 </h2>
-                <StatusText tone={active ? "success" : "danger"}>{active ? "نشط" : "موقوف"}</StatusText>
+                <StatusText tone={active ? "success" : "danger"}>{active ? tr("نشط") : tr("موقوف")}</StatusText>
               </div>
               <p className="text-[15px] text-muted-foreground">
                 <span dir="ltr">{rep.user.email}</span>
@@ -117,13 +118,13 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
                     <span dir="ltr">{rep.user.phone_number}</span>
                   </>
                 )}
-                {" · "}انضم {fmtDate(rep.createdAt)}
-                {rep.disabledAt && ` · اتوقف ${fmtDate(rep.disabledAt)}`}
+                {" · "}{tr("انضم")} {fmtDate(rep.createdAt)}
+                {rep.disabledAt && tr(" · اتوقف {0}", fmtDate(rep.disabledAt))}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <TierTag tier={summary.level} />
                 <span className="inline-flex h-7 items-center rounded-full bg-(--fill-3) px-3 text-[13px] text-foreground/80 tabular-nums">
-                  {fmtNum(summary.eligible)} عميل مؤهل
+                  {tr("{0} عميل مؤهل", fmtNum(summary.eligible))}
                 </span>
               </div>
               {rep.notes && <p className="max-w-2xl pt-1 text-[15px] leading-[22px] text-foreground/85">{rep.notes}</p>}
@@ -137,17 +138,16 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
       </section>
 
       {/* The two links an admin hands out: one to the rep, one the rep hands to merchants. */}
-      <section aria-label="الدخول والإحالة" className="apple-card grid grid-cols-1 overflow-hidden md:grid-cols-2">
+      <section aria-label={tr("الدخول والإحالة")} className="apple-card grid grid-cols-1 overflow-hidden md:grid-cols-2">
         <div className="space-y-3 p-5">
           <div className="flex items-start gap-3">
             <span className="grid size-[29px] shrink-0 place-items-center rounded-[7px] bg-(--sys-gray) text-white">
               <KeyRound className="size-4" strokeWidth={2} />
             </span>
             <div className="min-w-0">
-              <h3 className="text-[15px] font-semibold">دخول المندوب — ابعتهوله هو</h3>
+              <h3 className="text-[15px] font-semibold">{tr("دخول المندوب — ابعتهوله هو")}</h3>
               <p className="text-[13px] leading-[18px] text-muted-foreground">
-                يسجّل بالبريد <span dir="ltr" className="font-mono text-foreground/85">{rep.user.email}</span> وكلمة المرور المؤقتة، ويتحوّل على لوحة
-                المبيعات. مش محتاج متجر.
+                {tr("يسجّل بالبريد")} <span dir="ltr" className="font-mono text-foreground/85">{rep.user.email}</span> {tr("وكلمة المرور المؤقتة، ويتحوّل على لوحة المبيعات. مش محتاج متجر.")}
               </p>
             </div>
           </div>
@@ -159,44 +159,44 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
               <Link2 className="size-4" strokeWidth={2} />
             </span>
             <div className="min-w-0">
-              <h3 className="text-[15px] font-semibold">رابط الإحالة — للتجار</h3>
-              <p className="text-[13px] leading-[18px] text-muted-foreground">فورم إنشاء متجر. المندوب بيبعته للتجار، وأي حد يسجل منه بيتنسب له.</p>
+              <h3 className="text-[15px] font-semibold">{tr("رابط الإحالة — للتجار")}</h3>
+              <p className="text-[13px] leading-[18px] text-muted-foreground">{tr("فورم إنشاء متجر. المندوب بيبعته للتجار، وأي حد يسجل منه بيتنسب له.")}</p>
             </div>
           </div>
           {rep.user.referralCode ? (
             <ReferralLinkBox link={buildReferralLink(rep.user.referralCode)} code={rep.user.referralCode} />
           ) : (
-            <p className="text-[13px] text-muted-foreground">الحساب ده مالوش كود إحالة.</p>
+            <p className="text-[13px] text-muted-foreground">{tr("الحساب ده مالوش كود إحالة.")}</p>
           )}
         </div>
       </section>
 
       <KpiStrip
         items={[
-          { label: "مستحق للصرف", value: fmtMoney(payable), hint: `اتصرف له ${fmtMoney(summary.payouts.total)} على ${fmtNum(summary.payouts.count)} تحويل` },
+          { label: tr("مستحق للصرف"), value: fmtMoney(payable), hint: tr("اتصرف له {0} على {1} تحويل", fmtMoney(summary.payouts.total), fmtNum(summary.payouts.count)) },
           {
-            label: "العمولات من أول يوم",
+            label: tr("العمولات من أول يوم"),
             value: fmtMoney(earned),
-            hint: `اكتساب ${fmtMoney(c.acquisitionEarned)} · تجديد ${fmtMoney(c.renewalEarned)}${c.bonusEarned ? ` · بونص ${fmtMoney(c.bonusEarned)}` : ""}`,
+            hint: tr("اكتساب {0} · تجديد {1}{2}", fmtMoney(c.acquisitionEarned), fmtMoney(c.renewalEarned), c.bonusEarned ? tr(" · بونص {0}", fmtMoney(c.bonusEarned)) : ""),
             href: `/admin/sales/commissions?rep=${rep.id}`,
           },
           {
-            label: "عملاء مؤهلين",
+            label: tr("عملاء مؤهلين"),
             value: fmtNum(summary.eligible),
-            hint: `${fmtNum(summary.acquired)} دفعوا · ${fmtNum(summary.expired)} خلصت أهليتهم`,
+            hint: tr("{0} دفعوا · {1} خلصت أهليتهم", fmtNum(summary.acquired), fmtNum(summary.expired)),
             href: `/admin/sales/customers?rep=${rep.id}&state=eligible`,
           },
-          { label: "نسبة التحويل", value: fmtPct(summary.conversionRate), hint: `${fmtNum(summary.acquired)} دفعوا من ${fmtNum(summary.signups)} سجّلوا` },
+          { label: tr("نسبة التحويل"), value: fmtPct(summary.conversionRate), hint: tr("{0} دفعوا من {1} سجّلوا", fmtNum(summary.acquired), fmtNum(summary.signups)) },
         ]}
       />
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-5">
-        <TeamTrendCard trend={trend} title="عمولاته" className="lg:col-span-3" />
+        <TeamTrendCard trend={trend} title={tr("عمولاته")} className="lg:col-span-3" />
         <TierLadder
           rule={summary.rule}
           allocation={summary.allocation}
           current={summary.nextAcquisition.tier}
-          subtitle={`عميله الجاي بـ ${formatRateBps(summary.nextAcquisition.rateBps)} — العمولات اللي اتسجلت قبل كده مبتتغيرش`}
+          subtitle={tr("عميله الجاي بـ {0} — العمولات اللي اتسجلت قبل كده مبتتغيرش", formatRateBps(summary.nextAcquisition.rateBps))}
           className="lg:col-span-2"
         />
       </div>
@@ -209,18 +209,18 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
       <WithdrawalRequests requests={requests} payables={new Map([[rep.id, payable]])} showRep={false} />
 
       <Card
-        title="الصرف"
+        title={tr("الصرف")}
         subtitle={
           payable > 0
-            ? `مستحق دلوقتي ${fmtMoney(payable)} — المعتمد اللي لسه متصرفش ± التسويات والمكافآت والخصومات`
+            ? tr("مستحق دلوقتي {0} — المعتمد اللي لسه متصرفش ± التسويات والمكافآت والخصومات", fmtMoney(payable))
             : payable < 0
-              ? `عليه ${fmtMoney(-payable)} خصومات أكبر من المستحق — هتتخصم من عمولاته الجاية`
-              : "مفيش مستحقات دلوقتي"
+              ? tr("عليه {0} خصومات أكبر من المستحق — هتتخصم من عمولاته الجاية", fmtMoney(-payable))
+              : tr("مفيش مستحقات دلوقتي")
         }
         action={<RecordPayoutDialog salesRepId={rep.id} repName={repName} payable={payable} request={requests[0]} />}
       >
         {payouts.length === 0 ? (
-          <CardEmpty>مفيش صرف متسجل.</CardEmpty>
+          <CardEmpty>{tr("مفيش صرف متسجل.")}</CardEmpty>
         ) : (
           <ul className="apple-rows pb-2 [--row-inset:72px]">
             {payouts.map((p) => (
@@ -233,8 +233,8 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
                     {fmtDate(p.paidAt)} · {p.method}
                   </p>
                   <p className="truncate text-[13px] text-muted-foreground">
-                    {fmtNum(p._count.commissions)} عمولة{p._count.adjustments ? ` · ${fmtNum(p._count.adjustments)} تسوية` : ""}
-                    {p._count.repAdjustments ? ` · ${fmtNum(p._count.repAdjustments)} مكافأة/خصم` : ""}
+                    {fmtNum(p._count.commissions)} {tr("عمولة")}{p._count.adjustments ? tr(" · {0} تسوية", fmtNum(p._count.adjustments)) : ""}
+                    {p._count.repAdjustments ? tr(" · {0} مكافأة/خصم", fmtNum(p._count.repAdjustments)) : ""}
                     {p.reference && (
                       <>
                         {" · "}
@@ -253,7 +253,7 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
       </Card>
 
       <Card
-        title="المكافآت والخصومات"
+        title={tr("المكافآت والخصومات")}
         subtitle={adjustmentsSubtitle}
         action={
           <div className="flex shrink-0 gap-2">
@@ -264,27 +264,27 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
       >
         <RepAdjustmentRows
           rows={adjustments}
-          empty="مفيش مكافآت أو خصومات لسه."
+          empty={tr("مفيش مكافآت أو خصومات لسه.")}
           action={(row) => (canCancelRepAdjustment({ canceledAt: row.canceledAt, payoutId: row.payout?.id ?? null }) ? <CancelRepAdjustmentButton adjustmentId={row.id} kind={row.kind} /> : null)}
         />
       </Card>
 
       <Card
-        title="أحدث العملاء"
-        subtitle={`${fmtNum(customers.total)} عميل منسوب`}
-        action={customers.total > 0 && <SeeAll href={`/admin/sales/customers?rep=${rep.id}`}>الكل</SeeAll>}
+        title={tr("أحدث العملاء")}
+        subtitle={tr("{0} عميل منسوب", fmtNum(customers.total))}
+        action={customers.total > 0 && <SeeAll href={`/admin/sales/customers?rep=${rep.id}`}>{tr("الكل")}</SeeAll>}
       >
         {customers.rows.length ? (
           <CustomersTable rows={customers.rows} detailBase="/admin/sales/customers" className="pb-2" />
         ) : (
-          <CardEmpty>مفيش عملاء لسه — أول ما تاجر يسجل من رابطه هيظهر هنا.</CardEmpty>
+          <CardEmpty>{tr("مفيش عملاء لسه — أول ما تاجر يسجل من رابطه هيظهر هنا.")}</CardEmpty>
         )}
       </Card>
 
       <Card
-        title="أحدث العمولات"
-        subtitle={`${fmtNum(commissions.total)} عمولة`}
-        action={commissions.total > 0 && <SeeAll href={`/admin/sales/commissions?rep=${rep.id}`}>الكل</SeeAll>}
+        title={tr("أحدث العمولات")}
+        subtitle={tr("{0} عمولة", fmtNum(commissions.total))}
+        action={commissions.total > 0 && <SeeAll href={`/admin/sales/commissions?rep=${rep.id}`}>{tr("الكل")}</SeeAll>}
       >
         {commissions.rows.length ? (
           <div className="pb-2">
@@ -296,11 +296,11 @@ export default async function AdminSalesRepPage({ params }: { params: Promise<{ 
             />
           </div>
         ) : (
-          <CardEmpty>مفيش عمولات لسه — بتتسجل تلقائيًا مع أول دفعة اشتراك لعميل منسوب له.</CardEmpty>
+          <CardEmpty>{tr("مفيش عمولات لسه — بتتسجل تلقائيًا مع أول دفعة اشتراك لعميل منسوب له.")}</CardEmpty>
         )}
       </Card>
 
-      <Card title="سجل الإجراءات" subtitle="آخر ٢٠ إجراء على المندوب ده.">
+      <Card title={tr("سجل الإجراءات")} subtitle={tr("آخر ٢٠ إجراء على المندوب ده.")}>
         <AuditRows logs={audit} labels={AUDIT_LABELS} />
       </Card>
     </div>

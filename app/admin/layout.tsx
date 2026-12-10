@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPanelUser } from "@/lib/admin/page-guard";
+import { tr } from "@/lib/i18n/dashboard";
+import DashboardI18nProvider from "@/lib/i18n/dashboard/provider";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 import { isMediaBuyer } from "@/lib/admin/panel-roles";
 import { prisma } from "@/lib/prisma";
 import { countUnseenStores } from "@/lib/admin/new-stores";
@@ -10,10 +13,13 @@ import { countLeadAttention } from "@/lib/leads/queries";
 import AdminShell from "./_components/admin-shell";
 import { TeamTrafficMarker } from "@/components/analytics/TeamTrafficMarker";
 
-export const metadata: Metadata = {
-  title: { default: "لوحة الإدارة — كاشو", template: "%s — إدارة كاشو" },
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return {
+    title: { default: tr("لوحة الإدارة — كاشو"), template: tr("%s — إدارة كاشو") },
+    robots: { index: false, follow: false },
+  };
+}
 
 /**
  * Who gets the shell: admins, and media buyers (Analytics Center only — see
@@ -23,14 +29,18 @@ export const metadata: Metadata = {
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const admin = await getPanelUser(); // signed out → /login
   if (!admin) notFound(); // signed in but not staff: don't reveal the panel exists
+  // The same language the user picked in the merchant dashboard (User.locale).
+  const locale = await loadDashboardLocale();
 
   if (isMediaBuyer(admin.role)) {
     const viewer = await prisma.user.findUnique({ where: { id: admin.id }, select: { id: true, name: true, email: true, role: true } });
     return (
-      <AdminShell viewer={viewer ?? { ...admin, name: null }} badges={{}} analyticsOnly>
-        <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
-        {children}
-      </AdminShell>
+      <DashboardI18nProvider locale={locale}>
+        <AdminShell viewer={viewer ?? { ...admin, name: null }} badges={{}} analyticsOnly>
+          <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
+          {children}
+        </AdminShell>
+      </DashboardI18nProvider>
     );
   }
 
@@ -49,10 +59,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   ]);
 
   return (
-    <AdminShell viewer={viewer ?? { ...admin, name: null }} badges={{ stores, topups, services, support, sharks, sales, leads }}>
-      {/* Staff browsers are left out of the Analytics Center's numbers. */}
-      <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
-      {children}
-    </AdminShell>
+    <DashboardI18nProvider locale={locale}>
+      <AdminShell viewer={viewer ?? { ...admin, name: null }} badges={{ stores, topups, services, support, sharks, sales, leads }}>
+        {/* Staff browsers are left out of the Analytics Center's numbers. */}
+        <TeamTrafficMarker rootDomain={process.env.ROOT_DOMAIN || "casho.store"} />
+        {children}
+      </AdminShell>
+    </DashboardI18nProvider>
   );
 }

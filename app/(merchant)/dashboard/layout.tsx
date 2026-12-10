@@ -12,7 +12,7 @@ import { countNavBadges } from "@/lib/dashboard/nav-badges";
 import { isSubscriptionCurrentlyActive } from "@/lib/subscriptions";
 import { renewIfDue } from "@/lib/billing/renewal";
 import { needsEmailVerification } from "@/lib/auth/email-verification";
-import { MEDIA_BUYER_HOME, isMediaBuyer } from "@/lib/admin/panel-roles";
+import { MEDIA_BUYER_HOME, adminPanelHome, isMediaBuyer } from "@/lib/admin/panel-roles";
 import { tr } from "@/lib/i18n/dashboard";
 import DashboardI18nProvider from "@/lib/i18n/dashboard/provider";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -158,6 +158,7 @@ export default async function DashboardLayout({
       storeFamily={storeFamily}
       access={access}
       workspaces={workspaces}
+      adminPanelHref={account ? adminPanelHome(account.role) : null}
     >
       {children}
     </DashboardShell>
