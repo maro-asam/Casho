@@ -106,7 +106,7 @@ Duplicate deliveries, retries and concurrent hooks hit the unique keys (P2002) a
    - one seeded rule row
 2. Apply it with `npx prisma migrate deploy` (with a DB backup first).
 3. No new environment variables. The referral link uses `APP_URL` / `ROOT_DOMAIN`.
-4. Keep the external cron calling `/api/cron/renew-subscriptions`. It now also returns `sales: { checked, commissions, adjustments, failed }`.
+4. Keep the external cron calling `/api/cron/renew-subscriptions`. Its answer carries `results.sales: { checked, commissions, adjustments, failed }`, and the admin overview's «المهام المجدولة» shows each run (lib/cron).
 
 ## Rollback
 

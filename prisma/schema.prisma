@@ -167,7 +167,7 @@ model EmailVerificationCode {
 model EmailLog {
   id        String   @id @default(uuid())
   storeId   String?
-  /// ORDER_NEW | ORDER_CONFIRMATION | ORDER_STATUS | LOW_STOCK | OUT_OF_STOCK | PAYMENT_FAILED
+  /// ORDER_NEW | ORDER_CONFIRMATION | ORDER_STATUS | LOW_STOCK | OUT_OF_STOCK | PAYMENT_FAILED | SALES_ALERT | CRON_ALERT …
   kind      String
   /// The order or product the email is about.
   refId     String?
@@ -181,6 +181,33 @@ model EmailLog {
 
   @@index([storeId, createdAt])
   @@index([kind, refId, createdAt])
+}
+
+/// One row per scheduled job (lib/cron): when it last ran and how it went, so a
+/// cron that stopped or keeps failing is seen (admin overview, Telegram + email)
+/// and the daily backup (/api/cron/watchdog) knows when to step in.
+model CronHeartbeat {
+  /// The job's key in lib/cron/jobs.ts, e.g. "renew-subscriptions".
+  job             String    @id
+  lastStartedAt   DateTime?
+  lastFinishedAt  DateTime?
+  /// Who started the last run: "scheduler" (its own cron URL), "backup" (the watchdog) or "admin".
+  lastSource      String?
+  lastDurationMs  Int?
+  /// Steps that failed in the last run (empty = all fine).
+  lastFailures    String[]  @default([])
+  /// The run's counts, or the error that stopped it.
+  lastResult      Json?
+  /// The last run its own scheduler finished — lateness is measured from here,
+  /// so a backup or admin run never hides a scheduler that stopped.
+  lastScheduledAt DateTime?
+  /// Runs in a row that had a failed step.
+  failStreak      Int       @default(0)
+  /// An alert about the current problem went out (cleared when it recovers).
+  alertedAt       DateTime?
+  /// Held while a run is in progress, so two runs never overlap.
+  lockedUntil     DateTime?
+  updatedAt       DateTime  @updatedAt
 }
 
 model LoginAttempt {
