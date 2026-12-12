@@ -5,10 +5,11 @@ import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { syncDefaultBranch } from "@/lib/inventory/branch-stock";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
-async function getStoreForUser() {
+async function getStoreForUser(permission: StorePermission = "products.variants") {
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere(permission),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -19,7 +20,7 @@ export type VariantAttribute = { key: string; value: string };
 
 export async function GetProductVariantsAction(productId: string) {
   await requireUserId();
-  const store = await getStoreForUser();
+  const store = await getStoreForUser("products.view");
 
   return prisma.productVariant.findMany({
     where: { productId, storeId: store.id },

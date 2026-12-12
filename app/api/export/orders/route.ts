@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import * as XLSX from "xlsx";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { buildOrderWhere, parseOrderFilters } from "@/app/(merchant)/dashboard/orders/_components/order-filters";
 import {
   ORDER_CHANNELS,
@@ -54,8 +55,11 @@ export async function GET(request: NextRequest) {
     await requireUserId();
     const format = request.nextUrl.searchParams.get("format") === "xlsx" ? "xlsx" : "csv";
 
+    // Exporting is a financial report: it needs finance.reports on top of seeing the orders.
+    const ctx = await getDashboardStoreFor("finance.reports");
+    const allowed = ctx && can(ctx, "orders.view");
     const store = await prisma.store.findFirst({
-      where: await dashboardStoreWhere("view_orders"),
+      where: { id: allowed ? ctx.storeId : "00000000-0000-0000-0000-000000000000" },
       select: { id: true, name: true },
     });
 
@@ -78,7 +82,7 @@ export async function GET(request: NextRequest) {
     const filters = parseOrderFilters(request.nextUrl.searchParams);
 
     const orders = await prisma.order.findMany({
-      where: buildOrderWhere(store.id, filters),
+      where: buildOrderWhere(store.id, filters, { scope: ctx ? orderBranchWhere(ctx) : undefined }),
       orderBy: { createdAt: "desc" },
       select: {
         id: true,

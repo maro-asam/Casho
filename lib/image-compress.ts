@@ -13,6 +13,8 @@ export type CompressOptions = {
   maxBytes?: number;
   /** Longest side in pixels; larger images are scaled down. */
   maxSide?: number;
+  /** Widest the output may be, in pixels (tall full-page screenshots). */
+  maxWidth?: number;
   format?: CompressFormat;
 };
 
@@ -58,7 +60,7 @@ function renamed(name: string, type: CompressFormat) {
  * limit — and GIF/SVG, which can't be re-encoded safely — come back unchanged.
  */
 export async function compressImage(file: File, options: CompressOptions = {}): Promise<File> {
-  const { maxBytes = ONE_MB, maxSide = 2560, format = "image/webp" } = options;
+  const { maxBytes = ONE_MB, maxSide = 2560, maxWidth, format = "image/webp" } = options;
   if (!isCompressible(file) || file.size <= maxBytes) return file;
 
   const source = await decode(file);
@@ -69,7 +71,7 @@ export async function compressImage(file: File, options: CompressOptions = {}): 
   if (!ctx) throw new Error("المتصفح مش قادر يضغط الصور.");
 
   let type: CompressFormat = format;
-  let scale = Math.min(1, maxSide / Math.max(width, height));
+  let scale = Math.min(1, maxSide / Math.max(width, height), maxWidth ? maxWidth / width : 1);
 
   try {
     for (let attempt = 0; attempt < 8; attempt++) {

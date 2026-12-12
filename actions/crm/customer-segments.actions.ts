@@ -6,9 +6,10 @@ import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { Prisma, SegmentType } from "@prisma/client";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
-async function getStoreId() {
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
+async function getStoreId(permission: StorePermission = "customers.view") {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere(permission), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   await assertCanUse(store.id, FEATURE_KEYS.CRM_ADVANCED);
   return store.id;
@@ -35,7 +36,7 @@ export async function CreateSegmentAction(data: {
   if (!data.name.trim()) return { success: false as const, message: "اسم الشريحة مطلوب" };
 
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const existing = await prisma.customerSegment.findUnique({
     where: { storeId_name: { storeId, name: data.name.trim() } },
@@ -67,7 +68,7 @@ export async function UpdateSegmentAction(
   }
 ) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const segment = await prisma.customerSegment.findFirst({ where: { id: segmentId, storeId } });
   if (!segment) return { success: false as const, message: "الشريحة غير موجودة" };
@@ -88,7 +89,7 @@ export async function UpdateSegmentAction(
 
 export async function DeleteSegmentAction(segmentId: string) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const segment = await prisma.customerSegment.findFirst({ where: { id: segmentId, storeId } });
   if (!segment) return { success: false as const, message: "الشريحة غير موجودة" };
@@ -101,7 +102,7 @@ export async function DeleteSegmentAction(segmentId: string) {
 
 export async function AddToSegmentAction(customerId: string, segmentId: string) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const [customer, segment] = await Promise.all([
     prisma.customer.findFirst({ where: { id: customerId, storeId } }),
@@ -122,7 +123,7 @@ export async function AddToSegmentAction(customerId: string, segmentId: string) 
 
 export async function RemoveFromSegmentAction(customerId: string, segmentId: string) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   // Scoped to the store: another store's customer or segment id removes nothing.
   await prisma.customerSegmentMembership.deleteMany({
@@ -138,7 +139,7 @@ export async function RemoveFromSegmentAction(customerId: string, segmentId: str
 
 export async function RefreshAutoSegmentsAction() {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const now = new Date();
   const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);

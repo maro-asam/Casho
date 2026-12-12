@@ -3,14 +3,52 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/auth/session";
-import { hasPermission, type StorePermission } from "./permissions";
+import { can, effectivePermissions, type MemberPermission, type StorePermission } from "./permissions";
 
 export type StoreContext = {
   userId: string;
   storeId: string;
   role: import("@prisma/client").StoreRole;
   isOwner: boolean;
+  /** What this user may do here (lib/store/permissions.ts). Empty for the owner, who may do everything. */
+  permissions: MemberPermission[];
+  /** Branches a member is limited to; null = every branch (the owner, or a member with allBranches). */
+  branchIds: string[] | null;
 };
+
+/** Only active memberships count: a suspended member has no access to the store at all. */
+const memberSelect = {
+  role: true,
+  permissions: true,
+  customPermissions: true,
+  isActive: true,
+  allBranches: true,
+  branches: { select: { branchId: true } },
+} as const;
+
+type MemberRow = {
+  role: import("@prisma/client").StoreRole;
+  permissions: string[];
+  customPermissions: boolean;
+  isActive: boolean;
+  allBranches: boolean;
+  branches: { branchId: string }[];
+};
+
+function ownerContext(userId: string, storeId: string): StoreContext {
+  return { userId, storeId, role: "STORE_OWNER", isOwner: true, permissions: [], branchIds: null };
+}
+
+function memberContext(userId: string, storeId: string, member: MemberRow): StoreContext {
+  return {
+    userId,
+    storeId,
+    role: member.role,
+    isOwner: false,
+    permissions: effectivePermissions(member),
+    branchIds: member.allBranches ? null : member.branches.map((b) => b.branchId),
+  };
+}
 
 /**
  * The store the user picked to work in (an employee also owns the store created at
@@ -33,14 +71,14 @@ async function resolveWorkspace(userId: string, picked: string | undefined, surf
   }
 
   const ownedStore = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
-  if (ownedStore) return { userId, storeId: ownedStore.id, role: "STORE_OWNER", isOwner: true };
+  if (ownedStore) return ownerContext(userId, ownedStore.id);
 
   const membership = await prisma.storeMember.findFirst({
-    where: { userId },
-    select: { storeId: true, role: true },
+    where: { userId, isActive: true },
+    select: { storeId: true, ...memberSelect },
     orderBy: { joinedAt: "asc" },
   });
-  return membership ? { userId, storeId: membership.storeId, role: membership.role, isOwner: false } : null;
+  return membership ? memberContext(userId, membership.storeId, membership) : null;
 }
 
 /**
@@ -77,10 +115,10 @@ export class StoreAccessError extends Error {
   }
 }
 
-/** The dashboard's store when the user's role there has `permission` (the owner has all), else null. */
+/** The dashboard's store when the user has `permission` there (the owner has all), else null. */
 export async function getDashboardStoreFor(permission: StorePermission): Promise<StoreContext | null> {
   const ctx = await getDashboardContext();
-  if (!ctx || !(ctx.isOwner || hasPermission(ctx.role, permission))) return null;
+  if (!ctx || !can(ctx, permission)) return null;
   return ctx;
 }
 
@@ -99,7 +137,7 @@ export async function requireDashboardStore(permission: StorePermission): Promis
 export async function requireStoreAccess(storeId: string, permission: StorePermission): Promise<StoreContext> {
   const session = await getCurrentSession();
   const ctx = session?.user && typeof storeId === "string" ? await resolveStoreAccess(session.user.id, storeId) : null;
-  if (!ctx || !(ctx.isOwner || hasPermission(ctx.role, permission))) throw new StoreAccessError();
+  if (!ctx || !can(ctx, permission)) throw new StoreAccessError();
   return ctx;
 }
 
@@ -121,82 +159,35 @@ export async function dashboardStoreWhere(permission: StorePermission): Promise<
 
 /**
  * Requires the current user to have a specific permission in a store.
- * Checks ownership first (Store.userId), then StoreMember.
+ * Checks ownership first (Store.userId), then an active StoreMember.
  */
-export async function requireStorePermission(
-  storeId: string,
-  permission: StorePermission,
-): Promise<StoreContext> {
+export async function requireStorePermission(storeId: string, permission: StorePermission): Promise<StoreContext> {
   const session = await getCurrentSession();
   if (!session?.user) redirect("/login");
-
-  const userId = session.user.id;
-
-  const store = await prisma.store.findUnique({
-    where: { id: storeId },
-    select: { id: true, userId: true },
-  });
-
-  if (!store) redirect("/dashboard");
-
-  if (store.userId === userId) {
-    return { userId, storeId, role: "STORE_OWNER", isOwner: true };
-  }
-
-  const membership = await prisma.storeMember.findUnique({
-    where: { userId_storeId: { userId, storeId } },
-    select: { role: true },
-  });
-
-  if (!membership || !hasPermission(membership.role, permission)) {
-    redirect("/dashboard");
-  }
-
-  return { userId, storeId, role: membership.role, isOwner: false };
+  const ctx = await resolveStoreAccess(session.user.id, storeId);
+  if (!ctx || !can(ctx, permission)) redirect("/dashboard");
+  return ctx;
 }
 
 /**
  * Returns the store context without redirecting — useful for conditional UI.
  * Returns null if the user has no access to this store.
  */
-export async function getStoreMembership(
-  storeId: string,
-): Promise<StoreContext | null> {
+export async function getStoreMembership(storeId: string): Promise<StoreContext | null> {
   const session = await getCurrentSession();
   if (!session?.user) return null;
-
-  const userId = session.user.id;
-
-  const store = await prisma.store.findUnique({
-    where: { id: storeId },
-    select: { userId: true },
-  });
-
-  if (!store) return null;
-
-  if (store.userId === userId) {
-    return { userId, storeId, role: "STORE_OWNER", isOwner: true };
-  }
-
-  const membership = await prisma.storeMember.findUnique({
-    where: { userId_storeId: { userId, storeId } },
-    select: { role: true },
-  });
-
-  if (!membership) return null;
-
-  return { userId, storeId, role: membership.role, isOwner: false };
+  return resolveStoreAccess(session.user.id, storeId);
 }
 
-async function resolveStoreAccess(userId: string, storeId: string): Promise<StoreContext | null> {
+export async function resolveStoreAccess(userId: string, storeId: string): Promise<StoreContext | null> {
   const store = await prisma.store.findUnique({ where: { id: storeId }, select: { userId: true } });
   if (!store) return null;
-  if (store.userId === userId) return { userId, storeId, role: "STORE_OWNER", isOwner: true };
+  if (store.userId === userId) return ownerContext(userId, storeId);
   const membership = await prisma.storeMember.findUnique({
     where: { userId_storeId: { userId, storeId } },
-    select: { role: true },
+    select: memberSelect,
   });
-  return membership ? { userId, storeId, role: membership.role, isOwner: false } : null;
+  return membership?.isActive ? memberContext(userId, storeId, membership) : null;
 }
 
 /** Stores the current user can work in (owned first, then memberships). */
@@ -204,7 +195,7 @@ export async function listUserStores(userId: string) {
   const [owned, memberships] = await Promise.all([
     prisma.store.findMany({ where: { userId }, select: { id: true, name: true }, orderBy: { createdAt: "asc" } }),
     prisma.storeMember.findMany({
-      where: { userId },
+      where: { userId, isActive: true },
       select: { role: true, store: { select: { id: true, name: true } } },
       orderBy: { joinedAt: "asc" },
     }),
@@ -217,4 +208,18 @@ export async function listUserStores(userId: string) {
 
 export async function canUseStore(userId: string, storeId: string) {
   return (await resolveStoreAccess(userId, storeId)) !== null;
+}
+
+/**
+ * Orders a member limited to some branches may see: those branches' sales plus
+ * the online orders (which belong to no branch). {} for everyone else.
+ */
+export function orderBranchWhere(ctx: Pick<StoreContext, "branchIds">): { OR?: ({ branchId: null } | { branchId: { in: string[] } })[] } {
+  return ctx.branchIds ? { OR: [{ branchId: null }, { branchId: { in: ctx.branchIds } }] } : {};
+}
+
+/** The dashboard's orders filter for the current user (see orderBranchWhere), with the store. */
+export async function dashboardOrderScope(permission: StorePermission = "orders.view") {
+  const ctx = await getDashboardStoreFor(permission);
+  return ctx ? { ctx, where: { storeId: ctx.storeId, ...orderBranchWhere(ctx) } } : null;
 }

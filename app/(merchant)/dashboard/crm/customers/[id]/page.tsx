@@ -8,7 +8,8 @@ import { GetTagsAction } from "@/actions/crm/customer-tags.actions";
 import { GetCustomerTimelineAction } from "@/actions/crm/customer-timeline.actions";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { CustomerProfileClient } from "./_components/CustomerProfileClient";
 import { CustomerStatusBadge } from "../../_components/CustomerHealthBadge";
 import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
@@ -21,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   await requireUserId();
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("customers.view"), select: { id: true } });
   if (!store) return { title: tr("عميل") };
   const customer = await prisma.customer.findFirst({
     where: { id, storeId: store.id },
@@ -38,18 +39,23 @@ export default async function CustomerProfilePage({
   await loadDashboardLocale();
   const { id } = await params;
 
+  // Purchase history (orders, timeline, insights) needs customers.history.
+  const ctx = await getDashboardStoreFor("customers.view");
+  if (!ctx) notFound();
+  const history = can(ctx, "customers.history");
+
   const [profile, allTags, insights, timelineData] = await Promise.all([
     GetCustomerProfileAction(id),
     GetTagsAction(),
-    GetCustomerInsightsAction(id),
-    GetCustomerTimelineAction(id),
+    history ? GetCustomerInsightsAction(id) : [],
+    history ? GetCustomerTimelineAction(id) : { events: [], total: 0, totalPages: 0 },
   ]);
 
   if (!profile) notFound();
 
   // Fetch orders with items
-  const orders = await prisma.order.findMany({
-    where: { customerId: id },
+  const orders = !history ? [] : await prisma.order.findMany({
+    where: { customerId: id, storeId: ctx.storeId, ...orderBranchWhere(ctx) },
     orderBy: { createdAt: "desc" },
     take: 30,
     select: {

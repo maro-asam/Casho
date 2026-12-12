@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
-async function getStoreId() {
+async function getStoreId(permission: StorePermission = "customers.history") {
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_customers"),
+    where: await dashboardStoreWhere(permission),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -22,7 +23,7 @@ export async function AddWalletBalanceAction(
   if (amount <= 0) return { success: false as const, message: "المبلغ يجب أن يكون أكبر من صفر" };
 
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -74,7 +75,7 @@ export async function DeductWalletBalanceAction(
   if (amount <= 0) return { success: false as const, message: "المبلغ يجب أن يكون أكبر من صفر" };
 
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -129,7 +130,7 @@ export async function RefundToWalletAction(
   if (amount <= 0) return { success: false as const, message: "مبلغ الاسترداد غير صالح" };
 
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },

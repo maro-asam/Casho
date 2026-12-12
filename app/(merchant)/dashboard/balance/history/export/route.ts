@@ -22,6 +22,8 @@ function getTransactionLabel(type: BalanceTransactionType) {
       return tr("شراء / تجديد دومين");
     case BalanceTransactionType.DOMAIN_REFUND:
       return tr("استرجاع دومين");
+    case BalanceTransactionType.BRANCH_CHARGE:
+      return tr("رسوم فرع إضافي");
     default:
       return type;
   }

@@ -1,52 +1,64 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GetBranchesAction } from "@/actions/inventory/branches.actions";
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
-import { prisma } from "@/lib/prisma";
-import { NewTransferForm } from "../_components/NewTransferForm";
-import { tr } from "@/lib/i18n/dashboard";
-import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import type { Metadata } from "next";
+import { ChevronRight, Store } from "lucide-react";
 
-async function getProducts() {
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
-  if (!store) return [];
-  return prisma.product.findMany({
-    where: { storeId: store.id, isActive: true, stock: { gt: 0 } },
-    select: { id: true, name: true, image: true, sku: true, stock: true },
-    orderBy: { name: "asc" },
-    take: 500,
-  });
+import { GetTransferFormDataAction } from "@/actions/inventory/transfers.actions";
+import { LargeTitle, Unavailable, appleButton } from "@/components/saas-page";
+import { tdir, tr } from "@/lib/i18n/dashboard";
+import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import { NewTransferForm } from "../_components/NewTransferForm";
+
+export async function generateMetadata(): Promise<Metadata> {
+  await loadDashboardLocale();
+  return { title: tr("تحويل جديد") };
 }
 
 export default async function NewTransferPage() {
   await loadDashboardLocale();
-  await requireUserId();
-  const [branches, products] = await Promise.all([GetBranchesAction(), getProducts()]);
+  const { from, to, isOwner } = await GetTransferFormDataAction();
+  const possible = from.length > 0 && to.length > 1;
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center gap-3">
-        <Link href="/dashboard/inventory/transfers">
-          <Button variant="ghost" size="sm" className="gap-1">
-            <ArrowRight className="size-4 ltr:-scale-x-100" />
+    <div className="space-y-6" dir={tdir()}>
+      <LargeTitle
+        eyebrow={
+          <Link
+            href="/inventory/transfers"
+            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
             {tr("التحويلات")}
-          </Button>
-        </Link>
-        <h1 className="text-xl font-bold">{tr("تحويل مخزون جديد")}</h1>
-      </div>
-      {branches.length < 2 ? (
-        <div className="rounded-xl border border-border bg-card p-8 text-center">
-          <p className="text-muted-foreground">
-            {tr("تحتاج إلى فرعين على الأقل لإنشاء تحويل.")}
-          </p>
-          <Link href="/dashboard/inventory/branches">
-            <Button className="mt-4">{tr("إدارة الفروع")}</Button>
           </Link>
-        </div>
+        }
+        title={tr("تحويل جديد")}
+        subtitle={
+          isOwner
+            ? tr("انقل بضاعة من فرع لفرع. تقدر تنفّذه على طول أو تسيبه طلب لحد ما تراجعه.")
+            : tr("اطلب بضاعة من فرع لفرع. مفيش حاجة هتتحرك غير بعد موافقة صاحب المتجر.")
+        }
+      />
+
+      {possible ? (
+        <NewTransferForm from={from} to={to} isOwner={isOwner} />
       ) : (
-        <NewTransferForm branches={branches} products={products} />
+        <div className="apple-card">
+          <Unavailable
+            icon={Store}
+            title={tr("محتاج فرعين شغالين على الأقل")}
+            description={
+              isOwner
+                ? tr("التحويل بيكون بين فرعين. افتح فرع تاني من صفحة الفروع الأول.")
+                : tr("مفيش فرع تاني شغال تبعتله أو تطلب منه دلوقتي.")
+            }
+            action={
+              isOwner && (
+                <Link href="/inventory/branches" className={appleButton.tinted}>
+                  {tr("الفروع")}
+                </Link>
+              )
+            }
+          />
+        </div>
       )}
     </div>
   );

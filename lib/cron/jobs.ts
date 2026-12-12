@@ -73,6 +73,7 @@ export function isCronJobKey(value: unknown): value is CronJobKey {
 export const STEP_LABELS: Record<string, string> = {
   get kashierTopups() { return tr("شحنات Kashier"); },
   get subscriptions() { return tr("تجديد الاشتراكات"); },
+  get branches() { return tr("رسوم الفروع"); },
   get sales() { return tr("عمولات المندوبين"); },
   get salesAlerts() { return tr("تنبيهات المندوبين"); },
   get unpaidOrders() { return tr("الطلبات اللي متدفعتش"); },

@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getKashierConfig, proofFromRedirect, proofFromWebhook, verifyKashierRedirect, verifyKashierWebhook, type KashierProof } from "@/lib/kashier";
 import { dashboardCallbackBase } from "@/lib/payments/callback-base";
 import { confirmKashierTopup } from "@/lib/payments/kashier-topup";
+import { prisma } from "@/lib/prisma";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -42,6 +43,11 @@ export async function GET(req: NextRequest, { params }: Ctx) {
   const signed = config && verifyKashierRedirect(query, config.apiKey) ? proofFromRedirect(query) : null;
 
   const outcome = await confirmKashierTopup(id, signed);
+  // A top-up opened to pay for a branch goes back to the branches page.
+  const forBranch = await prisma.topupRequest.findUnique({ where: { id }, select: { branchId: true } }).catch(() => null);
+  if (forBranch?.branchId) {
+    return NextResponse.redirect(`${dashboardCallbackBase()}/dashboard/inventory/branches?payment=${outcome}`);
+  }
   const target = outcome === "failed" ? "/dashboard/balance/topup" : "/dashboard/balance";
   return NextResponse.redirect(`${dashboardCallbackBase()}${target}?topup=${outcome}`);
 }

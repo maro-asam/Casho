@@ -1,6 +1,7 @@
 import { PosShiftStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { resolveActiveBranch } from "@/lib/store/branch-access";
+import { can, type MemberPermission } from "@/lib/store/permissions";
 import {
   ACTIVE_BRANCH_COOKIE,
   BranchAccessError,
@@ -19,13 +20,28 @@ export type PosContext = BranchAccessContext & {
   shift: PosShiftRef | null;
 };
 
+const DENIED: Partial<Record<MemberPermission, string>> = {
+  "pos.sell": "مش مسموحلك تعمل مبيعات — كلم صاحب المتجر",
+  "pos.discount": "مش مسموحلك تعمل خصم — كلم صاحب المتجر",
+  "pos.refund": "مش مسموحلك تعمل مرتجعات — كلم صاحب المتجر",
+  "pos.register": "مش مسموحلك تفتح أو تقفل الدرج — كلم صاحب المتجر",
+  "pos.history": "مش مسموحلك تشوف سجل المبيعات",
+};
+
+/** Throws unless the cashier also holds `permission` (on top of opening the POS). */
+export function assertPosPermission(ctx: BranchAccessContext, permission: MemberPermission) {
+  if (!can(ctx, permission)) throw new BranchAccessError(DENIED[permission] ?? "غير مصرح");
+}
+
 /**
  * Who is selling, where. A cashier with an open shift is pinned to that shift's
  * branch (the drawer can't move); otherwise the picked branch, validated against
  * the cashier's branch access. Never trusts a branch id from the client.
+ * `permission` is what this action needs besides opening the POS (pos.access).
  */
-export async function requirePosContext(): Promise<PosContext> {
-  const ctx = await requireBranchAccess("use_pos", "pos");
+export async function requirePosContext(permission?: MemberPermission): Promise<PosContext> {
+  const ctx = await requireBranchAccess("pos.access", "pos");
+  if (permission) assertPosPermission(ctx, permission);
 
   const open = await prisma.posShift.findFirst({
     where: { storeId: ctx.storeId, cashierId: ctx.userId, status: PosShiftStatus.OPEN },
@@ -56,7 +72,7 @@ export function assertCanSellInBranch(ctx: PosContext) {
   }
 }
 
-/** Owners and managers may manage any shift in a branch they can access. */
+/** The owner and members with branch reports see and manage every cashier's shift in their branches. */
 export function canManageOthersShifts(ctx: BranchAccessContext) {
-  return ctx.isOwner || ctx.role === "STORE_MANAGER";
+  return can(ctx, "branches.reports");
 }

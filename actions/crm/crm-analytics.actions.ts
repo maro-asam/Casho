@@ -5,9 +5,10 @@ import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { computeHealthScore } from "@/lib/crm/health-score";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
-async function getStoreId() {
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_customers"), select: { id: true } });
+async function getStoreId(permission: StorePermission = "customers.view") {
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere(permission), select: { id: true } });
   if (!store) throw new Error("المتجر غير موجود");
   // Base CRM dashboard stats only need CRM; GetCRMAnalyticsAction additionally
   // requires CRM_ADVANCED below since it's the "advanced analytics" surface.

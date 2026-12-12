@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { Package, Plus, SearchX, Store, Upload } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import {
   LargeTitle,
   Pager,
@@ -43,7 +44,7 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
   const params = await searchParams;
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.view"),
     select: { id: true, slug: true, customDomain: true, customDomainStatus: true },
   });
 
@@ -134,6 +135,9 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
   }));
 
   const hasFilters = Boolean(filters.q || filters.category || filters.view);
+  const ctx = await getDashboardContext();
+  const canCreate = can(ctx, "products.create");
+  const access = { edit: can(ctx, "products.edit"), delete: can(ctx, "products.delete") };
 
   return (
     <div className="space-y-6" dir={tdir()}>
@@ -141,17 +145,19 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
         title={tr("المنتجات")}
         subtitle={tr("كل منتجاتك في مكان واحد: الأسعار، المخزون، وإيه اللي ظاهر في المتجر.")}
         actions={
-          <>
-            <Link href="/products/import" className={appleButton.gray}>
-              <Upload className="size-4 text-muted-foreground" />
-              {tr("استيراد")}
-            </Link>
-            {/* The one prominent action on the page. */}
-            <Link href="/products/new" className={appleButton.filled}>
-              <Plus className="size-4" strokeWidth={2.4} />
-              {tr("إضافة منتج")}
-            </Link>
-          </>
+          canCreate && (
+            <>
+              <Link href="/products/import" className={appleButton.gray}>
+                <Upload className="size-4 text-muted-foreground" />
+                {tr("استيراد")}
+              </Link>
+              {/* The one prominent action on the page. */}
+              <Link href="/products/new" className={appleButton.filled}>
+                <Plus className="size-4" strokeWidth={2.4} />
+                {tr("إضافة منتج")}
+              </Link>
+            </>
+          )
         }
       />
 
@@ -162,6 +168,7 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
             title={tr("لسه مضفتش منتجات")}
             description={tr("ضيف أول منتج بالصور والسعر والكمية، أو استورد منتجاتك مرة واحدة من ملف Excel أو CSV.")}
             action={
+              canCreate && (
               <div className="flex flex-wrap justify-center gap-2">
                 <Link href="/products/import" className={`${appleButton.tinted} text-primary`}>
                   <Upload className="size-4" />
@@ -172,6 +179,7 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
                   {tr("إضافة أول منتج")}
                 </Link>
               </div>
+              )
             }
           />
         </div>
@@ -210,7 +218,7 @@ export default async function ProductsRoute({ searchParams }: ProductsRouteProps
             </div>
 
             {rows.length > 0 ? (
-              <ProductsTable products={rows} storeUrl={storePublicUrl(store)} />
+              <ProductsTable products={rows} storeUrl={storePublicUrl(store)} access={access} />
             ) : (
               <Unavailable
                 icon={SearchX}

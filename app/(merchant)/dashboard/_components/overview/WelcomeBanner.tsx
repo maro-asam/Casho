@@ -10,8 +10,9 @@ type Props = {
   greeting: string;
   storeName: string;
   quote: string;
-  today: DayTotals;
-  yesterday: DayTotals;
+  /** Null for a team member who may not see the store's sales: the greeting only. */
+  today: DayTotals | null;
+  yesterday: DayTotals | null;
   /** Set for merchants in their first days — swaps today's numbers for an onboarding call offer. */
   onboarding: { href: string; external: boolean } | null;
 };
@@ -23,11 +24,14 @@ function dayDelta(today: number, yesterday: number) {
 }
 
 export default function WelcomeBanner({ greeting, storeName, quote, today, yesterday, onboarding }: Props) {
-  const stats = [
-    { label: tr("إيرادات النهارده"), value: formatMoney(today.revenue), delta: dayDelta(today.revenue, yesterday.revenue) },
-    { label: tr("طلبات النهارده"), value: formatNumber(today.orders), delta: dayDelta(today.orders, yesterday.orders) },
-    { label: tr("زيارات النهارده"), value: formatNumber(today.visits), delta: dayDelta(today.visits, yesterday.visits) },
-  ];
+  const stats =
+    today && yesterday
+      ? [
+          { label: tr("إيرادات النهارده"), value: formatMoney(today.revenue), delta: dayDelta(today.revenue, yesterday.revenue) },
+          { label: tr("طلبات النهارده"), value: formatNumber(today.orders), delta: dayDelta(today.orders, yesterday.orders) },
+          { label: tr("زيارات النهارده"), value: formatNumber(today.visits), delta: dayDelta(today.visits, yesterday.visits) },
+        ]
+      : [];
 
   return (
     <section
@@ -74,7 +78,7 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
             <ChevronLeft className="size-4 ltr:-scale-x-100" />
           </Link>
         </div>
-      ) : (
+      ) : stats.length === 0 ? null : (
         <dl className="grid shrink-0 grid-cols-3 rounded-2xl bg-background py-3 lg:min-w-[27rem]">
           {stats.map((stat, i) => (
             <div key={stat.label} className={i > 0 ? "min-w-0 border-s border-border px-4" : "min-w-0 px-4"}>

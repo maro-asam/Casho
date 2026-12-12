@@ -2,7 +2,9 @@ import { SubscriptionStatus } from "@prisma/client";
 import { Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
+import Link from "next/link";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { prisma } from "@/lib/prisma";
 
@@ -42,15 +44,24 @@ const MerchantDashboardRoute = async () => {
   await requireUserId();
   // A store manager sees the numbers and the orders; setup, billing and the
   // owner's links (payments, shipping, balance) stay the owner's.
-  const isOwner = (await getDashboardContext())?.isOwner ?? true;
+  // A team member sees what their permissions open: the store's sales numbers
+  // (dashboard.sales — store-wide, so not for a member limited to some
+  // branches: their branches' numbers are in the reports), the latest orders
+  // of their branches (orders.view), and stock alerts.
+  const ctx = await getDashboardStoreFor("dashboard.view");
+  const isOwner = ctx?.isOwner ?? true;
+  const showSales = Boolean(ctx && can(ctx, "dashboard.sales") && ctx.branchIds === null);
+  const showOrders = Boolean(ctx && can(ctx, "orders.view"));
+  const showStock = Boolean(ctx && (can(ctx, "inventory.view") || can(ctx, "products.view")));
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("view_analytics"),
+    where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     include: {
       settings: { select: { shippingPrice: true } },
       orders: {
+        where: ctx ? orderBranchWhere(ctx) : {},
         orderBy: { createdAt: "desc" },
-        take: 6,
+        take: showOrders ? 6 : 0,
         select: { id: true, fullName: true, status: true, source: true, total: true, createdAt: true },
       },
     },
@@ -133,8 +144,8 @@ const MerchantDashboardRoute = async () => {
     : null;
 
   const attentionItems = buildAttentionItems({
-    pendingOrders: data.pendingOrders,
-    lowStockCount: data.lowStockCount,
+    pendingOrders: showOrders && ctx?.branchIds === null ? data.pendingOrders : 0,
+    lowStockCount: showStock ? data.lowStockCount : 0,
     // The subscription item links to the balance, which is the owner's.
     subscription: isOwner ? subscription : "active",
   });
@@ -150,8 +161,8 @@ const MerchantDashboardRoute = async () => {
         greeting={getGreeting(now)}
         storeName={store.name}
         quote={getDailyQuote(now)}
-        today={data.today}
-        yesterday={data.yesterday}
+        today={showSales ? data.today : null}
+        yesterday={showSales ? data.yesterday : null}
         onboarding={onboarding}
       />
 
@@ -167,22 +178,45 @@ const MerchantDashboardRoute = async () => {
         demoData && <DemoDataBanner />
       )}
 
-      <KpiGrid kpis={data.kpis} />
+      {showSales ? (
+        <>
+          <KpiGrid kpis={data.kpis} />
 
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
-        <div className="xl:col-span-2">
-          <PerformanceChart data={data.daily} previousTotals={data.previousTotals} />
-        </div>
-        <div className="space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
+            <div className="xl:col-span-2">
+              <PerformanceChart data={data.daily} previousTotals={data.previousTotals} />
+            </div>
+            <div className="space-y-4 sm:space-y-5">
+              <AttentionPanel items={attentionItems} />
+              <ChannelBreakdown channels={data.channels} />
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
+          <div className="xl:col-span-2 apple-card flex flex-col justify-center gap-1.5 p-5">
+            <h2 className="text-[17px] font-semibold">{tr("أرقام المبيعات")}</h2>
+            <p className="text-[14px] leading-6 text-muted-foreground">
+              {ctx && can(ctx, "dashboard.sales")
+                ? tr("أرقام فروعك موجودة في التقارير.")
+                : tr("صاحب المتجر مش مديك صلاحية تشوف أرقام المبيعات.")}
+            </p>
+            {ctx && can(ctx, "dashboard.sales") && (
+              <Link href="/reports" className="text-[15px] text-primary">
+                {tr("افتح التقارير")}
+              </Link>
+            )}
+          </div>
           <AttentionPanel items={attentionItems} />
-          <ChannelBreakdown channels={data.channels} />
         </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-1 gap-4 sm:gap-5 xl:grid-cols-3">
-        <div className={isOwner ? "xl:col-span-2" : "xl:col-span-3"}>
-          <RecentOrdersTable orders={store.orders} />
-        </div>
+        {showOrders && (
+          <div className={isOwner ? "xl:col-span-2" : "xl:col-span-3"}>
+            <RecentOrdersTable orders={store.orders} />
+          </div>
+        )}
         {isOwner && <StoreStatus balance={formatMoneyFromPiasters(store.balance)} rows={statusRows} />}
       </div>
     </div>

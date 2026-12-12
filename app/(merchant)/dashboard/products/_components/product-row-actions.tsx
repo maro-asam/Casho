@@ -30,9 +30,11 @@ import { tdir, tr, trv } from "@/lib/i18n/dashboard";
 type Props = {
   product: { id: string; name: string; isActive: boolean; isFeatured: boolean };
   storefrontUrl: string;
+  /** What the member may do (the actions check it again). */
+  access: { edit: boolean; delete: boolean };
 };
 
-export function ProductRowActions({ product, storefrontUrl }: Props) {
+export function ProductRowActions({ product, storefrontUrl, access }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -79,18 +81,22 @@ export function ProductRowActions({ product, storefrontUrl }: Props) {
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className={appleMenu}>
-          <DropdownMenuItem asChild>
-            <Link href={`/products/${product.id}/edit`}>
-              <Pencil />
-              {tr("تعديل")}
-            </Link>
-          </DropdownMenuItem>
+          {access.edit && (
+            <DropdownMenuItem asChild>
+              <Link href={`/products/${product.id}/edit`}>
+                <Pencil />
+                {tr("تعديل")}
+              </Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem asChild>
             <a href={storefrontUrl} target="_blank" rel="noreferrer">
               <ExternalLink />
               {tr("عرض في المتجر")}
             </a>
           </DropdownMenuItem>
+          {access.edit && (
+          <>
           <DropdownMenuSeparator />
           <DropdownMenuItem
             onSelect={() =>
@@ -108,17 +114,23 @@ export function ProductRowActions({ product, storefrontUrl }: Props) {
             {product.isFeatured ? <StarOff /> : <Star />}
             {product.isFeatured ? tr("إلغاء التمييز") : tr("تمييز المنتج")}
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            variant="destructive"
-            onSelect={() => {
-              setBlockedByOrders(false);
-              setConfirmDelete(true);
-            }}
-          >
-            <Trash2 />
-            {tr("حذف")}
-          </DropdownMenuItem>
+          </>
+          )}
+          {access.delete && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                variant="destructive"
+                onSelect={() => {
+                  setBlockedByOrders(false);
+                  setConfirmDelete(true);
+                }}
+              >
+                <Trash2 />
+                {tr("حذف")}
+              </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 

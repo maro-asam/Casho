@@ -3,14 +3,15 @@ import { redirect } from "next/navigation";
 import { BarChart3, Download } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { getDashboardContext } from "@/lib/store/store-guard";
+import { can, canAny, type MemberPermission } from "@/lib/store/permissions";
 import { LargeTitle, Segmented, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { BranchSwitcher } from "@/components/branch/BranchSwitcher";
 import { requireBranchScope } from "@/lib/store/branch-context";
 import { ALL_BRANCHES } from "@/lib/store/branch-access";
-import { prisma } from "@/lib/prisma";
 import { cairoDayKey, parseRange } from "./_lib/range";
 import { getReportsData } from "./_lib/reports-data";
+import { withoutCosts } from "./_lib/redact";
 import type { ReportTab } from "./_lib/types";
 import { RangePicker } from "./_components/range-picker";
 import { TabCoupons } from "./_components/tab-coupons";
@@ -18,20 +19,22 @@ import { TabCustomers } from "./_components/tab-customers";
 import { TabInventory } from "./_components/tab-inventory";
 import { TabOverview } from "./_components/tab-overview";
 import { TabPos } from "./_components/tab-pos";
-import { PRODUCT_SORTS, TabProducts, type ProductSort } from "./_components/tab-products";
+import { PRODUCT_SORTS, PROFIT_SORTS, TabProducts, type ProductSort } from "./_components/tab-products";
 import { TabSales } from "./_components/tab-sales";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
 const BASE_PATH = "/reports";
-const TABS: { value: ReportTab; label: string }[] = [
-  { value: "overview", get label() { return tr("نظرة عامة"); } },
-  { value: "sales", get label() { return tr("المبيعات"); } },
-  { value: "products", get label() { return tr("المنتجات"); } },
-  { value: "customers", get label() { return tr("العملاء"); } },
-  { value: "inventory", get label() { return tr("المخزون"); } },
-  { value: "pos", get label() { return tr("الكاشير"); } },
-  { value: "coupons", get label() { return tr("أكواد الخصم"); } },
+/** Any one of these opens the reports; each tab then asks for its own. */
+const REPORT_PERMISSIONS: MemberPermission[] = ["dashboard.sales", "dashboard.analytics", "finance.revenue"];
+const TABS: { value: ReportTab; label: string; permission: MemberPermission }[] = [
+  { value: "overview", permission: "finance.revenue", get label() { return tr("نظرة عامة"); } },
+  { value: "sales", permission: "dashboard.sales", get label() { return tr("المبيعات"); } },
+  { value: "products", permission: "dashboard.sales", get label() { return tr("المنتجات"); } },
+  { value: "customers", permission: "dashboard.analytics", get label() { return tr("العملاء"); } },
+  { value: "inventory", permission: "dashboard.analytics", get label() { return tr("المخزون"); } },
+  { value: "pos", permission: "dashboard.sales", get label() { return tr("الكاشير"); } },
+  { value: "coupons", permission: "dashboard.analytics", get label() { return tr("أكواد الخصم"); } },
 ];
 
 export default async function ReportsPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
@@ -39,8 +42,9 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
   const params = await searchParams;
   await requireUserId();
 
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("view_analytics"), select: { id: true } });
-  if (!store) redirect("/");
+  const ctx = await getDashboardContext();
+  if (!ctx || !canAny(ctx, REPORT_PERMISSIONS)) redirect("/");
+  const showProfit = can(ctx, "finance.profit");
 
   const range = parseRange({
     range: readParam(params, "range"),
@@ -50,15 +54,22 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
   });
   // The branch comes from the link, never from the branch remembered for the
   // POS: reports always open on every branch (online orders included).
-  const { scope, branches } = await requireBranchScope("view_analytics", readParam(params, "branch") ?? ALL_BRANCHES);
-  const data = await getReportsData(store.id, range, scope.branchIds);
+  const { scope, branches } = await requireBranchScope(REPORT_PERMISSIONS, readParam(params, "branch") ?? ALL_BRANCHES);
+  const fullData = await getReportsData(ctx.storeId, range, scope.branchIds);
+  const data = showProfit ? fullData : withoutCosts(fullData);
   const multiBranch = branches.length > 1;
 
   const rawTab = readParam(params, "tab");
-  const tabs = TABS.filter((t) => t.value !== "pos" || data.pos);
-  const tab: ReportTab = tabs.some((t) => t.value === rawTab) ? (rawTab as ReportTab) : "overview";
+  const tabs = TABS.filter((t) => can(ctx, t.permission) && (t.value !== "pos" || data.pos));
+  // The first tab the member may open is the default (the one without ?tab=).
+  const defaultTab = tabs[0]?.value ?? "overview";
+  const tab: ReportTab = tabs.some((t) => t.value === rawTab) ? (rawTab as ReportTab) : defaultTab;
   const rawSort = readParam(params, "sort");
-  const sort: ProductSort = PRODUCT_SORTS.includes(rawSort as ProductSort) ? (rawSort as ProductSort) : "sales";
+  const sort: ProductSort =
+    PRODUCT_SORTS.includes(rawSort as ProductSort) && (showProfit || !PROFIT_SORTS.includes(rawSort as ProductSort))
+      ? (rawSort as ProductSort)
+      : "sales";
+  const canExport = can(ctx, "finance.reports");
 
   const exportQuery = new URLSearchParams({ range: range.preset, branch: scope.branch?.id ?? "all" });
   if (range.preset === "custom") {
@@ -86,7 +97,7 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
               param="branch"
               className="h-11 rounded-full border-0 bg-card px-4 text-[15px] font-normal shadow-none"
             />
-            {data.hasEverSold && (
+            {data.hasEverSold && canExport && (
               <a href={`/api/export/reports?${exportQuery}`} download className={appleButton.gray}>
                 <Download className="size-4 text-muted-foreground" />
                 Excel
@@ -107,9 +118,11 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
             title={tr("التقارير هتظهر مع أول طلب")}
             description={tr("أول ما يوصلك طلب من المتجر أو تبيع من الكاشير، هتلاقي هنا المبيعات والأرباح والعملاء والمخزون بالتفصيل.")}
             action={
-              <Link href="/pos" className={`${appleButton.filled} h-9 px-4`}>
-                {tr("افتح الكاشير")}
-              </Link>
+              can(ctx, "pos.access") ? (
+                <Link href="/pos" className={`${appleButton.filled} h-9 px-4`}>
+                  {tr("افتح الكاشير")}
+                </Link>
+              ) : undefined
             }
           />
         </div>
@@ -122,18 +135,18 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
               param="tab"
               basePath={BASE_PATH}
               searchParams={params}
-              segments={tabs.map((t) => ({ label: t.label, value: t.value === "overview" ? undefined : t.value }))}
+              segments={tabs.map((t) => ({ label: t.label, value: t.value === defaultTab ? undefined : t.value }))}
             />
             <RangePicker preset={range.preset} fromKey={range.fromKey} toKey={range.toKey} todayKey={cairoDayKey(new Date())} />
           </div>
 
-          {tab === "overview" && <TabOverview data={data} />}
+          {tab === "overview" && <TabOverview data={data} showProfit={showProfit} />}
           {tab === "sales" && <TabSales data={data} />}
-          {tab === "products" && <TabProducts data={data} sort={sort} params={params} />}
+          {tab === "products" && <TabProducts data={data} sort={sort} params={params} showProfit={showProfit} />}
           {tab === "customers" && <TabCustomers data={data} />}
-          {tab === "inventory" && <TabInventory data={data} />}
+          {tab === "inventory" && <TabInventory data={data} showProfit={showProfit} />}
           {tab === "pos" && data.pos && <TabPos pos={data.pos} />}
-          {tab === "coupons" && <TabCoupons data={data} canCreate={(await getDashboardContext())?.isOwner ?? true} />}
+          {tab === "coupons" && <TabCoupons data={data} canCreate={can(ctx, "discounts.create")} />}
         </>
       )}
     </div>

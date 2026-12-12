@@ -61,7 +61,15 @@ function ChartTooltip({ active, payload, label, metric }: TooltipProps) {
   );
 }
 
-export function TrendChart({ series, previousLabel }: { series: SeriesPoint[]; previousLabel: string }) {
+export function TrendChart({
+  series,
+  previousLabel,
+  showProfit = true,
+}: {
+  series: SeriesPoint[];
+  previousLabel: string;
+  showProfit?: boolean;
+}) {
   const [metric, setMetric] = useState<Metric>("netSales");
   const config = METRICS[metric];
   const total = series.reduce((s, p) => s + p[metric], 0);
@@ -92,7 +100,7 @@ export function TrendChart({ series, previousLabel }: { series: SeriesPoint[]; p
 
         {/* Segmented control: white thumb on a gray track. */}
         <div role="radiogroup" aria-label={tr("المؤشر")} dir={tdir()} className="flex max-w-full shrink-0 overflow-x-auto rounded-full bg-(--sys-gray)/14 p-[3px] [scrollbar-width:none]">
-          {(Object.keys(METRICS) as Metric[]).map((key) => (
+          {(Object.keys(METRICS) as Metric[]).filter((key) => showProfit || key !== "profit").map((key) => (
             <button
               key={key}
               type="button"

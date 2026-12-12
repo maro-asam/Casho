@@ -4,7 +4,7 @@ import type { OrderStatus } from "@prisma/client";
 import { SearchX, ShoppingCart, Store } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
 import {
   LargeTitle,
   Pager,
@@ -44,8 +44,10 @@ const OrdersRoute = async ({ searchParams }: OrdersRouteProps) => {
   await requireUserId();
   const params = await searchParams;
 
+  const ctx = await getDashboardStoreFor("orders.view");
+  const scope = ctx ? orderBranchWhere(ctx) : {};
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("view_orders"),
+    where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     select: { id: true, name: true, slug: true, customDomain: true, customDomainStatus: true },
   });
 
@@ -64,7 +66,7 @@ const OrdersRoute = async ({ searchParams }: OrdersRouteProps) => {
   // ── Filters (all in the URL so every view is shareable) ──────────────
   const filters = parseOrderFilters(params);
   const { q, status, source } = filters;
-  const baseWhere = buildOrderWhere(store.id, filters, { withStatus: false });
+  const baseWhere = buildOrderWhere(store.id, filters, { withStatus: false, scope });
 
   // Tab counts respect search + channel, so they always match what the tab shows.
   const statusCounts = await prisma.order.groupBy({
@@ -81,7 +83,7 @@ const OrdersRoute = async ({ searchParams }: OrdersRouteProps) => {
 
   const [orders, storeHasOrders] = await Promise.all([
     prisma.order.findMany({
-      where: buildOrderWhere(store.id, filters),
+      where: buildOrderWhere(store.id, filters, { scope }),
       orderBy: { createdAt: "desc" },
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
@@ -103,7 +105,7 @@ const OrdersRoute = async ({ searchParams }: OrdersRouteProps) => {
       },
     }),
     // Only needed to tell "no orders yet" apart from "no matches".
-    allCount > 0 ? Promise.resolve(true) : prisma.order.count({ where: { storeId: store.id } }).then((n) => n > 0),
+    allCount > 0 ? Promise.resolve(true) : prisma.order.count({ where: { storeId: store.id, ...scope } }).then((n) => n > 0),
   ]);
 
   const rows: OrderRow[] = orders.map((order) => ({

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
 import {
   ORDER_CHANNELS,
   paymentMethodLabel,
@@ -57,8 +57,9 @@ export default async function OrderInvoicePage({ params, searchParams }: PagePro
   const [{ id }, query] = await Promise.all([params, searchParams]);
   await requireUserId();
 
+  const ctx = await getDashboardStoreFor("orders.view");
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("view_orders"),
+    where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     select: {
       id: true,
       name: true,
@@ -73,7 +74,7 @@ export default async function OrderInvoicePage({ params, searchParams }: PagePro
   if (!store) notFound();
 
   const order = await prisma.order.findFirst({
-    where: { id, storeId: store.id },
+    where: { id, storeId: store.id, ...(ctx ? orderBranchWhere(ctx) : {}) },
     select: {
       id: true,
       createdAt: true,

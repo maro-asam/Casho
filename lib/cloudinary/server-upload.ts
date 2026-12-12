@@ -1,13 +1,12 @@
 import { cloudinarySignature } from "./sign";
 
 /**
- * Uploads an image from the server — for files that come from people who
- * aren't signed in (a shopper's transfer screenshot), so the browser never
- * gets an upload signature. Signed when the API keys are set, else the
- * (legacy) unsigned preset, like GetCloudinaryUploadAuthAction. Returns the
- * secure URL; throws when uploads aren't set up or Cloudinary refuses the file.
+ * Uploads an image to Cloudinary from the server (lib/media/server-upload.ts
+ * decides when). Signed when the API keys are set, else the (legacy) unsigned
+ * preset, like the browser's uploads. Returns the secure URL; throws when
+ * Cloudinary isn't set up or refuses the file.
  */
-export async function uploadImageFromServer(file: Blob, folder: string): Promise<string> {
+export async function uploadImageToCloudinaryFromServer(file: Blob, folder: string): Promise<string> {
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
   const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || null;
   const apiKey = process.env.CLOUDINARY_API_KEY;

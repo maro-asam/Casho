@@ -2,8 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { MustOwnStore } from "@/actions/auth/auth-helpers.actions";
+import { mustWorkInStore } from "@/lib/store/store-guard";
 import { prisma } from "@/lib/prisma";
 import { isStoreCurrency } from "@/lib/store/currency";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
@@ -17,8 +16,7 @@ export async function UpdateStoreCurrencyAction(input: { storeId: string; curren
     return { success: false, message: "عملة غير مدعومة" };
   }
   try {
-    const userId = await requireUserId();
-    const store = await MustOwnStore(input.storeId, userId);
+    const store = await mustWorkInStore(input.storeId, "settings.edit");
     await prisma.storeSettings.upsert({
       where: { storeId: store.id },
       create: { storeId: store.id, storeCurrency: input.currency },

@@ -5,6 +5,7 @@ import { PosReturnType, PosReturnStatus, StockMovementType } from "@prisma/clien
 import { prisma } from "@/lib/prisma";
 import { changeBranchStock } from "@/lib/inventory/branch-stock";
 import { assertCanSellInBranch, canManageOthersShifts, requirePosContext, type PosContext } from "@/lib/pos/pos-context";
+import { recordStoreAudit } from "@/lib/audit/store-audit";
 import { BranchAccessError } from "@/lib/store/branch-context";
 
 /**
@@ -37,7 +38,7 @@ async function findReturnableOrder(ctx: PosContext, orderId: string) {
 }
 
 export async function GetOrderForReturnAction(orderId: string) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.refund");
   return findReturnableOrder(ctx, orderId);
 }
 
@@ -58,7 +59,7 @@ export async function ProcessReturnAction(input: {
   refundMethod?: string;
   notes?: string;
 }) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.refund");
   assertCanSellInBranch(ctx);
   const { userId, storeId } = ctx;
 
@@ -150,6 +151,15 @@ export async function ProcessReturnAction(input: {
 
     return created;
   });
+  await recordStoreAudit({
+    storeId,
+    actorId: userId,
+    action: "pos.refund",
+    resourceType: "pos_return",
+    resourceId: posReturn.id,
+    branchId,
+    after: { orderId: input.originalOrderId, refundAmount, lines: lines.length },
+  });
 
   revalidatePath("/pos/returns");
   revalidatePath("/dashboard/orders");
@@ -157,7 +167,7 @@ export async function ProcessReturnAction(input: {
 }
 
 export async function GetReturnsAction(limit = 50) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.refund");
 
   return prisma.posReturn.findMany({
     where: canManageOthersShifts(ctx)

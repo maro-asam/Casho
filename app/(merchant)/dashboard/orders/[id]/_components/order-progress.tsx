@@ -67,6 +67,9 @@ type Props = {
   paidAtLabel: string | null;
   /** Canceled because the customer refused the delivery. */
   returned: boolean;
+  /** The member may move the status (orders.status) / cancel or un-cancel (orders.cancel). The server checks both again. */
+  canChangeStatus?: boolean;
+  canCancel?: boolean;
 };
 
 export function OrderProgress({
@@ -78,6 +81,8 @@ export function OrderProgress({
   createdAtLabel,
   paidAtLabel,
   returned: initialReturned,
+  canChangeStatus = true,
+  canCancel = true,
 }: Props) {
   const router = useRouter();
   const [status, setStatus] = useState<OrderStatus>(initial);
@@ -127,6 +132,7 @@ export function OrderProgress({
           </p>
         </div>
 
+        {canChangeStatus && (
         <div className="flex flex-wrap items-center gap-2">
           <DropdownMenu dir={tdir()} modal={false}>
             <DropdownMenuTrigger asChild>
@@ -146,19 +152,19 @@ export function OrderProgress({
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
-              {canceled && (
+              {canceled && canCancel && (
                 <DropdownMenuItem onSelect={() => change("PENDING")} className="h-9 gap-2.5 rounded-lg text-[15px]">
                   <RotateCcw className="size-4" />
                   {tr("رجّع الطلب لقيد المراجعة")}
                 </DropdownMenuItem>
               )}
-              {!canceled && (
+              {!canceled && canCancel && (
                 <DropdownMenuItem variant="destructive" onSelect={() => setConfirm("cancel")} className="h-9 gap-2.5 rounded-lg text-[15px]">
                   <CircleSlash className="size-4" />
                   {tr("إلغاء الطلب")}
                 </DropdownMenuItem>
               )}
-              {!(canceled && returned) && source !== "POS" && (
+              {!(canceled && returned) && source !== "POS" && canCancel && (
                 <DropdownMenuItem variant="destructive" onSelect={() => setConfirm("return")} className="h-9 gap-2.5 rounded-lg text-[15px]">
                   <PackageX className="size-4" />
                   {tr("العميل رفض الاستلام (مرتجع)")}
@@ -174,6 +180,7 @@ export function OrderProgress({
             </button>
           )}
         </div>
+        )}
       </div>
 
       {/* Stepper */}

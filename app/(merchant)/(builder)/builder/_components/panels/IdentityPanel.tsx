@@ -7,7 +7,7 @@ import { UpdateStoreIdentityAction } from "@/actions/store/store-identity.action
 import { appleButton } from "@/components/saas-page";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
 import LogoEditorModal from "../media/LogoEditorModal";
@@ -72,7 +72,7 @@ export default function IdentityPanel() {
     setEditorSrc(null);
     setUploading("logo");
     try {
-      const url = await uploadImageToCloudinary(new File([blob], "logo.png", { type: "image/png" }), "casho/uploads/logos", 10);
+      const url = await uploadImage(new File([blob], "logo.png", { type: "image/png" }), "casho/uploads/logos", 10);
       set("logo", url);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع اللوجو"));
@@ -88,7 +88,7 @@ export default function IdentityPanel() {
     if (!file) return;
     setUploading("cover");
     try {
-      set("coverImage", await uploadImageToCloudinary(file, "casho/uploads/covers", 10));
+      set("coverImage", await uploadImage(file, "casho/uploads/covers", 10));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع صورة الغلاف"));
     } finally {

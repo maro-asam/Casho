@@ -3,15 +3,13 @@
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { StockMovementType } from "@prisma/client";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { getDashboardStoreFor } from "@/lib/store/store-guard";
 
+/** The store, and the branches a member limited to some branches may see the movements of. */
 async function getStoreForUser() {
-  const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_inventory"),
-    select: { id: true },
-  });
-  if (!store) throw new Error("المتجر غير موجود");
-  return store;
+  const ctx = await getDashboardStoreFor("inventory.history");
+  if (!ctx) throw new Error("المتجر غير موجود");
+  return { id: ctx.storeId, branchWhere: ctx.branchIds ? { branchId: { in: ctx.branchIds } } : {} };
 }
 
 export async function GetMovementsAction(filters: {
@@ -34,6 +32,8 @@ export async function GetMovementsAction(filters: {
 
   const where = {
     storeId: store.id,
+    // AND, so a branch filter from the request can only narrow the member's branches.
+    AND: [store.branchWhere],
     ...(filters.productId ? { productId: filters.productId } : {}),
     ...(filters.variantId ? { variantId: filters.variantId } : {}),
     ...(filters.branchId ? { branchId: filters.branchId } : {}),
@@ -93,7 +93,7 @@ export async function GetProductMovementHistoryAction(productId: string) {
   if (!product) throw new Error("المنتج غير موجود");
 
   const movements = await prisma.stockMovement.findMany({
-    where: { productId, storeId: store.id },
+    where: { productId, storeId: store.id, ...store.branchWhere },
     orderBy: { createdAt: "desc" },
     take: 100,
     select: {

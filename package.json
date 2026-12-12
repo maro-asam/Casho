@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "check:mail": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-mail.mjs",
+    "check:r2": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/media/check-r2.mjs",
     "postinstall": "prisma generate",
     "db:migrate:deploy": "prisma migrate deploy"
   },

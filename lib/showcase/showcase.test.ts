@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const prismaMock = { showcaseSite: { findMany: vi.fn() } };
 vi.mock("@/lib/prisma", () => ({ prisma: prismaMock }));
 
-const { getPublishedShowcase, resizeCloudinary, toShowcaseCard } = await import("./public");
+const { getPublishedShowcase, toShowcaseCard } = await import("./public");
 const { showcaseSiteSchema } = await import("./validation");
 const { showcaseCategory } = await import("./catalog");
 
@@ -39,17 +39,6 @@ describe("toShowcaseCard", () => {
   it("maps an unknown category to other", () => {
     expect(toShowcaseCard(row({ category: "gone" }))?.category).toBe("other");
     expect(showcaseCategory("beauty")).toBe("beauty");
-  });
-});
-
-describe("resizeCloudinary", () => {
-  it("adds a width cap to plain Cloudinary uploads only", () => {
-    expect(resizeCloudinary("https://res.cloudinary.com/x/image/upload/v1/casho/a.png", 960)).toBe(
-      "https://res.cloudinary.com/x/image/upload/f_auto,q_auto,c_limit,w_960/v1/casho/a.png",
-    );
-    const transformed = "https://res.cloudinary.com/x/image/upload/w_400,c_fill/v1/a.png";
-    expect(resizeCloudinary(transformed, 960)).toBe(transformed);
-    expect(resizeCloudinary("https://img.example.com/a.png", 960)).toBe("https://img.example.com/a.png");
   });
 });
 

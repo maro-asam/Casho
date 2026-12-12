@@ -33,7 +33,9 @@ const MESSAGE_SOURCES = [
   "lib/integrations", "lib/billing", "lib/balance-ui", "lib/custom-domain", "lib/domains", "lib/notifications", "lib/reviews",
   // What the admin panel's actions answer with.
   "lib/leads", "lib/sharks", "lib/admin", "lib/showcase", "lib/sales/workflow.ts", "lib/sales/rules.ts", "lib/sales/campaign.ts", "lib/sales/attribution.ts",
-  "lib/sales/engine.ts", "lib/cloudinary-upload.ts", "lib/analytics/funnels.ts",
+  "lib/sales/engine.ts", "lib/media-upload.ts", "lib/analytics/funnels.ts",
+  // Team accounts and branch fees (their refusals are shown through trv).
+  "lib/team", "lib/branches", "lib/payments/kashier-start.ts",
 ];
 // Server text that never reaches a screen in the dashboard or the admin panel: emails, CSV columns, the reps' own panel.
 const MESSAGE_SKIP = ["actions/sales", "lib/notifications/email", "lib/leads/export.ts", "lib/leads/notify.ts", "lib/leads/import.ts", "lib/leads/normalize.ts"];

@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { MustOwnStore } from "@/actions/auth/auth-helpers.actions";
+import { mustWorkInStore } from "@/lib/store/store-guard";
 import {
   getThemePreset,
   isPresetOpenTo,
@@ -316,7 +317,8 @@ export async function UpdateStoreLanguageAction(
     const parsed = languageSchema.safeParse(input);
     if (!parsed.success) return { success: false, message: "لغة غير صالحة" };
     const { storeId, storeLanguage } = parsed.data;
-    await guard(storeId);
+    // Also on the settings page, where a team member with settings.edit changes it.
+    await mustWorkInStore(storeId, "settings.edit");
     await mutateAppearance(
       storeId,
       (a) => ({

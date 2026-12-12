@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 import { ChevronRight, MessageCircle, Package, Phone } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
-import { hasPermission } from "@/lib/store/permissions";
+import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { prisma } from "@/lib/prisma";
 import ExportInvoiceButton from "../_components/export-invoice-button";
 import { ORDER_CHANNELS, ORDER_RISK_META, ORDER_STATUS_META, paymentMethodLabel } from "../_components/order-meta";
@@ -74,23 +74,18 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
   const { id } = await params;
   await requireUserId();
 
-  const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("view_orders"),
-    select: { id: true },
-  });
-  if (!store) notFound();
-
-  // Staff see the order and move its status; shipping, blocking a number and the
-  // product pages need a role that manages orders / products.
-  const ctx = await getDashboardContext();
-  const isOwner = ctx?.isOwner ?? true;
-  const can = (permission: Parameters<typeof hasPermission>[1]) => isOwner || (ctx ? hasPermission(ctx.role, permission) : false);
-  const canManageOrders = can("manage_orders");
-  const canOpenProducts = can("manage_products");
-  const canOpenCustomers = can("manage_customers");
+  // What the member may do here: see it (orders.view), move its status,
+  // cancel it, ship it / block the number (orders.edit), open the product and the customer.
+  const ctx = await getDashboardStoreFor("orders.view");
+  if (!ctx) notFound();
+  const store = { id: ctx.storeId };
+  const isOwner = ctx.isOwner;
+  const canManageOrders = can(ctx, "orders.edit");
+  const canOpenProducts = can(ctx, "products.view");
+  const canOpenCustomers = can(ctx, "customers.view");
 
   const order = await prisma.order.findFirst({
-    where: { id, storeId: store.id },
+    where: { id, storeId: store.id, ...orderBranchWhere(ctx) },
     include: {
       store: { select: { name: true, slug: true, customDomain: true, customDomainStatus: true } },
       shippingMethod: { select: { name: true } },
@@ -240,6 +235,8 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
             createdAtLabel={shortDate.format(order.createdAt)}
             paidAtLabel={order.paidAt ? shortDate.format(order.paidAt) : null}
             returned={returned}
+            canChangeStatus={can(ctx, "orders.status")}
+            canCancel={can(ctx, "orders.cancel")}
           />
 
           {isOnline && !digitalOnly && (

@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import EditProductForm from "@/app/(merchant)/dashboard/products/_components/EditProductForm";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -28,7 +29,7 @@ export default async function EditProductPage({
   await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.edit"),
     select: {
       id: true,
       slug: true,
@@ -82,6 +83,18 @@ export default async function EditProductPage({
     redirect("/products");
   }
 
+  // What this member may change; the action enforces the same rules.
+  const ctx = await getDashboardContext();
+  const locks = {
+    prices: !can(ctx, "products.prices"),
+    images: !can(ctx, "products.images"),
+    variants: !can(ctx, "products.variants"),
+    stock: !can(ctx, "inventory.update"),
+  };
+  const showProfit = can(ctx, "finance.profit");
+  // A member who can neither see profit nor set prices doesn't get the cost at all.
+  if (!showProfit && locks.prices) product.costPrice = null;
+
   const [categories, bundleProducts] = await Promise.all([
     prisma.category.findMany({
       where: { storeId: store.id },
@@ -102,6 +115,8 @@ export default async function EditProductPage({
         categories={categories}
         products={bundleProducts}
         storefrontUrl={storePublicUrl(store, `/products/${product.slug}`)}
+        locks={locks}
+        showProfit={showProfit}
       />
     </div>
   );

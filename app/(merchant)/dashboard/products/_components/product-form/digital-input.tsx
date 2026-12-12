@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { appleButton } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
-import { imageSource, uploadFileToCloudinary } from "@/lib/cloudinary-upload";
+import { imageSource, uploadFile } from "@/lib/media-upload";
 import { tr } from "@/lib/i18n/dashboard";
 
 const MAX_FILE_MB = 10;
@@ -30,7 +30,7 @@ export function DigitalInput({ initialUrl, initialFileName, onUploadingChange }:
     setUploading(true);
     onUploadingChange?.(true);
     try {
-      setUrl(await uploadFileToCloudinary(file, "casho/uploads/digital", MAX_FILE_MB));
+      setUrl(await uploadFile(file, "casho/uploads/digital", MAX_FILE_MB));
       setFileName(file.name);
       toast.success(tr("الملف اترفع"));
     } catch (err) {

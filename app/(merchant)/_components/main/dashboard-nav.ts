@@ -140,6 +140,16 @@ export const NAV_SECTIONS: NavSection[] = [
           { get name() { return tr("الموردون"); }, href: "/inventory/suppliers" },
           { get name() { return tr("طلبات الشراء"); }, href: "/inventory/purchase-orders" },
           { get name() { return tr("تحويلات الفروع"); }, href: "/inventory/transfers" },
+          { get name() { return tr("الفروع"); }, href: "/inventory/branches" },
+        ],
+      },
+      {
+        get name() { return tr("الفريق"); },
+        href: "/team",
+        icon: Users,
+        children: [
+          { get name() { return tr("الموظفين والصلاحيات"); }, href: "/team" },
+          { get name() { return tr("سجل النشاط"); }, href: "/team/activity" },
         ],
       },
       {
@@ -222,8 +232,14 @@ export function visibleNav(access: DashboardAccess | null | undefined): { sectio
   if (!access || access.isOwner) return { sections: NAV_SECTIONS, footer: NAV_FOOTER };
   const ok = (href: string) => canOpenDashboardPath(access, href);
   // Spreading reads the translated getters now, at render, in the current locale.
-  const keep = (item: NavItem): NavItem[] =>
-    ok(item.href) ? [{ ...item, children: item.children?.filter((c) => ok(c.href)), related: item.related?.filter((c) => ok(c.href)) }] : [];
+  const keep = (item: NavItem): NavItem[] => {
+    const children = item.children?.filter((c) => ok(c.href));
+    const related = item.related?.filter((c) => ok(c.href));
+    if (ok(item.href)) return [{ ...item, children, related }];
+    // The section's own page is closed but some of its pages are open (e.g. transfers without the inventory overview).
+    if (children?.length) return [{ ...item, href: children[0].href, children, related }];
+    return [];
+  };
   const sections = NAV_SECTIONS.map((s) => ({ ...s, items: s.items.flatMap(keep) })).filter((s) => s.items.length > 0);
   return { sections, footer: NAV_FOOTER.flatMap(keep) };
 }

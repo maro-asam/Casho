@@ -51,7 +51,7 @@ const blockSchema = z.object({
 
 export async function BlockPhoneAction(storeId: string, input: z.input<typeof blockSchema>): Promise<FraudActionResult> {
   const userId = await requireUserId();
-  const store = await mustWorkInStore(storeId, "manage_orders");
+  const store = await mustWorkInStore(storeId, "orders.edit");
 
   const parsed = blockSchema.safeParse(input);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "بيانات مش صحيحة" };
@@ -67,7 +67,7 @@ export async function BlockPhoneAction(storeId: string, input: z.input<typeof bl
 
 export async function UnblockPhoneAction(storeId: string, blockedPhoneId: string): Promise<FraudActionResult> {
   await requireUserId();
-  const store = await mustWorkInStore(storeId, "manage_orders");
+  const store = await mustWorkInStore(storeId, "orders.edit");
 
   const { count } = await prisma.blockedPhone.deleteMany({ where: { id: blockedPhoneId, storeId: store.id } });
   if (!count) return { ok: false, message: "الرقم مش في قايمة الحظر" };

@@ -44,7 +44,20 @@ function SortHead({
   );
 }
 
-export function TabProducts({ data, sort, params }: { data: ReportsData; sort: ProductSort; params?: SearchParamsRecord }) {
+/** Sorting by profit needs cost prices, so it falls back to sales without finance.profit. */
+export const PROFIT_SORTS: readonly ProductSort[] = ["profit", "margin"];
+
+export function TabProducts({
+  data,
+  sort,
+  params,
+  showProfit = true,
+}: {
+  data: ReportsData;
+  sort: ProductSort;
+  params?: SearchParamsRecord;
+  showProfit?: boolean;
+}) {
   const rows = [...data.products].sort(SORTERS[sort]).slice(0, 20);
 
   return (
@@ -69,8 +82,12 @@ export function TabProducts({ data, sort, params }: { data: ReportsData; sort: P
                 <SortHead label={tr("القطع")} sort="units" current={sort} params={params} />
                 <SortHead label={tr("صافي المبيعات")} sort="sales" current={sort} params={params} />
                 <th className="hidden md:table-cell">{tr("النسبة")}</th>
-                <SortHead label={tr("الربح")} sort="profit" current={sort} params={params} />
-                <SortHead label={tr("الهامش")} sort="margin" current={sort} params={params} />
+                {showProfit && (
+                  <>
+                    <SortHead label={tr("الربح")} sort="profit" current={sort} params={params} />
+                    <SortHead label={tr("الهامش")} sort="margin" current={sort} params={params} />
+                  </>
+                )}
                 <th className="hidden text-end! lg:table-cell">{tr("المخزون")}</th>
               </>
             }
@@ -98,10 +115,14 @@ export function TabProducts({ data, sort, params }: { data: ReportsData; sort: P
                     <span className="w-10 text-[13px] text-muted-foreground tabular-nums">{formatPercent(p.share * 100)}</span>
                   </div>
                 </td>
-                <td className={cn("text-end tabular-nums", p.profit !== null && p.profit < 0 && "text-[#d70015] dark:text-(--sys-red)")}>
-                  {p.profit === null ? <span className="text-[13px] text-muted-foreground">{tr("بدون تكلفة")}</span> : formatMoney(p.profit)}
-                </td>
-                <td className="text-end tabular-nums">{p.margin === null ? "—" : formatPercent(p.margin)}</td>
+                {showProfit && (
+                  <>
+                    <td className={cn("text-end tabular-nums", p.profit !== null && p.profit < 0 && "text-[#d70015] dark:text-(--sys-red)")}>
+                      {p.profit === null ? <span className="text-[13px] text-muted-foreground">{tr("بدون تكلفة")}</span> : formatMoney(p.profit)}
+                    </td>
+                    <td className="text-end tabular-nums">{p.margin === null ? "—" : formatPercent(p.margin)}</td>
+                  </>
+                )}
                 <td className={cn("hidden text-end tabular-nums lg:table-cell", p.stock <= 0 && "text-[#d70015] dark:text-(--sys-red)")}>
                   {p.stock <= 0 ? tr("نفد") : formatNumber(p.stock)}
                 </td>

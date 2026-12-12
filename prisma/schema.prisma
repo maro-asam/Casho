@@ -18,6 +18,8 @@ enum StoreRole {
   STORE_OWNER
   STORE_MANAGER
   STORE_STAFF
+  /// A team member with a hand-picked permission set and no preset behind it.
+  STORE_CUSTOM
 }
 
 model User {
@@ -39,6 +41,12 @@ model User {
   /// Set on email/password signup: the app stays locked until the emailed
   /// code is entered (lib/auth/email-verification). Older accounts only see a banner.
   mustVerifyEmail        Boolean                 @default(false)
+  /// Set on a staff account a store owner created (/dashboard/team): the store
+  /// may reset its password and deactivate it; it can't sign in without an
+  /// active membership there. Null = the person's own account.
+  managedByStoreId       String?
+  managedByStore         Store?                  @relation("ManagedStaffAccounts", fields: [managedByStoreId], references: [id], onDelete: SetNull)
+  lastLoginAt            DateTime?
   emailVerificationCodes EmailVerificationCode[]
   stores                 Store[]
   createdAt              DateTime                @default(now())
@@ -60,6 +68,8 @@ model User {
   createdPurchaseOrders PurchaseOrder[]       @relation("PurchaseOrderCreatedBy")
   createdTransfers      StockTransfer[]       @relation("TransferCreatedBy")
   approvedTransfers     StockTransfer[]       @relation("TransferApprovedBy")
+  rejectedTransfers     StockTransfer[]       @relation("TransferRejectedBy")
+  storeAuditLogs        StoreAuditLog[]       @relation("StoreAuditActor")
   inventoryAdjustments  InventoryAdjustment[]
 
   // Referral system
@@ -94,6 +104,7 @@ model User {
   leadMatches LeadConversionMatch[] @relation("LeadConversionMatchUser")
 
   @@index([phone_number])
+  @@index([managedByStoreId])
 }
 
 model ReferralRewardLog {
@@ -313,8 +324,12 @@ model Store {
   igAiUsageLogs       IgAiUsageLog[]
   reviews             ProductReview[]
 
-  members     StoreMember[]
-  invitations StoreInvitation[]
+  members         StoreMember[]
+  invitations     StoreInvitation[]
+  /// Staff accounts this store's owner created (User.managedByStoreId).
+  managedAccounts User[]            @relation("ManagedStaffAccounts")
+  auditLogs       StoreAuditLog[]
+  branchCharges   BranchCharge[]
 
   posShifts      PosShift[]
   heldOrders     PosHeldOrder[]
@@ -1333,6 +1348,9 @@ enum BalanceTransactionType {
   DOMAIN_CHARGE
   /// Money back for a domain purchase/renewal the registrar didn't complete.
   DOMAIN_REFUND
+  /// An additional branch's fee (lib/branches/billing). Never subscription
+  /// revenue or sales commission.
+  BRANCH_CHARGE
 }
 
 enum TopupRequestStatus {
@@ -1359,6 +1377,9 @@ model TopupRequest {
   receiptImage String?
   /// The gateway's hosted checkout for an online top-up (Kashier payment session id), to ask it how the payment ended.
   checkoutId   String?
+  /// A top-up opened to pay for this branch: once credited, the branch is paid from the balance.
+  branchId     String?
+  branch       Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
 
   storeId String
   store   Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
@@ -1490,6 +1511,9 @@ enum NotificationType {
   SHARKS_APPLICATION_SUBMITTED
   SHARKS_APPLICATION_UPDATED
   REVIEW_SUBMITTED
+  TRANSFER_REQUESTED
+  TRANSFER_DECIDED
+  BRANCH_BILLING
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -1876,12 +1900,12 @@ model ProductReview {
 
   /// Only APPROVED reviews reach the storefront (page, cards, ratings, JSON-LD).
   /// A shopper's review starts PENDING until the merchant approves it (lib/reviews).
-  status      ProductReviewStatus @default(APPROVED)
+  status        ProductReviewStatus @default(APPROVED)
   /// MERCHANT = typed in the dashboard; CUSTOMER = written by a shopper on the
   /// product page — the merchant can publish, reject or delete it, never reword it.
-  source      ProductReviewSource @default(MERCHANT)
+  source        ProductReviewSource @default(MERCHANT)
   /// When the merchant last approved or rejected it.
-  moderatedAt DateTime?
+  moderatedAt   DateTime?
   /// Customer reviews: the phone they typed (canonical), never shown publicly —
   /// matched to the store's orders so approving can mark a verified purchase.
   customerPhone String?
@@ -1921,6 +1945,18 @@ model StoreMember {
   role     StoreRole
   joinedAt DateTime  @default(now())
 
+  /// What the member may do (lib/store/permissions.ts keys). Only read when
+  /// customPermissions is true; otherwise the role's preset applies, so
+  /// members from before per-member permissions keep exactly their access.
+  permissions       String[]  @default([])
+  customPermissions Boolean   @default(false)
+  /// false = suspended by the owner: no access to this store at all.
+  isActive          Boolean   @default(true)
+  deactivatedAt     DateTime?
+  /// Who added the member (the owner, or a teammate with team.create).
+  addedById         String?
+  updatedAt         DateTime  @default(now()) @updatedAt
+
   /// true = can work in every branch of the store (existing members keep full access).
   allBranches Boolean             @default(true)
   branches    StoreMemberBranch[]
@@ -1955,6 +1991,12 @@ model StoreInvitation {
   invitedByUserId String
   invitedBy       User      @relation("SentInvitations", fields: [invitedByUserId], references: [id], onDelete: Cascade)
   createdAt       DateTime  @default(now())
+
+  /// The access the member gets on accepting (same meaning as on StoreMember).
+  permissions       String[] @default([])
+  customPermissions Boolean  @default(false)
+  allBranches       Boolean  @default(true)
+  branchIds         String[] @default([])
 
   @@index([storeId])
   @@index([email])
@@ -2029,11 +2071,17 @@ enum PurchaseOrderStatus {
 }
 
 enum TransferStatus {
+  /// Requested; waits for the store owner.
   PENDING
+  /// Legacy: approved before approval moved the stock (ShipTransferAction still ships these).
   APPROVED
+  /// Approved by the owner: the stock left the source branch and is on its way.
   SHIPPED
+  /// Arrived at the destination branch — the transfer is complete.
   RECEIVED
   CANCELLED
+  /// Refused by the owner; no stock moved.
+  REJECTED
 }
 
 enum AdjustmentReason {
@@ -2225,8 +2273,89 @@ model Branch {
   heldOrders     PosHeldOrder[]
   members        StoreMemberBranch[]
 
+  /// Billing for additional branches (lib/branches/billing). FREE = the main
+  /// branch and branches from before branch fees. A billed branch is active
+  /// only while paid: isActive follows the payment.
+  billingStatus   BranchBillingStatus    @default(FREE)
+  /// The price and interval agreed when the branch was added (later price changes don't touch it).
+  billingInterval BranchBillingInterval?
+  billingPrice    Int?
+  /// MONTHLY: the end of the paid period.
+  paidUntil       DateTime?
+  /// Charges made so far = the period number of the next charge.
+  billingPeriods  Int                    @default(0)
+  renewalFailedAt DateTime?
+  /// The "add branch" request that created it, so a retried request never makes a second branch.
+  requestId       String?                @unique
+  createdById     String?
+  charges         BranchCharge[]
+  topups          TopupRequest[]
+
   @@index([storeId])
   @@index([storeId, isDefault])
+  @@index([billingStatus, paidUntil])
+}
+
+enum BranchBillingStatus {
+  FREE
+  PENDING_PAYMENT
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum BranchBillingInterval {
+  ONE_TIME
+  MONTHLY
+}
+
+/// One paid period of a branch. (branchId, period) is unique, so a period is
+/// never charged twice whatever retries or overlapping runs happen.
+model BranchCharge {
+  id                   String                @id @default(uuid())
+  storeId              String
+  store                Store                 @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  branchId             String
+  branch               Branch                @relation(fields: [branchId], references: [id], onDelete: NoAction)
+  /// 0 = the first payment, 1 = the first renewal…
+  period               Int
+  amount               Int
+  interval             BranchBillingInterval
+  periodStart          DateTime
+  periodEnd            DateTime?
+  balanceTransactionId String?               @unique
+  /// The Kashier top-up that funded it, when the owner paid by card.
+  topupRequestId       String?
+  /// null = the hourly renewal.
+  paidById             String?
+  createdAt            DateTime              @default(now())
+
+  @@unique([branchId, period])
+  @@index([storeId, createdAt])
+}
+
+/// What the store's team did (lib/audit/store-audit.ts): team changes,
+/// transfers, stock, products, refunds and other sensitive operations.
+model StoreAuditLog {
+  id           String   @id @default(uuid())
+  storeId      String
+  store        Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  actorId      String?
+  actor        User?    @relation("StoreAuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  /// "<resource>.<verb>", e.g. member.created, transfer.approved.
+  action       String
+  resourceType String
+  resourceId   String?
+  /// Plain id: the log outlives a deleted branch.
+  branchId     String?
+  before       Json?
+  after        Json?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  @@index([storeId, createdAt])
+  @@index([storeId, resourceType, resourceId])
+  @@index([storeId, actorId, createdAt])
 }
 
 model ProductVariant {
@@ -2371,24 +2500,32 @@ model PurchaseOrderItem {
 }
 
 model StockTransfer {
-  id           String         @id @default(uuid())
-  storeId      String
-  store        Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  fromBranchId String
-  fromBranch   Branch         @relation("TransferFrom", fields: [fromBranchId], references: [id])
-  toBranchId   String
-  toBranch     Branch         @relation("TransferTo", fields: [toBranchId], references: [id])
-  status       TransferStatus @default(PENDING)
-  reference    String?
-  notes        String?
-  createdById  String
-  createdBy    User           @relation("TransferCreatedBy", fields: [createdById], references: [id])
-  approvedById String?
-  approvedBy   User?          @relation("TransferApprovedBy", fields: [approvedById], references: [id])
-  shippedAt    DateTime?
-  receivedAt   DateTime?
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
+  id              String         @id @default(uuid())
+  storeId         String
+  store           Store          @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  fromBranchId    String
+  fromBranch      Branch         @relation("TransferFrom", fields: [fromBranchId], references: [id])
+  toBranchId      String
+  toBranch        Branch         @relation("TransferTo", fields: [toBranchId], references: [id])
+  status          TransferStatus @default(PENDING)
+  reference       String?
+  notes           String?
+  createdById     String
+  createdBy       User           @relation("TransferCreatedBy", fields: [createdById], references: [id])
+  approvedById    String?
+  approvedBy      User?          @relation("TransferApprovedBy", fields: [approvedById], references: [id])
+  approvedAt      DateTime?
+  rejectedById    String?
+  rejectedBy      User?          @relation("TransferRejectedBy", fields: [rejectedById], references: [id], onDelete: SetNull)
+  rejectedAt      DateTime?
+  /// The owner's reason, shown to the requester.
+  rejectionReason String?
+  cancelledById   String?
+  cancelledAt     DateTime?
+  shippedAt       DateTime?
+  receivedAt      DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
 
   items StockTransferItem[]
 
@@ -3752,28 +3889,28 @@ model AnalyticsSession {
 
 model AnalyticsPageView {
   /// Random id made by the browser.
-  id           String         @id
-  sessionId    String
-  visitorId    String
-  scope        AnalyticsScope
-  storeId      String?
-  store        Store?         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  id        String         @id
+  sessionId String
+  visitorId String
+  scope     AnalyticsScope
+  storeId   String?
+  store     Store?         @relation(fields: [storeId], references: [id], onDelete: Cascade)
   /// Normalised path: no query, ids replaced by ":id", store-relative on storefronts.
-  path         String
-  title        String?
+  path      String
+  title     String?
   /// Query string left after removing excluded / sensitive parameters.
-  query        String?
+  query     String?
   /// Previous page in the same session.
-  prevPath     String?
-  seq          Int
-  startedAt    DateTime
-  engagedMs    Int            @default(0)
+  prevPath  String?
+  seq       Int
+  startedAt DateTime
+  engagedMs Int            @default(0)
   /// Deepest point seen, as % of the page height (0–100).
-  scrollPct    Int            @default(0)
-  docHeight    Int?
-  viewportW    Int
-  viewportH    Int?
-  device       String
+  scrollPct Int            @default(0)
+  docHeight Int?
+  viewportW Int
+  viewportH Int?
+  device    String
 
   @@index([scope, startedAt])
   @@index([storeId, startedAt])

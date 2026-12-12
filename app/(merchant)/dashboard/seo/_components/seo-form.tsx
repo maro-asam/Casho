@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import { tr, trv } from "@/lib/i18n/dashboard";
 
@@ -136,7 +136,7 @@ export function SeoForm({ storeId, storeName, storeUrl, logo, initial, fallbacks
     if (!file) return;
     try {
       setUploading(true);
-      set("ogImage", await uploadImageToCloudinary(file, "casho/uploads/seo"));
+      set("ogImage", await uploadImage(file, "casho/uploads/seo"));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {

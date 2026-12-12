@@ -39,6 +39,8 @@ type Props = {
       updatedAt: Date;
     } | null;
   };
+  /** The name sets the store's address, so a team member sees it locked. */
+  canRename?: boolean;
 };
 
 const initialState: StoreSettingsFormState = {
@@ -46,7 +48,7 @@ const initialState: StoreSettingsFormState = {
   message: "",
 };
 
-export default function StoreSettingsForm({ store }: Props) {
+export default function StoreSettingsForm({ store, canRename = true }: Props) {
   const [state, formAction, isPending] = useActionState(
     UpdateStoreSettingsAction,
     initialState,
@@ -138,7 +140,9 @@ export default function StoreSettingsForm({ store }: Props) {
             value={storeName}
             onChange={(e) => setStoreName(e.target.value)}
             placeholder={tr("اكتب اسم متجرك")}
-            className={INLINE_INPUT}
+            readOnly={!canRename}
+            title={canRename ? undefined : tr("اسم المتجر بيغيّره صاحب المتجر بس")}
+            className={cn(INLINE_INPUT, !canRename && "text-muted-foreground")}
           />
         </InlineField>
         <div className="flex min-h-11 items-center justify-between gap-4 px-4 py-3 text-[15px]">

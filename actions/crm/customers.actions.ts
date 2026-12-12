@@ -7,12 +7,13 @@ import { CustomerStatus } from "@prisma/client";
 import { computeHealthScore } from "@/lib/crm/health-score";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
 const PAGE_SIZE = 20;
 
-async function getStoreId() {
+async function getStoreId(permission: StorePermission = "customers.view") {
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_customers"),
+    where: await dashboardStoreWhere(permission),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
@@ -243,7 +244,7 @@ export async function CreateCRMCustomerAction(data: {
   status?: CustomerStatus;
 }) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.create");
 
   const existing = await prisma.customer.findUnique({
     where: { storeId_phone: { storeId, phone: data.phone } },
@@ -280,7 +281,7 @@ export async function UpdateCRMCustomerAction(
   }
 ) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.edit");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -321,7 +322,7 @@ export async function UpdateCRMCustomerAction(
 
 export async function DeleteCRMCustomerAction(customerId: string) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.delete");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },
@@ -339,7 +340,7 @@ export async function DeleteCRMCustomerAction(customerId: string) {
 
 export async function GetCustomerInsightsAction(customerId: string) {
   await requireUserId();
-  const storeId = await getStoreId();
+  const storeId = await getStoreId("customers.history");
 
   const customer = await prisma.customer.findFirst({
     where: { id: customerId, storeId },

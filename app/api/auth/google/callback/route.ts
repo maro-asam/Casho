@@ -9,6 +9,7 @@ import {
   GOOGLE_STATE_COOKIE,
   googleStateCookieOptions,
 } from "@/lib/auth/google";
+import { staffAccountLocked } from "@/lib/team/account-access";
 import { logSecurityEvent } from "@/lib/auth/security-log";
 import {
   PENDING_GOOGLE_COOKIE,
@@ -109,6 +110,10 @@ async function handleCallback(request: NextRequest) {
             metadata: { reason: "google_link_unverified_password" },
           });
         }
+      }
+      if (await staffAccountLocked(existingUser.id)) {
+        logSecurityEvent({ event: "LOGIN_FAILURE", userId: existingUser.id, metadata: { reason: "staff_account_locked", method: "google" } });
+        return NextResponse.redirect(`${merchantUrl}/login?error=locked`);
       }
       await createUserSession(existingUser.id);
       await recordLogin({ userId: existingUser.id, method: "google" });

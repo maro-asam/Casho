@@ -7,11 +7,12 @@ import { PurchaseOrderStatus, StockMovementType, NotificationType } from "@prism
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { createNotification } from "@/lib/notifications/in-app";
 import { changeBranchStock } from "@/lib/inventory/branch-stock";
-import { assertBranchAllowed, getDefaultBranch, requireBranchAccess } from "@/lib/store/branch-context";
+import { recordStoreAudit } from "@/lib/audit/store-audit";
+import { assertBranchAllowed, getDefaultBranch, memberBranchFilter, requireBranchAccess } from "@/lib/store/branch-context";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function getStoreForUser(_userId: string) {
-  const ctx = await requireBranchAccess("manage_inventory");
+  const ctx = await requireBranchAccess("inventory.receive");
   return { id: ctx.storeId, ctx };
 }
 
@@ -91,7 +92,7 @@ export async function UpdatePOStatusAction(poId: string, status: PurchaseOrderSt
   const store = await getStoreForUser(userId);
 
   const po = await prisma.purchaseOrder.findFirst({
-    where: { id: poId, storeId: store.id },
+    where: { id: poId, storeId: store.id, ...memberBranchFilter(store.ctx) },
     select: { status: true },
   });
   if (!po) throw new Error("أمر الشراء غير موجود");
@@ -234,6 +235,15 @@ export async function ReceivePOItemsAction(data: {
   } catch {
     // silent
   }
+  await recordStoreAudit({
+    storeId: store.id,
+    actorId: userId,
+    action: "inventory.received",
+    resourceType: "purchase_order",
+    resourceId: po.id,
+    branchId: branch.id,
+    after: { items: data.receivedItems.filter((i) => i.receivedQuantity > 0).length },
+  });
 
   revalidatePath("/dashboard/inventory/purchase-orders");
   revalidatePath("/dashboard/inventory");
@@ -256,6 +266,7 @@ export async function GetPurchaseOrdersAction(filters: {
 
   const where = {
     storeId: store.id,
+    ...memberBranchFilter(store.ctx),
     ...(filters.status ? { status: filters.status } : {}),
     ...(filters.supplierId ? { supplierId: filters.supplierId } : {}),
     ...(filters.search
@@ -294,7 +305,7 @@ export async function GetPurchaseOrderDetailAction(poId: string) {
   const store = await getStoreForUser(userId);
 
   const po = await prisma.purchaseOrder.findFirst({
-    where: { id: poId, storeId: store.id },
+    where: { id: poId, storeId: store.id, ...memberBranchFilter(store.ctx) },
     select: {
       id: true,
       orderNumber: true,

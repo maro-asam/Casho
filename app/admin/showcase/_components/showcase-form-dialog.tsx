@@ -13,7 +13,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { displayHost } from "@/helpers/BuildStoreURL";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { compressImage, ONE_MB } from "@/lib/image-compress";
+import { uploadImage } from "@/lib/media-upload";
 import { SHOWCASE_CATEGORIES, SHOWCASE_CATEGORY_KEYS } from "@/lib/showcase/catalog";
 import { cn } from "@/lib/utils";
 import { tr, tdir, trv, bilingual } from "@/lib/i18n/dashboard";
@@ -77,7 +78,9 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
     if (!file) return;
     setUploading(true);
     try {
-      set("imageUrl", await uploadImageToCloudinary(file, "casho/uploads/showcase", 10));
+      // Shown at most 960px wide: a 1440px full-page shot ships at 2× that, not at full size.
+      const small = await compressImage(file, { maxBytes: 1.5 * ONE_MB, maxWidth: 1920, maxSide: 16000 });
+      set("imageUrl", await uploadImage(small, "casho/uploads/showcase", 10));
     } catch (error) {
       toast.error(trv(error instanceof Error ? error.message : tr("فشل رفع الصورة")));
     } finally {

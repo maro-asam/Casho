@@ -657,6 +657,7 @@ export async function getReportsData(
     outOfStock: outOfStock.length,
     lowStock: active.filter((p) => p.stock > 0 && p.stock <= (p.lowStockThreshold ?? defaultLow)).length,
     deadStockValue: deadStock.reduce((s, r) => s + (r.valueCost ?? r.valueRetail), 0),
+    deadStockRetail: deadStock.reduce((s, r) => s + r.valueRetail, 0),
     deadStockCount: deadStock.length,
   };
 
@@ -828,6 +829,7 @@ export async function getReportsData(
   if (productsMissingCost > 0 && cur.netBeforeReturns > 0) {
     insights.push({
       tone: "warning",
+      costs: true,
       text:
         cur.costCoverage === 0
           ? tr("مفيش ولا منتج من اللي اتباعوا ({0} منتج) ليه سعر تكلفة، فمش هنقدر نحسب ربحك. ضيف سعر التكلفة من صفحة المنتج.", formatNumber(productsMissingCost))
@@ -843,6 +845,7 @@ export async function getReportsData(
   if (inventory.deadStockCount > 0) {
     insights.push({
       tone: "warning",
+      costs: true,
       text: tr("بضاعة قيمتها {0} ({1} منتج) متباعتش ولا قطعة من ٩٠ يوم. ممكن تعمل عليها عرض.", formatMoney(inventory.deadStockValue), formatNumber(inventory.deadStockCount)),
     });
   }

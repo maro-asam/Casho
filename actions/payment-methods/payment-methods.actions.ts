@@ -5,7 +5,8 @@ import { revalidateStorefront } from "@/lib/store/storefront-cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere, getDashboardStoreFor } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 import { prisma } from "@/lib/prisma";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { decryptSecret, encryptSecret, maskSecret } from "@/lib/secrets";
@@ -30,6 +31,8 @@ export type PaymentMethodsSettingsData = {
   manualPaymentDetails: ManualPaymentDetails;
   /** What a manual transfer must come with at checkout (the other is optional). */
   transferProof: { payer: boolean; screenshot: boolean };
+  /** Where the money lands (transfer details, Paymob keys) is the owner's; a team member only turns methods on/off and orders them. */
+  canEditDestinations: boolean;
 
   paymob: {
     connected: boolean;
@@ -70,11 +73,14 @@ function revalidateStorePayments(slug: string) {
   revalidateStorefront(slug);
 }
 
-async function getOwnedStore() {
-  const userId = await requireUserId();
+/**
+ * The dashboard's store, for a team member only with finance.payment_methods.
+ * Where the store's money lands (the merchant's own Paymob keys) stays the
+ * owner's: pass "store.ownership", which no member ever has.
+ */
+async function getOwnedStore(permission: StorePermission = "finance.payment_methods") {
   return prisma.store.findFirst({
-    where: { userId },
-    orderBy: { createdAt: "asc" },
+    where: await dashboardStoreWhere(permission),
     select: {
       id: true,
       name: true,
@@ -105,8 +111,9 @@ async function getOwnedStore() {
 }
 
 export async function GetPaymentMethodsSettingsAction(): Promise<PaymentMethodsSettingsData> {
+  const ctx = await getDashboardStoreFor("finance.payment_methods");
   const store = await getOwnedStore();
-  if (!store) redirect("/");
+  if (!store || !ctx) redirect("/");
 
   const settings = store.storePaymentSettings;
   const enabledPaymentMethods = normalizeEnabledPaymentMethods(
@@ -127,6 +134,7 @@ export async function GetPaymentMethodsSettingsAction(): Promise<PaymentMethodsS
     enabledPaymentMethods,
     manualPaymentDetails,
     transferProof: proofRules(settings),
+    canEditDestinations: ctx.isOwner,
     paymob: {
       connected: paymobReady(settings),
       mode: settings?.paymobPublicKey ? paymobKeyMode(settings.paymobPublicKey, "public") : null,
@@ -275,8 +283,9 @@ export async function SaveManualMethodAction(key: string, value: string): Promis
     if (!text) return { success: false, message: "اكتب البيانات الأول", errors: { details: "اكتب البيانات اللي العميل هيحوّل عليها" } };
     if (text.length > 1000) return { success: false, message: "التعليمات طويلة أوي", errors: { details: "خليها أقل من ١٠٠٠ حرف" } };
 
-    const store = await getOwnedStore();
-    if (!store) return { success: false, message: "مش لاقيين متجرك" };
+    // The number or account shoppers pay into is where the money lands: the owner's call.
+    const store = await getOwnedStore("store.ownership");
+    if (!store) return { success: false, message: "بيانات التحويل يغيّرها صاحب المتجر بس" };
 
     const enabled = currentEnabled(store);
     const details = { ...currentDetails(store), [key]: text };
@@ -340,8 +349,8 @@ export async function SavePaymobAction(input: z.input<typeof paymobSchema>): Pro
       return { success: false, message: "في بيانات ناقصة", errors };
     }
 
-    const store = await getOwnedStore();
-    if (!store) return { success: false, message: "مش لاقيين متجرك" };
+    const store = await getOwnedStore("store.ownership");
+    if (!store) return { success: false, message: "ربط Paymob لصاحب المتجر بس" };
     const saved = store.storePaymentSettings;
     const data = parsed.data;
 
@@ -450,8 +459,8 @@ export async function ReorderPaymentMethodsAction(keys: string[]): Promise<Payme
 /** Removes the Paymob keys entirely and takes it off checkout. */
 export async function DisconnectPaymobAction(): Promise<PaymentActionResult> {
   try {
-    const store = await getOwnedStore();
-    if (!store) return { success: false, message: "مش لاقيين متجرك" };
+    const store = await getOwnedStore("store.ownership");
+    if (!store) return { success: false, message: "ربط Paymob لصاحب المتجر بس" };
 
     const remaining = currentEnabled(store).filter((k) => k !== "paymob");
     const enabled: PaymentMethodKey[] = remaining.length ? remaining : ["cash_on_delivery"];

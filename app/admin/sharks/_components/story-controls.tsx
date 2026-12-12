@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { STORY_STATUS } from "@/lib/sharks/catalog";
 import { parseVideoUrl } from "@/lib/sharks/video";
 import { FieldError, useSharksAction } from "./use-sharks-action";
@@ -165,7 +165,7 @@ function ImageField({ label, value, onChange, error }: { label: string; value: s
   async function upload(file: File) {
     setBusy(true);
     try {
-      onChange(await uploadImageToCloudinary(file, "casho/uploads/sharks", 8));
+      onChange(await uploadImage(file, "casho/uploads/sharks", 8));
       toast.success(tr("الصورة اترفعت"));
     } catch (e) {
       toast.error(trv(e instanceof Error ? e.message : tr("فشل رفع الصورة")));

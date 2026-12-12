@@ -1,5 +1,6 @@
 "use server";
 
+import { STAFF_LOCKED_MESSAGE, staffAccountLocked } from "@/lib/team/account-access";
 import { getEntryPlan } from "@/lib/billing/renewal";
 import { SubscriptionStatus } from "@prisma/client";
 import { cookies } from "next/headers";
@@ -98,6 +99,7 @@ export async function RegisterGoogleAction(
       if (existingUser.googleId !== googleData.googleId) {
         return { error: "الإيميل ده عليه حساب بالفعل. سجّل دخول بجوجل من صفحة تسجيل الدخول." };
       }
+      if (await staffAccountLocked(existingUser.id)) return { error: STAFF_LOCKED_MESSAGE };
       await createUserSession(existingUser.id);
       await recordLogin({ userId: existingUser.id, method: "google" });
       return { success: true, message: "تم تسجيل الدخول" };

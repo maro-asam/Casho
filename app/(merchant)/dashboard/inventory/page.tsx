@@ -51,19 +51,21 @@ async function OverviewCards() {
         icon={Warehouse}
         subtext={tr("وحدة في المخزون")}
       />
-      <InventoryStatCard
-        title={tr("قيمة المخزون")}
-        value={formatCurrency(data.inventoryValue)}
-        icon={TrendingUp}
-        iconColor="bg-emerald-500"
-        subtext={tr("بسعر التكلفة")}
-      />
+      {data.showCosts && (
+        <InventoryStatCard
+          title={tr("قيمة المخزون")}
+          value={formatCurrency(data.inventoryValue)}
+          icon={TrendingUp}
+          iconColor="bg-emerald-500"
+          subtext={tr("بسعر التكلفة")}
+        />
+      )}
       <InventoryStatCard
         title={tr("الإيرادات المتوقعة")}
         value={formatCurrency(data.potentialRevenue)}
         icon={TrendingUp}
         iconColor="bg-blue-500"
-        subtext={tr("ربح متوقع: {0}", formatCurrency(data.expectedProfit))}
+        subtext={data.showCosts ? tr("ربح متوقع: {0}", formatCurrency(data.expectedProfit)) : tr("بسعر البيع")}
       />
       <InventoryStatCard
         title={tr("منخفض المخزون")}
@@ -236,7 +238,7 @@ async function RestockRecommendations() {
 export default async function InventoryDashboardPage() {
   await loadDashboardLocale();
   await requireUserId();
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("inventory.view"), select: { id: true } });
   const inventoryEnabled = store ? await hasFeature(store.id, FEATURE_KEYS.INVENTORY) : false;
 
   if (!inventoryEnabled) {

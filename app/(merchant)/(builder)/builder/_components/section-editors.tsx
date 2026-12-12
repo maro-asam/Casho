@@ -13,7 +13,8 @@ import { SegmentedButtons, appleButton } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { compressImage, ONE_MB } from "@/lib/image-compress";
+import { uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import type { SectionContentMap, SectionKey } from "@/types/store-theme.types";
 import { useBuilder } from "./BuilderContext";
@@ -139,7 +140,9 @@ export function ImageInput({ value, onChange, label, hint }: { value: string; on
     if (!file) return;
     setUploading(true);
     try {
-      const [url, ratio] = await Promise.all([uploadImageToCloudinary(file, "casho/uploads/sections", 10), fileRatio(file)]);
+      // Full-width art: at most 2560px and 2 MB, the whole picture kept.
+      const upload = async () => uploadImage(await compressImage(file, { maxBytes: 2 * ONE_MB }), "casho/uploads/sections", 10);
+      const [url, ratio] = await Promise.all([upload(), fileRatio(file)]);
       onChange(url, ratio);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));

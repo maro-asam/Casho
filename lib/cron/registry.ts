@@ -14,6 +14,7 @@ import { sweepAnalytics } from "@/lib/analytics/retention";
 import { sweepLeadConversions } from "@/lib/leads/conversion";
 import { sweepLeadFollowUpReminders } from "@/lib/leads/notify";
 import { sweepKashierTopups } from "@/lib/payments/kashier-topup";
+import { sweepBranchBilling } from "@/lib/branches/billing";
 import { runDomainCheck } from "@/lib/custom-domain/verify";
 import { runDueImportJobs } from "@/lib/integrations/import/engine";
 import type { CronJobKey } from "./jobs";
@@ -28,6 +29,8 @@ export type CronStep = { key: string; run: () => Promise<unknown> };
 const hourlySteps = (): CronStep[] => [
   { key: "kashierTopups", run: () => sweepKashierTopups() },
   { key: "subscriptions", run: () => sweepSubscriptions() },
+  // Monthly branch fees, after the subscription so its renewal gets the balance first.
+  { key: "branches", run: () => sweepBranchBilling() },
   { key: "sales", run: () => sweepSalesCommissions() },
   { key: "salesAlerts", run: () => sweepRepAlerts() },
   // Stock held by card orders nobody paid and cash orders nobody confirmed.

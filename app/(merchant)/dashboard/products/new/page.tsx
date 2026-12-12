@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { ChevronRight, Plus, Tags } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { Unavailable, appleButton } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
 import CreateProductForm from "../_components/CreateProductForm";
@@ -23,7 +24,7 @@ export default async function CreateNewProductPage() {
   await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.create"),
     select: { id: true },
   });
   if (!store) redirect("/");
@@ -68,9 +69,16 @@ export default async function CreateNewProductPage() {
     );
   }
 
+  const ctx = await getDashboardContext();
+  const locks = {
+    images: !can(ctx, "products.images"),
+    variants: !can(ctx, "products.variants"),
+    stock: !can(ctx, "inventory.update"),
+  };
+
   return (
     <div dir={tdir()}>
-      <CreateProductForm categories={categories} products={products} />
+      <CreateProductForm categories={categories} products={products} locks={locks} showProfit={can(ctx, "finance.profit")} />
     </div>
   );
 }

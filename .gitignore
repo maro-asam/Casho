@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# Cloudinary → R2 migration state (plan, copied list, DB backups) — scripts/media/migrate-cloudinary.mjs
+/media-migration/

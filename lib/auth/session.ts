@@ -52,6 +52,8 @@ export async function createUserSession(userId: string) {
       ipAddress,
     },
   });
+  // "Last login" on the team page. Never blocks signing in.
+  await prisma.user.update({ where: { id: userId }, data: { lastLoginAt: new Date() } }).catch(() => undefined);
 
   await _setSessionCookie(token);
 }

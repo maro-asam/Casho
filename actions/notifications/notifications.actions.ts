@@ -58,7 +58,7 @@ async function getNotificationScope(): Promise<NotificationScope> {
     }),
     getDashboardContext(),
   ]);
-  const types = ctx && !ctx.isOwner ? memberNotificationTypes(ctx.role) : [];
+  const types = ctx && !ctx.isOwner ? memberNotificationTypes(ctx) : [];
 
   return {
     userId,

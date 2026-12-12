@@ -35,7 +35,7 @@ export async function ParseImportFileAction(
   await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.create"),
     select: { id: true },
   });
   if (!store) return { success: false, message: "المتجر غير موجود" };
@@ -126,7 +126,7 @@ export async function ConfirmImportAction(
   await requireUserId();
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.create"),
     select: { id: true },
   });
   if (!store) return { success: false, message: "المتجر غير موجود" };

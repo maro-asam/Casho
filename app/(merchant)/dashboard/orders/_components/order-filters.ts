@@ -31,10 +31,12 @@ export function parseOrderFilters(params: SearchParamsRecord | URLSearchParams |
 export function buildOrderWhere(
   storeId: string,
   { q, status, source }: OrderFilters,
-  { withStatus = true }: { withStatus?: boolean } = {},
+  { withStatus = true, scope }: { withStatus?: boolean; scope?: Prisma.OrderWhereInput } = {},
 ): Prisma.OrderWhereInput {
   return {
     storeId,
+    // A member limited to some branches (lib/store/store-guard orderBranchWhere).
+    ...(scope && { AND: [scope] }),
     ...(withStatus && status && { status }),
     ...(source && { source }),
     ...(q && {

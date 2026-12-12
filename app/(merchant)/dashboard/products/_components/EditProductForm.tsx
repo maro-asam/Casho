@@ -6,6 +6,7 @@ import {
   type BundleCandidate,
   type ProductCategory,
   type ProductDefaults,
+  type ProductFormLocks,
 } from "./product-form/product-form";
 
 type Props = {
@@ -13,10 +14,12 @@ type Props = {
   categories: ProductCategory[];
   products?: BundleCandidate[];
   storefrontUrl?: string;
+  locks?: ProductFormLocks;
+  showProfit?: boolean;
 };
 
 /** Same form as "new product", pre-filled; saving keeps the merchant on the page. */
-export default function EditProductForm({ product, categories, products = [], storefrontUrl }: Props) {
+export default function EditProductForm({ product, categories, products = [], storefrontUrl, locks, showProfit }: Props) {
   return (
     <ProductForm
       action={UpdateProductAction.bind(null, product.id)}
@@ -24,6 +27,8 @@ export default function EditProductForm({ product, categories, products = [], st
       products={products}
       product={product}
       storefrontUrl={storefrontUrl}
+      locks={locks}
+      showProfit={showProfit}
     />
   );
 }

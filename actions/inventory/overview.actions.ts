@@ -3,20 +3,33 @@
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { StockMovementType } from "@prisma/client";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardContext } from "@/lib/store/store-guard";
+import { can, type StorePermission } from "@/lib/store/permissions";
 
-async function getStoreForUser() {
+async function getStoreForUser(permission: StorePermission = "inventory.view") {
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_inventory"),
+    where: await dashboardStoreWhere(permission),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");
   return store;
 }
 
+async function branchMovementScope() {
+  const ctx = await getDashboardContext();
+  return ctx?.branchIds ? { branchId: { in: ctx.branchIds } } : {};
+}
+
 export async function GetInventoryOverviewAction() {
   await requireUserId();
   const store = await getStoreForUser();
+  const ctx = await getDashboardContext();
+  // Cost value and expected profit are finance.profit; a member limited to
+  // some branches sees only their movements and transfers.
+  const showCosts = can(ctx, "finance.profit");
+  const branchIds = ctx?.branchIds ?? null;
+  const movementBranches = branchIds ? { branchId: { in: branchIds } } : {};
+  const transferBranches = branchIds ? { OR: [{ fromBranchId: { in: branchIds } }, { toBranchId: { in: branchIds } }] } : {};
 
   const settings = await prisma.storeSettings.findUnique({
     where: { storeId: store.id },
@@ -52,7 +65,7 @@ export async function GetInventoryOverviewAction() {
 
     // Recent 10 movements
     prisma.stockMovement.findMany({
-      where: { storeId: store.id },
+      where: { storeId: store.id, ...movementBranches },
       orderBy: { createdAt: "desc" },
       take: 10,
       select: {
@@ -99,7 +112,7 @@ export async function GetInventoryOverviewAction() {
 
     // Pending transfers
     prisma.stockTransfer.count({
-      where: { storeId: store.id, status: { in: ["PENDING", "APPROVED", "SHIPPED"] } },
+      where: { storeId: store.id, status: { in: ["PENDING", "APPROVED", "SHIPPED"] }, ...transferBranches },
     }),
   ]);
 
@@ -132,9 +145,10 @@ export async function GetInventoryOverviewAction() {
     totalStock: totalStockValue._sum.stock ?? 0,
     outOfStockCount,
     lowStockCount: Number(lowStockCount[0].count),
-    inventoryValue,        // EGP (cost)
+    showCosts,
+    inventoryValue: showCosts ? inventoryValue : 0, // EGP (cost)
     potentialRevenue,      // EGP (selling price × stock)
-    expectedProfit: potentialRevenue - inventoryValue,
+    expectedProfit: showCosts ? potentialRevenue - inventoryValue : 0,
     supplierCount,
     pendingPOCount,
     pendingTransferCount,
@@ -145,7 +159,7 @@ export async function GetInventoryOverviewAction() {
 
 export async function GetInventoryValueByCategory() {
   await requireUserId();
-  const store = await getStoreForUser();
+  const store = await getStoreForUser("finance.profit");
 
   const products = await prisma.product.findMany({
     where: { storeId: store.id, isActive: true },
@@ -177,7 +191,7 @@ export async function GetStockMovementSummary(days: number = 30) {
 
   const movements = await prisma.stockMovement.groupBy({
     by: ["type"],
-    where: { storeId: store.id, createdAt: { gte: since } },
+    where: { storeId: store.id, createdAt: { gte: since }, ...(await branchMovementScope()) },
     _sum: { quantity: true },
     _count: { id: true },
   });

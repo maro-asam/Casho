@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { createNotification } from "@/lib/notifications/in-app";
 import { queueLowStockEmails } from "@/lib/notifications/email/store-alerts";
 import { NotificationType } from "@prisma/client";
-import { assertCanSellInBranch, requirePosContext } from "@/lib/pos/pos-context";
+import { assertCanSellInBranch, assertPosPermission, requirePosContext } from "@/lib/pos/pos-context";
 import { changeBranchStock, getBranchQuantities } from "@/lib/inventory/branch-stock";
 
 /** Replaces Product.stock (store-wide) with what this branch actually has. */
@@ -115,7 +115,7 @@ export async function HoldOrderAction(input: {
   label?: string;
   cartData: HeldCartData;
 }) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.sell");
 
   const itemCount = input.cartData.items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = input.cartData.items.reduce(
@@ -140,7 +140,7 @@ export async function HoldOrderAction(input: {
 }
 
 export async function GetHeldOrdersAction() {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.sell");
 
   return prisma.posHeldOrder.findMany({
     where: { storeId: ctx.storeId, branchId: ctx.branch.id },
@@ -158,7 +158,7 @@ export async function GetHeldOrdersAction() {
 }
 
 export async function ResumeHeldOrderAction(heldOrderId: string): Promise<HeldCartData> {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.sell");
 
   const held = await prisma.posHeldOrder.findFirst({
     where: { id: heldOrderId, storeId: ctx.storeId, branchId: ctx.branch.id },
@@ -173,7 +173,7 @@ export async function ResumeHeldOrderAction(heldOrderId: string): Promise<HeldCa
 }
 
 export async function DeleteHeldOrderAction(heldOrderId: string) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.sell");
 
   await prisma.posHeldOrder.deleteMany({
     where: { id: heldOrderId, storeId: ctx.storeId, branchId: ctx.branch.id },
@@ -208,7 +208,7 @@ export async function CompletePOSSaleAction(input: {
   customer?: { name: string; phone: string };
   notes?: string;
 }) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.sell");
   const { userId, storeId } = ctx;
 
   if (input.cartItems.length === 0) throw new Error("السلة فارغة");
@@ -267,6 +267,8 @@ export async function CompletePOSSaleAction(input: {
 
   const itemDiscounts = input.cartItems.reduce((sum, i) => sum + i.discountAmount, 0);
   const totalDiscount = itemDiscounts + invoiceDiscountAmount;
+  // A discount on the line or the invoice needs its own permission.
+  if (totalDiscount > 0) assertPosPermission(ctx, "pos.discount");
   const total = Math.max(0, subtotal - invoiceDiscountAmount);
 
   const costTotal = input.cartItems.reduce((sum, item) => {

@@ -10,6 +10,7 @@ const GOOGLE_ERRORS: Record<string, string> = {
   google_cancelled: "لغيت الدخول بـ Google. جرّب تاني أو ادخل بالإيميل.",
   google_failed: "مقدرناش نكمّل الدخول بـ Google. جرّب تاني بعد شوية.",
   google_unverified: "إيميل حساب Google ده مش متأكد منه. أكّده الأول أو ادخل بالإيميل وكلمة المرور.",
+  locked: "الحساب ده موقوف. كلّم صاحب المتجر.",
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {

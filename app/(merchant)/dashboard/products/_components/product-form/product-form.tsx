@@ -70,7 +70,23 @@ type Props = {
   product?: ProductDefaults;
   /** Edit only: the product page on the storefront. */
   storefrontUrl?: string;
+  /** Parts a team member may not change (the server keeps them as saved either way). */
+  locks?: ProductFormLocks;
+  /** Cost and profit figures (finance.profit); off hides them. */
+  showProfit?: boolean;
 };
+
+export type ProductFormLocks = Partial<Record<"prices" | "images" | "variants" | "stock", boolean>>;
+
+/** A part the member can't change: shown, but every control in it is off and isn't sent. */
+function Locked({ locked, children }: { locked?: boolean; children: React.ReactNode }) {
+  if (!locked) return <>{children}</>;
+  return (
+    <fieldset disabled className="contents">
+      {children}
+    </fieldset>
+  );
+}
 
 const initialState: ProductFormState = { success: false, message: "" };
 const pct = lazyIntl.number({ maximumFractionDigits: 0 });
@@ -83,7 +99,7 @@ const toNumber = (value: string) => (value.trim() === "" || Number.isNaN(Number(
 const asString = (value: number | null | undefined) => (value === null || value === undefined ? "" : String(value));
 const asArray = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
 
-export function ProductForm({ action, categories, products = [], product, storefrontUrl }: Props) {
+export function ProductForm({ action, categories, products = [], product, storefrontUrl, locks = {}, showProfit = true }: Props) {
   const router = useRouter();
   const isEdit = Boolean(product);
   const [state, formAction, isPending] = useActionState(action, initialState);
@@ -199,11 +215,19 @@ export function ProductForm({ action, categories, products = [], product, storef
             </div>
           </FormSection>
 
-          <FormSection title={tr("الصور")} description={tr("أول صورة هي اللي بتظهر في المتجر. تقدر تغيّرها بعلامة النجمة.")}>
-            <MediaInput initialImages={images} onChange={setImages} onUploadingChange={setUploading} />
-          </FormSection>
+          {!(locks.images && !isEdit) && (
+            <Locked locked={locks.images}>
+              <FormSection
+                title={tr("الصور")}
+                description={locks.images ? lockedNote() : tr("أول صورة هي اللي بتظهر في المتجر. تقدر تغيّرها بعلامة النجمة.")}
+              >
+                <MediaInput initialImages={images} onChange={setImages} onUploadingChange={setUploading} />
+              </FormSection>
+            </Locked>
+          )}
 
-          <FormSection title={tr("التسعير")}>
+          <Locked locked={locks.prices}>
+          <FormSection title={tr("التسعير")} description={locks.prices ? lockedNote() : undefined}>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label={tr("السعر")} htmlFor="price">
                 <MoneyInput id="price" name="price" required value={price} onChange={(e) => setPrice(e.target.value)} />
@@ -225,9 +249,12 @@ export function ProductForm({ action, categories, products = [], product, storef
                   aria-invalid={compareTooLow || undefined}
                 />
               </Field>
-              <Field label={tr("سعر التكلفة")} htmlFor="costPrice" optional hint={tr("مش بيظهر للعميل. بنستخدمه نحسب ربحك في التقارير والكاشير.")}>
-                <MoneyInput id="costPrice" name="costPrice" value={costPrice} onChange={(e) => setCostPrice(e.target.value)} />
-              </Field>
+              {(showProfit || !locks.prices) && (
+                <Field label={tr("سعر التكلفة")} htmlFor="costPrice" optional hint={tr("مش بيظهر للعميل. بنستخدمه نحسب ربحك في التقارير والكاشير.")}>
+                  <MoneyInput id="costPrice" name="costPrice" value={costPrice} onChange={(e) => setCostPrice(e.target.value)} />
+                </Field>
+              )}
+              {showProfit && (
               <dl className="grid grid-cols-2 gap-2 self-end">
                 <div className="rounded-xl bg-background px-3.5 py-2.5">
                   <dt className="text-[12px] text-muted-foreground">{tr("ربحك في القطعة")}</dt>
@@ -240,8 +267,10 @@ export function ProductForm({ action, categories, products = [], product, storef
                   <dd className="text-[17px] leading-6 font-semibold tabular-nums">{margin !== null ? tr("{0}٪", pct.format(margin)) : "—"}</dd>
                 </div>
               </dl>
+              )}
             </div>
           </FormSection>
+          </Locked>
 
           <FormSection
             title={tr("منتج رقمي")}
@@ -276,8 +305,13 @@ export function ProductForm({ action, categories, products = [], product, storef
             description={tr("الكمية بتتخصم تلقائي مع كل بيعة أونلاين أو من الكاشير.")}
           >
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label={tr("الكمية المتاحة")} htmlFor="stock">
+              <Field
+                label={tr("الكمية المتاحة")}
+                htmlFor="stock"
+                hint={locks.stock ? (isEdit ? tr("تعديل الكميات مش من صلاحياتك — بيتعمل من الجرد.") : tr("الكمية بتبدأ صفر — تعديلها مش من صلاحياتك.")) : undefined}
+              >
                 <Input
+                  disabled={locks.stock}
                   id="stock"
                   name="stock"
                   type="number"
@@ -317,9 +351,11 @@ export function ProductForm({ action, categories, products = [], product, storef
             </div>
           </FormSection>
 
+          {!(locks.variants && !isEdit) && (
+          <Locked locked={locks.variants}>
           <FormSection
             title={tr("المقاسات والألوان")}
-            description={tr("لو المنتج ليه أكتر من مقاس أو لون، العميل هيختار منهم قبل ما يطلب.")}
+            description={locks.variants ? lockedNote() : tr("لو المنتج ليه أكتر من مقاس أو لون، العميل هيختار منهم قبل ما يطلب.")}
             aside={
               <Switch
                 name="hasVariants"
@@ -355,6 +391,8 @@ export function ProductForm({ action, categories, products = [], product, storef
               </p>
             )}
           </FormSection>
+          </Locked>
+          )}
 
           {products.length > 0 && (
             <FormSection
@@ -367,14 +405,16 @@ export function ProductForm({ action, categories, products = [], product, storef
             </FormSection>
           )}
 
-          <FormSection
-            title={tr("أسعار الجملة")}
-            description={tr("أسعار أقل لما العميل يطلب كميات أكبر.")}
-            collapsible
-            defaultOpen={wholesaleTiers.length > 0}
-          >
-            <WholesaleInput initialTiers={wholesaleTiers} />
-          </FormSection>
+          <Locked locked={locks.prices}>
+            <FormSection
+              title={tr("أسعار الجملة")}
+              description={locks.prices ? lockedNote() : tr("أسعار أقل لما العميل يطلب كميات أكبر.")}
+              collapsible
+              defaultOpen={wholesaleTiers.length > 0}
+            >
+              <WholesaleInput initialTiers={wholesaleTiers} />
+            </FormSection>
+          </Locked>
 
           <FormSection
             title={tr("تفاصيل إضافية")}
@@ -487,3 +527,5 @@ export function ProductForm({ action, categories, products = [], product, storef
     </form>
   );
 }
+
+const lockedNote = () => tr("مقفول — تعديله مش من صلاحياتك.");

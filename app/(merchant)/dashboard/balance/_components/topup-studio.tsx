@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { TOPUP_METHODS } from "@/constants/topup";
 import { formatMoney } from "@/lib/balance-ui/meta";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 
@@ -77,7 +77,7 @@ export function TopupStudio({ storeId, balance, price, periodDays, cycleWord, ne
     if (!file) return;
     try {
       setUploading(true);
-      setReceipt(await uploadImageToCloudinary(file, "casho/uploads/receipts", 8));
+      setReceipt(await uploadImage(file, "casho/uploads/receipts", 8));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {

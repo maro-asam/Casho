@@ -24,7 +24,7 @@ import { intlLocale, tr } from "@/lib/i18n/dashboard";
 
 const pct = (v: number) => formatPercent(v);
 
-export function TabOverview({ data }: { data: ReportsData }) {
+export function TabOverview({ data, showProfit = true }: { data: ReportsData; showProfit?: boolean }) {
   const { kpis, pnl } = data;
   const coverageNote =
     pnl.costCoverage < 0.999 && pnl.netSales.current > 0
@@ -41,7 +41,7 @@ export function TabOverview({ data }: { data: ReportsData }) {
           format={formatMoney}
           hint={tr("قيمة المنتجات المباعة بعد الخصومات والمرتجعات، من غير الشحن والطلبات الملغية.")}
         />
-        {pnl.costCoverage > 0 || pnl.netSales.current === 0 ? (
+        {!showProfit ? null : pnl.costCoverage > 0 || pnl.netSales.current === 0 ? (
           <Stat
             icon={TrendingUp}
             label={tr("إجمالي الربح")}
@@ -104,11 +104,11 @@ export function TabOverview({ data }: { data: ReportsData }) {
         />
       </div>
 
-      <TrendChart series={data.series} previousLabel={data.range.previousLabel} />
+      <TrendChart series={data.series} previousLabel={data.range.previousLabel} showProfit={showProfit} />
 
       <div className="grid gap-5 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <ProfitStatement data={data} />
+          <ProfitStatement data={data} showProfit={showProfit} />
         </div>
         <div className="space-y-5 lg:col-span-2">
           <Insights insights={data.insights} />
@@ -154,18 +154,21 @@ function Row({
 }
 
 /** A small income statement: gross → discounts → returns → net → cost → profit. */
-function ProfitStatement({ data }: { data: ReportsData }) {
+function ProfitStatement({ data, showProfit }: { data: ReportsData; showProfit: boolean }) {
   const { pnl } = data;
   const hasCost = pnl.costCoverage > 0;
 
   return (
-    <Panel title={tr("الأرباح والخسائر")} description={tr("حساب مبسط لفلوس الفترة من أول سعر البيع لحد الربح")}>
+    <Panel
+      title={showProfit ? tr("الأرباح والخسائر") : tr("فلوس الفترة")}
+      description={showProfit ? tr("حساب مبسط لفلوس الفترة من أول سعر البيع لحد الربح") : tr("من أول سعر البيع لحد صافي المبيعات")}
+    >
       <div className="divide-y divide-transparent">
         <Row label={tr("إجمالي المبيعات")} note={tr("بسعر البيع قبل أي خصم")} value={pnl.grossSales.current} delta={pnl.grossSales} />
         <Row label={tr("الخصومات")} value={pnl.discounts.current} delta={pnl.discounts} sign="-" muted invert />
         <Row label={tr("المرتجعات")} value={pnl.returns.current} delta={pnl.returns} sign="-" muted invert />
         <Row label={tr("صافي المبيعات")} value={pnl.netSales.current} delta={pnl.netSales} strong />
-        {hasCost ? (
+        {!showProfit ? null : hasCost ? (
           <>
             <Row label={tr("تكلفة البضاعة المباعة")} value={pnl.cogs} sign="-" muted />
             <Row
@@ -183,7 +186,7 @@ function ProfitStatement({ data }: { data: ReportsData }) {
         )}
       </div>
 
-      {hasCost && pnl.costCoverage < 0.999 && (
+      {showProfit && hasCost && pnl.costCoverage < 0.999 && (
         <div className="mt-3">
           <Note icon={AlertTriangle} tone="warning">
           {tr("{0} منتج اتباعوا من غير سعر تكلفة، فالربح محسوب على {1} من المبيعات بس.", formatNumber(pnl.productsMissingCost), formatPercent(pnl.costCoverage * 100))}{" "}

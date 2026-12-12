@@ -1,11 +1,12 @@
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { seedDefaultBranchRows } from "@/lib/inventory/branch-stock";
-import { hasPermission, type StorePermission } from "./permissions";
+import { can, type StorePermission } from "./permissions";
 import { requireStoreContext, type StoreContext } from "./store-guard";
 import {
   accessibleBranches,
   canAccessBranch,
+  hasAllBranchAccess,
   resolveActiveBranch,
   resolveBranchScope,
   type BranchAccess,
@@ -36,10 +37,6 @@ export class BranchAccessError extends Error {
   }
 }
 
-function assertPermission(ctx: StoreContext, permission: StorePermission) {
-  if (!ctx.isOwner && !hasPermission(ctx.role, permission)) throw new BranchAccessError("غير مصرح");
-}
-
 /** The store's default branch; promotes the oldest branch or creates one when missing. */
 export async function getDefaultBranch(storeId: string): Promise<BranchSummary> {
   const existing = await prisma.branch.findFirst({ where: { storeId, isDefault: true }, select: branchSelect });
@@ -58,22 +55,14 @@ export async function getDefaultBranch(storeId: string): Promise<BranchSummary> 
   }
 }
 
-async function loadAccess(ctx: StoreContext): Promise<BranchAccessContext> {
-  const [member, rows] = await Promise.all([
-    ctx.isOwner
-      ? null
-      : prisma.storeMember.findUnique({
-          where: { userId_storeId: { userId: ctx.userId, storeId: ctx.storeId } },
-          select: { allBranches: true, branches: { select: { branchId: true } } },
-        }),
-    prisma.branch.findMany({ where: { storeId: ctx.storeId }, select: branchSelect, orderBy: { createdAt: "asc" } }),
-  ]);
+/** The branch rules for a store context (the member's branches came with it from store-guard). */
+export function branchAccessOf(ctx: Pick<StoreContext, "isOwner" | "branchIds">): BranchAccess {
+  return { isOwner: ctx.isOwner, allBranches: ctx.branchIds === null, assignedBranchIds: ctx.branchIds ?? [] };
+}
 
-  const access: BranchAccess = {
-    isOwner: ctx.isOwner,
-    allBranches: member?.allBranches ?? false,
-    assignedBranchIds: member?.branches.map((b) => b.branchId) ?? [],
-  };
+async function loadAccess(ctx: StoreContext): Promise<BranchAccessContext> {
+  const rows = await prisma.branch.findMany({ where: { storeId: ctx.storeId }, select: branchSelect, orderBy: { createdAt: "asc" } });
+  const access = branchAccessOf(ctx);
 
   // Stores that predate branches still get a main branch.
   const all = rows.some((b) => b.isDefault) ? rows : await getDefaultBranch(ctx.storeId).then(() =>
@@ -93,9 +82,14 @@ async function requestedBranchId() {
  */
 export type Surface = "pos" | "dashboard";
 
-export async function requireBranchAccess(permission: StorePermission, surface: Surface = "dashboard"): Promise<BranchAccessContext> {
+export async function requireBranchAccess(
+  permission: StorePermission | readonly StorePermission[],
+  surface: Surface = "dashboard",
+): Promise<BranchAccessContext> {
   const ctx = await requireStoreContext({ usePicked: surface === "pos" });
-  assertPermission(ctx, permission);
+  const needed = typeof permission === "string" ? [permission] : permission;
+  // A list = any one of them is enough (e.g. receiving a transfer: the owner's approval or inventory.receive).
+  if (!needed.some((p) => can(ctx, p))) throw new BranchAccessError("غير مصرح");
   return loadAccess(ctx);
 }
 
@@ -103,7 +97,7 @@ export async function requireBranchAccess(permission: StorePermission, surface: 
  * For screens that need exactly one branch (POS, shifts, returns, held orders).
  * Uses the user's picked branch when allowed, else their default/first branch.
  */
-export async function requireBranchContext(permission: StorePermission, surface: Surface = "dashboard"): Promise<BranchContext> {
+export async function requireBranchContext(permission: StorePermission | readonly StorePermission[], surface: Surface = "dashboard"): Promise<BranchContext> {
   const ctx = await requireBranchAccess(permission, surface);
   const branch = resolveActiveBranch(ctx.branches, await requestedBranchId());
   if (!branch) throw new BranchAccessError("مفيش فرع متاح ليك — كلم صاحب المتجر");
@@ -112,7 +106,7 @@ export async function requireBranchContext(permission: StorePermission, surface:
 
 /** For read-only screens that can show one branch or all branches the user may see. */
 export async function requireBranchScope(
-  permission: StorePermission,
+  permission: StorePermission | readonly StorePermission[],
   requested?: string | null,
   surface: Surface = "dashboard",
 ): Promise<BranchScopeContext> {
@@ -132,4 +126,13 @@ export function assertBranchAllowed(ctx: BranchAccessContext, branchId: string |
 /** Prisma filter for a record's `branchId` under a scope. Undefined = no filter. */
 export function branchWhere(scope: BranchScope<BranchSummary>): { branchId?: { in: string[] } } {
   return scope.branchIds ? { branchId: { in: scope.branchIds } } : {};
+}
+
+/**
+ * Prisma filter that keeps a member limited to some branches on the records of
+ * those branches (adjustments, purchase orders, movements…). {} for the owner
+ * and members who work in every branch.
+ */
+export function memberBranchFilter(ctx: { access: BranchAccess }): { branchId?: { in: string[] } } {
+  return hasAllBranchAccess(ctx.access) ? {} : { branchId: { in: ctx.access.assignedBranchIds } };
 }

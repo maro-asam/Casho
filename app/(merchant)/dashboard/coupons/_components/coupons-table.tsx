@@ -38,7 +38,9 @@ const STUB: Record<CouponStatus, string> = {
   paused: "bg-linear-to-b from-[#aeaeb2] to-[#8e8e93]",
 };
 
-type Props = { coupons: CouponRow[]; editHref: (id: string) => string; shareUrl: (code: string) => string };
+export type CouponAccess = { create: boolean; edit: boolean; delete: boolean };
+
+type Props = { coupons: CouponRow[]; editHref: (id: string) => string; shareUrl: (code: string) => string; access: CouponAccess };
 
 function conditions(c: CouponRow) {
   return [
@@ -76,7 +78,7 @@ function validity(c: CouponRow) {
 }
 
 /** Codes as Wallet passes: a tinted stub with the discount, a perforation, then the details. */
-export function CouponsTable({ coupons, editHref, shareUrl }: Props) {
+export function CouponsTable({ coupons, editHref, shareUrl, access }: Props) {
   return (
     <ul className="grid gap-3 p-3 sm:p-4 md:grid-cols-2 2xl:grid-cols-3">
       {coupons.map((c) => {
@@ -100,20 +102,27 @@ export function CouponsTable({ coupons, editHref, shareUrl }: Props) {
             <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <Link
-                    href={editHref(c.id)}
-                    scroll={false}
-                    dir="ltr"
-                    className="block truncate font-mono text-[17px] font-bold tracking-[0.08em] after:absolute after:inset-0 after:rounded-[18px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring rtl:text-right"
-                  >
-                    {c.code}
-                  </Link>
+                  {access.edit ? (
+                    <Link
+                      href={editHref(c.id)}
+                      scroll={false}
+                      dir="ltr"
+                      className="block truncate font-mono text-[17px] font-bold tracking-[0.08em] after:absolute after:inset-0 after:rounded-[18px] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring rtl:text-right"
+                    >
+                      {c.code}
+                    </Link>
+                  ) : (
+                    <p dir="ltr" className="truncate font-mono text-[17px] font-bold tracking-[0.08em] rtl:text-right">
+                      {c.code}
+                    </p>
+                  )}
                   <p className="truncate text-[13px] text-muted-foreground">{cond || tr("على أي طلب")}</p>
                 </div>
                 <CouponRowActions
                   coupon={{ id: c.id, code: c.code, usedCount: c.usedCount, isActive: c.isActive, popupNames: c.popupNames }}
                   editHref={editHref(c.id)}
                   shareUrl={shareUrl(c.code)}
+                  access={access}
                 />
               </div>
 
@@ -132,7 +141,7 @@ export function CouponsTable({ coupons, editHref, shareUrl }: Props) {
 
               <div className="mt-auto flex items-center justify-between gap-2 pt-1">
                 <StatusText tone={meta.tone}>{meta.label}</StatusText>
-                <CouponActiveSwitch key={String(c.isActive)} couponId={c.id} code={c.code} isActive={c.isActive} />
+                <CouponActiveSwitch key={String(c.isActive)} couponId={c.id} code={c.code} isActive={c.isActive} disabled={!access.edit} />
               </div>
             </div>
           </li>

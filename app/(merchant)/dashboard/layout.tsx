@@ -104,7 +104,7 @@ export default async function DashboardLayout({
 
   const headersList = await headers();
   const pathname = headersList.get("x-pathname") ?? headersList.get("next-url") ?? "";
-  const access: DashboardAccess = { role: ctx.role, isOwner: ctx.isOwner };
+  const access: DashboardAccess = { isOwner: ctx.isOwner, permissions: ctx.permissions };
 
   // A team member opens only the sections their role covers; anything else
   // (settings, billing, the storefront…) sends them to their home section.

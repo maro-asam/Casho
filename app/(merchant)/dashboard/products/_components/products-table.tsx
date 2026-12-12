@@ -90,7 +90,19 @@ const td = "relative px-3 py-3 align-middle";
 
 /** Desktop: list-view table. Mobile: grouped rows — same data, same row link. */
 /** `storeUrl` — the store's public address (custom domain once live), no trailing slash. */
-export function ProductsTable({ products, storeUrl }: { products: ProductRow[]; storeUrl: string }) {
+export type ProductAccess = { edit: boolean; delete: boolean };
+
+/** The row's name: opens the product when the member may edit it. */
+function NameLink({ product, canEdit, className }: { product: ProductRow; canEdit: boolean; className: string }) {
+  if (!canEdit) return <span className={className.replace(/after:\S+/g, "")}>{product.name}</span>;
+  return (
+    <Link href={editHref(product.id)} className={className}>
+      {product.name}
+    </Link>
+  );
+}
+
+export function ProductsTable({ products, storeUrl, access }: { products: ProductRow[]; storeUrl: string; access: ProductAccess }) {
   return (
     <>
       <div className="hidden md:block">
@@ -120,12 +132,11 @@ export function ProductsTable({ products, storeUrl }: { products: ProductRow[]; 
                     <Thumb product={product} />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <Link
-                          href={editHref(product.id)}
+                        <NameLink
+                          product={product}
+                          canEdit={access.edit}
                           className="max-w-64 truncate text-[15px] leading-5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                        >
-                          {product.name}
-                        </Link>
+                        />
                         <NameBadges product={product} />
                       </div>
                       <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
@@ -148,7 +159,7 @@ export function ProductsTable({ products, storeUrl }: { products: ProductRow[]; 
                   <Price product={product} />
                 </td>
                 <td className={`${td} pe-4 text-end`}>
-                  <ProductRowActions product={product} storefrontUrl={`${storeUrl}/products/${product.slug}`} />
+                  <ProductRowActions product={product} storefrontUrl={`${storeUrl}/products/${product.slug}`} access={access} />
                 </td>
               </tr>
             ))}
@@ -163,12 +174,11 @@ export function ProductsTable({ products, storeUrl }: { products: ProductRow[]; 
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-1.5">
-                  <Link
-                    href={editHref(product.id)}
+                  <NameLink
+                    product={product}
+                    canEdit={access.edit}
                     className="truncate text-[15px] leading-5 after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-                  >
-                    {product.name}
-                  </Link>
+                  />
                   <NameBadges product={product} />
                 </div>
                 <Price product={product} className="shrink-0 text-end" />
@@ -179,7 +189,7 @@ export function ProductsTable({ products, storeUrl }: { products: ProductRow[]; 
                 <span>{product.categoryName}</span>
               </div>
             </div>
-            <ProductRowActions product={product} storefrontUrl={`${storeUrl}/products/${product.slug}`} />
+            <ProductRowActions product={product} storefrontUrl={`${storeUrl}/products/${product.slug}`} access={access} />
           </li>
         ))}
       </ul>

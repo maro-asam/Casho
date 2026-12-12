@@ -6,11 +6,12 @@ import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { AdjustmentReason, StockMovementType } from "@prisma/client";
 import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { adjustBranchQuantity, changeBranchStock, getBranchQuantities } from "@/lib/inventory/branch-stock";
-import { assertBranchAllowed, getDefaultBranch, requireBranchAccess } from "@/lib/store/branch-context";
+import { recordStoreAudit } from "@/lib/audit/store-audit";
+import { assertBranchAllowed, getDefaultBranch, memberBranchFilter, requireBranchAccess } from "@/lib/store/branch-context";
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function getStoreForUser(_userId: string) {
-  const ctx = await requireBranchAccess("manage_inventory");
+  const ctx = await requireBranchAccess("inventory.update");
   return { id: ctx.storeId, ctx };
 }
 
@@ -133,6 +134,15 @@ export async function CreateAdjustmentAction(data: {
 
     return created;
   });
+  await recordStoreAudit({
+    storeId: store.id,
+    actorId: userId,
+    action: "inventory.adjusted",
+    resourceType: "adjustment",
+    resourceId: adjustment.id,
+    branchId,
+    metadata: { reason: data.reason, items: data.items.length },
+  });
 
   revalidatePath("/dashboard/inventory");
   revalidatePath("/dashboard/inventory/adjustments");
@@ -157,6 +167,7 @@ export async function GetAdjustmentsAction(filters: {
 
   const where = {
     storeId: store.id,
+    ...memberBranchFilter(store.ctx),
     ...(filters.reason ? { reason: filters.reason } : {}),
     ...(filters.from || filters.to
       ? {
@@ -196,7 +207,7 @@ export async function GetAdjustmentDetailAction(adjustmentId: string) {
   const store = await getStoreForUser(userId);
 
   const adjustment = await prisma.inventoryAdjustment.findFirst({
-    where: { id: adjustmentId, storeId: store.id },
+    where: { id: adjustmentId, storeId: store.id, ...memberBranchFilter(store.ctx) },
     select: {
       id: true,
       reason: true,

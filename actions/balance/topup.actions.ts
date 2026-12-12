@@ -1,6 +1,5 @@
 "use server";
 
-import { readMainVisit, recordServerEvent } from "@/lib/analytics/server-events";
 import {
   NotificationType,
   TopupMethod,
@@ -17,10 +16,7 @@ import {
   formatPiastersAsEgp,
 } from "@/lib/notifications/in-app";
 import { TOPUP_METHODS } from "@/constants/topup";
-import { createKashierSession, getKashierConfig } from "@/lib/kashier";
-import { dashboardCallbackBase } from "@/lib/payments/callback-base";
-import { KASHIER_SESSION_TTL_MINUTES } from "@/lib/payments/kashier-topup";
-import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
+import { KashierStartError, recordPaymentInitiated, startKashierTopup } from "@/lib/payments/kashier-start";
 
 type CreateTopupRequestInput = {
   storeId: string;
@@ -46,19 +42,6 @@ const methodLabels: Record<TopupMethod, string> = {
 
 function isValidTopupAmount(amount: number) {
   return Number.isInteger(amount) && amount >= 1000; // أقل حاجة 10 جنيه
-}
-
-/** Analytics Center: a merchant started paying Casho (the payment itself is verified from the ledger). */
-async function recordPaymentInitiated(storeId: string, topupRequestId: string, amount: number, method: TopupMethod) {
-  await recordServerEvent({
-    name: "payment_initiated",
-    scope: "APP",
-    dedupeKey: `payment_initiated_${topupRequestId}`,
-    refId: storeId,
-    value: amount,
-    props: { method: method.toLowerCase() },
-    visit: await readMainVisit(),
-  });
 }
 
 export async function CreateTopupRequestAction({
@@ -153,8 +136,6 @@ export async function CreateTopupRequestAction({
 }
 
 /** Payment pages one store may have open at once — a double click is fine, a loop isn't. */
-const MAX_OPEN_KASHIER_TOPUPS = 5;
-
 /**
  * Opens Kashier's hosted payment page (cards + mobile wallets) for a top-up.
  * The balance is credited by the Kashier callbacks / cron, never here.
@@ -169,61 +150,9 @@ export async function InitiateKashierTopupAction(storeId: string, amountInPiaste
       return { success: false, message: "قيمة الشحن غير صحيحة" };
     }
 
-    const config = getKashierConfig();
-    if (!config) {
-      return { success: false, message: "الدفع الأونلاين مش متاح دلوقتي — استخدم التحويل اليدوي." };
-    }
-
-    const store = await prisma.store.findUnique({
-      where: { id: storeId },
-      select: { id: true, user: { select: { email: true } } },
-    });
-    if (!store) {
-      return { success: false, message: "المتجر غير موجود" };
-    }
-
-    const open = await prisma.topupRequest.count({
-      where: {
-        storeId,
-        method: TopupMethod.KASHIER,
-        status: TopupRequestStatus.PENDING,
-        createdAt: { gte: new Date(Date.now() - KASHIER_SESSION_TTL_MINUTES * 60_000) },
-      },
-    });
-    if (open >= MAX_OPEN_KASHIER_TOPUPS) {
-      return { success: false, message: "عندك محاولات دفع كتير مفتوحة. استنى شوية وجرّب تاني." };
-    }
-
-    const topupRequest = await prisma.topupRequest.create({
-      data: { storeId, amount: amountInPiasters, method: TopupMethod.KASHIER, status: TopupRequestStatus.PENDING },
-      select: { id: true },
-    });
-    await recordPaymentInitiated(storeId, topupRequest.id, amountInPiasters, TopupMethod.KASHIER);
-
-    try {
-      const callback = `${dashboardCallbackBase()}/api/payments/kashier/topup/${topupRequest.id}`;
-      const session = await createKashierSession(config, {
-        orderId: topupRequest.id,
-        amountPiasters: amountInPiasters,
-        merchantRedirect: callback,
-        serverWebhook: callback,
-        display: (await loadDashboardLocale()) === "en" ? "en" : "ar",
-        customer: { email: store.user.email, reference: store.id },
-        description: "Casho balance top-up",
-        metaData: { storeId: store.id, type: "topup" },
-        ttlMinutes: KASHIER_SESSION_TTL_MINUTES,
-      });
-      await prisma.topupRequest.update({ where: { id: topupRequest.id }, data: { checkoutId: session.id } });
-      checkoutUrl = session.url;
-    } catch (error) {
-      // Nothing was paid: close it so it doesn't wait in the admin's list.
-      await prisma.topupRequest.updateMany({
-        where: { id: topupRequest.id, status: TopupRequestStatus.PENDING },
-        data: { status: TopupRequestStatus.REJECTED, note: "صفحة دفع Kashier ما اتفتحتش" },
-      });
-      throw error;
-    }
+    checkoutUrl = await startKashierTopup({ storeId, amount: amountInPiasters });
   } catch (error) {
+    if (error instanceof KashierStartError) return { success: false, message: error.message };
     console.error("InitiateKashierTopupAction Error:", error);
     return { success: false, message: "مقدرناش نفتح صفحة الدفع. جرّب تاني أو استخدم التحويل اليدوي." };
   }

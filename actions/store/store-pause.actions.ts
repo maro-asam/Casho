@@ -3,15 +3,15 @@
 import { revalidatePath } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
 import { pauseInputSchema, type PauseInput } from "@/lib/store/pause";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
 
 type Result = { ok: boolean; message: string };
 
+/** The dashboard's store; a team member needs settings.edit (closing the storefront is a store setting). */
 async function ownStore() {
-  const userId = await requireUserId();
-  return prisma.store.findFirst({ where: { userId }, select: { id: true, slug: true } });
+  return prisma.store.findFirst({ where: await dashboardStoreWhere("settings.edit"), select: { id: true, slug: true } });
 }
 
 /** Pauses the storefront until `until` (or changes a running pause). */

@@ -8,6 +8,7 @@ import { assertCanUse, FEATURE_KEYS } from "@/lib/entitlements";
 import { canManageOthersShifts, requirePosContext } from "@/lib/pos/pos-context";
 import { expectedDrawerCash } from "@/lib/pos/cash";
 import { BranchAccessError, requireBranchScope, type BranchAccessContext } from "@/lib/store/branch-context";
+import { recordStoreAudit } from "@/lib/audit/store-audit";
 
 const egp = (piasters: number) => `${(piasters / 100).toFixed(2)} ج`;
 
@@ -60,7 +61,7 @@ export async function GetActiveShiftAction() {
 }
 
 export async function OpenShiftAction(openingBalance: number) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.register");
   await assertCanUse(ctx.storeId, FEATURE_KEYS.POS);
 
   if (ctx.shift) throw new Error("عندك وردية مفتوحة بالفعل");
@@ -116,7 +117,7 @@ export async function CloseShiftAction(input: {
   closingBalance: number;
   notes?: string;
 }) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.register");
   if (!Number.isFinite(input.closingBalance) || input.closingBalance < 0) throw new Error("المبلغ غير صالح");
 
   const isOwn = ctx.shift?.id === input.shiftId;
@@ -179,6 +180,16 @@ export async function CloseShiftAction(input: {
     data: { shiftId: shift.id, branchId: shift.branchId, cashDifference: diff },
   });
 
+  await recordStoreAudit({
+    storeId: ctx.storeId,
+    actorId: ctx.userId,
+    action: "pos.shift_closed",
+    resourceType: "shift",
+    resourceId: shift.id,
+    branchId: shift.branchId,
+    after: { cashierId: shift.cashierId, expectedCash: closedShift.expectedCash, closingBalance: closingBalancePiasters, cashDifference: diff },
+  });
+
   revalidatePath("/pos");
   revalidatePath("/pos/shifts");
   return closedShift;
@@ -190,7 +201,7 @@ export async function AddCashMovementAction(input: {
   amount: number;
   note?: string;
 }) {
-  const ctx = await requirePosContext();
+  const ctx = await requirePosContext("pos.register");
 
   // Only into your own drawer.
   if (!ctx.shift || ctx.shift.id !== input.shiftId) throw new Error("الوردية غير موجودة أو مغلقة");
@@ -212,7 +223,7 @@ export async function AddCashMovementAction(input: {
 }
 
 export async function GetShiftsAction(limit = 20, branch?: string | null) {
-  const ctx = await requireBranchScope("use_pos", branch, "pos");
+  const ctx = await requireBranchScope(["pos.history", "branches.reports"], branch, "pos");
   const where: Prisma.PosShiftWhereInput = canManageOthersShifts(ctx)
     ? { storeId: ctx.storeId, branchId: { in: ctx.scope.branchIds ?? ctx.branches.map((b) => b.id) } }
     : { storeId: ctx.storeId, cashierId: ctx.userId };
@@ -231,7 +242,7 @@ export async function GetShiftsAction(limit = 20, branch?: string | null) {
 }
 
 export async function GetShiftByIdAction(shiftId: string) {
-  const ctx = await requireBranchScope("use_pos", undefined, "pos");
+  const ctx = await requireBranchScope(["pos.history", "pos.register", "branches.reports"], undefined, "pos");
   const shift = await prisma.posShift.findFirst({
     where: { id: shiftId, ...visibleShiftsWhere(ctx) },
     include: {

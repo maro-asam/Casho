@@ -94,6 +94,7 @@ export const TX_TYPE_META: Record<BalanceTransactionType, Meta> = {
   REFERRAL_REWARD: { get label() { return tr("مكافأة إحالة"); }, tone: "accent" },
   DOMAIN_CHARGE: { get label() { return tr("دومين"); }, tone: "info" },
   DOMAIN_REFUND: { get label() { return tr("استرجاع دومين"); }, tone: "danger" },
+  BRANCH_CHARGE: { get label() { return tr("رسوم فرع"); }, tone: "info" },
 };
 
 export const ROLE_META: Record<UserRole, Meta> = {

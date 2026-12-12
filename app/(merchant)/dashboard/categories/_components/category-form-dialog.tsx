@@ -17,7 +17,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { imageSource, uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { imageSource, uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 
@@ -68,7 +68,7 @@ function CategoryForm({
     if (!file) return;
     try {
       setUploading(true);
-      setImage(await uploadImageToCloudinary(file, "casho/uploads/categories"));
+      setImage(await uploadImage(file, "casho/uploads/categories"));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {

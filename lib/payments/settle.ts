@@ -7,6 +7,7 @@ import { BalanceTransactionType, NotificationType, OrderStatus, TopupRequestStat
 import { revalidatePath } from "next/cache";
 
 import { applyBalanceChangeTx } from "@/lib/balance";
+import { payBranchForTopup } from "@/lib/branches/billing";
 import { renewIfDue } from "@/lib/billing/renewal";
 import { adjustStockForOrderStatus } from "@/lib/inventory/order-stock";
 import { createNotification, formatPiastersAsEgp } from "@/lib/notifications/in-app";
@@ -152,6 +153,10 @@ export async function settleTopupPayment(input: {
     return true;
   });
   if (!credited) return "already";
+
+  // A top-up opened to pay for a branch pays it now, before the subscription
+  // renewal can spend the money (the hourly sweep retries if this fails).
+  await payBranchForTopup(topup.id).catch((e) => console.error("[topup] branch payment", e));
 
   await renewIfDue(topup.storeId, { includeInactive: true, payTrial: true }).catch((e) => console.error("[topup] renewal", e));
 

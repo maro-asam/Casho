@@ -12,7 +12,7 @@ vi.mock("@/lib/prisma", () => ({ prisma: prismaMock }));
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/actions/admin/admin-guard.actions", () => ({ requireAdmin: vi.fn() }));
 vi.mock("@/lib/auth/security-log", () => ({ logSecurityEvent: vi.fn() }));
-vi.mock("@/lib/cloudinary/cleanup", () => ({ collectStoreMedia: vi.fn(async () => []), queueMediaPurge: vi.fn() }));
+vi.mock("@/lib/media/cleanup", () => ({ collectStoreMedia: vi.fn(async () => ({ cloudinary: [], r2: [] })), queueMediaPurge: vi.fn() }));
 vi.mock("@/lib/custom-domain/vercel", () => ({ vercelConfigured: false, removeProjectDomain: vi.fn() }));
 vi.mock("@/lib/admin/deletion", () => ({
   deleteStoreTree: vi.fn(),

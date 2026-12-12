@@ -1,20 +1,16 @@
 // Cloudinary files Casho uploaded, found inside stored text: URL columns,
 // String[] columns joined by spaces, JSON as text, free text. Pure — the store
-// deletion cleanup (./cleanup.ts) uses it on both sides: to list a store's
-// files, and to re-check that nothing else still points at them.
+// deletion cleanup (lib/media/cleanup.ts) uses it on both sides: to list a
+// store's files, and to re-check that nothing else still points at them.
+
+import { SHARED_MEDIA_ROOTS } from "../media/keys";
 
 export type CloudinaryResourceType = "image" | "video" | "raw";
 export type CloudinaryAsset = { resourceType: CloudinaryResourceType; publicId: string };
 
-/** Every upload lands under casho/… (GetCloudinaryUploadAuthAction only signs casho/uploads/<name>). */
+/** Every upload lands under casho/… (GetMediaUploadAction only signs casho/uploads/<name>). */
 const OWN_ROOT = "casho";
 
-/**
- * The onboarding sample catalogs' photos (scripts/demo-kits): every store that
- * starts from a sample catalog points at the same files, and the kit itself is
- * code, not a row — so no store "owns" them and deleting one must never take them.
- */
-const SHARED_ROOTS = ["casho/uploads/demo-kit/"];
 
 // …/<cloud>/<image|video|raw>/upload/[transformations/][v123/]casho/…/<name>[.ext]
 // Commas stay inside (transformations use them); array columns must be joined by spaces, not ::text.
@@ -51,7 +47,7 @@ export function extractCloudinaryAssets(text: string, cloudName: string): Cloudi
     if (cloud !== cloudName) continue;
     const resourceType = type as CloudinaryResourceType;
     const publicId = publicIdFromPath(resourceType, path);
-    if (!publicId || SHARED_ROOTS.some((root) => publicId.startsWith(root))) continue;
+    if (!publicId || SHARED_MEDIA_ROOTS.some((root) => publicId.startsWith(root))) continue;
     const asset = { resourceType, publicId };
     found.set(assetKey(asset), asset);
   }

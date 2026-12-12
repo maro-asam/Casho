@@ -10,7 +10,7 @@ import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
 async function getProducts() {
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_inventory"), select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("inventory.update"), select: { id: true } });
   if (!store) return { products: [], branchStock: {} };
   const products = await prisma.product.findMany({
     where: { storeId: store.id, isActive: true },

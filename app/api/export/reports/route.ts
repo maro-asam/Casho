@@ -2,15 +2,19 @@ import { NextResponse, type NextRequest } from "next/server";
 import * as XLSX from "xlsx";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { getDashboardContext } from "@/lib/store/store-guard";
+import { can, canAny, type MemberPermission } from "@/lib/store/permissions";
 import { ORDER_CHANNELS, ORDER_STATUS_META } from "@/app/(merchant)/dashboard/orders/_components/order-meta";
 import { parseRange } from "@/app/(merchant)/dashboard/reports/_lib/range";
 import { getReportsData } from "@/app/(merchant)/dashboard/reports/_lib/reports-data";
+import { withoutCosts } from "@/app/(merchant)/dashboard/reports/_lib/redact";
 import { prisma } from "@/lib/prisma";
 import { requireBranchScope } from "@/lib/store/branch-context";
 import { ALL_BRANCHES } from "@/lib/store/branch-access";
 
 type Cell = string | number | null;
+
+const REPORT_PERMISSIONS: MemberPermission[] = ["dashboard.sales", "dashboard.analytics", "finance.revenue"];
 
 /** Pounds with two decimals, as a number Excel can sum. */
 const egp = (piasters: number) => Math.round(piasters) / 100;
@@ -30,8 +34,20 @@ function attachment(fileName: string) {
 export async function GET(request: NextRequest) {
   try {
     await requireUserId();
-    const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("view_analytics"), select: { id: true, name: true } });
+    // Exporting is its own permission (finance.reports), on top of seeing the
+    // reports; each sheet then needs the permission of the tab it comes from.
+    const ctx = await getDashboardContext();
+    if (!ctx || !can(ctx, "finance.reports") || !canAny(ctx, REPORT_PERMISSIONS)) {
+      return NextResponse.json({ error: "مش مسموحلك تنزّل التقارير" }, { status: 403 });
+    }
+    const store = await prisma.store.findUnique({ where: { id: ctx.storeId }, select: { id: true, name: true } });
     if (!store) return NextResponse.json({ error: "مفيش متجر مرتبط بحسابك" }, { status: 404 });
+    const showProfit = can(ctx, "finance.profit");
+    /** Cells or rows that need cost prices, dropped without finance.profit. */
+    const costs = <T,>(...cells: T[]): T[] => (showProfit ? cells : []);
+    const revenue = can(ctx, "finance.revenue");
+    const sales = can(ctx, "dashboard.sales");
+    const analytics = can(ctx, "dashboard.analytics");
 
     const sp = request.nextUrl.searchParams;
     const range = parseRange({
@@ -40,13 +56,14 @@ export async function GET(request: NextRequest) {
       to: sp.get("to") ?? undefined,
     });
     // Same branch scope as the reports page (re-validated server side).
-    const { scope } = await requireBranchScope("view_analytics", sp.get("branch") ?? ALL_BRANCHES);
-    const d = await getReportsData(store.id, range, scope.branchIds);
+    const { scope } = await requireBranchScope(REPORT_PERMISSIONS, sp.get("branch") ?? ALL_BRANCHES);
+    const full = await getReportsData(store.id, range, scope.branchIds);
+    const d = showProfit ? full : withoutCosts(full);
     const { kpis, pnl } = d;
 
     const wb = XLSX.utils.book_new();
 
-    XLSX.utils.book_append_sheet(
+    if (revenue) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
@@ -59,10 +76,12 @@ export async function GET(request: NextRequest) {
           ["الخصومات (ج.م)", egp(pnl.discounts.current), egp(pnl.discounts.previous)],
           ["المرتجعات (ج.م)", egp(pnl.returns.current), egp(pnl.returns.previous)],
           ["صافي المبيعات (ج.م)", egp(pnl.netSales.current), egp(pnl.netSales.previous)],
-          ["تكلفة البضاعة المباعة (ج.م)", egp(pnl.cogs), null],
-          ["إجمالي الربح (ج.م)", egp(pnl.grossProfit.current), egp(pnl.grossProfit.previous)],
-          ["هامش الربح %", pct(pnl.margin.current), pct(pnl.margin.previous)],
-          ["نسبة المبيعات اللي ليها تكلفة %", pct(pnl.costCoverage * 100), null],
+          ...costs<Cell[]>(
+            ["تكلفة البضاعة المباعة (ج.م)", egp(pnl.cogs), null],
+            ["إجمالي الربح (ج.م)", egp(pnl.grossProfit.current), egp(pnl.grossProfit.previous)],
+            ["هامش الربح %", pct(pnl.margin.current), pct(pnl.margin.previous)],
+            ["نسبة المبيعات اللي ليها تكلفة %", pct(pnl.costCoverage * 100), null],
+          ),
           ["الشحن المحصّل (ج.م)", egp(pnl.shipping), null],
           ["اتحصّل (ج.م)", egp(pnl.collected), null],
           ["لسه متحصّلش (ج.م)", egp(pnl.outstanding), null],
@@ -87,31 +106,30 @@ export async function GET(request: NextRequest) {
       "الملخص",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (sales) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
-          ["الفترة", "صافي المبيعات (ج.م)", "الطلبات", "الربح (ج.م)", "الزوار"],
-          ...d.series.map((p) => [p.label, egp(p.netSales), p.orders, egp(p.profit), p.visitors]),
+          ["الفترة", "صافي المبيعات (ج.م)", "الطلبات", ...costs("الربح (ج.م)"), "الزوار"],
+          ...d.series.map((p) => [p.label, egp(p.netSales), p.orders, ...costs(egp(p.profit)), p.visitors]),
         ],
         [16, 18, 10, 14, 10],
       ),
       range.granularity === "month" ? "شهري" : range.granularity === "hour" ? "بالساعة" : "يومي",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (sales) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
-          ["المنتج", "التصنيف", "القطع", "صافي المبيعات (ج.م)", "النسبة %", "الربح (ج.م)", "الهامش %", "المخزون الحالي"],
+          ["المنتج", "التصنيف", "القطع", "صافي المبيعات (ج.م)", "النسبة %", ...costs("الربح (ج.م)", "الهامش %"), "المخزون الحالي"],
           ...d.products.map((p) => [
             p.name,
             p.category,
             p.units,
             egp(p.netSales),
             pct(p.share * 100),
-            p.profit === null ? "بدون تكلفة" : egp(p.profit),
-            p.margin === null ? null : pct(p.margin),
+            ...costs<Cell>(p.profit === null ? "بدون تكلفة" : egp(p.profit), p.margin === null ? null : pct(p.margin)),
             p.stock,
           ]),
         ],
@@ -120,19 +138,19 @@ export async function GET(request: NextRequest) {
       "المنتجات",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (sales) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
-          ["التصنيف", "القطع", "صافي المبيعات (ج.م)", "النسبة %", "الربح (ج.م)"],
-          ...d.categories.map((c) => [c.name, c.units, egp(c.netSales), pct(c.share * 100), c.profit === null ? "بدون تكلفة" : egp(c.profit)]),
+          ["التصنيف", "القطع", "صافي المبيعات (ج.م)", "النسبة %", ...costs("الربح (ج.م)")],
+          ...d.categories.map((c) => [c.name, c.units, egp(c.netSales), pct(c.share * 100), ...costs<Cell>(c.profit === null ? "بدون تكلفة" : egp(c.profit))]),
         ],
         [24, 8, 18, 10, 14],
       ),
       "التصنيفات",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (sales) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
@@ -150,7 +168,7 @@ export async function GET(request: NextRequest) {
       "القنوات والدفع",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (analytics) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
@@ -162,11 +180,11 @@ export async function GET(request: NextRequest) {
       "أكتر العملاء",
     );
 
-    XLSX.utils.book_append_sheet(
+    if (analytics) XLSX.utils.book_append_sheet(
       wb,
       sheet(
         [
-          ["قيمة المخزون بالتكلفة (ج.م)", egp(d.inventory.valueCost)],
+          ...costs<Cell[]>(["قيمة المخزون بالتكلفة (ج.م)", egp(d.inventory.valueCost)]),
           ["قيمة المخزون بسعر البيع (ج.م)", egp(d.inventory.valueRetail)],
           ["قطع في المخزون", d.inventory.units],
           ["منتجات نفدت", d.inventory.outOfStock],
@@ -176,15 +194,15 @@ export async function GET(request: NextRequest) {
           ["هيخلص قريب", "المخزون", "بيع يومي", "هيخلص خلال (يوم)"],
           ...d.runningOut.map((r) => [r.name, r.stock, Math.round(r.dailyRate * 10) / 10, r.daysLeft === null ? null : Math.floor(r.daysLeft)]),
           [],
-          ["بضاعة راكدة (٩٠ يوم)", "المخزون", "القيمة بالتكلفة (ج.م)", "القيمة بسعر البيع (ج.م)"],
-          ...d.deadStock.map((r) => [r.name, r.stock, r.valueCost === null ? null : egp(r.valueCost), egp(r.valueRetail)]),
+          ["بضاعة راكدة (٩٠ يوم)", "المخزون", ...costs("القيمة بالتكلفة (ج.م)"), "القيمة بسعر البيع (ج.م)"],
+          ...d.deadStock.map((r) => [r.name, r.stock, ...costs(r.valueCost === null ? null : egp(r.valueCost)), egp(r.valueRetail)]),
         ],
         [34, 14, 20, 20],
       ),
       "المخزون",
     );
 
-    if (d.pos) {
+    if (sales && d.pos) {
       XLSX.utils.book_append_sheet(
         wb,
         sheet(
@@ -205,7 +223,7 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    if (d.coupons.length) {
+    if (analytics && d.coupons.length) {
       XLSX.utils.book_append_sheet(
         wb,
         sheet(

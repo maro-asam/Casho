@@ -6,7 +6,7 @@ import { ReactNode } from "react";
 import { prisma } from "@/lib/prisma";
 import { requireStoreContext } from "@/lib/store/store-guard";
 import { requireVerifiedEmail } from "@/lib/auth/email-verification";
-import { hasPermission } from "@/lib/store/permissions";
+import { can } from "@/lib/store/permissions";
 import { hasFeature, checkLimit, FEATURE_KEYS } from "@/lib/entitlements";
 import { UpgradeRequiredCard } from "@/components/entitlements/UpgradeRequiredCard";
 import { tdir, tr } from "@/lib/i18n/dashboard";
@@ -26,7 +26,7 @@ export default async function PosLayout({ children }: { children: ReactNode }) {
   // Owners and team members (cashiers) alike; branch access is checked per action.
   const ctx = await requireStoreContext({ usePicked: true });
   await requireVerifiedEmail(ctx.userId);
-  if (!ctx.isOwner && !hasPermission(ctx.role, "use_pos")) redirect("/dashboard");
+  if (!can(ctx, "pos.access")) redirect("/dashboard");
 
   const store = await prisma.store.findUnique({
     where: { id: ctx.storeId },

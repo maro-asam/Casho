@@ -49,7 +49,7 @@ import {
   resolveBannerLink,
   type BannerPageKey,
 } from "@/lib/banners/banner-link";
-import { imageSource, uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { imageSource, uploadImage } from "@/lib/media-upload";
 import { cn } from "@/lib/utils";
 import { tdir, tr, trv } from "@/lib/i18n/dashboard";
 import { ProductPicker } from "./product-picker";
@@ -685,7 +685,7 @@ function ImageField({
     try {
       setUploading(true);
       onUploading(true);
-      onChange(await uploadImageToCloudinary(file, UPLOAD_FOLDER));
+      onChange(await uploadImage(file, UPLOAD_FOLDER));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {

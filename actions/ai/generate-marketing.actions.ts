@@ -33,7 +33,7 @@ export async function generateMarketingAction(
   const product = await prisma.product.findFirst({
     where: {
       id: productId,
-      store: await dashboardStoreWhere("manage_products"),
+      store: await dashboardStoreWhere("products.edit"),
     },
     select: {
       id:          true,
@@ -83,7 +83,7 @@ export async function generateMarketingFromDataAction(input: {
   // Auth check — must be a logged-in merchant
   await requireUserId();
 
-  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("manage_products"), select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("products.edit"), select: { id: true } });
   if (!store) return { ok: false, error: "المتجر غير موجود" };
 
   if (!(await hasFeature(store.id, FEATURE_KEYS.AI))) {

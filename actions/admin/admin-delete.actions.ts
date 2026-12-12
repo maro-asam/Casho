@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/actions/admin/admin-guard.actions";
 import { deleteStoreTree, deleteUserTree, getMoneySnapshot, getStoreDeletionBlockers, getUserDeletionCheck } from "@/lib/admin/deletion";
 import { logSecurityEvent } from "@/lib/auth/security-log";
-import { collectStoreMedia, queueMediaPurge } from "@/lib/cloudinary/cleanup";
+import { collectStoreMedia, queueMediaPurge } from "@/lib/media/cleanup";
 import { removeProjectDomain, vercelConfigured } from "@/lib/custom-domain/vercel";
 
 type ActionResult = { success: boolean; message: string };
@@ -82,7 +82,7 @@ export async function adminDeleteStoreAction(storeId: string, confirmSlug: strin
       slug: store.slug,
       name: store.name,
       ownerId: store.userId,
-      mediaFiles: media.length,
+      mediaFiles: media.cloudinary.length + media.r2.length,
       forced,
       ...money,
     },
@@ -143,7 +143,7 @@ export async function adminDeleteUserAction(userId: string, confirmEmail: string
       deletedUserId: user.id,
       email: user.email,
       stores: check.stores.map((s) => s.slug).join(",") || null,
-      mediaFiles: media.length,
+      mediaFiles: media.cloudinary.length + media.r2.length,
       forced,
       ...money,
     },

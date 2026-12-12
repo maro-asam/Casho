@@ -446,7 +446,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
               tr("{0} منتج و{1} طلب و{2} عميل", fmtNum(store._count.products), fmtNum(store._count.orders), fmtNum(store._count.customers)),
               tr("الفروع والمخزون ونقطة البيع والكوبونات والبانرات"),
               tr("ربط إنستجرام والدومين المخصص"),
-              tr("صوره وملفاته على Cloudinary (إلا اللي مستخدم في مكان تاني)"),
+              tr("صوره وملفاته المرفوعة (إلا اللي مستخدم في مكان تاني)"),
               tr("حساب المالك بيفضل موجود"),
             ]}
             action={adminDeleteStoreAction.bind(null, store.id)}

@@ -5,6 +5,8 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
 import { normalizeStoreSlug } from "@/lib/store/slug";
+import { dashboardStoreWhere, resolveStoreAccess } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 
 const settingsSchema = z.object({
@@ -130,13 +132,15 @@ export async function UpdateStoreSettingsAction(
       email,
     } = parsed.data;
 
+    // The owner, or a team member with settings.edit in this store.
+    const access = await resolveStoreAccess(userId, storeId);
     const store = await prisma.store.findFirst({
       where: {
-        id: storeId,
-        userId,
+        id: access && can(access, "settings.edit") ? storeId : "00000000-0000-0000-0000-000000000000",
       },
       select: {
         id: true,
+        name: true,
         slug: true,
         userId: true,
       },
@@ -146,6 +150,15 @@ export async function UpdateStoreSettingsAction(
       return {
         success: false,
         message: "غير مصرح لك بتعديل هذا المتجر",
+      };
+    }
+
+    // The name sets the store's address (slug), so only the owner changes it.
+    if (!access?.isOwner && storeName.trim() !== store.name) {
+      return {
+        success: false,
+        message: "اسم المتجر ورابطه بيغيّرهم صاحب المتجر بس",
+        errors: { storeName: ["اسم المتجر بيغيّره صاحب المتجر بس"] },
       };
     }
 
@@ -226,8 +239,7 @@ export async function SetOrderEmailSettingAction(
     return { ok: false, message: "إعداد غير معروف" };
   }
 
-  const userId = await requireUserId();
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true } });
+  const store = await prisma.store.findFirst({ where: await dashboardStoreWhere("settings.edit"), select: { id: true } });
   if (!store) return { ok: false, message: "غير مصرح لك بتعديل هذا المتجر" };
 
   await prisma.storeSettings.upsert({

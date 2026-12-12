@@ -26,10 +26,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import type { CouponAccess } from "./coupons-table";
 import { tdir, tr, trv } from "@/lib/i18n/dashboard";
 
 /** Inline on/off — optimistic, rolls back on failure. */
-export function CouponActiveSwitch({ couponId, code, isActive }: { couponId: string; code: string; isActive: boolean }) {
+export function CouponActiveSwitch({ couponId, code, isActive, disabled }: { couponId: string; code: string; isActive: boolean; disabled?: boolean }) {
   const router = useRouter();
   const [checked, setChecked] = useState(isActive);
   const [pending, startTransition] = useTransition();
@@ -37,7 +38,7 @@ export function CouponActiveSwitch({ couponId, code, isActive }: { couponId: str
   return (
     <Switch
       checked={checked}
-      disabled={pending}
+      disabled={pending || disabled}
       aria-label={tr("تشغيل {0}", code)}
       className="apple-switch relative z-10"
       onCheckedChange={(next) => {
@@ -61,9 +62,10 @@ type Props = {
   coupon: { id: string; code: string; usedCount: number; isActive: boolean; popupNames: string[] };
   editHref: string;
   shareUrl: string;
+  access: CouponAccess;
 };
 
-export function CouponRowActions({ coupon, editHref, shareUrl }: Props) {
+export function CouponRowActions({ coupon, editHref, shareUrl, access }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [confirm, setConfirm] = useState(false);
@@ -107,12 +109,14 @@ export function CouponRowActions({ coupon, editHref, shareUrl }: Props) {
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className={appleMenu}>
-          <DropdownMenuItem asChild>
-            <Link href={editHref} scroll={false}>
-              <Pencil />
-              {tr("تعديل")}
-            </Link>
-          </DropdownMenuItem>
+          {access.edit && (
+            <DropdownMenuItem asChild>
+              <Link href={editHref} scroll={false}>
+                <Pencil />
+                {tr("تعديل")}
+              </Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={() => copy(shareUrl, tr("اتنسخ اللينك — الكود هيتطبق لوحده في السلة"))}>
             <Link2 />
             {tr("نسخ لينك بالكود")}
@@ -121,12 +125,15 @@ export function CouponRowActions({ coupon, editHref, shareUrl }: Props) {
             <Copy />
             {tr("نسخ الكود")}
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={duplicate}>
-            <Copy />
-            {tr("نسخة منه")}
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
+          {access.create && (
+            <DropdownMenuItem onSelect={duplicate}>
+              <Copy />
+              {tr("نسخة منه")}
+            </DropdownMenuItem>
+          )}
+          {(used ? access.edit && coupon.isActive : access.delete) && <DropdownMenuSeparator />}
           {used ? (
+            access.edit &&
             coupon.isActive && (
               <DropdownMenuItem onSelect={() => setConfirm(true)}>
                 <Pause />
@@ -134,10 +141,12 @@ export function CouponRowActions({ coupon, editHref, shareUrl }: Props) {
               </DropdownMenuItem>
             )
           ) : (
-            <DropdownMenuItem variant="destructive" onSelect={() => setConfirm(true)}>
-              <Trash2 />
-              {tr("حذف")}
-            </DropdownMenuItem>
+            access.delete && (
+              <DropdownMenuItem variant="destructive" onSelect={() => setConfirm(true)}>
+                <Trash2 />
+                {tr("حذف")}
+              </DropdownMenuItem>
+            )
           )}
         </DropdownMenuContent>
       </DropdownMenu>

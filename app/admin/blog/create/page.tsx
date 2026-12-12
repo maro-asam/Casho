@@ -30,7 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { tr, trv } from "@/lib/i18n/dashboard";
 
 const MDEditor = dynamic(() => import("@uiw/react-md-editor"), {
@@ -51,7 +51,7 @@ const CreateBlogRoute = () => {
   const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   async function uploadToCloudinary(file: File) {
-    return uploadImageToCloudinary(file, "casho/uploads/blog", 10);
+    return uploadImage(file, "casho/uploads/blog", 10);
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {

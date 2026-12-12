@@ -386,7 +386,15 @@ export function PaymentsStudio({ initial }: { initial: PaymentMethodsSettingsDat
           dir={tdir()}
           className="apple-ui apple-form gap-0 border-0 bg-background text-foreground data-[side=left]:w-full data-[side=left]:sm:max-w-md data-[side=right]:w-full data-[side=right]:sm:max-w-md"
         >
-          {setupKey === "paymob" ? (
+          {setupKey && !initial.canEditDestinations ? (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 px-8 text-center">
+              <Lock className="mb-2 size-10 text-(--label-3)" strokeWidth={1.5} />
+              <p className="text-[20px] leading-[25px] font-semibold">{tr("لصاحب المتجر بس")}</p>
+              <p className="max-w-xs text-[15px] leading-[21px] text-muted-foreground">
+                {tr("الرقم أو الحساب اللي العملاء بيدفعوا عليه بيحدده صاحب المتجر. تقدر تشغّل وتوقف طرق الدفع الجاهزة وترتبها.")}
+              </p>
+            </div>
+          ) : setupKey === "paymob" ? (
             <PaymobSheetBody
               key="paymob"
               initial={initial}

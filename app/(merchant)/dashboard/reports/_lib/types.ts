@@ -20,7 +20,8 @@ export type SeriesPoint = {
   prevVisitors: number;
 };
 
-export type Insight = { tone: "positive" | "warning" | "info"; text: string };
+/** `costs`: the text is built from cost prices, so it is left out for a member without finance.profit. */
+export type Insight = { tone: "positive" | "warning" | "info"; text: string; costs?: boolean };
 
 export type ProductRow = {
   id: string;
@@ -147,6 +148,8 @@ export type ReportsData = {
     outOfStock: number;
     lowStock: number;
     deadStockValue: number;
+    /** The same stock at selling price (what a member without finance.profit sees). */
+    deadStockRetail: number;
     deadStockCount: number;
   };
   runningOut: InventoryRow[];

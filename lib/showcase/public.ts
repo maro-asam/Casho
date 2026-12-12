@@ -1,6 +1,7 @@
 import type { SubscriptionStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isStorefrontOpen } from "@/lib/subscriptions";
+import { resizeImage } from "@/lib/media/resize";
 import { displayHost, storePublicUrl } from "@/helpers/BuildStoreURL";
 import { showcaseCategory, type ShowcaseCategory } from "./catalog";
 
@@ -42,22 +43,8 @@ export function toShowcaseCard(row: ShowcaseRow): ShowcaseCard | null {
     category: showcaseCategory(row.category),
     url,
     host: displayHost(url),
-    imageUrl: resizeCloudinary(row.imageUrl, 960),
+    imageUrl: resizeImage(row.imageUrl, 960),
   };
-}
-
-/**
- * Cloudinary uploads get a width cap + automatic format/quality, so a 1440px
- * full-page screenshot doesn't ship at full size. Other hosts pass through.
- */
-export function resizeCloudinary(url: string, width: number) {
-  const marker = "/image/upload/";
-  const at = url.indexOf(marker);
-  if (!url.startsWith("https://res.cloudinary.com/") || at === -1) return url;
-  const rest = url.slice(at + marker.length);
-  // Already transformed (first segment is a transformation like "w_800,c_fill").
-  if (/^[a-z]{1,3}_[^/]*\//.test(rest)) return url;
-  return `${url.slice(0, at + marker.length)}f_auto,q_auto,c_limit,w_${width}/${rest}`;
 }
 
 /** Published examples in the admin's order. Never throws — the landing must render without them. */

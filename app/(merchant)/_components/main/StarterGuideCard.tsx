@@ -29,7 +29,7 @@ import { toast } from "sonner";
 import { ClearDemoDataAction } from "@/actions/onboarding/onboarding.actions";
 import { SaveSetupLogoAction, SaveSetupWhatsappAction } from "@/actions/onboarding/setup-guide.actions";
 import { appleButton } from "@/components/saas-page";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { compressImage, ONE_MB } from "@/lib/image-compress";
 import { lazyIntl, tr, trv } from "@/lib/i18n/dashboard";
 import type { SetupStep, SetupStepId } from "@/lib/store-setup/checklist";
@@ -386,7 +386,7 @@ function LogoAction({ primary }: { primary: boolean }) {
     setUploading(true);
     try {
       const small = await compressImage(file, { maxBytes: ONE_MB, maxSide: 1024, format: "image/webp" });
-      const url = await uploadImageToCloudinary(small, "casho/uploads/logos", 1);
+      const url = await uploadImage(small, "casho/uploads/logos", 1);
       run(() => SaveSetupLogoAction(url));
     } catch (err) {
       toast.error(err instanceof Error ? trv(err.message) : tr("فشل رفع اللوجو"));

@@ -32,9 +32,9 @@ function ProductList({ rows, render }: { rows: { id: string; name: string; image
   );
 }
 
-export function TabInventory({ data }: { data: ReportsData }) {
+export function TabInventory({ data, showProfit = true }: { data: ReportsData; showProfit?: boolean }) {
   const inv = data.inventory;
-  const potentialProfit = inv.valueCost > 0 ? inv.valueRetail - inv.valueCost : null;
+  const potentialProfit = showProfit && inv.valueCost > 0 ? inv.valueRetail - inv.valueCost : null;
 
   return (
     <div className="space-y-5">
@@ -43,17 +43,19 @@ export function TabInventory({ data }: { data: ReportsData }) {
       </p>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat
-          icon={Warehouse}
-          label={tr("قيمة المخزون بالتكلفة")}
-          value={formatMoney(inv.valueCost)}
-          hint={tr("الكمية × سعر التكلفة لكل منتج نشط. المنتجات اللي ملهاش تكلفة مش محسوبة.")}
-          sub={
-            inv.productsMissingCost > 0 ? (
-              <span className="text-[#c93400] dark:text-(--sys-orange)">{tr("{0} منتج من غير تكلفة", formatNumber(inv.productsMissingCost))}</span>
-            ) : undefined
-          }
-        />
+        {showProfit && (
+          <Stat
+            icon={Warehouse}
+            label={tr("قيمة المخزون بالتكلفة")}
+            value={formatMoney(inv.valueCost)}
+            hint={tr("الكمية × سعر التكلفة لكل منتج نشط. المنتجات اللي ملهاش تكلفة مش محسوبة.")}
+            sub={
+              inv.productsMissingCost > 0 ? (
+                <span className="text-[#c93400] dark:text-(--sys-orange)">{tr("{0} منتج من غير تكلفة", formatNumber(inv.productsMissingCost))}</span>
+              ) : undefined
+            }
+          />
+        )}
         <Stat
           icon={Boxes}
           label={tr("قيمة المخزون بسعر البيع")}

@@ -45,7 +45,7 @@ export async function CreateCategoryAction(
   image?: string,
 ): Promise<CategoryMutationResult> {
   await requireUserId();
-  const store = await mustWorkInStore(storeId, "manage_products");
+  const store = await mustWorkInStore(storeId, "products.edit");
 
   const trimmedName = name.trim();
   if (!trimmedName) return { ok: false, code: "INVALID", message: "اكتب اسم التصنيف." };
@@ -77,7 +77,7 @@ export async function UpdateCategoryAction(
   image?: string,
 ): Promise<CategoryMutationResult> {
   await requireUserId();
-  const store = await mustWorkInStore(storeId, "manage_products");
+  const store = await mustWorkInStore(storeId, "products.edit");
 
   const category = await prisma.category.findFirst({
     where: { id: categoryId, storeId },
@@ -122,7 +122,7 @@ export async function DeleteCategoryAction(
   moveToCategoryId?: string,
 ): Promise<CategoryMutationResult> {
   await requireUserId();
-  const store = await mustWorkInStore(storeId, "manage_products");
+  const store = await mustWorkInStore(storeId, "products.edit");
 
   const category = await prisma.category.findFirst({
     where: { id: categoryId, storeId },

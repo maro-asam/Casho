@@ -31,7 +31,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import type { PopupConfig, PopupType } from "@/lib/popups/popup-config";
 import { cn } from "@/lib/utils";
 import { Segmented } from "@/components/common/settings-controls";
@@ -143,7 +143,7 @@ function PopupEditor({ storeId, popup, coupons, themeVars, onClose }: Props & { 
     if (!file) return;
     try {
       setUploading(true);
-      update("content", { image: await uploadImageToCloudinary(file, "casho/uploads/popups") });
+      update("content", { image: await uploadImage(file, "casho/uploads/popups") });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع الصورة"));
     } finally {

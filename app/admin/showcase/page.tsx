@@ -6,7 +6,7 @@ import { ListCard, PageHeader, Unavailable } from "@/components/saas-page";
 import { Button } from "@/components/ui/button";
 import { storePublicUrl } from "@/helpers/BuildStoreURL";
 import { prisma } from "@/lib/prisma";
-import { resizeCloudinary } from "@/lib/showcase/public";
+import { resizeImage } from "@/lib/media/resize";
 import { isStorefrontOpen } from "@/lib/subscriptions";
 import { ShowcaseFormDialog } from "./_components/showcase-form-dialog";
 import { ShowcaseRow, type ShowcaseAdminRow } from "./_components/showcase-row";
@@ -38,7 +38,7 @@ export default async function AdminShowcasePage() {
     return {
       ...row,
       url: liveUrl,
-      thumbUrl: resizeCloudinary(row.imageUrl, 320),
+      thumbUrl: resizeImage(row.imageUrl, 320),
       store: store ? { slug: store.slug, url: liveUrl, open: isStorefrontOpen(store.subscriptionStatus) } : null,
     };
   });

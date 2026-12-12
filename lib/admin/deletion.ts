@@ -30,6 +30,7 @@ const MONEY_TX: BalanceTransactionType[] = [
   BalanceTransactionType.REFUND,
   BalanceTransactionType.DOMAIN_CHARGE,
   BalanceTransactionType.DOMAIN_REFUND,
+  BalanceTransactionType.BRANCH_CHARGE,
 ];
 
 // The reasons are shown on the admin page (in the viewer's language) and in the delete actions' refusals (Arabic, translated on the client).

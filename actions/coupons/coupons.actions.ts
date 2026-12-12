@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
 import { prisma } from "@/lib/prisma";
-import { requireUserId } from "../auth/require-user-id.actions";
+import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 import { assertCanUse, FEATURE_KEYS, isEntitlementError, entitlementErrorMessage } from "@/lib/entitlements";
 
 export type CouponMutationResult =
@@ -26,9 +27,9 @@ export type CouponInput = {
 
 const CODE_REGEX = /^[A-Z0-9_-]{3,30}$/;
 
-async function ownedStore() {
-  const userId = await requireUserId();
-  return prisma.store.findFirst({ where: { userId }, select: { id: true, slug: true } });
+/** The dashboard's store, for a team member only with the discount permission the action needs. */
+async function ownedStore(permission: StorePermission) {
+  return prisma.store.findFirst({ where: await dashboardStoreWhere(permission), select: { id: true, slug: true } });
 }
 
 function revalidateCoupons(storeSlug: string) {
@@ -74,7 +75,7 @@ function validate(input: CouponInput) {
 }
 
 export async function SaveCouponAction(couponId: string | null, input: CouponInput): Promise<CouponMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore(couponId ? "discounts.edit" : "discounts.create");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
 
   const existing = couponId
@@ -129,7 +130,7 @@ export async function SaveCouponAction(couponId: string | null, input: CouponInp
 }
 
 export async function SetCouponActiveAction(couponId: string, isActive: boolean): Promise<CouponMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore("discounts.edit");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
   const coupon = await prisma.coupon.findFirst({ where: { id: couponId, storeId: store.id }, select: { id: true } });
   if (!coupon) return { ok: false, code: "NOT_FOUND", message: "الكود مش موجود." };
@@ -140,7 +141,7 @@ export async function SetCouponActiveAction(couponId: string, isActive: boolean)
 }
 
 export async function DuplicateCouponAction(couponId: string): Promise<CouponMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore("discounts.create");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
   const coupon = await prisma.coupon.findFirst({ where: { id: couponId, storeId: store.id } });
   if (!coupon) return { ok: false, code: "NOT_FOUND", message: "الكود مش موجود." };
@@ -177,7 +178,7 @@ export async function DuplicateCouponAction(couponId: string): Promise<CouponMut
 
 /** Used codes stay (orders + reports reference them) — pause instead. */
 export async function DeleteCouponAction(couponId: string): Promise<CouponMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore("discounts.delete");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
   const coupon = await prisma.coupon.findFirst({ where: { id: couponId, storeId: store.id }, select: { id: true, usedCount: true } });
   if (!coupon) return { ok: false, code: "NOT_FOUND", message: "الكود مش موجود." };

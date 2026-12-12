@@ -9,6 +9,7 @@ export const TX_TYPES: { value: BalanceTransactionType; label: string; tone: "su
   { value: "REFUND", get label() { return tr("استرجاع"); }, tone: "warning" },
   { value: "DOMAIN_CHARGE", get label() { return tr("دومين"); }, tone: "danger" },
   { value: "DOMAIN_REFUND", get label() { return tr("استرجاع دومين"); }, tone: "warning" },
+  { value: "BRANCH_CHARGE", get label() { return tr("رسوم فرع"); }, tone: "danger" },
   { value: "MANUAL_ADJUSTMENT", get label() { return tr("تعديل"); }, tone: "neutral" },
 ];
 

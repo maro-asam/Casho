@@ -7,7 +7,9 @@ import { transliterate } from "@/lib/utils";
 import { redirect } from "next/navigation";
 import { requireUserId } from "../auth/require-user-id.actions";
 import { createNotification } from "@/lib/notifications/in-app";
-import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import { dashboardStoreWhere, getDashboardStoreFor } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
+import { auditDiff, recordStoreAudit } from "@/lib/audit/store-audit";
 import { ProductType } from "@prisma/client";
 import { assertCanUse, FEATURE_KEYS, isEntitlementError, entitlementErrorMessage } from "@/lib/entitlements";
 
@@ -151,25 +153,25 @@ export async function CreateProductAction(
     const sku = normalizeOptional(formData.get("sku"));
     const barcode = normalizeOptional(formData.get("barcode"));
 
-    const image =
+    let image =
       normalizeOptional(formData.get("image")) ??
       "/images/product-placeholder.png";
 
-    const images = parseCommaSeparated(formData.get("images"));
+    let images = parseCommaSeparated(formData.get("images"));
     const brand = normalizeOptional(formData.get("brand"));
 
     const stockValue = String(formData.get("stock") ?? "").trim();
-    const stock = stockValue ? Number(stockValue) : 0;
+    let stock = stockValue ? Number(stockValue) : 0;
 
-    const sizes = parseCommaSeparated(formData.get("sizes"));
-    const colors = parseCommaSeparated(formData.get("colors"));
+    let sizes = parseCommaSeparated(formData.get("sizes"));
+    let colors = parseCommaSeparated(formData.get("colors"));
     const tags = parseCommaSeparated(formData.get("tags"));
 
     const weight = parseOptionalNumber(formData.get("weight"));
 
     const isActive = formData.get("isActive") === "on";
     const isFeatured = formData.get("isFeatured") === "on";
-    const hasVariants = formData.get("hasVariants") === "on";
+    let hasVariants = formData.get("hasVariants") === "on";
     const attributes = parseAttributes(formData.get("attributes"));
     const wholesaleOptions = parseWholesaleOptions(formData.get("wholesaleOptions"));
 
@@ -182,15 +184,24 @@ export async function CreateProductAction(
     const digital = parseDigital(formData);
     if (digital.error) return { success: false, message: digital.error };
 
-    // The dashboard's store: the merchant's own, or the one they manage.
-    const store = await prisma.store.findFirst({
-      where: await dashboardStoreWhere("manage_products"),
-      select: { id: true },
-    });
+    // The dashboard's store: the merchant's own, or the one they work in.
+    const ctx = await getDashboardStoreFor("products.create");
+    const store = ctx ? { id: ctx.storeId } : null;
 
-    if (!store) {
+    if (!store || !ctx) {
       return { success: false, message: "المتجر غير موجود" };
     }
+    // What the member may not set stays at its blank default (the form hides it too).
+    if (!can(ctx, "products.images")) {
+      image = "/images/product-placeholder.png";
+      images = [];
+    }
+    if (!can(ctx, "products.variants")) {
+      sizes = [];
+      colors = [];
+      hasVariants = false;
+    }
+    if (!can(ctx, "inventory.update")) stock = 0;
 
     try {
       await assertCanUse(store.id, FEATURE_KEYS.PRODUCTS);
@@ -275,6 +286,14 @@ export async function CreateProductAction(
       select: { id: true },
     });
     await seedDefaultBranchRows(prisma, store.id);
+    await recordStoreAudit({
+      storeId: store.id,
+      actorId: ctx.userId,
+      action: "product.created",
+      resourceType: "product",
+      resourceId: created.id,
+      after: { name, price, stock },
+    });
 
     if (!digital.data.isDigital) await checkAndNotifyLowStock(created.id, name, stock, store.id);
 
@@ -309,36 +328,36 @@ export async function UpdateProductAction(
 
   try {
     const name = String(formData.get("name") ?? "").trim();
-    const price = parseRequiredNumber(formData.get("price"));
+    let price = parseRequiredNumber(formData.get("price"));
     const categoryId = String(formData.get("categoryId") ?? "").trim();
 
     const description = normalizeOptional(formData.get("description"));
     let compareAtPrice = parseOptionalNumber(formData.get("compareAtPrice"));
-    const costPrice = parseOptionalNumber(formData.get("costPrice"));
+    let costPrice = parseOptionalNumber(formData.get("costPrice"));
     const sku = normalizeOptional(formData.get("sku"));
     const barcode = normalizeOptional(formData.get("barcode"));
 
-    const image =
+    let image =
       normalizeOptional(formData.get("image")) ??
       "/images/product-placeholder.png";
 
-    const images = parseCommaSeparated(formData.get("images"));
+    let images = parseCommaSeparated(formData.get("images"));
     const brand = normalizeOptional(formData.get("brand"));
 
     const stockValue = String(formData.get("stock") ?? "").trim();
-    const stock = stockValue ? Number(stockValue) : 0;
+    let stock = stockValue ? Number(stockValue) : 0;
 
-    const sizes = parseCommaSeparated(formData.get("sizes"));
-    const colors = parseCommaSeparated(formData.get("colors"));
+    let sizes = parseCommaSeparated(formData.get("sizes"));
+    let colors = parseCommaSeparated(formData.get("colors"));
     const tags = parseCommaSeparated(formData.get("tags"));
 
     const weight = parseOptionalNumber(formData.get("weight"));
 
     const isActive = formData.get("isActive") === "on";
     const isFeatured = formData.get("isFeatured") === "on";
-    const hasVariants = formData.get("hasVariants") === "on";
+    let hasVariants = formData.get("hasVariants") === "on";
     const attributes = parseAttributes(formData.get("attributes"));
-    const wholesaleOptions = parseWholesaleOptions(formData.get("wholesaleOptions"));
+    let wholesaleOptions = parseWholesaleOptions(formData.get("wholesaleOptions"));
 
     const lowStockThresholdRaw = String(formData.get("lowStockThreshold") ?? "").trim();
     const lowStockThreshold = lowStockThresholdRaw ? Number(lowStockThresholdRaw) : null;
@@ -349,15 +368,51 @@ export async function UpdateProductAction(
     const digital = parseDigital(formData);
     if (digital.error) return { success: false, message: digital.error };
 
-    // The dashboard's store: the merchant's own, or the one they manage.
-    const store = await prisma.store.findFirst({
-      where: await dashboardStoreWhere("manage_products"),
-      select: { id: true },
-    });
+    // The dashboard's store: the merchant's own, or the one they work in.
+    const ctx = await getDashboardStoreFor("products.edit");
+    const store = ctx ? { id: ctx.storeId } : null;
 
-    if (!store) {
+    if (!store || !ctx) {
       return { success: false, message: "المتجر غير موجود" };
     }
+
+    const current = await prisma.product.findFirst({
+      where: { id: productId, storeId: store.id },
+      select: {
+        name: true,
+        price: true,
+        compareAtPrice: true,
+        costPrice: true,
+        wholesaleOptions: true,
+        image: true,
+        images: true,
+        sizes: true,
+        colors: true,
+        hasVariants: true,
+        stock: true,
+      },
+    });
+    if (!current) {
+      return { success: false, message: "المنتج غير موجود" };
+    }
+    // Fields the member may not change keep their saved values, whatever the
+    // request says (the form shows them locked, so it doesn't send them).
+    if (!can(ctx, "products.prices")) {
+      price = current.price;
+      compareAtPrice = current.compareAtPrice;
+      costPrice = current.costPrice;
+      wholesaleOptions = parseWholesaleOptions(JSON.stringify(current.wholesaleOptions ?? null));
+    }
+    if (!can(ctx, "products.images")) {
+      image = current.image;
+      images = current.images;
+    }
+    if (!can(ctx, "products.variants")) {
+      sizes = current.sizes;
+      colors = current.colors;
+      hasVariants = current.hasVariants;
+    }
+    if (!can(ctx, "inventory.update")) stock = current.stock;
 
     if (!name) {
       return { success: false, message: "اسم المنتج مطلوب" };
@@ -463,6 +518,22 @@ export async function UpdateProductAction(
       await syncDefaultBranch(tx, { storeId: store.id, productId: product.id, delta: stock - product.stock });
     });
 
+    const diff = auditDiff(
+      { name: current.name, price: current.price, compareAtPrice: current.compareAtPrice, costPrice: current.costPrice, stock: current.stock },
+      { name, price, compareAtPrice, costPrice, stock },
+    );
+    if (diff.changed.length) {
+      await recordStoreAudit({
+        storeId: store.id,
+        actorId: ctx.userId,
+        action: "product.updated",
+        resourceType: "product",
+        resourceId: product.id,
+        before: diff.before,
+        after: diff.after,
+      });
+    }
+
     if (!digital.data.isDigital) await checkAndNotifyLowStock(product.id, name, stock, store.id);
   } catch (error) {
     console.error("UpdateProductAction Error:", error);
@@ -479,11 +550,11 @@ export type ProductMutationResult =
   | { ok: true }
   | { ok: false; code: "NOT_FOUND" | "HAS_ORDERS" | "FAILED"; message: string };
 
-async function findOwnedProduct(productId: string) {
+async function findOwnedProduct(productId: string, permission: "products.delete" | "products.edit") {
   await requireUserId();
   return prisma.product.findFirst({
-    where: { id: productId, store: await dashboardStoreWhere("manage_products") },
-    select: { id: true, _count: { select: { orderItems: true } } },
+    where: { id: productId, store: await dashboardStoreWhere(permission) },
+    select: { id: true, name: true, storeId: true, _count: { select: { orderItems: true } } },
   });
 }
 
@@ -492,7 +563,7 @@ async function findOwnedProduct(productId: string) {
  * order history and reports — the merchant should hide them instead.
  */
 export async function DeleteProductAction(productId: string): Promise<ProductMutationResult> {
-  const product = await findOwnedProduct(productId);
+  const product = await findOwnedProduct(productId, "products.delete");
   if (!product) return { ok: false, code: "NOT_FOUND", message: "المنتج مش موجود." };
 
   if (product._count.orderItems > 0) {
@@ -512,6 +583,14 @@ export async function DeleteProductAction(productId: string): Promise<ProductMut
     console.error("DeleteProductAction error:", error);
     return { ok: false, code: "FAILED", message: "مقدرناش نمسح المنتج. جرّب تخفيه بدل كده." };
   }
+  await recordStoreAudit({
+    storeId: product.storeId,
+    actorId: await requireUserId(),
+    action: "product.deleted",
+    resourceType: "product",
+    resourceId: product.id,
+    before: { name: product.name },
+  });
 
   revalidatePath("/dashboard/products");
   revalidatePath("/dashboard");
@@ -523,7 +602,7 @@ export async function SetProductFlagsAction(
   productId: string,
   flags: { isActive?: boolean; isFeatured?: boolean },
 ): Promise<ProductMutationResult> {
-  const product = await findOwnedProduct(productId);
+  const product = await findOwnedProduct(productId, "products.edit");
   if (!product) return { ok: false, code: "NOT_FOUND", message: "المنتج مش موجود." };
 
   const data: { isActive?: boolean; isFeatured?: boolean } = {};

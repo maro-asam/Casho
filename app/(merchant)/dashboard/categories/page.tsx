@@ -61,7 +61,7 @@ export default async function CategoriesRoute({ searchParams }: CategoriesRouteP
   const params = await searchParams;
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("products.view"),
     select: { id: true, slug: true, customDomain: true, customDomainStatus: true },
   });
 

@@ -25,7 +25,7 @@ import { dashboardStoreWhere } from "@/lib/store/store-guard";
 type Result = { success: true; message: string } | { success: false; message: string; canCancelLocally?: boolean };
 
 async function getStoreForUser() {
-  return prisma.store.findFirst({ where: await dashboardStoreWhere("manage_orders"), select: { id: true } });
+  return prisma.store.findFirst({ where: await dashboardStoreWhere("orders.edit"), select: { id: true } });
 }
 
 /** The merchant as the shipper: store name, contact and pickup address (Aramex prints these on the waybill). */

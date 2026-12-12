@@ -3,7 +3,7 @@
 // from elsewhere, deleted or hidden degrades to "all products").
 
 import { prisma } from "@/lib/prisma";
-import { resizeCloudinary } from "@/lib/showcase/public";
+import { resizeImage } from "@/lib/media/resize";
 import { blockIdOf, blockSlotsIn, resolveBlockLink } from "@/lib/home-blocks/blocks";
 import type { HomeSlot, SectionContentMap } from "@/types/store-theme.types";
 import type { CategoryLink, HomeBlockView } from "../_themes/types";
@@ -43,8 +43,8 @@ export async function loadHomeBlocks({
         id,
         kind: b.kind,
         // Uploads ship at a width cap with automatic format/quality.
-        image: b.image ? resizeCloudinary(b.image, 2400) : undefined,
-        mobileImage: b.kind === "image" && b.mobileImage ? resizeCloudinary(b.mobileImage, 1200) : undefined,
+        image: b.image ? resizeImage(b.image, 2400) : undefined,
+        mobileImage: b.kind === "image" && b.mobileImage ? resizeImage(b.mobileImage, 1200) : undefined,
         ratio: b.ratio,
         mobileRatio: b.mobileRatio,
         width: b.width === "contained" ? "contained" : "full",

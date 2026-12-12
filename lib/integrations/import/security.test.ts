@@ -23,7 +23,7 @@ const { redactSecrets } = await import("./errors");
 const { toConnectionView } = await import("./views");
 const actions = await import("@/actions/integrations/store-import.actions");
 
-const OWNER_A = { userId: "owner-a", storeId: "store-A", role: "STORE_OWNER" as const, isOwner: true };
+const OWNER_A = { userId: "owner-a", storeId: "store-A", role: "STORE_OWNER" as const, isOwner: true, permissions: [], branchIds: null };
 
 const CONNECTION: ImportConnection = {
   id: "conn-A",
@@ -76,13 +76,13 @@ beforeEach(() => {
 
 describe("authorization", () => {
   it("only owners may manage imports", () => {
-    expect(canManageImports({ isOwner: true, role: "STORE_OWNER" })).toBe(true);
-    expect(canManageImports({ isOwner: false, role: "STORE_MANAGER" })).toBe(false);
-    expect(canManageImports({ isOwner: false, role: "STORE_STAFF" })).toBe(false);
+    expect(canManageImports({ isOwner: true, permissions: [] })).toBe(true);
+    expect(canManageImports({ isOwner: false, permissions: ["products.create", "settings.edit"] })).toBe(false);
+    expect(canManageImports({ isOwner: false, permissions: [] })).toBe(false);
   });
 
   it("a staff member gets an error and touches no import data", async () => {
-    vi.mocked(requireStoreContext).mockResolvedValue({ userId: "staff", storeId: "store-A", role: "STORE_STAFF", isOwner: false });
+    vi.mocked(requireStoreContext).mockResolvedValue({ userId: "staff", storeId: "store-A", role: "STORE_STAFF", isOwner: false, permissions: [], branchIds: null });
     const result = await actions.GetImportJobStatusAction("job-A");
     expect(result.ok).toBe(false);
     expect(prisma.importJob.findFirst).not.toHaveBeenCalled();

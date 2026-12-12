@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
 import { Plus, SearchX, Store, TicketPercent } from "lucide-react";
 
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { getDashboardStoreFor } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
 import {
   LargeTitle,
   Pager,
@@ -44,12 +45,14 @@ type CouponsRouteProps = {
 
 export default async function CouponsRoute({ searchParams }: CouponsRouteProps) {
   await loadDashboardLocale();
-  const userId = await requireUserId();
   const params = await searchParams;
 
-  const store = await prisma.store.findFirst({ where: { userId }, select: { id: true, slug: true, customDomain: true, customDomainStatus: true } });
+  const ctx = await getDashboardStoreFor("discounts.view");
+  const store = ctx
+    ? await prisma.store.findUnique({ where: { id: ctx.storeId }, select: { id: true, slug: true, customDomain: true, customDomainStatus: true } })
+    : null;
 
-  if (!store) {
+  if (!store || !ctx) {
     return (
       <div className="apple-card">
         <Unavailable icon={Store} title={tr("لسه معندكش متجر")} description={tr("أنشئ متجرك الأول وبعدها اعمل أكواد خصم لعملائك.")} />
@@ -63,8 +66,10 @@ export default async function CouponsRoute({ searchParams }: CouponsRouteProps) 
   const status = isCouponStatus(statusParam) ? statusParam : undefined;
   const typeParam = readParam(params, "type");
   const type = typeParam === "PERCENTAGE" || typeParam === "FIXED" ? typeParam : undefined;
-  const editId = readParam(params, "edit");
-  const dialogMode = editId ? "edit" : readParam(params, "new") ? "new" : null;
+  // What this person may do with the codes; the actions check the same permissions.
+  const access = { create: can(ctx, "discounts.create"), edit: can(ctx, "discounts.edit"), delete: can(ctx, "discounts.delete") };
+  const editId = access.edit ? readParam(params, "edit") : undefined;
+  const dialogMode = editId ? "edit" : access.create && readParam(params, "new") ? "new" : null;
   const now = new Date();
   const limitField = prisma.coupon.fields.usageLimit;
 
@@ -173,7 +178,8 @@ export default async function CouponsRoute({ searchParams }: CouponsRouteProps) 
         title={tr("أكواد الخصم")}
         subtitle={tr("اعمل أكواد للعروض والمؤثرين وحملات الواتساب — وكل كود ليه لينك بيطبّقه لوحده في السلة.")}
         actions={
-          storeCouponCount > 0 && (
+          storeCouponCount > 0 &&
+          access.create && (
             <Link href={newHref} scroll={false} className={appleButton.filled}>
               <Plus className="size-4" />
               {tr("كود جديد")}
@@ -189,10 +195,12 @@ export default async function CouponsRoute({ searchParams }: CouponsRouteProps) 
             title={tr("لسه معملتش أكواد خصم")}
             description={tr("ابدأ بكود ترحيب لأول طلب، أو كود لمؤثر وتابع هو جاب كام طلب ومبيعات قد إيه.")}
             action={
-              <Link href={newHref} scroll={false} className={appleButton.filled}>
-                <Plus className="size-4" />
-                {tr("اعمل أول كود")}
-              </Link>
+              access.create && (
+                <Link href={newHref} scroll={false} className={appleButton.filled}>
+                  <Plus className="size-4" />
+                  {tr("اعمل أول كود")}
+                </Link>
+              )
             }
           />
         </div>
@@ -240,7 +248,7 @@ export default async function CouponsRoute({ searchParams }: CouponsRouteProps) 
 
               {rows.length > 0 ? (
                 <div className="border-t-[0.5px] border-border">
-                  <CouponsTable coupons={rows} editHref={editHref} shareUrl={shareUrl} />
+                  <CouponsTable coupons={rows} editHref={editHref} shareUrl={shareUrl} access={access} />
                 </div>
               ) : (
                 <Unavailable

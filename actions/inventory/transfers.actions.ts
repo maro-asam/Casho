@@ -1,23 +1,55 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { NotificationType, Prisma, TransferStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { TransferStatus, StockMovementType } from "@prisma/client";
-import { changeBranchStock } from "@/lib/inventory/branch-stock";
-import { assertBranchAllowed, requireBranchAccess } from "@/lib/store/branch-context";
+import { createNotification } from "@/lib/notifications/in-app";
+import { can } from "@/lib/store/permissions";
+import { hasAllBranchAccess } from "@/lib/store/branch-access";
+import { BranchAccessError, assertBranchAllowed, requireBranchAccess, type BranchAccessContext } from "@/lib/store/branch-context";
+import {
+  AWAITING_OWNER,
+  TransferError,
+  approveTransfer,
+  cancelTransfer,
+  receiveTransfer,
+  rejectTransfer,
+  requestTransfer,
+  type TransferLineInput,
+} from "@/lib/inventory/transfer-workflow";
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-async function getStoreForUser(_userId: string) {
-  const ctx = await requireBranchAccess("manage_inventory");
-  return { id: ctx.storeId, ctx };
+export type TransferItem = TransferLineInput;
+export type TransferResult<T = object> = ({ ok: true } & T) | { ok: false; message: string };
+
+/** Anyone who takes part in transfers: requesting, receiving or (the owner) deciding. */
+const TRANSFER_PERMISSIONS = ["inventory.transfer", "inventory.receive"] as const;
+
+function fail(error: unknown): { ok: false; message: string } {
+  if (error instanceof TransferError || error instanceof BranchAccessError) return { ok: false, message: error.message };
+  console.error("[transfers]", error);
+  return { ok: false, message: "حصلت مشكلة — جرّب تاني" };
 }
 
-export type TransferItem = {
-  productId: string;
-  variantId?: string;
-  requestedQuantity: number;
-};
+function revalidateTransfers(id?: string) {
+  revalidatePath("/dashboard/inventory/transfers");
+  if (id) revalidatePath(`/dashboard/inventory/transfers/${id}`);
+  revalidatePath("/dashboard/inventory");
+  revalidatePath("/dashboard/team");
+}
+
+/**
+ * Transfers a member may see: the ones that leave or reach one of their
+ * branches. The owner and members of every branch see all of the store's.
+ */
+function visibleTransfers(ctx: BranchAccessContext): Prisma.StockTransferWhereInput {
+  if (hasAllBranchAccess(ctx.access)) return { storeId: ctx.storeId };
+  const ids = ctx.access.assignedBranchIds;
+  return { storeId: ctx.storeId, OR: [{ fromBranchId: { in: ids } }, { toBranchId: { in: ids } }] };
+}
+
+const ref = (id: string) => id.slice(-6).toUpperCase();
+
+// ── Request ──────────────────────────────────────────────────────────────────
 
 export async function CreateTransferAction(data: {
   fromBranchId: string;
@@ -25,371 +57,310 @@ export async function CreateTransferAction(data: {
   notes?: string;
   reference?: string;
   items: TransferItem[];
-}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  /** The owner only: approve right away (and optionally mark it received). */
+  approveNow?: boolean;
+  receiveNow?: boolean;
+}): Promise<TransferResult<{ id: string }>> {
+  try {
+    const ctx = await requireBranchAccess("inventory.transfer");
+    // A member may only send from a branch they work in; any active branch of the store can receive.
+    assertBranchAllowed(ctx, data?.fromBranchId);
 
-  if (data.fromBranchId === data.toBranchId) {
-    throw new Error("لا يمكن نقل مخزون من فرع لنفسه");
-  }
-  if (!data.items.length) throw new Error("يجب إضافة منتج واحد على الأقل");
-
-  const [fromBranch, toBranch] = await Promise.all([
-    prisma.branch.findFirst({ where: { id: data.fromBranchId, storeId: store.id } }),
-    prisma.branch.findFirst({ where: { id: data.toBranchId, storeId: store.id } }),
-  ]);
-  if (!fromBranch) throw new Error("فرع الإرسال غير موجود");
-  if (!toBranch || !toBranch.isActive) throw new Error("فرع الاستلام غير موجود");
-  assertBranchAllowed(store.ctx, fromBranch.id);
-
-  const transfer = await prisma.stockTransfer.create({
-    data: {
-      storeId: store.id,
+    const transfer = await requestTransfer({
+      storeId: ctx.storeId,
+      actorId: ctx.userId,
       fromBranchId: data.fromBranchId,
       toBranchId: data.toBranchId,
-      notes: data.notes?.trim() || null,
-      reference: data.reference?.trim() || null,
-      createdById: userId,
-      status: TransferStatus.PENDING,
-      items: {
-        create: data.items.map((item) => ({
-          storeId: store.id,
-          productId: item.productId,
-          variantId: item.variantId || null,
-          requestedQuantity: item.requestedQuantity,
-        })),
-      },
-    },
-    select: { id: true },
-  });
-
-  revalidatePath("/dashboard/inventory/transfers");
-  return transfer;
-}
-
-export async function ApproveTransferAction(transferId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
-
-  const transfer = await prisma.stockTransfer.findFirst({
-    where: { id: transferId, storeId: store.id },
-    select: { status: true },
-  });
-  if (!transfer) throw new Error("طلب التحويل غير موجود");
-  if (transfer.status !== TransferStatus.PENDING) {
-    throw new Error("يمكن الموافقة فقط على الطلبات المعلقة");
-  }
-
-  await prisma.stockTransfer.update({
-    where: { id: transferId },
-    data: { status: TransferStatus.APPROVED, approvedById: userId },
-  });
-
-  revalidatePath("/dashboard/inventory/transfers");
-  return { success: true };
-}
-
-export async function ShipTransferAction(data: {
-  transferId: string;
-  shippedItems: { itemId: string; shippedQuantity: number }[];
-}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
-
-  const transfer = await prisma.stockTransfer.findFirst({
-    where: { id: data.transferId, storeId: store.id },
-    select: {
-      id: true,
-      status: true,
-      fromBranchId: true,
-      items: {
-        select: { id: true, productId: true, variantId: true, requestedQuantity: true },
-      },
-    },
-  });
-  if (!transfer) throw new Error("طلب التحويل غير موجود");
-  if (transfer.status !== TransferStatus.APPROVED) {
-    throw new Error("يجب الموافقة على الطلب قبل الشحن");
-  }
-  assertBranchAllowed(store.ctx, transfer.fromBranchId);
-
-  const itemMap = new Map(transfer.items.map((i) => [i.id, i]));
-
-  await prisma.$transaction(async (tx) => {
-    // Claim the transfer first so a double submit can't ship (and deduct) twice.
-    const claimed = await tx.stockTransfer.updateMany({
-      where: { id: transfer.id, status: TransferStatus.APPROVED },
-      data: { status: TransferStatus.SHIPPED, shippedAt: new Date() },
+      notes: data.notes,
+      reference: data.reference,
+      items: data.items,
     });
-    if (claimed.count === 0) throw new Error("طلب التحويل اتشحن بالفعل");
 
-    for (const shipped of data.shippedItems) {
-      const item = itemMap.get(shipped.itemId);
-      if (!item || shipped.shippedQuantity <= 0) continue;
-      const qty = Math.min(Math.floor(shipped.shippedQuantity), item.requestedQuantity);
-      if (qty <= 0) continue;
-
-      await tx.stockTransferItem.update({
-        where: { id: shipped.itemId },
-        data: { shippedQuantity: qty },
-      });
-
-      // Leaves the source branch (and the store total) while it is on the way.
-      const moved = await changeBranchStock(tx, {
-        storeId: store.id,
-        branchId: transfer.fromBranchId,
-        productId: item.productId,
-        delta: -qty,
-        requireAvailable: true,
-      });
-      if (!moved) throw new Error("الكمية المشحونة أكبر من المتاح في فرع الإرسال");
-
-      if (item.variantId) {
-        await tx.branchInventory.updateMany({
-          where: { branchId: transfer.fromBranchId, productId: item.productId, variantId: item.variantId },
-          data: { quantity: { decrement: qty } },
-        });
-        await tx.productVariant.update({ where: { id: item.variantId }, data: { stock: { decrement: qty } } });
-      }
-
-      await tx.stockMovement.create({
-        data: {
-          storeId: store.id,
-          productId: item.productId,
-          variantId: item.variantId,
-          branchId: transfer.fromBranchId,
-          type: StockMovementType.TRANSFER_OUT,
-          quantity: -qty,
-          stockBefore: moved.before,
-          stockAfter: moved.after,
-          reference: transfer.id,
-          note: `تحويل خارجي — ${transfer.id.slice(-6).toUpperCase()}`,
-          userId,
-        },
+    if (ctx.isOwner && data.approveNow) {
+      await approveTransfer({ storeId: ctx.storeId, transferId: transfer.id, actorId: ctx.userId, receiveNow: Boolean(data.receiveNow) });
+    } else {
+      const [store, user] = await Promise.all([
+        prisma.store.findUnique({ where: { id: ctx.storeId }, select: { userId: true } }),
+        prisma.user.findUnique({ where: { id: ctx.userId }, select: { name: true, email: true } }),
+      ]);
+      await createNotification({
+        storeId: ctx.storeId,
+        userId: store?.userId,
+        type: NotificationType.TRANSFER_REQUESTED,
+        title: "طلب تحويل مخزون مستني موافقتك",
+        message: `${user?.name ?? user?.email ?? "عضو في الفريق"} طلب تحويل #${ref(transfer.id)} بين الفروع.`,
+        href: `/dashboard/inventory/transfers/${transfer.id}`,
+        data: { transferId: transfer.id },
       });
     }
 
-    await tx.stockTransfer.update({
-      where: { id: transfer.id },
-      data: { status: TransferStatus.SHIPPED, shippedAt: new Date() },
-    });
-  });
-
-  revalidatePath("/dashboard/inventory/transfers");
-  return { success: true };
+    revalidateTransfers(transfer.id);
+    return { ok: true, id: transfer.id };
+  } catch (error) {
+    return fail(error);
+  }
 }
+
+// ── The owner's decision ─────────────────────────────────────────────────────
+
+async function requireOwner() {
+  const ctx = await requireBranchAccess(TRANSFER_PERMISSIONS);
+  if (!ctx.isOwner) throw new TransferError("صاحب المتجر بس هو اللي يوافق على التحويلات أو يرفضها");
+  return ctx;
+}
+
+export async function ApproveTransferAction(transferId: string, opts: { receiveNow?: boolean } = {}): Promise<TransferResult<{ status: TransferStatus }>> {
+  try {
+    const ctx = await requireOwner();
+    const result = await approveTransfer({ storeId: ctx.storeId, transferId, actorId: ctx.userId, receiveNow: Boolean(opts?.receiveNow) });
+    if (result.requesterId !== ctx.userId) {
+      await createNotification({
+        userId: result.requesterId,
+        type: NotificationType.TRANSFER_DECIDED,
+        title: "اتوافق على طلب التحويل",
+        message:
+          result.status === TransferStatus.RECEIVED
+            ? `تحويل #${ref(transferId)} اتوافق عليه واتسلّم.`
+            : `تحويل #${ref(transferId)} اتوافق عليه والبضاعة خرجت من فرع الإرسال.`,
+        href: `/dashboard/inventory/transfers/${transferId}`,
+        data: { transferId, decision: "approved" },
+      });
+    }
+    revalidateTransfers(transferId);
+    return { ok: true, status: result.status };
+  } catch (error) {
+    return fail(error);
+  }
+}
+
+export async function RejectTransferAction(transferId: string, reason?: string): Promise<TransferResult> {
+  try {
+    const ctx = await requireOwner();
+    const result = await rejectTransfer({ storeId: ctx.storeId, transferId, actorId: ctx.userId, reason });
+    if (result.requesterId !== ctx.userId) {
+      await createNotification({
+        userId: result.requesterId,
+        type: NotificationType.TRANSFER_DECIDED,
+        title: "اترفض طلب التحويل",
+        message: reason?.trim() ? `تحويل #${ref(transferId)} اترفض: ${reason.trim().slice(0, 200)}` : `تحويل #${ref(transferId)} اترفض.`,
+        href: `/dashboard/inventory/transfers/${transferId}`,
+        data: { transferId, decision: "rejected" },
+      });
+    }
+    revalidateTransfers(transferId);
+    return { ok: true };
+  } catch (error) {
+    return fail(error);
+  }
+}
+
+export async function CancelTransferAction(transferId: string): Promise<TransferResult> {
+  try {
+    const ctx = await requireBranchAccess("inventory.transfer");
+    await cancelTransfer({ storeId: ctx.storeId, transferId, actorId: ctx.userId, isOwner: ctx.isOwner });
+    revalidateTransfers(transferId);
+    return { ok: true };
+  } catch (error) {
+    return fail(error);
+  }
+}
+
+// ── Receipt at the destination ───────────────────────────────────────────────
 
 export async function ReceiveTransferAction(data: {
   transferId: string;
-  receivedItems: { itemId: string; receivedQuantity: number }[];
-}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  receivedItems?: { itemId: string; receivedQuantity: number }[];
+}): Promise<TransferResult<{ complete: boolean }>> {
+  try {
+    const ctx = await requireBranchAccess("inventory.receive");
+    const transfer = await prisma.stockTransfer.findFirst({
+      where: { id: data?.transferId, storeId: ctx.storeId },
+      select: { toBranchId: true },
+    });
+    if (!transfer) throw new TransferError("طلب التحويل مش موجود");
+    // Only someone working in the receiving branch confirms what arrived there.
+    assertBranchAllowed(ctx, transfer.toBranchId);
+    const result = await receiveTransfer({ storeId: ctx.storeId, transferId: data.transferId, actorId: ctx.userId, items: data.receivedItems });
+    revalidateTransfers(data.transferId);
+    return { ok: true, complete: result.complete };
+  } catch (error) {
+    return fail(error);
+  }
+}
 
-  const transfer = await prisma.stockTransfer.findFirst({
-    where: { id: data.transferId, storeId: store.id },
+// ── Reads ────────────────────────────────────────────────────────────────────
+
+const STATUS_FILTERS = ["awaiting", "transit", "done", "closed"] as const;
+export type TransferFilter = (typeof STATUS_FILTERS)[number];
+
+const FILTER_STATUSES: Record<TransferFilter, TransferStatus[]> = {
+  awaiting: AWAITING_OWNER,
+  transit: [TransferStatus.SHIPPED],
+  done: [TransferStatus.RECEIVED],
+  closed: [TransferStatus.REJECTED, TransferStatus.CANCELLED],
+};
+
+export async function GetTransfersAction(filters: { page?: number; pageSize?: number; filter?: string; branchId?: string } = {}) {
+  const ctx = await requireBranchAccess(TRANSFER_PERMISSIONS);
+  const pageSize = Math.min(Math.max(Number(filters.pageSize) || 20, 1), 100);
+  const filter = STATUS_FILTERS.includes(filters.filter as TransferFilter) ? (filters.filter as TransferFilter) : undefined;
+
+  const base: Prisma.StockTransferWhereInput = {
+    AND: [
+      visibleTransfers(ctx),
+      ...(filters.branchId ? [{ OR: [{ fromBranchId: filters.branchId }, { toBranchId: filters.branchId }] }] : []),
+    ],
+  };
+  const where: Prisma.StockTransferWhereInput = filter ? { AND: [base, { status: { in: FILTER_STATUSES[filter] } }] } : base;
+
+  const [grouped, total] = await Promise.all([
+    prisma.stockTransfer.groupBy({ by: ["status"], where: base, _count: { _all: true } }),
+    prisma.stockTransfer.count({ where }),
+  ]);
+  const byStatus = new Map(grouped.map((g) => [g.status, g._count._all]));
+  const counts = Object.fromEntries(
+    STATUS_FILTERS.map((f) => [f, FILTER_STATUSES[f].reduce((n, s) => n + (byStatus.get(s) ?? 0), 0)]),
+  ) as Record<TransferFilter, number>;
+  const all = grouped.reduce((n, g) => n + g._count._all, 0);
+
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(Math.max(Number(filters.page) || 1, 1), totalPages);
+  const items = await prisma.stockTransfer.findMany({
+    where,
+    orderBy: { createdAt: "desc" },
+    skip: (page - 1) * pageSize,
+    take: pageSize,
     select: {
       id: true,
       status: true,
-      toBranchId: true,
-      items: {
-        select: {
-          id: true,
-          productId: true,
-          variantId: true,
-          shippedQuantity: true,
-          receivedQuantity: true,
-        },
-      },
+      reference: true,
+      createdAt: true,
+      fromBranch: { select: { id: true, name: true } },
+      toBranch: { select: { id: true, name: true } },
+      createdBy: { select: { id: true, name: true, email: true } },
+      items: { select: { requestedQuantity: true } },
     },
   });
-  if (!transfer) throw new Error("طلب التحويل غير موجود");
-  if (transfer.status !== TransferStatus.SHIPPED) {
-    throw new Error("يجب شحن الطلب أولاً");
-  }
-  assertBranchAllowed(store.ctx, transfer.toBranchId);
 
-  const itemMap = new Map(transfer.items.map((i) => [i.id, i]));
-
-  await prisma.$transaction(async (tx) => {
-    for (const recv of data.receivedItems) {
-      const item = itemMap.get(recv.itemId);
-      if (!item || recv.receivedQuantity <= 0) continue;
-
-      const actual = Math.min(recv.receivedQuantity, item.shippedQuantity - item.receivedQuantity);
-      if (actual <= 0) continue;
-
-      await tx.stockTransferItem.update({
-        where: { id: recv.itemId },
-        data: { receivedQuantity: { increment: actual } },
-      });
-
-      // Arrives in the destination branch (and back into the store total).
-      const moved = await changeBranchStock(tx, {
-        storeId: store.id,
-        branchId: transfer.toBranchId,
-        productId: item.productId,
-        delta: actual,
-      });
-
-      if (item.variantId) {
-        await tx.branchInventory.upsert({
-          where: {
-            branchId_productId_variantId: {
-              branchId: transfer.toBranchId,
-              productId: item.productId,
-              variantId: item.variantId,
-            },
-          },
-          create: {
-            storeId: store.id,
-            branchId: transfer.toBranchId,
-            productId: item.productId,
-            variantId: item.variantId,
-            quantity: actual,
-          },
-          update: { quantity: { increment: actual } },
-        });
-        await tx.productVariant.update({ where: { id: item.variantId }, data: { stock: { increment: actual } } });
-      }
-
-      await tx.stockMovement.create({
-        data: {
-          storeId: store.id,
-          productId: item.productId,
-          variantId: item.variantId,
-          branchId: transfer.toBranchId,
-          type: StockMovementType.TRANSFER_IN,
-          quantity: actual,
-          stockBefore: moved!.before,
-          stockAfter: moved!.after,
-          reference: transfer.id,
-          note: `تحويل داخلي — ${transfer.id.slice(-6).toUpperCase()}`,
-          userId,
-        },
-      });
-    }
-
-    // Check if fully received
-    const updatedItems = await tx.stockTransferItem.findMany({
-      where: { transferId: transfer.id },
-      select: { shippedQuantity: true, receivedQuantity: true },
-    });
-    const allReceived = updatedItems.every((i) => i.receivedQuantity >= i.shippedQuantity);
-
-    await tx.stockTransfer.update({
-      where: { id: transfer.id },
-      data: {
-        status: allReceived ? TransferStatus.RECEIVED : TransferStatus.SHIPPED,
-        ...(allReceived ? { receivedAt: new Date() } : {}),
-      },
-    });
-  });
-
-  revalidatePath("/dashboard/inventory/transfers");
-  return { success: true };
-}
-
-export async function CancelTransferAction(transferId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
-
-  const transfer = await prisma.stockTransfer.findFirst({
-    where: { id: transferId, storeId: store.id },
-    select: { status: true },
-  });
-  if (!transfer) throw new Error("طلب التحويل غير موجود");
-  if (transfer.status === TransferStatus.SHIPPED || transfer.status === TransferStatus.RECEIVED) {
-    throw new Error("لا يمكن إلغاء طلب تم شحنه أو استلامه");
-  }
-
-  await prisma.stockTransfer.update({
-    where: { id: transferId },
-    data: { status: TransferStatus.CANCELLED },
-  });
-
-  revalidatePath("/dashboard/inventory/transfers");
-  return { success: true };
-}
-
-export async function GetTransfersAction(filters: {
-  page?: number;
-  pageSize?: number;
-  status?: TransferStatus;
-  branchId?: string;
-} = {}) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
-
-  const page = filters.page ?? 1;
-  const pageSize = filters.pageSize ?? 20;
-  const skip = (page - 1) * pageSize;
-
-  const where = {
-    storeId: store.id,
-    ...(filters.status ? { status: filters.status } : {}),
-    ...(filters.branchId
-      ? { OR: [{ fromBranchId: filters.branchId }, { toBranchId: filters.branchId }] }
-      : {}),
+  return {
+    items: items.map(({ items: lines, ...t }) => ({ ...t, lines: lines.length, units: lines.reduce((n, l) => n + l.requestedQuantity, 0) })),
+    counts,
+    all,
+    total,
+    page,
+    pageSize,
+    totalPages,
+    isOwner: ctx.isOwner,
+    canRequest: can(ctx, "inventory.transfer") && ctx.branches.length > 0,
+    branches: ctx.branches.map((b) => ({ id: b.id, name: b.name })),
   };
-
-  const [total, items] = await Promise.all([
-    prisma.stockTransfer.count({ where }),
-    prisma.stockTransfer.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip,
-      take: pageSize,
-      select: {
-        id: true,
-        status: true,
-        reference: true,
-        notes: true,
-        shippedAt: true,
-        receivedAt: true,
-        createdAt: true,
-        fromBranch: { select: { name: true } },
-        toBranch: { select: { name: true } },
-        createdBy: { select: { name: true } },
-        _count: { select: { items: true } },
-      },
-    }),
-  ]);
-
-  return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function GetTransferDetailAction(transferId: string) {
-  const userId = await requireUserId();
-  const store = await getStoreForUser(userId);
+  const ctx = await requireBranchAccess(TRANSFER_PERMISSIONS);
 
   const transfer = await prisma.stockTransfer.findFirst({
-    where: { id: transferId, storeId: store.id },
+    where: { AND: [{ id: transferId }, visibleTransfers(ctx)] },
     select: {
       id: true,
       status: true,
       reference: true,
       notes: true,
+      rejectionReason: true,
+      approvedAt: true,
+      rejectedAt: true,
+      cancelledAt: true,
       shippedAt: true,
       receivedAt: true,
       createdAt: true,
       fromBranch: { select: { id: true, name: true } },
       toBranch: { select: { id: true, name: true } },
-      createdBy: { select: { name: true } },
-      approvedBy: { select: { name: true } },
+      createdBy: { select: { id: true, name: true, email: true } },
+      approvedBy: { select: { name: true, email: true } },
+      rejectedBy: { select: { name: true, email: true } },
       items: {
         select: {
           id: true,
+          productId: true,
+          variantId: true,
           requestedQuantity: true,
           shippedQuantity: true,
           receivedQuantity: true,
-          product: { select: { id: true, name: true, image: true, sku: true, stock: true } },
+          product: { select: { id: true, name: true, image: true, sku: true } },
           variant: { select: { id: true, name: true } },
         },
       },
     },
   });
+  if (!transfer) return null;
 
-  if (!transfer) throw new Error("طلب التحويل غير موجود");
-  return transfer;
+  // What the source branch holds right now — the owner decides with it in view.
+  const productIds = [...new Set(transfer.items.map((i) => i.productId))];
+  const stockRows = await prisma.branchInventory.findMany({
+    where: { branchId: transfer.fromBranch.id, productId: { in: productIds } },
+    select: { productId: true, variantId: true, quantity: true },
+  });
+  const available = new Map(stockRows.map((r) => [`${r.productId}:${r.variantId ?? ""}`, r.quantity]));
+
+  const history = await prisma.storeAuditLog.findMany({
+    where: { storeId: ctx.storeId, resourceType: "transfer", resourceId: transfer.id },
+    orderBy: { createdAt: "asc" },
+    select: { id: true, action: true, after: true, createdAt: true, actor: { select: { name: true, email: true } } },
+  });
+
+  const isRequester = transfer.createdBy.id === ctx.userId;
+  const awaiting = AWAITING_OWNER.includes(transfer.status);
+  const inBranch = (id: string) => ctx.branches.some((b) => b.id === id);
+  return {
+    ...transfer,
+    items: transfer.items.map((i) => ({ ...i, available: available.get(`${i.productId}:${i.variantId ?? ""}`) ?? 0 })),
+    history: history.map((h) => {
+      const after = (h.after ?? {}) as { status?: string; units?: number; complete?: boolean };
+      return {
+        id: h.id,
+        action: h.action,
+        actor: h.actor,
+        createdAt: h.createdAt.toISOString(),
+        units: typeof after.units === "number" ? after.units : null,
+        complete: after.complete !== false,
+        receivedNow: after.status === TransferStatus.RECEIVED,
+      };
+    }),
+    isOwner: ctx.isOwner,
+    can: {
+      decide: ctx.isOwner && awaiting,
+      cancel: awaiting && (ctx.isOwner || (isRequester && can(ctx, "inventory.transfer"))),
+      receive: transfer.status === TransferStatus.SHIPPED && can(ctx, "inventory.receive") && inBranch(transfer.toBranch.id),
+    },
+  };
+}
+
+/** What the "new transfer" form needs: the branches to send from (the member's) and to (any active one). */
+export async function GetTransferFormDataAction() {
+  const ctx = await requireBranchAccess("inventory.transfer");
+  const allActive = await prisma.branch.findMany({
+    where: { storeId: ctx.storeId, isActive: true },
+    orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }],
+    select: { id: true, name: true, isDefault: true },
+  });
+  return { from: ctx.branches.map((b) => ({ id: b.id, name: b.name, isDefault: b.isDefault })), to: allActive, isOwner: ctx.isOwner };
+}
+
+/** Products with their quantity in the source branch, for the transfer form. */
+export async function GetBranchStockForTransferAction(fromBranchId: string, search = "") {
+  const ctx = await requireBranchAccess("inventory.transfer");
+  assertBranchAllowed(ctx, fromBranchId);
+  const q = String(search ?? "").trim().slice(0, 80);
+  const rows = await prisma.branchInventory.findMany({
+    where: {
+      branchId: fromBranchId,
+      variantId: null,
+      quantity: { gt: 0 },
+      ...(q ? { product: { OR: [{ name: { contains: q, mode: "insensitive" } }, { sku: { contains: q, mode: "insensitive" } }] } } : {}),
+    },
+    orderBy: { product: { name: "asc" } },
+    take: 30,
+    select: { quantity: true, product: { select: { id: true, name: true, image: true, sku: true } } },
+  });
+  return rows.map((r) => ({ ...r.product, available: r.quantity }));
 }

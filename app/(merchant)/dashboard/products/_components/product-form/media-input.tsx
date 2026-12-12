@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { appleButton } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { ONE_MB, compressImage, isCompressible } from "@/lib/image-compress";
 import { tr } from "@/lib/i18n/dashboard";
 
@@ -17,7 +17,7 @@ import { tr } from "@/lib/i18n/dashboard";
 const MAX_IMAGE_MB = 1;
 
 async function uploadToCloudinary(file: File) {
-  return uploadImageToCloudinary(await compressImage(file, { maxBytes: MAX_IMAGE_MB * ONE_MB }), "casho/uploads/products", MAX_IMAGE_MB);
+  return uploadImage(await compressImage(file, { maxBytes: MAX_IMAGE_MB * ONE_MB }), "casho/uploads/products", MAX_IMAGE_MB);
 }
 
 type Props = {

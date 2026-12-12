@@ -28,7 +28,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { tr, trv } from "@/lib/i18n/dashboard";
 
 type Category = {
@@ -68,7 +68,7 @@ const EditBlogForm = ({
   const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   async function uploadToCloudinary(file: File) {
-    return uploadImageToCloudinary(file, "casho/uploads/blog", 10);
+    return uploadImage(file, "casho/uploads/blog", 10);
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {

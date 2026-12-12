@@ -33,7 +33,7 @@ import { SegmentedButtons, appleButton } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { STORE_THEMES, THEME_PRESET_IDS, isPresetOpenTo, type ThemePresetId } from "@/constants/store-themes";
-import { uploadImageToCloudinary } from "@/lib/cloudinary-upload";
+import { uploadImage } from "@/lib/media-upload";
 import { compressImage, ONE_MB } from "@/lib/image-compress";
 import { cn } from "@/lib/utils";
 import { lazyIntl, tdir, tr, trv } from "@/lib/i18n/dashboard";
@@ -458,7 +458,7 @@ function LookStep({
     setUploading(true);
     try {
       const small = await compressImage(file, { maxBytes: ONE_MB, maxSide: 1024, format: "image/webp" });
-      setLogo(await uploadImageToCloudinary(small, "casho/uploads/logos", 1));
+      setLogo(await uploadImage(small, "casho/uploads/logos", 1));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : tr("فشل رفع اللوجو"));
     } finally {

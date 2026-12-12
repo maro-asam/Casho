@@ -4,10 +4,11 @@ import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 
-async function getStoreForUser() {
+async function getStoreForUser(permission: StorePermission = "inventory.receive") {
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_inventory"),
+    where: await dashboardStoreWhere(permission),
     select: { id: true },
   });
   if (!store) throw new Error("المتجر غير موجود");

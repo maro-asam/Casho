@@ -37,8 +37,10 @@ import { CART_OFFER_SELECT, priceOfferLines } from "@/lib/offers/cart-offers";
 import { DIGITAL_ADDRESS, stockOf } from "@/lib/products/digital";
 import { isPaused } from "@/lib/store/pause";
 import { PROOF_FOLDER, checkProof, needsPaymentProof, proofRules } from "@/lib/payments/manual-proof";
-import { uploadImageFromServer } from "@/lib/cloudinary/server-upload";
-import { mustWorkInStore } from "@/lib/store/store-guard";
+import { uploadImageFromServer } from "@/lib/media/server-upload";
+import { orderBranchWhere, requireStoreAccess } from "@/lib/store/store-guard";
+import { can } from "@/lib/store/permissions";
+import { recordStoreAudit } from "@/lib/audit/store-audit";
 
 // Retired methods (Kashier) can't be chosen any more.
 const isPaymentMethodKey = isAvailablePaymentMethod;
@@ -714,10 +716,10 @@ export async function CreateOrderAction(
 
 export async function GetOrdersAction(storeId: string) {
   await requireUserId();
-  await mustWorkInStore(storeId, "view_orders");
+  const ctx = await requireStoreAccess(storeId, "orders.view");
 
   return prisma.order.findMany({
-    where: { storeId },
+    where: { storeId, ...orderBranchWhere(ctx) },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
@@ -765,21 +767,27 @@ export async function UpdateOrderStatusAction(
   opts: { returned?: boolean } = {},
 ) {
   const userId = await requireUserId();
-  const store = await mustWorkInStore(storeId, "update_order_status");
+  const ctx = await requireStoreAccess(storeId, "orders.status");
+  const store = await prisma.store.findUniqueOrThrow({ where: { id: storeId }, select: { slug: true } });
 
   const order = await prisma.order.findFirst({
-    where: { id: orderId, storeId },
+    where: { id: orderId, storeId, ...orderBranchWhere(ctx) },
     select: {
       id: true,
       status: true,
       fullName: true,
       total: true,
       returnedAt: true,
+      branchId: true,
     },
   });
 
   if (!order) {
     throw new Error("Order not found");
+  }
+  // Canceling an order (or bringing a canceled one back) moves stock and money: its own permission.
+  if ((status === OrderStatus.CANCELED || order.status === OrderStatus.CANCELED) && status !== order.status && !can(ctx, "orders.cancel")) {
+    throw new Error("مش مسموحلك تلغي الطلبات — كلم صاحب المتجر");
   }
 
   const returnedAt =
@@ -801,6 +809,19 @@ export async function UpdateOrderStatusAction(
       await adjustStockForOrderStatus(tx, { storeId, orderId, direction: "take", userId });
     }
   });
+
+  if (order.status !== status && status === OrderStatus.CANCELED) {
+    await recordStoreAudit({
+      storeId,
+      actorId: userId,
+      action: "order.cancelled",
+      resourceType: "order",
+      resourceId: order.id,
+      branchId: order.branchId,
+      before: { status: order.status },
+      after: { status, returned: Boolean(returnedAt), total: order.total },
+    });
+  }
 
   if (order.status !== status) {
     await createNotification({

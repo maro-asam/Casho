@@ -10,6 +10,7 @@ import { recordLogin } from "@/lib/analytics/server-events";
 import { verifyPassword, hashPassword } from "@/lib/auth/password";
 import { checkLoginRateLimit, recordLoginAttempt, formatRetryAfter } from "@/lib/auth/rate-limit";
 import { logSecurityEvent } from "@/lib/auth/security-log";
+import { STAFF_LOCKED_MESSAGE, staffAccountLocked } from "@/lib/team/account-access";
 
 async function getIp(): Promise<string | null> {
   try {
@@ -79,6 +80,13 @@ export async function LoginAction(
       await recordLoginAttempt({ email, ipAddress, success: false, userId: user.id });
       logSecurityEvent({ event: "LOGIN_FAILURE", userId: user.id, ipAddress, metadata: { email } });
       return { error: GENERIC_ERROR };
+    }
+
+    // A staff account whose store suspended or removed it can't come in.
+    if (await staffAccountLocked(user.id)) {
+      await recordLoginAttempt({ email, ipAddress, success: false, userId: user.id });
+      logSecurityEvent({ event: "LOGIN_FAILURE", userId: user.id, ipAddress, metadata: { email, reason: "staff_account_locked" } });
+      return { error: STAFF_LOCKED_MESSAGE };
     }
 
     // Transparent bcrypt → argon2id migration on successful login

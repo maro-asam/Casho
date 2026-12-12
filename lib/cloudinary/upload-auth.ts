@@ -1,7 +1,4 @@
-"use server";
-
-import { requireUserId } from "@/actions/auth/require-user-id.actions";
-import { cloudinarySignature } from "@/lib/cloudinary/sign";
+import { cloudinarySignature } from "./sign";
 
 export type CloudinaryUploadAuth = {
   cloudName: string;
@@ -10,26 +7,22 @@ export type CloudinaryUploadAuth = {
   signed: { apiKey: string; timestamp: number; signature: string } | null;
 };
 
-const FOLDER_PATTERN = /^casho\/uploads\/[a-z0-9_-]+$/;
-
 /**
- * Signs one upload for a signed-in user. With the upload preset switched to
- * "Signed" in Cloudinary, nobody can upload to our account without this
- * signature (the cloud name + preset are public in the browser bundle).
- * Signatures are valid for one hour (Cloudinary rejects older timestamps).
+ * One browser upload's Cloudinary credentials, for a folder the caller has
+ * already checked. With the upload preset switched to "Signed" in Cloudinary,
+ * nobody can upload to our account without this signature (the cloud name +
+ * preset are public in the browser bundle). Signatures are valid for one hour.
+ * Null when Cloudinary isn't set up.
  */
-export async function GetCloudinaryUploadAuthAction(folder: string): Promise<CloudinaryUploadAuth> {
-  await requireUserId();
-
-  if (!FOLDER_PATTERN.test(folder)) throw new Error("Invalid upload folder");
-
+export function cloudinaryUploadAuth(folder: string): CloudinaryUploadAuth | null {
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
-  if (!cloudName) throw new Error("رفع الصور مش متظبط حاليًا، استخدم رابط.");
+  if (!cloudName) return null;
   const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || null;
 
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
   if (!apiKey || !apiSecret) {
+    if (!uploadPreset) return null;
     // Legacy unsigned mode — keeps uploads working until the keys are set.
     console.warn("[cloudinary] CLOUDINARY_API_KEY/SECRET missing — uploads are unsigned");
     return { cloudName, uploadPreset, signed: null };

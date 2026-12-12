@@ -289,7 +289,7 @@ export default async function AdminUserPage({ params }: PageProps) {
             consequences={[
               tr("الحساب وجلساته وإشعاراته"),
               deletion.stores.length
-                ? tr("متاجره ({0}) بكل بياناتها وصورها على Cloudinary", deletion.stores.map((s) => s.name).join(tr("، ")))
+                ? tr("متاجره ({0}) بكل بياناتها وصورها المرفوعة", deletion.stores.map((s) => s.name).join(tr("، ")))
                 : tr("مفيش متاجر مملوكة للحساب"),
               tr("عضويته في فرق المتاجر التانية"),
             ]}

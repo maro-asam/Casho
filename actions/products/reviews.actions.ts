@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { dashboardStoreWhere } from "@/lib/store/store-guard";
+import type { StorePermission } from "@/lib/store/permissions";
 import { revalidateStorefront } from "@/lib/store/storefront-cache";
 import { canEditReview, statusFor, type ReviewDecision } from "@/lib/reviews/rules";
 import { findReviewerOrder } from "@/lib/reviews/server";
@@ -36,9 +37,9 @@ export type ReviewOrderOption = { id: string; fullName: string; createdAt: strin
 const MAX_PER_PRODUCT = 50;
 
 /** The dashboard's store, for anyone who may manage its products — the same rule as the reviews page. */
-async function ownedStore() {
+async function ownedStore(permission: StorePermission = "reviews.view") {
   await requireUserId();
-  return prisma.store.findFirst({ where: await dashboardStoreWhere("manage_products"), select: { id: true, slug: true } });
+  return prisma.store.findFirst({ where: await dashboardStoreWhere(permission), select: { id: true, slug: true } });
 }
 
 /** The page, its sidebar count, and the storefront (product page, cards and ratings are ISR-cached per store). */
@@ -81,7 +82,7 @@ async function findVerifyingOrder(storeId: string, productId: string, orderId: s
 }
 
 export async function SaveReviewAction(reviewId: string | null, input: ReviewInput): Promise<ReviewMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore("reviews.approve");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
 
   const existing = reviewId
@@ -135,7 +136,7 @@ export async function SaveReviewAction(reviewId: string | null, input: ReviewInp
 }
 
 export async function DeleteReviewAction(reviewId: string): Promise<ReviewMutationResult> {
-  const store = await ownedStore();
+  const store = await ownedStore("reviews.reject");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
 
   const review = await prisma.productReview.findFirst({
@@ -158,7 +159,7 @@ export async function SetReviewStatusAction(reviewId: string, decision: ReviewDe
   if (typeof reviewId !== "string" || (decision !== "approve" && decision !== "reject")) {
     return { ok: false, code: "INVALID", message: "البيانات غير صحيحة" };
   }
-  const store = await ownedStore();
+  const store = await ownedStore(decision === "approve" ? "reviews.approve" : "reviews.reject");
   if (!store) return { ok: false, code: "NOT_FOUND", message: "المتجر مش موجود." };
 
   const review = await prisma.productReview.findFirst({
@@ -185,7 +186,7 @@ export async function SetReviewStatusAction(reviewId: string, decision: ReviewDe
 /** Turns shoppers' reviews on the product page on or off. Reviews already sent stay. */
 export async function SetCustomerReviewsAction(enabled: boolean): Promise<{ ok: boolean; message: string }> {
   if (typeof enabled !== "boolean") return { ok: false, message: "البيانات غير صحيحة" };
-  const store = await ownedStore();
+  const store = await ownedStore("settings.edit");
   if (!store) return { ok: false, message: "المتجر مش موجود." };
 
   await prisma.storeSettings.upsert({
@@ -199,7 +200,7 @@ export async function SetCustomerReviewsAction(enabled: boolean): Promise<{ ok: 
 
 /** Recent real orders containing the product — to link a review to its purchase. */
 export async function GetReviewOrderOptionsAction(productId: string): Promise<ReviewOrderOption[]> {
-  const store = await ownedStore();
+  const store = await ownedStore("reviews.approve");
   if (!store || typeof productId !== "string") return [];
   const orders = await prisma.order.findMany({
     where: { storeId: store.id, status: { not: "CANCELED" }, items: { some: { productId } } },

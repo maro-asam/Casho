@@ -55,7 +55,7 @@ export default async function ReviewsRoute({ searchParams }: ReviewsRouteProps) 
   const params = await searchParams;
 
   const store = await prisma.store.findFirst({
-    where: await dashboardStoreWhere("manage_products"),
+    where: await dashboardStoreWhere("reviews.view"),
     select: { id: true, slug: true, customDomain: true, customDomainStatus: true, settings: { select: { customerReviews: true } } },
   });
 
