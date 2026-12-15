@@ -521,6 +521,33 @@
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
+/* Over the brand-blue hero (.al-blue): white ink, the white mark, a white CTA. */
+.al-brand-mark-white { display: none; }
+.al-nav-blue .al-brand-mark { display: none; }
+.al-nav-blue .al-brand-mark-white { display: block; }
+.al-nav-blue {
+  --al-text: #ffffff;
+  --al-hair: rgba(255, 255, 255, 0.28);
+}
+.al-nav-blue .al-btn-filled { background: #ffffff; color: #1447e6; }
+.al-nav-blue .al-btn-filled:hover { background: #e8eeff; }
+.al-nav-blue .al-nav-lens {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.al-glass.al-nav-blue {
+  background: rgba(13, 51, 184, 0.55);
+  box-shadow:
+    0 8px 32px rgba(6, 20, 90, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22);
+}
+
+/* The Product flyout is a solid panel: it keeps the page's own ink whatever
+   the bar above it is tinted to (.al-nav-dark / .al-nav-blue). */
+.al-flyout { --al-text: #1d1d1f; --al-muted: #6e6e73; }
+.dark .al-flyout { --al-text: #f5f5f7; --al-muted: #a1a1a6; }
+
 /* ---------- Casho examples (Showcase.tsx) ---------- */
 
 /* A live store in a quiet browser window; a tall full-page shot scrolls on hover. */

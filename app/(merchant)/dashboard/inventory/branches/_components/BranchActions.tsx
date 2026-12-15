@@ -154,13 +154,13 @@ export function BranchActions({ branch, isOwner, canEdit, wallet }: { branch: Br
             <DialogTitle>{tr("ادفع «{0}»", branch.name)}</DialogTitle>
             <DialogDescription>
               {branch.interval === "MONTHLY"
-                ? tr("الدفع بيشغّل الفرع ٣٠ يوم، وبعدها بيتجدد من رصيدك.")
+                ? tr("الدفع بيشغّل الفرع شهر، وبعدها بيتجدد من رصيدك كل شهر.")
                 : tr("بتدفعها مرة واحدة والفرع يشتغل على طول.")}
             </DialogDescription>
           </DialogHeader>
           <dl className="apple-rows overflow-hidden rounded-[14px] bg-(--fill-3) [--row-inset:16px]">
             <div className="flex items-center justify-between px-4 py-3 text-[15px]">
-              <dt>{tr("رسوم الفرع")}</dt>
+              <dt>{branch.interval === "MONTHLY" ? tr("اشتراك الفرع") : tr("رسوم الفرع")}</dt>
               <dd className="font-semibold tabular-nums">{priceLine(branch.price, branch.interval)}</dd>
             </div>
             <div className="flex items-center justify-between px-4 py-3 text-[15px]">

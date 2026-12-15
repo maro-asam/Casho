@@ -43,7 +43,7 @@ export default async function BranchPaymentsPage({ searchParams }: { searchParam
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[22px] bg-border/60 lg:grid-cols-4">
         <Stat label={tr("إجمالي المدفوع")} value={egp(data.totalPaid)} hint={tr("على كل الفروع")} />
         <Stat label={tr("فروع بفلوس")} value={nf.format(data.branches.length)} hint={tr("{0} شغال", nf.format(data.branches.filter((b) => b.isActive).length))} />
-        <Stat label={tr("السعر دلوقتي")} value={egp(data.pricing.price)} hint={data.pricing.interval === "MONTHLY" ? tr("كل ٣٠ يوم") : tr("مرة واحدة لكل فرع")} />
+        <Stat label={tr("السعر دلوقتي")} value={egp(data.pricing.price)} hint={data.pricing.interval === "MONTHLY" ? tr("في الشهر لكل فرع") : tr("مرة واحدة لكل فرع")} />
         <Stat
           label={tr("التجديد الجاي")}
           value={nextRenewal ? shortDate(nextRenewal.paidUntil!) : "—"}

@@ -14,12 +14,13 @@
 //  BRANCH_CHARGE ledger rows are never subscription revenue or sales commission.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { BalanceTransactionType, BranchBillingInterval, BranchBillingStatus, NotificationType, Prisma, TopupRequestStatus } from "@prisma/client";
+import { BalanceTransactionType, BranchBillingInterval, BranchBillingStatus, NotificationType, Prisma, SubscriptionStatus, TopupRequestStatus } from "@prisma/client";
 
 import { recordStoreAudit } from "@/lib/audit/store-audit";
 import { applyBalanceChangeTx } from "@/lib/balance";
 import { createNotification, formatPiastersAsEgp } from "@/lib/notifications/in-app";
 import { prisma } from "@/lib/prisma";
+import { getRenewalQuote } from "@/lib/billing/renewal";
 import { isStorefrontOpen } from "@/lib/subscriptions";
 import {
   BRANCH_RETRY_DAYS,
@@ -173,7 +174,7 @@ async function chargePeriod(
           amount: -price,
           type: BalanceTransactionType.BRANCH_CHARGE,
           note: interval === BranchBillingInterval.MONTHLY
-            ? `${opts.renewal ? "تجديد" : "اشتراك"} فرع «${branch.name}» — ٣٠ يوم`
+            ? `${opts.renewal ? "تجديد" : "اشتراك"} فرع «${branch.name}» — شهر`
             : `رسوم فتح فرع «${branch.name}»`,
           reference: branch.id,
         });
@@ -373,10 +374,85 @@ export async function renewStoreBranches(storeId: string, now = new Date()) {
   return counts;
 }
 
+const WARN_DAYS = 3;
+
+/**
+ * A heads-up 3 days before monthly branches renew when the balance won't
+ * cover them — counting the store's own subscription when it renews first,
+ * since it is paid first. At most once per store every 4 days (so once per
+ * period), like the subscription's own warning.
+ */
+export async function warnUpcomingBranchRenewals(now = new Date()) {
+  const soon = new Date(now.getTime() + WARN_DAYS * 86_400_000);
+  const due = await prisma.branch.findMany({
+    where: { billingInterval: BranchBillingInterval.MONTHLY, billingStatus: BranchBillingStatus.ACTIVE, paidUntil: { gt: now, lte: soon } },
+    select: { id: true, storeId: true, name: true, billingPrice: true, billingInterval: true, paidUntil: true },
+    orderBy: { paidUntil: "asc" },
+    take: 2000,
+  });
+
+  const byStore = new Map<string, typeof due>();
+  for (const b of due) byStore.set(b.storeId, [...(byStore.get(b.storeId) ?? []), b]);
+
+  let warned = 0;
+  for (const [storeId, branches] of byStore) {
+    const store = await prisma.store.findUnique({
+      where: { id: storeId },
+      select: {
+        balance: true,
+        autoRenew: true,
+        subscriptionStatus: true,
+        subscriptionEndsAt: true,
+        monthlyPrice: true,
+        billingCycle: true,
+        planSelected: true,
+        plan: { select: { id: true, key: true, name: true, monthlyPrice: true, yearlyPrice: true } },
+      },
+    });
+    // A closed store's branches stop anyway; its subscription is what to pay.
+    if (!store || !isStorefrontOpen(store.subscriptionStatus)) continue;
+
+    const branchTotal = branches.reduce((sum, b) => sum + termsOf(b).price, 0);
+    const last = branches[branches.length - 1].paidUntil!;
+    const subscriptionFirst =
+      store.autoRenew &&
+      store.subscriptionStatus === SubscriptionStatus.ACTIVE &&
+      !!store.subscriptionEndsAt &&
+      store.subscriptionEndsAt.getTime() <= last.getTime();
+    const needed = branchTotal + (subscriptionFirst ? (await getRenewalQuote(store)).price : 0);
+    if (store.balance >= needed) continue;
+
+    const already = await prisma.notification.count({
+      where: {
+        storeId,
+        type: NotificationType.BRANCH_BILLING,
+        createdAt: { gte: new Date(now.getTime() - 4 * 86_400_000) },
+        data: { path: ["kind"], equals: "renewal_soon" },
+      },
+    });
+    if (already) continue;
+
+    const shortfall = needed - store.balance;
+    const first = branches[0];
+    const when = first.paidUntil!.toLocaleDateString("ar-EG", { timeZone: "Africa/Cairo" });
+    const what = branches.length === 1 ? `اشتراك فرع «${first.name}» بيتجدد يوم ${when}` : `اشتراك ${branches.length} فروع بيتجدد من يوم ${when}`;
+    await createNotification({
+      storeId,
+      type: NotificationType.BRANCH_BILLING,
+      title: "تجديد الفروع قرّب ورصيدك مش مكفّي",
+      message: `${what}${subscriptionFirst ? " بعد تجديد اشتراك المتجر" : ""} — ناقصك ${formatPiastersAsEgp(shortfall)}. لو ما اتشحنش الفرع هيتوقف.`,
+      href: `/dashboard/balance/topup?amount=${Math.ceil(shortfall / 100)}`,
+      data: { kind: "renewal_soon", branchIds: branches.map((b) => b.id), shortfall },
+    });
+    warned += 1;
+  }
+  return warned;
+}
+
 /**
  * Hourly (renew-subscriptions cron): monthly renewals and retries for every
- * store, then branches whose Kashier top-up was credited but never paid them
- * (the settle hook failed).
+ * store, heads-ups for renewals the balance won't cover, then branches whose
+ * Kashier top-up was credited but never paid them (the settle hook failed).
  */
 export async function sweepBranchBilling(now = new Date()) {
   const retrySince = new Date(now.getTime() - BRANCH_RETRY_DAYS * 86_400_000);
@@ -393,7 +469,7 @@ export async function sweepBranchBilling(now = new Date()) {
     take: 1000,
   });
 
-  const totals = { stores: stores.length, renewed: 0, suspended: 0, retried: 0, fromTopups: 0, errors: 0 };
+  const totals = { stores: stores.length, renewed: 0, suspended: 0, retried: 0, warned: 0, fromTopups: 0, errors: 0 };
   for (const { storeId } of stores) {
     try {
       const c = await renewStoreBranches(storeId, now);
@@ -404,6 +480,13 @@ export async function sweepBranchBilling(now = new Date()) {
       totals.errors += 1;
       console.error("[branch billing] store", storeId, error);
     }
+  }
+
+  try {
+    totals.warned = await warnUpcomingBranchRenewals(now);
+  } catch (error) {
+    totals.errors += 1;
+    console.error("[branch billing] renewal warnings", error);
   }
 
   const credited = await prisma.topupRequest.findMany({

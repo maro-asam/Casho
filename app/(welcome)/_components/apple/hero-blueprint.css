@@ -1,0 +1,392 @@
+/* Hero (HeroBlueprint.tsx): a blueprint on brand blue — white grid, white ink,
+   the business drawn as five floors pulled apart in isometric.
+   Blue in both themes (.al-blue also tells the navbar to turn white). */
+
+.hb {
+  --hb-bg: #1447e6;
+  --hb-deep: #0f37c4;
+  --hb-glow: #2f63ff;
+  --hb-ink: #ffffff;
+  --hb-soft: #dbe3ff;
+  --hb-dim: #a9bcff;
+  --hb-face: #2456ee;
+  --hb-edge: #0d33b8;
+  --hb-line: max(1px, 1.5em);
+  --hb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background:
+    radial-gradient(800px 600px at 100% 0%, var(--hb-deep) 0%, transparent 65%),
+    var(--hb-bg);
+  color: var(--hb-ink);
+  --al-text: #ffffff;
+  --al-muted: var(--hb-soft);
+}
+/* A touch deeper at night, so the page around it doesn't glare. */
+.dark .hb {
+  --hb-bg: #1240d6;
+  --hb-deep: #0c2fa8;
+  --hb-face: #1f4fe3;
+  --hb-edge: #0b2c9f;
+}
+
+.hb-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Crop marks in the four corners, like a drawing sheet. */
+.hb-crop {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0 solid rgba(255, 255, 255, 0.6);
+  display: none;
+}
+.hb-crop.is-ts { top: 88px; inset-inline-start: 32px; border-top-width: 1.5px; border-inline-start-width: 1.5px; }
+.hb-crop.is-te { top: 88px; inset-inline-end: 32px; border-top-width: 1.5px; border-inline-end-width: 1.5px; }
+.hb-crop.is-bs { bottom: 24px; inset-inline-start: 32px; border-bottom-width: 1.5px; border-inline-start-width: 1.5px; }
+.hb-crop.is-be { bottom: 24px; inset-inline-end: 32px; border-bottom-width: 1.5px; border-inline-end-width: 1.5px; }
+
+.hb-inner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 112px 22px 64px;
+  gap: 44px;
+}
+
+/* ---------- Copy ---------- */
+
+.hb-copy { position: relative; }
+/* Clears the grid behind the words. */
+.hb-copy::before {
+  content: "";
+  position: absolute;
+  inset: -90px -140px;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--hb-bg) 58%, transparent);
+  pointer-events: none;
+}
+
+.hb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding-block: 5px 6px;
+  padding-inline: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--hb-soft);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.hb-badge b {
+  flex: none;
+  padding: 1px 10px 2px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--hb-bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.hb-badge:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.45); }
+.hb-badge:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.hb-title {
+  margin-top: 22px;
+  font-size: clamp(44px, 11.5vw, 60px);
+  font-weight: 800;
+  line-height: 1.16;
+  color: var(--hb-ink);
+}
+.hb-title span { display: block; }
+.hb-title .hb-dim { color: var(--hb-dim); }
+[dir="ltr"] .hb-title { letter-spacing: -0.025em; line-height: 1.04; }
+
+.hb-sub {
+  max-width: 540px;
+  margin-top: 22px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--hb-soft);
+}
+[dir="ltr"] .hb-sub { line-height: 1.6; }
+
+.hb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: 32px;
+}
+.hb-cta,
+.hb-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 52px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hb-cta {
+  padding-inline: 28px 24px;
+  background: #fff;
+  color: #1447e6;
+  box-shadow: 0 1px 2px rgba(6, 20, 90, 0.2), 0 14px 36px -12px rgba(6, 20, 90, 0.55);
+}
+.hb-cta:hover { background: #eef2ff; }
+.hb-ghost {
+  padding-inline: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-weight: 600;
+}
+.hb-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.55); }
+.hb-cta:active,
+.hb-ghost:active { transform: scale(0.98); }
+.hb-cta:focus-visible,
+.hb-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hb-nudge { transition: transform 0.25s var(--hb-ease); }
+[dir="rtl"] .hb-cta:hover .hb-nudge { transform: translateX(-2px); }
+[dir="ltr"] .hb-cta:hover .hb-nudge { transform: translateX(2px); }
+
+@media (max-width: 479.98px) {
+  .hb-cta { padding-inline: 22px 18px; font-size: 15px; }
+  .hb-ghost { padding-inline: 18px; font-size: 15px; }
+}
+
+.hb-note { margin-top: 16px; font-size: 13.5px; font-weight: 500; color: #b9c8ff; }
+
+/* ---------- The drawing ----------
+   A 720 × 740 sheet in em, 1em = 1/720 of the figure's width. */
+
+.hb-figure {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+/* A lighter pool of blue under the building. */
+.hb-figure::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10% -10%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--hb-glow), transparent);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.hb-sheet {
+  position: relative;
+  width: 720em;
+  height: 740em;
+  font-size: calc(100cqw / 720);
+}
+
+/* The Casho mark, faint, rising from under the building's foot. Never mirrored. */
+.hb-mark {
+  position: absolute;
+  left: 150em;
+  bottom: -210em;
+  width: 470em;
+  height: 470em;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hb-stage {
+  position: absolute;
+  left: 480em;
+  top: 610em;
+  width: 0;
+  height: 0;
+}
+.hb-iso {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-45deg);
+}
+.hb-plate {
+  position: absolute;
+  left: -150em;
+  top: -150em;
+  width: 300em;
+  height: 300em;
+  border-radius: 26em;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+}
+.hb-edge,
+.hb-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 26em;
+  border: var(--hb-line) solid #fff;
+}
+.hb-edge { background: var(--hb-edge); border-color: rgba(255, 255, 255, 0.85); transform: translateZ(-10em); }
+.hb-face { overflow: hidden; background: var(--hb-face); }
+.hb-plate.is-top .hb-face { background: #fff; }
+.hb-plate.is-top .hb-edge { background: #c9d6ff; border-color: #fff; }
+
+.hb-post {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  border-left: var(--hb-line) dashed rgba(255, 255, 255, 0.45);
+  transform-origin: 0 0;
+  transform: translate3d(var(--x), var(--y), 0) rotateX(90deg);
+}
+
+/* Ink on a floor: d = outline, f = fill, t = a word. Blue ink on the top floor. */
+.hb-d,
+.hb-f,
+.hb-t { position: absolute; }
+.hb-d { border: var(--hb-line) solid #fff; border-radius: 8em; }
+.hb-f { background: #fff; border-radius: 6em; }
+.hb-t { font-weight: 700; white-space: nowrap; color: #fff; }
+/* Sized on an inner span: an em offset on .hb-t itself would scale with its own font. */
+.hb-t > span { display: block; font-size: 20em; line-height: 1.6; }
+.hb-t.is-ink { color: var(--hb-face); }
+.is-top .hb-d { border-color: #1447e6; }
+.is-top .hb-f { background: #1447e6; }
+.is-top .hb-t { color: #1447e6; }
+.hb-bars { position: absolute; display: flex; gap: 3em; }
+.hb-bars i { flex-shrink: 0; background: #fff; border-radius: 1em; }
+.hb-keys { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8em; }
+.hb-keys i { border: var(--hb-line) solid #fff; border-radius: 7em; }
+
+/* Callouts: a label ending at x = 240, a lead to the floor's left corner (x = 268). */
+.hb-callout {
+  position: absolute;
+  left: 0;
+  width: 268em;
+  height: 0;
+}
+.hb-label {
+  position: absolute;
+  right: 36em;
+  bottom: 0;
+  transform: translateY(50%);
+  display: flex;
+  flex-direction: column;
+  width: 260em;
+  text-align: right;
+}
+/* Flush with the lead (physical right) in either language. */
+[dir="rtl"] .hb-label { align-items: flex-start; }
+[dir="ltr"] .hb-label { align-items: flex-end; }
+.hb-num {
+  direction: ltr;
+  font: 600 max(10px, 12em) / 1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  color: var(--hb-dim);
+}
+.hb-label b { font-size: max(13px, 17em); font-weight: 700; line-height: 1.5; color: #fff; }
+.hb-label-note { font-size: max(11px, 13em); font-weight: 500; line-height: 1.5; color: #c8d5ff; }
+.hb-lead {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 28em;
+  border-top: var(--hb-line) solid rgba(255, 255, 255, 0.6);
+}
+.hb-lead::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: calc(-5px - var(--hb-line) / 2);
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--hb-bg);
+  border: 1.5px solid #fff;
+}
+@container (max-width: 480px) {
+  .hb-label-note { display: none; }
+}
+
+/* ---------- Drawing-sheet title block ---------- */
+
+.hb-titleblock {
+  position: absolute;
+  bottom: 28px;
+  inset-inline-start: max(22px, calc((100% - 1320px) / 2 + 22px));
+  display: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  color: #e6ecff;
+}
+.hb-titleblock div { display: flex; gap: 6px; padding: 6px 12px; }
+.hb-titleblock div + div { border-inline-start: 1.5px solid rgba(255, 255, 255, 0.3); }
+.hb-titleblock dt { color: var(--hb-dim); }
+
+/* ---------- Layout ---------- */
+
+@media (min-width: 1024px) {
+  .hb { min-height: max(720px, min(100svh, 940px)); }
+  .hb-inner {
+    min-height: inherit;
+    grid-template-columns: minmax(0, 580px) minmax(0, 1fr);
+    gap: 32px;
+    padding-top: clamp(96px, 11svh, 120px);
+    padding-bottom: 72px;
+  }
+  .hb-title { font-size: clamp(64px, 6vw, 84px); line-height: 1.12; }
+  [dir="ltr"] .hb-title { font-size: clamp(56px, 5.3vw, 76px); line-height: 1.04; }
+  .hb-figure { max-width: 720px; }
+  .hb-crop { display: block; }
+}
+@media (min-width: 1024px) and (min-height: 760px) {
+  .hb-titleblock { display: flex; }
+}
+
+/* ---------- Motion ----------
+   The headline only moves (it's the LCP). The floors spread apart from a
+   closed stack, bottom first; the callouts follow once they've settled. */
+
+@keyframes hb-rise { from { transform: translateY(0.25em); } }
+.hb-rise { animation: hb-rise 1s var(--hb-ease) both; }
+@keyframes hb-in { from { opacity: 0; transform: translateY(14px); } }
+.hb-in { animation: hb-in 0.9s var(--hb-ease) both; }
+.hb-sub.hb-in { animation-delay: 0.12s; }
+.hb-actions.hb-in { animation-delay: 0.2s; }
+.hb-note.hb-in { animation-delay: 0.28s; }
+.hb-titleblock.hb-in { animation-delay: 0.9s; }
+
+@keyframes hb-spread { from { transform: translateZ(calc(var(--z) * 0.2)); opacity: 0; } }
+.hb-plate { animation: hb-spread 1.2s var(--hb-ease) both; animation-delay: calc(0.15s + var(--i) * 0.07s); }
+@keyframes hb-fade { from { opacity: 0; } }
+.hb-post { animation: hb-fade 0.8s ease both 0.9s; }
+.hb-callout { animation: hb-in 0.8s var(--hb-ease) both; animation-delay: calc(0.85s + var(--i) * 0.07s); }
+/* Then the whole sheet breathes, labels with it. */
+@keyframes hb-float { to { transform: translateY(-6em); } }
+.hb-sheet { animation: hb-float 6s ease-in-out 1.8s infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .al .hb-rise,
+  .al .hb-in,
+  .al .hb-plate,
+  .al .hb-post,
+  .al .hb-callout,
+  .al .hb-sheet { animation: none !important; }
+}

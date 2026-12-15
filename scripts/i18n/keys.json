@@ -829,6 +829,9 @@
    "app/(merchant)/dashboard/integrations/_import/ImportHistory.tsx",
    "app/(merchant)/dashboard/integrations/_import/ResultPanel.tsx"
   ],
+  "{0} في الشهر": [
+   "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts"
+  ],
   "{0} فيه غلط": [
    "components/leads/import-wizard.tsx"
   ],
@@ -858,9 +861,6 @@
   ],
   "{0} كان موجود واتحدّث": [
    "app/(merchant)/dashboard/integrations/_import/ResultPanel.tsx"
-  ],
-  "{0} كل ٣٠ يوم": [
-   "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts"
   ],
   "{0} كويس · {1} قياس": [
    "app/admin/analytics/performance/page.tsx"
@@ -4905,8 +4905,18 @@
   "اشتر الآن وادفع لاحقًا من خلال Tamara.": [
    "constants/welcome/payment-methods.ts"
   ],
+  "اشتراك الفرع": [
+   "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx",
+   "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
+  ],
   "اشتراك المتجر متوقف": [
    "app/(merchant)/dashboard/trial-expired/page.tsx"
+  ],
+  "اشتراك شهري": [
+   "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts"
+  ],
+  "اشتراك شهري بيتجدد من رصيدك في نفس اليوم كل شهر. هنفكّرك قبلها بـ ٣ أيام لو الرصيد مش مكفّي، ولو ما اتشحنش الفرع بيتوقف لحد ما تشحن.": [
+   "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
   ],
   "اشتراك مدفوع": [
    "lib/analytics/funnels.ts"
@@ -6907,7 +6917,7 @@
   "الدفع بالكارت والمحافظ شغال — الطلبات المدفوعة بتتعلّم لوحدها.": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
-  "الدفع بيشغّل الفرع ٣٠ يوم، وبعدها بيتجدد من رصيدك.": [
+  "الدفع بيشغّل الفرع شهر، وبعدها بيتجدد من رصيدك كل شهر.": [
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx"
   ],
   "الدفع تم بنجاح والرصيد اتضاف لمحفظتك.": [
@@ -10785,9 +10795,6 @@
   ],
   "بيتجدد قبل {0} بـ {1}": [
    "app/(merchant)/dashboard/domain/_components/owned-domains.tsx"
-  ],
-  "بيتجدد من رصيدك كل ٣٠ يوم. لو الرصيد ما كفّاش التجديد الفرع بيتوقف لحد ما تشحن.": [
-   "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
   ],
   "بيتجهز": [
    "app/(merchant)/dashboard/apps/page.tsx",
@@ -17617,6 +17624,9 @@
   "في السنة · نفس السعر كل سنة": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
   ],
+  "في الشهر لكل فرع": [
+   "app/(merchant)/dashboard/inventory/branches/billing/page.tsx"
+  ],
   "في الطريق": [
    "app/(merchant)/dashboard/inventory/transfers/page.tsx",
    "app/(merchant)/dashboard/inventory/transfers/_components/transfer-meta.ts",
@@ -18132,9 +18142,6 @@
   ],
   "كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
-  ],
-  "كل ٣٠ يوم": [
-   "app/(merchant)/dashboard/inventory/branches/billing/page.tsx"
   ],
   "كل الأجهزة": [
    "lib/analytics/filters.ts"
@@ -20350,9 +20357,6 @@
    "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts",
    "app/(merchant)/dashboard/shipping/shipments/_components/shipments-table.tsx",
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
-  ],
-  "مدفوع شهري": [
-   "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts"
   ],
   "مدفوع لحد {0} · التجديد متوقف": [
    "app/(merchant)/dashboard/inventory/branches/page.tsx"
@@ -23860,6 +23864,9 @@
   " (أغلقها المدير)": [
    "actions/pos/shift.actions.ts"
   ],
+  " بعد تجديد اشتراك المتجر": [
+   "lib/branches/billing.ts"
+  ],
   "\"{0}\" خلص وبقى يظهر للعملاء \"نفد المخزون\".": [
    "actions/store/orders.actions.ts"
   ],
@@ -23930,7 +23937,7 @@
   "{0} فتح وردية في فرع {1} برصيد {2}.": [
    "actions/pos/shift.actions.ts"
   ],
-  "{0} فرع «{1}» — ٣٠ يوم": [
+  "{0} فرع «{1}» — شهر": [
    "lib/branches/billing.ts"
   ],
   "{0} قيّم {1} بـ {2} من ٥. مش هيظهر في المتجر غير لما توافق عليه.": [
@@ -23963,6 +23970,9 @@
   ],
   "{0}{1}": [
    "lib/leads/queries.ts"
+  ],
+  "{0}{1} — ناقصك {2}. لو ما اتشحنش الفرع هيتوقف.": [
+   "lib/branches/billing.ts"
   ],
   "⚠️ رقم عالي الخطورة": [
    "lib/store/order-announce.ts"
@@ -24714,8 +24724,14 @@
   "اشتراك": [
    "lib/branches/billing.ts"
   ],
+  "اشتراك {0} فروع بيتجدد من يوم {1}": [
+   "lib/branches/billing.ts"
+  ],
   "اشتراك باقة {0} ({1})": [
    "actions/subscription/change-plan.actions.ts"
+  ],
+  "اشتراك فرع «{0}» بيتجدد يوم {1}": [
+   "lib/branches/billing.ts"
   ],
   "اشتراك كاشو مجاني لمدة متفق عليها": [
    "lib/sharks/catalog.ts"
@@ -26549,6 +26565,9 @@
   ],
   "تجديد الدومين اتأخر": [
    "lib/domains/purchase.ts"
+  ],
+  "تجديد الفروع قرّب ورصيدك مش مكفّي": [
+   "lib/branches/billing.ts"
   ],
   "تجديد تلقائي — {0}": [
    "lib/billing/renewal.ts"

@@ -403,7 +403,7 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
     const { CreateBranchAction } = await import("@/actions/inventory/branches.actions");
     as(ids.supervisor, ids.store);
     await expect(
-      CreateBranchAction({ name: "Sneaky", requestId: "req-member-0001", confirmedPrice: 30000, confirmedInterval: "ONE_TIME", pay: "balance" }),
+      CreateBranchAction({ name: "Sneaky", requestId: "req-member-0001", confirmedPrice: 30000, confirmedInterval: "MONTHLY", pay: "balance" }),
     ).rejects.toThrow();
     expect(await state.prisma.branch.count({ where: { name: "Sneaky" } })).toBe(0);
   });
@@ -411,7 +411,7 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
   it("with a short balance the branch is opened switched off, nothing is charged, and a retry doesn't open a second one", async () => {
     const { CreateBranchAction } = await import("@/actions/inventory/branches.actions");
     as(ids.owner);
-    const input = { name: "Maadi", requestId: "req-owner-0001", confirmedPrice: 30000, confirmedInterval: "ONE_TIME" as const, pay: "balance" as const };
+    const input = { name: "Maadi", requestId: "req-owner-0001", confirmedPrice: 30000, confirmedInterval: "MONTHLY" as const, pay: "balance" as const };
     const first = await CreateBranchAction(input);
     const again = await CreateBranchAction(input);
     expect(first).toMatchObject({ ok: true, state: "pending" });
@@ -420,7 +420,7 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
     expect(again.branchId).toBe(first.branchId);
 
     const branch = await state.prisma.branch.findUniqueOrThrow({ where: { id: first.branchId } });
-    expect(branch).toMatchObject({ isActive: false, billingStatus: "PENDING_PAYMENT", billingPrice: 30000, billingInterval: "ONE_TIME" });
+    expect(branch).toMatchObject({ isActive: false, billingStatus: "PENDING_PAYMENT", billingPrice: 30000, billingInterval: "MONTHLY" });
     expect(await state.prisma.branch.count({ where: { storeId: ids.store, name: "Maadi" } })).toBe(1);
     expect(await state.prisma.branchCharge.count()).toBe(0);
     expect((await state.prisma.store.findUniqueOrThrow({ where: { id: ids.store } })).balance).toBe(0);
@@ -433,7 +433,7 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
   it("a price that changed since the owner confirmed it is refused", async () => {
     const { CreateBranchAction } = await import("@/actions/inventory/branches.actions");
     as(ids.owner);
-    const res = await CreateBranchAction({ name: "Cheap", requestId: "req-owner-0002", confirmedPrice: 100, confirmedInterval: "ONE_TIME", pay: "balance" });
+    const res = await CreateBranchAction({ name: "Cheap", requestId: "req-owner-0002", confirmedPrice: 100, confirmedInterval: "MONTHLY", pay: "balance" });
     expect(res).toMatchObject({ ok: false, code: "PRICE_CHANGED" });
     expect(await state.prisma.branch.count({ where: { name: "Cheap" } })).toBe(0);
   });
@@ -470,7 +470,7 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
   it("paying from the balance twice at once charges once", async () => {
     const { CreateBranchAction, PayBranchAction } = await import("@/actions/inventory/branches.actions");
     as(ids.owner);
-    const opened = await CreateBranchAction({ name: "Zamalek", requestId: "req-owner-0003", confirmedPrice: 30000, confirmedInterval: "ONE_TIME", pay: "later" });
+    const opened = await CreateBranchAction({ name: "Zamalek", requestId: "req-owner-0003", confirmedPrice: 30000, confirmedInterval: "MONTHLY", pay: "later" });
     expect(opened.ok).toBe(true);
     if (!opened.ok) return;
     await state.prisma.store.update({ where: { id: ids.store }, data: { balance: 50000 } });
@@ -526,7 +526,8 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
     expect(a.renewed + b.renewed).toBe(1);
     let row = await state.prisma.branch.findUniqueOrThrow({ where: { id: branch.id } });
     expect(row.billingPeriods).toBe(2);
-    expect(row.paidUntil!.getTime()).toBe(start.getTime() + 30 * 86_400_000);
+    // Same date next month, like the store's monthly subscription.
+    expect(row.paidUntil).toEqual(new Date("2027-01-01T10:00:00Z"));
     expect(await state.prisma.branchCharge.count({ where: { branchId: branch.id } })).toBe(1);
 
     // Next month with no balance: stopped, nothing charged.
@@ -544,6 +545,43 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
     row = await state.prisma.branch.findUniqueOrThrow({ where: { id: branch.id } });
     expect(row).toMatchObject({ billingStatus: "ACTIVE", isActive: true, billingPeriods: 3 });
     expect(await state.prisma.branchCharge.count({ where: { branchId: branch.id } })).toBe(2);
+  });
+
+  it("3 days before a renewal the balance won't cover, the owner is warned once", async () => {
+    const { warnUpcomingBranchRenewals } = await import("@/lib/branches/billing");
+    const now = new Date();
+    const branch = await state.prisma.branch.create({
+      data: {
+        storeId: ids.store,
+        name: "Soon",
+        isActive: true,
+        billingStatus: "ACTIVE",
+        billingInterval: "MONTHLY",
+        billingPrice: 30000,
+        billingPeriods: 1,
+        paidUntil: new Date(now.getTime() + 2 * 86_400_000),
+      },
+    });
+    const warnings = () =>
+      state.prisma.notification.count({ where: { storeId: ids.store, type: "BRANCH_BILLING", data: { path: ["kind"], equals: "renewal_soon" } } });
+
+    // Enough balance: nothing to say.
+    await state.prisma.store.update({ where: { id: ids.store }, data: { balance: 1_000_000 } });
+    expect(await warnUpcomingBranchRenewals(now)).toBe(0);
+
+    // Short: one heads-up with the top-up link, and the next hourly runs stay quiet.
+    await state.prisma.store.update({ where: { id: ids.store }, data: { balance: 10000 } });
+    expect(await warnUpcomingBranchRenewals(now)).toBe(1);
+    expect(await warnUpcomingBranchRenewals(new Date(now.getTime() + 3_600_000))).toBe(0);
+    expect(await warnings()).toBe(1);
+    const note = await state.prisma.notification.findFirstOrThrow({ where: { storeId: ids.store, type: "BRANCH_BILLING" }, orderBy: { createdAt: "desc" } });
+    expect(note.message).toContain("Soon");
+    expect(note.href).toMatch(/^\/dashboard\/balance\/topup\?amount=\d+$/);
+
+    // Not another store's business.
+    expect(await state.prisma.notification.count({ where: { storeId: ids.otherStore, type: "BRANCH_BILLING" } })).toBe(0);
+    await state.prisma.branch.delete({ where: { id: branch.id } });
+    await state.prisma.store.update({ where: { id: ids.store }, data: { balance: 0 } });
   });
 
   it("the branches that existed before branch fees stay free and running", async () => {

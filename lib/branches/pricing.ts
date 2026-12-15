@@ -5,14 +5,17 @@
  *
  * Business rules that are configuration, not code (set on Vercel):
  * - BRANCH_PRICE_EGP — the price of one branch (default 300 EGP).
- * - BRANCH_BILLING_INTERVAL — ONE_TIME (paid once, default) or MONTHLY (every
- *   30 days from the store's balance, like the subscription).
+ * - BRANCH_BILLING_INTERVAL — MONTHLY (a subscription renewed on the same date
+ *   every month from the store's balance, like the store's own; default) or
+ *   ONE_TIME (paid once).
  * A branch keeps the price and interval it was opened with (`billingPrice`,
  * `billingInterval`), so changing them only affects branches opened later.
  */
 import { BranchBillingInterval, BranchBillingStatus } from "@prisma/client";
+import { addMonths } from "date-fns";
 
 export const DEFAULT_BRANCH_PRICE_EGP = 300;
+/** How far back a lapsed period still runs on from its old end (about one month). */
 export const BRANCH_PERIOD_DAYS = 30;
 /** A suspended monthly branch is retried automatically for this long, then it waits for the owner. */
 export const BRANCH_RETRY_DAYS = 7;
@@ -25,13 +28,13 @@ export type BranchPricing = { price: number; interval: BranchBillingInterval };
 export function branchPricing(env: Record<string, string | undefined> = process.env): BranchPricing {
   const egp = Number(env.BRANCH_PRICE_EGP);
   const price = Number.isFinite(egp) && egp >= 0 && egp <= 100_000 ? Math.round(egp * 100) : DEFAULT_BRANCH_PRICE_EGP * 100;
-  const interval = env.BRANCH_BILLING_INTERVAL?.trim().toUpperCase() === "MONTHLY" ? BranchBillingInterval.MONTHLY : BranchBillingInterval.ONE_TIME;
+  const interval = env.BRANCH_BILLING_INTERVAL?.trim().toUpperCase() === "ONE_TIME" ? BranchBillingInterval.ONE_TIME : BranchBillingInterval.MONTHLY;
   return { price, interval };
 }
 
-/** The end of a period that starts at `start` (null = paid once, never ends). */
+/** The end of a period that starts at `start`: one calendar month, as the store's monthly plan (null = paid once, never ends). */
 export function periodEnd(start: Date, interval: BranchBillingInterval): Date | null {
-  return interval === BranchBillingInterval.MONTHLY ? new Date(start.getTime() + BRANCH_PERIOD_DAYS * DAY) : null;
+  return interval === BranchBillingInterval.MONTHLY ? addMonths(start, 1) : null;
 }
 
 export type BranchBilling = {

@@ -3,32 +3,39 @@
 The marketing page at `/` (app/(welcome)/page.tsx). Apple-style: full-bleed
 sections alternating light / dark, one idea per section. Tokens and glass
 recipes live in `apple.css` (scoped under `.al`); the hero has its own
-`hero-name.css`.
+`hero-blueprint.css`.
 
-## Hero — the visitor's store name is the headline (HeroName.tsx, `hero-name.css`)
+## Hero — a blueprint on brand blue (HeroBlueprint.tsx, `hero-blueprint.css`)
 
-Picked 2026-12-09 from four live directions (field-dressed hero / this / split-flap order
-board / falling order pills) after HeroClaim was called "تقليدي جدا جدا". Centered:
-a muted h1 ("كل متجر كبير بدأ باسم."), then the name itself, huge (Cairo 800) in one
-brand-blue gradient (deep → primary → bright from where it starts, the `.hc-brand` ramp),
-then a pill, the CTA + "شوف الأسعار", and the trial note.
+Picked 2026-12-15 from rendered mockups (blue poster / blueprint / word reel / theme
+wall): the user asked to merge the poster and the blueprint, chose variant A, then asked
+for a smaller Casho arrow, a white navbar logo and "شغلك" instead of "بيزنسك". The only
+hero that isn't white: `#1447e6` in both themes (a touch deeper in dark), white ink.
 
-- **The name is the input.** A transparent `<input>` lies over the gradient span
-  (`.hn-show` › `.hn-name`); both share the font, so the real caret lands on the drawn
-  text. The span is shrunk to the width with `--hn-fit` (measured at full size in
-  `fit()`), so a long name never wraps or overflows. The fake blinking caret is
-  `.hn-show::after`, outside the gradient span (background-clip: text would hide it).
-- **Examples type themselves** (`name.examples`) until the line is focused, and again if
-  it's left empty. They never show an address or "available": the pill says
-  "دوس على الاسم واكتب اسم محلك". Only a name the visitor typed goes to
-  `checkStoreSlugAvailability`; the pill then shows checking / available + address /
-  taken + suggestion / invalid. Real slugs are `normalizeStoreSlug` (so «بيت الورد» →
-  `byt-alwrd`). Submitting goes to `/register?store=…` (RegisterForm `initialStoreName`).
-- **Behind it**: three rows of store names (`name.rows`) drift in opposite directions,
-  cleared around the name by a mask. Solid colours, not alpha (joined Arabic letters
-  overlap and alpha marks every join). Paused off screen.
-- Phones: the hero is up to a screen tall, the mask keeps the rows to the edges.
-- `HeroClaim` (claim bar, still uses `claim` copy), `HeroNumber` and `HeroGrow` /
+- **Copy** (copy `blueprint`): badge → /compare/shopify, a three-line h1
+  ("شغلك كله، / متركّب على / سيستم واحد." — the last line in `--hb-dim`), one line of
+  pitch, a white CTA + an outlined "شوف الأسعار", the trial note. A radial of the hero's
+  own blue sits behind the copy so the grid fades out under the words.
+- **The drawing**: five floors (shipping → payments → stock → till → online store),
+  CSS 3D (`rotateX(58deg) rotateZ(-45deg)`, each floor `translateZ(--z)`), white line art
+  on `--hb-face`; the top floor is white with blue ink. Dashed posts up the left and right
+  corners. Everything is in `em` on a 720 × 740 sheet whose font-size is `100cqw / 720`
+  of the figure, so it scales as one piece. A floor's left corner is at
+  (268, 610 − 0.848·z), which is where its callout's lead ends; callouts stay flush with
+  the lead (physical right) in both languages, and drop their notes under 480px.
+- **The Casho mark** (`/white-logo.svg`, 12% white) rises from under the building's foot.
+  It was larger and behind the callouts in the mockup; the user found that crowded.
+- **Sheet details**: a white grid (120 / 24 px), crop marks in the corners and a title
+  block (sheet / project / path) at the bottom on desktop ≥ 760px tall.
+- **Motion**: the h1 only moves (LCP); the floors spread from a closed stack bottom-first,
+  callouts follow, then the sheet floats ±6em. All off under reduced motion.
+- **Navbar**: the hero carries `.al-blue`; `AnimatedNavbarShell` adds `.al-nav-blue` while
+  it's beneath the bar → white text, the white mark (`.al-brand-mark-white` in
+  `NavbarBrand`), a white "ابدأ مجانًا", blue glass once scrolled. The Product flyout
+  (`.al-flyout`) keeps the page's own ink whatever the bar is tinted to.
+- Inline style values are rounded / stringified (`--i`, callout `top`): the browser
+  normalises long decimals and hydration compares strings.
+- `HeroName` (typed store name), `HeroClaim`, `HeroNumber` and `HeroGrow` /
   `GrowthBoard` are earlier heroes, kept unused for rollback.
 
 ## Tokens
@@ -63,7 +70,7 @@ own header, card or spacing style.
   line, the POS stage, the Sharks teaser and the final CTA.
 - **Rhythm**: sections alternate white (`.al-section`) and gray
   (`.al-section-surface`), black (`.al-dark`) for brand moments. Current order:
-  hero (white) → POS stage (black) → features (white) → themes (gray) →
+  hero (brand blue) → POS stage (black) → features (white) → themes (gray) →
   examples (white) → Sharks (black) → pricing (gray) → FAQ (white) → CTA (black).
 - **Tiles**: `.al-tile` is always the other tone of its section (gray on
   white, white on gray), so it needs no border or shadow. `.al-well` is a tray

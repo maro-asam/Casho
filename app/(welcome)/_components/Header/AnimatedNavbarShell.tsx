@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 export default function AnimatedNavbarShell({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(false);
+  const [onBlue, setOnBlue] = useState(false);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, restDelta: 0.001 });
 
@@ -20,6 +21,7 @@ export default function AnimatedNavbarShell({ children }: { children: React.Reac
       setScrolled(window.scrollY > 24);
       const beneath = document.elementsFromPoint(window.innerWidth / 2, 36);
       setOnDark(beneath.some((el) => el.closest(".al-dark")));
+      setOnBlue(beneath.some((el) => el.closest(".al-blue")));
     };
     onScroll();
     // Re-check once the page beneath has laid out (first paint can race this effect).
@@ -47,6 +49,7 @@ export default function AnimatedNavbarShell({ children }: { children: React.Reac
         "transition-[max-width,height,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
         scrolled ? "al-glass h-[52px] max-w-[1040px]" : "h-14 max-w-[1200px] bg-transparent",
         onDark && "al-nav-dark",
+        onBlue && "al-nav-blue",
       )}
     >
       {children}

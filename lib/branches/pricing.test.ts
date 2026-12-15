@@ -12,20 +12,21 @@ const branch = (over: Partial<BranchBilling> = {}): BranchBilling => ({
 });
 
 describe("branch price", () => {
-  it("defaults to 300 EGP once, in piasters", () => {
-    expect(branchPricing({})).toEqual({ price: 30000, interval: "ONE_TIME" });
+  it("defaults to a 300 EGP monthly subscription, in piasters", () => {
+    expect(branchPricing({})).toEqual({ price: 30000, interval: "MONTHLY" });
   });
 
   it("reads the price and interval from the environment, ignoring nonsense", () => {
-    expect(branchPricing({ BRANCH_PRICE_EGP: "450", BRANCH_BILLING_INTERVAL: "monthly" })).toEqual({ price: 45000, interval: "MONTHLY" });
+    expect(branchPricing({ BRANCH_PRICE_EGP: "450", BRANCH_BILLING_INTERVAL: "one_time" })).toEqual({ price: 45000, interval: "ONE_TIME" });
     expect(branchPricing({ BRANCH_PRICE_EGP: "-5" }).price).toBe(30000);
     expect(branchPricing({ BRANCH_PRICE_EGP: "abc" }).price).toBe(30000);
     expect(branchPricing({ BRANCH_PRICE_EGP: "0" }).price).toBe(0);
-    expect(branchPricing({ BRANCH_BILLING_INTERVAL: "weekly" }).interval).toBe("ONE_TIME");
+    expect(branchPricing({ BRANCH_BILLING_INTERVAL: "weekly" }).interval).toBe("MONTHLY");
   });
 
-  it("a monthly period is 30 days; a one-time payment never ends", () => {
-    expect(periodEnd(now, "MONTHLY")!.getTime() - now.getTime()).toBe(30 * DAY);
+  it("a monthly period ends on the same date next month; a one-time payment never ends", () => {
+    expect(periodEnd(now, "MONTHLY")).toEqual(new Date("2027-01-12T12:00:00Z"));
+    expect(periodEnd(new Date("2027-01-31T10:00:00Z"), "MONTHLY")).toEqual(new Date("2027-02-28T10:00:00Z"));
     expect(periodEnd(now, "ONE_TIME")).toBeNull();
   });
 });

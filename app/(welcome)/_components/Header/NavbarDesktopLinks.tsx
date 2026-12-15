@@ -62,7 +62,7 @@ function Lens() {
       layoutId="nav-lens"
       transition={SPRING}
       aria-hidden
-      className="absolute inset-0 rounded-full bg-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_0_0_0.5px_rgba(0,0,0,0.06)] dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+      className="al-nav-lens absolute inset-0 rounded-full bg-black/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.7),inset_0_0_0_0.5px_rgba(0,0,0,0.06)] dark:bg-white/10 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
     />
   );
 }
@@ -150,7 +150,7 @@ function ProductFlyout({
             className="absolute left-1/2 top-full z-50 w-[720px] -translate-x-1/2 pt-4"
           >
             {/* Solid surface: nested inside the navbar's backdrop-filter, a second blur can't reach the page. */}
-            <div className="grid grid-cols-[1fr_220px] gap-2 rounded-[28px] bg-white p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06] dark:bg-[#1c1c1e] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] dark:ring-white/10">
+            <div className="al-flyout grid grid-cols-[1fr_220px] gap-2 rounded-[28px] bg-white p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06] dark:bg-[#1c1c1e] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] dark:ring-white/10">
               <ul className="grid grid-cols-2 gap-1 p-1">
                 {product.items.map((item, i) => (
                   <motion.li

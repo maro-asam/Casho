@@ -76,6 +76,32 @@ const ar = {
     secondary: "شوف الأسعار",
     note: "تجربة مجانية 3 أيام · من غير بطاقة ائتمان",
   },
+  // Hero (HeroBlueprint.tsx): a blueprint on brand blue — the business as five floors of one building.
+  blueprint: {
+    badgeNew: "جديد",
+    badge: "انقل متجرك من شوبيفاي في دقايق",
+    title: ["شغلك كله،", "متركّب على", "سيستم واحد."],
+    subtitle: "المتجر والكاشير والمخزون والدفع والشحن أدوار في نفس المبنى. من أول طلب لحد الفرع التاني.",
+    cta: "افتح متجرك مجانًا",
+    secondary: "شوف الأسعار",
+    note: "تجربة مجانية 3 أيام · من غير بطاقة ائتمان",
+    figure:
+      "رسم هندسي لشغلك على كاشو، خمس أدوار فوق بعض: المتجر الأونلاين، الكاشير، المخزون، الدفع، والشحن.",
+    floors: {
+      store: { name: "المتجر الأونلاين", note: "ثيم على مقاس شغلك ودومين باسمك" },
+      pos: { name: "الكاشير", note: "باركود وفواتير وورديات في المحل" },
+      stock: { name: "المخزون", note: "واحد للمحل والأونلاين والفروع" },
+      pay: { name: "الدفع", note: "فودافون كاش وإنستاباي وفوري وكروت" },
+      ship: { name: "الشحن", note: "بوسطة وأرامكس لكل المحافظات" },
+    },
+    storeName: "بيت الورد",
+    payments: ["فودافون كاش", "إنستاباي", "فوري", "كارت"],
+    sheet: [
+      { label: "لوحة", value: "01" },
+      { label: "المشروع", value: "شغلك على كاشو" },
+      { label: "من", value: "أول طلب ← الفرع التاني" },
+    ],
+  },
   // Hero (HeroNumber.tsx): the headline, then today's sales as one giant live number.
   number: {
     badgeNew: "جديد",
@@ -401,6 +427,32 @@ const en: LandingCopy = {
     cta: "Claim it and start",
     secondary: "See pricing",
     note: "3-day free trial · No credit card",
+  },
+  blueprint: {
+    badgeNew: "New",
+    badge: "Move your store from Shopify in minutes",
+    title: ["Your business,", "all built on", "one system."],
+    subtitle:
+      "Online store, till, stock, payments and shipping are floors of one building. From your first order to your second branch.",
+    cta: "Open your store free",
+    secondary: "See pricing",
+    note: "3-day free trial · No credit card",
+    figure:
+      "A blueprint of your business on Casho, five floors stacked: the online store, the till, stock, payments and shipping.",
+    floors: {
+      store: { name: "Online store", note: "A theme that fits your trade, your own domain" },
+      pos: { name: "Till", note: "Barcodes, receipts and shifts in the shop" },
+      stock: { name: "Stock", note: "One count for the shop, online and branches" },
+      pay: { name: "Payments", note: "Vodafone Cash, InstaPay, Fawry and cards" },
+      ship: { name: "Shipping", note: "Bosta and Aramex to every governorate" },
+    },
+    storeName: "Beit El Ward",
+    payments: ["Vodafone Cash", "InstaPay", "Fawry", "Card"],
+    sheet: [
+      { label: "Sheet", value: "01" },
+      { label: "Project", value: "Your business on Casho" },
+      { label: "Path", value: "First order → second branch" },
+    ],
   },
   number: {
     badgeNew: "New",

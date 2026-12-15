@@ -152,14 +152,14 @@ export function NewBranchDialog({ pricing, triggerClassName }: { pricing: Branch
               <DialogTitle>{tr("تأكيد فتح «{0}»", name.trim())}</DialogTitle>
               <DialogDescription>
                 {pricing.interval === "MONTHLY"
-                  ? tr("بيتجدد من رصيدك كل ٣٠ يوم. لو الرصيد ما كفّاش التجديد الفرع بيتوقف لحد ما تشحن.")
+                  ? tr("اشتراك شهري بيتجدد من رصيدك في نفس اليوم كل شهر. هنفكّرك قبلها بـ ٣ أيام لو الرصيد مش مكفّي، ولو ما اتشحنش الفرع بيتوقف لحد ما تشحن.")
                   : tr("بتدفعها مرة واحدة والفرع يفضل شغال.")}
               </DialogDescription>
             </DialogHeader>
 
             <dl className="apple-rows overflow-hidden rounded-[14px] bg-(--fill-3) [--row-inset:16px]">
               <div className="flex items-center justify-between px-4 py-3 text-[15px]">
-                <dt>{tr("رسوم الفرع")}</dt>
+                <dt>{pricing.interval === "MONTHLY" ? tr("اشتراك الفرع") : tr("رسوم الفرع")}</dt>
                 <dd className="font-semibold tabular-nums">{priceLine(pricing.price, pricing.interval)}</dd>
               </div>
               <div className="flex items-center justify-between px-4 py-3 text-[15px]">
