@@ -278,5 +278,10 @@
  "مينفعش يتحذف: {0}": "Can't be deleted: {0}",
  "نص الزرار طويل، خليه كلمتين تلاتة.": "The button text is too long, keep it to two or three words.",
  "نوع الميزة غير صحيح": "Invalid feature type",
- "هذا الطلب ليس خاصًا بإزالة Powered by Casho": "This request isn't about removing Powered by Casho"
+ "هذا الطلب ليس خاصًا بإزالة Powered by Casho": "This request isn't about removing Powered by Casho",
+ "تغيير كلمة المرور للسوبر أدمن بس": "Only a super admin can change passwords",
+ "غيّر كلمة المرور بتاعتك من صفحة الأمان في إعدادات حسابك": "Change your own password from the security page in your account settings",
+ "اتغيرت كلمة المرور، والمستخدم هيدخل بيها من دلوقتي": "Password changed — the user signs in with it from now on",
+ "حصل خطأ أثناء تغيير كلمة المرور": "Something went wrong while changing the password",
+ "اتحذف متجر «{0}» وحساب صاحبه {1} نهائيًا — الإيميل ده يقدر يسجّل من جديد": "Store «{0}» and its owner's account {1} were deleted permanently — that email can sign up again"
 }

@@ -5,6 +5,8 @@ import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, requireSuperAdmin } from "@/actions/admin/admin-guard.actions";
 import { logSecurityEvent } from "@/lib/auth/security-log";
+import { hashPassword } from "@/lib/auth/password";
+import { passwordProblem } from "@/lib/team/rules";
 
 type ActionResult = { success: boolean; message: string };
 
@@ -86,5 +88,46 @@ export async function markUserEmailVerifiedAction(userId: string): Promise<Actio
   } catch (error) {
     console.error("markUserEmailVerifiedAction Error:", error);
     return { success: false, message: "حصل خطأ" };
+  }
+}
+
+/**
+ * Super-admin only: sets a new password on any account (a merchant locked out,
+ * a staff account, a test account). The old one can't be shown — only its
+ * argon2id hash is stored — so this replaces it. Every session is closed, so
+ * whoever had the account signs in again with the new password.
+ */
+export async function adminSetUserPasswordAction(userId: string, password: string): Promise<ActionResult> {
+  let admin;
+  try {
+    admin = await requireSuperAdmin();
+  } catch {
+    return { success: false, message: "تغيير كلمة المرور للسوبر أدمن بس" };
+  }
+
+  try {
+    const problem = passwordProblem(password);
+    if (problem) return { success: false, message: problem };
+    if (admin.id === userId) {
+      return { success: false, message: "غيّر كلمة المرور بتاعتك من صفحة الأمان في إعدادات حسابك" };
+    }
+
+    const target = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+    if (!target) return { success: false, message: "المستخدم مش موجود" };
+
+    const hash = await hashPassword(password);
+    const [, sessions] = await prisma.$transaction([
+      prisma.user.update({ where: { id: userId }, data: { password: hash, passwordAlgo: "argon2id" } }),
+      prisma.session.deleteMany({ where: { userId } }),
+      // Any reset link already emailed would overwrite the new password.
+      prisma.passwordResetToken.deleteMany({ where: { userId } }),
+    ]);
+    logSecurityEvent({ event: "PASSWORD_CHANGED", userId, metadata: { byAdminId: admin.id, sessionsClosed: sessions.count } });
+
+    revalidatePath(`/admin/users/${userId}`);
+    return { success: true, message: "اتغيرت كلمة المرور، والمستخدم هيدخل بيها من دلوقتي" };
+  } catch (error) {
+    console.error("adminSetUserPasswordAction Error:", error);
+    return { success: false, message: "حصل خطأ أثناء تغيير كلمة المرور" };
   }
 }

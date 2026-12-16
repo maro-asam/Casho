@@ -36,7 +36,7 @@ import {
 } from "../../_lib/format";
 import { AssignPlanDialog, BalanceForm, ExtendSubscriptionDialog } from "./_components/store-manage";
 import { adminDeleteStoreAction } from "@/actions/admin/admin-delete.actions";
-import { getStoreDeletionBlockers } from "@/lib/admin/deletion";
+import { getStoreDeletionBlockers, ownerDeletedWithStore } from "@/lib/admin/deletion";
 import { DangerDelete } from "../../_components/danger-delete";
 import { tr, bilingual } from "@/lib/i18n/dashboard";
 
@@ -98,7 +98,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
 
   if (!store) notFound();
 
-  const [gmv, plans, audit, deleteBlockers] = await Promise.all([
+  const [gmv, plans, audit, deleteBlockers, ownerGoesToo] = await Promise.all([
     prisma.order.aggregate({ where: { storeId: store.id, status: { not: "CANCELED" } }, _sum: { total: true } }),
     prisma.plan.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, name: true, monthlyPrice: true, yearlyPrice: true, isActive: true } }),
     prisma.planAuditLog.findMany({
@@ -108,6 +108,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
       select: { id: true, action: true, note: true, createdAt: true, actor: { select: { name: true, email: true } } },
     }),
     getStoreDeletionBlockers(store.id),
+    ownerDeletedWithStore(store.id, viewer.id, viewer.role === UserRole.SUPER_ADMIN),
   ]);
 
   const now = new Date();
@@ -447,7 +448,10 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
               tr("الفروع والمخزون ونقطة البيع والكوبونات والبانرات"),
               tr("ربط إنستجرام والدومين المخصص"),
               tr("صوره وملفاته المرفوعة (إلا اللي مستخدم في مكان تاني)"),
-              tr("حساب المالك بيفضل موجود"),
+              ownerGoesToo
+                ? tr("حساب المالك كمان (مالوش متاجر تانية) — وإيميله يقدر يسجّل من جديد")
+                : tr("حساب المالك بيفضل موجود"),
+              tr("حسابات الفريق اللي المتجر عملها"),
             ]}
             action={adminDeleteStoreAction.bind(null, store.id)}
             redirectTo="/admin/stores"

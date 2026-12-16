@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const tx = { marker: "tx" };
+const tx = { marker: "tx", store: { count: vi.fn(async () => 1) }, storeMember: { count: vi.fn(async () => 0) } };
 const prismaMock = {
   store: { findUnique: vi.fn() },
   user: { findUnique: vi.fn() },
@@ -20,6 +20,7 @@ vi.mock("@/lib/admin/deletion", () => ({
   getMoneySnapshot: vi.fn(async () => ({ balance: 5000, ledger: "TOPUP ×1 = 5000", commissions: 0, commissionsAmount: 0 })),
   getStoreDeletionBlockers: vi.fn(),
   getUserDeletionCheck: vi.fn(),
+  ownerDeletedWithStore: vi.fn(async () => null),
 }));
 
 const { requireAdmin } = await import("@/actions/admin/admin-guard.actions");
@@ -37,11 +38,33 @@ beforeEach(() => {
   vi.mocked(deletion.getUserDeletionCheck).mockResolvedValue({
     hardBlockers: [],
     blockers: ["متجر «Shop»: رصيده ٥٠ ج.م"],
+    accountBlockers: [],
     stores: [{ id: "s1", name: "Shop", slug: "shop", customDomain: null }],
   });
 });
 
 describe("adminDeleteStoreAction", () => {
+  it("deletes the owner's account with their only store, so the email can sign up again", async () => {
+    asRole("SUPER_ADMIN");
+    vi.mocked(deletion.ownerDeletedWithStore).mockResolvedValueOnce("owner1");
+    const res = await adminDeleteStoreAction("s1", "shop");
+    expect(res.success).toBe(true);
+    expect(deletion.deleteUserTree).toHaveBeenCalledWith(tx, "owner1");
+    expect(deletion.deleteStoreTree).not.toHaveBeenCalled();
+    expect(logSecurityEvent).toHaveBeenCalledWith(expect.objectContaining({ event: "ACCOUNT_DELETED" }));
+  });
+
+  it("keeps the owner when they got another store meanwhile", async () => {
+    asRole("SUPER_ADMIN");
+    vi.mocked(deletion.ownerDeletedWithStore).mockResolvedValueOnce("owner1");
+    tx.store.count.mockResolvedValueOnce(2);
+    const res = await adminDeleteStoreAction("s1", "shop");
+    expect(res.success).toBe(true);
+    expect(deletion.deleteUserTree).not.toHaveBeenCalled();
+    expect(deletion.deleteStoreTree).toHaveBeenCalledWith(tx, "s1");
+    expect(logSecurityEvent).not.toHaveBeenCalledWith(expect.objectContaining({ event: "ACCOUNT_DELETED" }));
+  });
+
   it("refuses an admin a store with money history", async () => {
     asRole("ADMIN");
     const res = await adminDeleteStoreAction("s1", "shop");
@@ -117,7 +140,7 @@ describe("adminDeleteUserAction", () => {
 
   it("never forces past hard blockers", async () => {
     asRole("SUPER_ADMIN");
-    vi.mocked(deletion.getUserDeletionCheck).mockResolvedValue({ hardBlockers: ["مينفعش تحذف حسابك إنت"], blockers: [], stores: [] });
+    vi.mocked(deletion.getUserDeletionCheck).mockResolvedValue({ hardBlockers: ["مينفعش تحذف حسابك إنت"], blockers: [], accountBlockers: [], stores: [] });
     const res = await adminDeleteUserAction("u1", "m@x.com", true);
     expect(res.success).toBe(false);
     expect(res.message).toContain("حسابك");

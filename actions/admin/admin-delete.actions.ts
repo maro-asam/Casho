@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/actions/admin/admin-guard.actions";
-import { deleteStoreTree, deleteUserTree, getMoneySnapshot, getStoreDeletionBlockers, getUserDeletionCheck } from "@/lib/admin/deletion";
+import { deleteStoreTree, deleteUserTree, getMoneySnapshot, getStoreDeletionBlockers, getUserDeletionCheck, ownerDeletedWithStore } from "@/lib/admin/deletion";
 import { logSecurityEvent } from "@/lib/auth/security-log";
 import { collectStoreMedia, queueMediaPurge } from "@/lib/media/cleanup";
 import { removeProjectDomain, vercelConfigured } from "@/lib/custom-domain/vercel";
@@ -50,21 +50,35 @@ export async function adminDeleteStoreAction(storeId: string, confirmSlug: strin
   if (!store) return { success: false, message: "المتجر مش موجود" };
   if (confirmSlug.trim() !== store.slug) return { success: false, message: "رابط المتجر اللي كتبته مش مطابق" };
 
+  // An owner left with nothing goes too, so the email is free to sign up again.
+  const ownerId = await ownerDeletedWithStore(store.id, admin.id, forced);
+  const owner = ownerId ? await prisma.user.findUnique({ where: { id: ownerId }, select: { email: true } }) : null;
+
   // Read before the rows go: the URLs are the only link from a file to its store.
   const [media, boughtDomains, money] = await Promise.all([
     collectStoreMedia([store.id]),
     registeredDomains([store.id]),
-    forced ? getMoneySnapshot([store.id]) : null,
+    forced ? getMoneySnapshot([store.id], ownerId ?? undefined) : null,
   ]);
 
+  let ownerDeleted = false;
   try {
     await prisma.$transaction(async (tx) => {
+      ownerDeleted = false;
       // Re-check inside the transaction: a top-up could have landed since the page loaded.
       if (!forced) {
         const blockers = await getStoreDeletionBlockers(store.id, tx);
         if (blockers.length) throw new BlockedError(blockers);
       }
-      await deleteStoreTree(tx, store.id);
+      // Re-checked here too: a store or a team membership added since keeps the account.
+      const ownerStillAlone =
+        ownerId &&
+        (await tx.store.count({ where: { userId: ownerId } })) === 1 &&
+        (await tx.storeMember.count({ where: { userId: ownerId } })) === 0;
+      if (ownerStillAlone) {
+        await deleteUserTree(tx, ownerId);
+        ownerDeleted = true;
+      } else await deleteStoreTree(tx, store.id);
     }, TX_OPTIONS);
   } catch (error) {
     if (error instanceof BlockedError) return { success: false, message: `مينفعش يتحذف: ${error.reasons.join("، ")}` };
@@ -84,12 +98,18 @@ export async function adminDeleteStoreAction(storeId: string, confirmSlug: strin
       ownerId: store.userId,
       mediaFiles: media.cloudinary.length + media.r2.length,
       forced,
+      ownerAccountDeleted: ownerDeleted,
       ...money,
     },
   });
+  if (ownerDeleted && owner) {
+    logSecurityEvent({ event: "ACCOUNT_DELETED", userId: admin.id, metadata: { deletedUserId: ownerId, email: owner.email, withStore: store.slug, forced } });
+  }
 
   revalidatePath("/admin", "layout");
-  return { success: true, message: `اتحذف متجر «${store.name}» نهائيًا` };
+  return ownerDeleted && owner
+    ? { success: true, message: `اتحذف متجر «${store.name}» وحساب صاحبه ${owner.email} نهائيًا — الإيميل ده يقدر يسجّل من جديد` }
+    : { success: true, message: `اتحذف متجر «${store.name}» نهائيًا` };
 }
 
 /**

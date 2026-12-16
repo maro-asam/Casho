@@ -1357,6 +1357,9 @@
   "٨ حروف على الأقل وفيها رقم": [
    "app/(merchant)/dashboard/team/[memberId]/_components/member-actions.tsx"
   ],
+  "٨ حروف على الأقل وفيها رقم.": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "٨ حروف على الأقل وفيها رقم. مش هتظهر تاني بعد الحفظ.": [
    "app/(merchant)/dashboard/team/new/new-member-form.tsx"
   ],
@@ -2667,6 +2670,7 @@
    "lib/store/permissions.ts"
   ],
   "إخفاء": [
+   "app/admin/_components/set-password.tsx",
    "app/(merchant)/_components/main/VerifyEmailNotice.tsx",
    "app/(merchant)/dashboard/abandoned-carts/_components/cart-row-actions.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
@@ -2965,6 +2969,9 @@
   ],
   "إضافة ميزة": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
+  ],
+  "إظهار": [
+   "app/admin/_components/set-password.tsx"
   ],
   "إظهار \"{0}\" في المتجر": [
    "app/(merchant)/dashboard/banners/_components/banner-active-switch.tsx"
@@ -3601,6 +3608,9 @@
   "ابعتله رسالة فيها لينك — يدوس ويأكّد أو يلغي من غير مكالمة.": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
+  "ابعتها لصاحب الحساب. مش هتظهر تاني بعد ما تقفل الشباك ده.": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "ابعتها للي بيظبطلك الدومين": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
@@ -3950,6 +3960,9 @@
   "اتعملت نسخة مخفية — عدّلها واظهرها": [
    "app/(merchant)/dashboard/banners/_components/banner-row-actions.tsx"
   ],
+  "اتغيرت كلمة المرور": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "اتفتح الواتساب — أول ما العميل يأكّد، الطلب هيتعلّم هنا": [
    "app/(merchant)/dashboard/orders/_components/whatsapp-confirm-button.tsx"
   ],
@@ -4038,6 +4051,9 @@
   ],
   "اتنسخ لينك الدعوة": [
    "app/(merchant)/dashboard/team/_components/invitation-row.tsx"
+  ],
+  "اتنسخت": [
+   "app/admin/_components/set-password.tsx"
   ],
   "اتنشر — العملاء شايفين الشكل الجديد دلوقتي 🎉": [
    "app/(merchant)/(builder)/builder/_components/BuilderContext.tsx"
@@ -4146,6 +4162,9 @@
   ],
   "احفظ المحتوى": [
    "app/admin/sharks/_components/story-controls.tsx"
+  ],
+  "احفظ كلمة المرور": [
+   "app/admin/_components/set-password.tsx"
   ],
   "احفظ وفعّل": [
    "app/(merchant)/dashboard/payment-methods/_components/manual-sheet.tsx"
@@ -5153,6 +5172,9 @@
   "اعمل لينك الدعوة": [
    "app/(merchant)/dashboard/team/new/new-member-form.tsx"
   ],
+  "اعمل واحدة": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "افتتحنا متجرنا الأونلاين 🎉 اطلب من هنا: {0}": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
@@ -6064,6 +6086,7 @@
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
   "البريد": [
+   "app/admin/_components/set-password.tsx",
    "app/admin/domains/_components/domain-settings-form.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
    "app/admin/users/[userId]/page.tsx",
@@ -10000,6 +10023,9 @@
   "انسخ رابط المتجر": [
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
   ],
+  "انسخ كلمة المرور": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "انسخ لينك التأكيد بس": [
    "app/(merchant)/dashboard/orders/_components/whatsapp-confirm-button.tsx"
   ],
@@ -11947,6 +11973,7 @@
    "app/admin/stores/[storeSlug]/page.tsx"
   ],
   "تغيير كلمة المرور": [
+   "app/admin/_components/set-password.tsx",
    "app/admin/_lib/format.ts"
   ],
   "تغييرات الباقة": [
@@ -12336,6 +12363,7 @@
    "app/(merchant)/dashboard/_components/overview/OverviewHeader.tsx"
   ],
   "تمام": [
+   "app/admin/_components/set-password.tsx",
    "app/(merchant)/dashboard/services/_components/RequestServiceDialog.tsx"
   ],
   "تمسح \"{0}\"؟": [
@@ -13235,6 +13263,9 @@
   "حساب المالك بيفضل موجود": [
    "app/admin/stores/[storeSlug]/page.tsx"
   ],
+  "حساب المالك كمان (مالوش متاجر تانية) — وإيميله يقدر يسجّل من جديد": [
+   "app/admin/stores/[storeSlug]/page.tsx"
+  ],
   "حساب انستجرام": [
    "app/(merchant)/dashboard/instagram/_components/ConnectionStatus.tsx"
   ],
@@ -13256,6 +13287,9 @@
   "حساب من المتجر": [
    "app/(merchant)/dashboard/team/page.tsx",
    "app/(merchant)/dashboard/team/[memberId]/page.tsx"
+  ],
+  "حسابات الفريق اللي المتجر عملها": [
+   "app/admin/stores/[storeSlug]/page.tsx"
   ],
   "حسابات بنفس الرقم أو الإيميل:": [
    "app/admin/leads/[leadId]/page.tsx"
@@ -14315,6 +14349,7 @@
   "رجوع": [
    "app/admin/_components/action-button.tsx",
    "app/admin/_components/danger-delete.tsx",
+   "app/admin/_components/set-password.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
    "app/(merchant)/pos/_components/ShiftModal.tsx",
    "app/admin/blog/_components/EditBlogForm.tsx",
@@ -18544,6 +18579,12 @@
   "كلمة المرور": [
    "lib/shipping/carriers.ts"
   ],
+  "كلمة المرور الجديدة": [
+   "app/admin/_components/set-password.tsx"
+  ],
+  "كلمة المرور القديمة متخزنة متشفّرة ومحدش يقدر يشوفها، فهنا بتحط واحدة جديدة مكانها. كل الأجهزة المفتوحة على الحساب هتخرج.": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "كلمة سر جديدة": [
    "app/(merchant)/dashboard/team/[memberId]/_components/member-actions.tsx"
   ],
@@ -18552,6 +18593,9 @@
   ],
   "كلمة مرور": [
    "app/admin/users/[userId]/page.tsx"
+  ],
+  "كلمة مرور جديدة للحساب": [
+   "app/admin/_components/set-password.tsx"
   ],
   "كلمة مرور مؤقتة": [
    "app/admin/sales/_components/sales-dialogs.tsx"
@@ -21747,6 +21791,9 @@
   "مقدرناش ننسخ، انسخه يدوي.": [
    "app/(merchant)/dashboard/orders/[id]/_components/copy-button.tsx"
   ],
+  "مقدرناش ننسخ، انسخها بإيدك": [
+   "app/admin/_components/set-password.tsx"
+  ],
   "مقدرناش نوصل لموقعك — اتأكد إن الرابط صح وإن الموقع شغال بـ HTTPS.": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
   ],
@@ -24271,6 +24318,9 @@
   "اتحذف متجر «{0}» نهائيًا": [
    "actions/admin/admin-delete.actions.ts"
   ],
+  "اتحذف متجر «{0}» وحساب صاحبه {1} نهائيًا — الإيميل ده يقدر يسجّل من جديد": [
+   "actions/admin/admin-delete.actions.ts"
+  ],
   "اتحظر {0} — مش هيقدر يطلب من متجرك تاني": [
    "actions/store/fraud.actions.ts"
   ],
@@ -24429,6 +24479,9 @@
   ],
   "اتغيرت كلمة السر واتقفلت كل الأجهزة اللي كان فاتح منها": [
    "actions/team/team.actions.ts"
+  ],
+  "اتغيرت كلمة المرور، والمستخدم هيدخل بيها من دلوقتي": [
+   "actions/admin/admin-users.actions.ts"
   ],
   "اتفصل الدومين. متجرك لسه شغّال على رابط كاشو.": [
    "actions/store/custom-domain.actions.ts"
@@ -26653,6 +26706,9 @@
   "تغيير الصلاحيات للسوبر أدمن بس": [
    "actions/admin/admin-users.actions.ts"
   ],
+  "تغيير كلمة المرور للسوبر أدمن بس": [
+   "actions/admin/admin-users.actions.ts"
+  ],
   "تفعيل الاشتراك (من الإدارة)": [
    "actions/admin/admin-store.actions.ts"
   ],
@@ -27215,6 +27271,9 @@
    "actions/admin/admin-store.actions.ts"
   ],
   "حصل خطأ أثناء تغيير الصلاحية": [
+   "actions/admin/admin-users.actions.ts"
+  ],
+  "حصل خطأ أثناء تغيير كلمة المرور": [
    "actions/admin/admin-users.actions.ts"
   ],
   "حصل خطأ أثناء حفظ إعدادات التصميم": [
@@ -27855,6 +27914,9 @@
   ],
   "عنوان InstaPay طويل أوي": [
    "actions/onboarding/onboarding.actions.ts"
+  ],
+  "غيّر كلمة المرور بتاعتك من صفحة الأمان في إعدادات حسابك": [
+   "actions/admin/admin-users.actions.ts"
   ],
   "غير متوفر": [
    "actions/services/services.actions.ts",
