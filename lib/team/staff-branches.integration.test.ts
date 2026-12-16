@@ -198,6 +198,24 @@ describe.skipIf(!hasPglite)("staff, permissions, transfers and branch fees (in-m
     expect(await state.prisma.user.count({ where: { email: "other-owner@example.com" } })).toBe(1);
   });
 
+  it("removing a store-made account gives its email back, so it can be made again", async () => {
+    const { CreateStaffAccountAction, RemoveMemberAction } = await import("@/actions/team/team.actions");
+    as(ids.owner);
+    const access = { role: "STORE_STAFF" as const, permissions: [], ...ALL };
+    const first = await CreateStaffAccountAction({ name: "Temp", email: "temp@example.com", password: "secret123", access });
+    expect(first.ok).toBe(true);
+    if (!first.ok) return;
+
+    expect((await RemoveMemberAction(first.memberId)).ok).toBe(true);
+    const old = await state.prisma.user.findFirstOrThrow({ where: { name: "Temp" } });
+    expect(old.email).not.toBe("temp@example.com");
+    expect(await state.prisma.session.count({ where: { userId: old.id } })).toBe(0);
+
+    const again = await CreateStaffAccountAction({ name: "Temp", email: "temp@example.com", password: "secret123", access });
+    expect(again.ok).toBe(true);
+    if (again.ok) await RemoveMemberAction(again.memberId);
+  });
+
   it("a member with team rights can't hand out permissions or branches they don't hold, or change themselves", async () => {
     const { CreateStaffAccountAction, UpdateMemberAccessAction } = await import("@/actions/team/team.actions");
     as(ids.owner);

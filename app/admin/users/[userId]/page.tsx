@@ -6,13 +6,14 @@ import { UserRole } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
 import { requireAdminPage } from "@/lib/admin/page-guard";
-import { markUserEmailVerifiedAction, revokeUserSessionsAction, setUserRoleAction } from "@/actions/admin/admin-users.actions";
+import { adminSetUserPasswordAction, markUserEmailVerifiedAction, revokeUserSessionsAction, setUserRoleAction } from "@/actions/admin/admin-users.actions";
 import { StatusText } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import { ActionButton } from "../../_components/action-button";
 import { BackLink, Fields, Panel, PanelEmpty, th, theadRow } from "../../_components/admin-ui";
 import { StatusMenu } from "../../_components/status-menu";
 import { DangerDelete } from "../../_components/danger-delete";
+import { SetPasswordButton } from "../../_components/set-password";
 import { adminDeleteUserAction } from "@/actions/admin/admin-delete.actions";
 import { getUserDeletionCheck } from "@/lib/admin/deletion";
 import { ROLE_META, SUBSCRIPTION_META, deviceLabel, fmtDate, fmtDateTime, fmtMoney, fmtRelative, securityEventMeta } from "../../_lib/format";
@@ -69,6 +70,7 @@ export default async function AdminUserPage({ params }: PageProps) {
   const activeSessions = user.sessions.filter((s) => s.expiresAt > now);
   const isSelf = viewer.id === user.id;
   const canEditRole = viewer.role === UserRole.SUPER_ADMIN && !isSelf && user.role !== UserRole.SALES;
+  const canSetPassword = viewer.role === UserRole.SUPER_ADMIN && !isSelf;
   const signIn = [user.password && tr("كلمة مرور"), user.googleId && "Google"].filter(Boolean).join(" + ") || "—";
   // Stores they work in as a team member (not owner).
   const memberships = user.storeMembers.filter((m) => !user.stores.some((s) => s.slug === m.store.slug));
@@ -93,6 +95,7 @@ export default async function AdminUserPage({ params }: PageProps) {
           ) : (
             <StatusText tone={ROLE_META[user.role].tone}>{ROLE_META[user.role].label}</StatusText>
           )}
+          {canSetPassword && <SetPasswordButton email={user.email} action={adminSetUserPasswordAction.bind(null, user.id)} />}
           {!isSelf && (
             <ActionButton
               action={revokeUserSessionsAction.bind(null, user.id)}

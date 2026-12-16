@@ -109,7 +109,22 @@ export async function deleteStoreTree(tx: Db, storeId: string) {
   await tx.domainRegistration.deleteMany({ where: byStore }); // stays at Vercel, auto-renew is off
   await tx.balanceTransaction.deleteMany({ where: byStore });
 
+  // Staff accounts this store made (/dashboard/team) belong to it: they can't
+  // sign in without it, and left behind they'd keep their emails taken. One
+  // that works in another store too, or owns one, stays (it just loses the link).
+  const staff = await tx.user.findMany({
+    where: {
+      managedByStoreId: storeId,
+      role: UserRole.USER,
+      stores: { none: {} },
+      storeMembers: { none: { storeId: { not: storeId } } },
+    },
+    select: { id: true },
+  });
+
   await tx.store.delete({ where: { id: storeId } }); // the rest cascades
+
+  for (const { id } of staff) await deleteUserTree(tx, id);
 }
 
 export type UserDeletionCheck = {
@@ -117,6 +132,8 @@ export type UserDeletionCheck = {
   hardBlockers: string[];
   /** Money / work history: blocks an admin, a super admin can force past it. */
   blockers: string[];
+  /** The part of `blockers` about the account itself, not its stores. */
+  accountBlockers: string[];
   stores: { id: string; name: string; slug: string; customDomain: string | null }[];
 };
 
@@ -134,7 +151,7 @@ export async function getUserDeletionCheck(userId: string, actorId: string): Pro
       referralTransactionReceived: { select: { id: true } },
     },
   });
-  if (!user) return { hardBlockers: [tr("الحساب مش موجود")], blockers: [], stores: [] };
+  if (!user) return { hardBlockers: [tr("الحساب مش موجود")], blockers: [], accountBlockers: [], stores: [] };
 
   const hardBlockers: string[] = [];
   if (user.id === actorId) hardBlockers.push(tr("مينفعش تحذف حسابك إنت"));
@@ -163,12 +180,38 @@ export async function getUserDeletionCheck(userId: string, actorId: string): Pro
     blockers.push(tr("ليه سجلات شغل (ورديات كاشير أو مخزون) في متجر تاجر تاني — في الحذف الإجباري بتتنقل لاسم صاحب المتجر ده"));
   }
 
+  const accountBlockers = [...blockers];
   for (const store of user.stores) {
     const reasons = await getStoreDeletionBlockers(store.id);
     if (reasons.length) blockers.push(tr("متجر «{0}»: {1}", store.name, reasons.join(currentLocale() === "ar" ? "، " : "; ")));
   }
 
-  return { hardBlockers, blockers, stores: user.stores };
+  return { hardBlockers, blockers, accountBlockers, stores: user.stores };
+}
+
+/**
+ * Deleting a store also deletes its owner's account when the account would be
+ * left with nothing: a plain merchant with no other store and no team
+ * membership. Otherwise the email stays taken and the person can't sign up
+ * again ("البريد مستخدم بالفعل"). Returns the owner's id when that applies.
+ * An account with its own money / work history stays unless the delete is a
+ * super admin's (`forced`); admins, reps and the actor themselves always stay.
+ */
+export async function ownerDeletedWithStore(storeId: string, actorId: string, forced: boolean): Promise<string | null> {
+  const store = await prisma.store.findUnique({ where: { id: storeId }, select: { userId: true } });
+  if (!store) return null;
+  const owner = await prisma.user.findUnique({
+    where: { id: store.userId },
+    select: { role: true, _count: { select: { stores: true, storeMembers: true } } },
+  });
+  if (!owner || owner.role !== UserRole.USER) return null;
+  if (owner._count.stores !== 1 || owner._count.storeMembers > 0) return null;
+
+  const check = await getUserDeletionCheck(store.userId, actorId);
+  if (check.hardBlockers.length) return null;
+  // The store's own blockers are the store delete's business; the account's keep it (unless forced).
+  if (!forced && check.accountBlockers.length) return null;
+  return store.userId;
 }
 
 /**

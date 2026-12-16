@@ -105,6 +105,11 @@ async function assertStoreBranches(db: Prisma.TransactionClient | typeof prisma,
   if (found !== branchIds.length) throw new TeamError("فرع مش تبع المتجر ده");
 }
 
+/** Placeholder address for a removed store-made account (`.invalid` never resolves, so nothing is ever sent there). */
+export function releasedEmail(userId: string): string {
+  return `removed.${userId}@released.casho.invalid`;
+}
+
 async function revokeSessions(db: Prisma.TransactionClient, userId: string) {
   await db.session.deleteMany({ where: { userId } });
 }
@@ -385,7 +390,15 @@ export async function removeMember(input: { storeId: string; actor: TeamActor; m
     assertManage(input.actor, row);
     await tx.storeMember.delete({ where: { id: row.id } });
     // The account stays (sales, shifts and logs keep their name); a staff account just can't sign in any more.
-    if (row.user.managedByStoreId === input.storeId) await revokeSessions(tx, row.userId);
+    if (row.user.managedByStoreId === input.storeId) {
+      await revokeSessions(tx, row.userId);
+      // …and gives its email back, so the person can sign up or be added again with it.
+      // Not when they still work in another store with it.
+      const elsewhere = await tx.storeMember.count({ where: { userId: row.userId } });
+      if (elsewhere === 0) {
+        await tx.user.update({ where: { id: row.userId }, data: { email: releasedEmail(row.userId), googleId: null } });
+      }
+    }
     await recordStoreAudit(
       {
         storeId: input.storeId,

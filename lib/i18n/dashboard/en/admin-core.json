@@ -757,5 +757,21 @@
  "مبلغ التحويل مش مطابق": "The transfer amount doesn't match",
  "مفيش تحويل بالرقم ده": "No transfer with this number",
  "الإيصال مش واضح": "The receipt isn't clear",
- "طلب مكرر": "Duplicate request"
+ "طلب مكرر": "Duplicate request",
+ "اتغيرت كلمة المرور": "Password changed",
+ "ابعتها لصاحب الحساب. مش هتظهر تاني بعد ما تقفل الشباك ده.": "Send it to the account owner. It won't be shown again once you close this window.",
+ "كلمة المرور الجديدة": "New password",
+ "اتنسخت": "Copied",
+ "انسخ كلمة المرور": "Copy password",
+ "تمام": "Done",
+ "كلمة مرور جديدة للحساب": "New password for this account",
+ "كلمة المرور القديمة متخزنة متشفّرة ومحدش يقدر يشوفها، فهنا بتحط واحدة جديدة مكانها. كل الأجهزة المفتوحة على الحساب هتخرج.": "The old password is stored as a one-way hash that nobody can read, so here you set a new one in its place. Every device signed in to the account will be signed out.",
+ "إخفاء": "Hide",
+ "إظهار": "Show",
+ "اعمل واحدة": "Generate",
+ "٨ حروف على الأقل وفيها رقم.": "At least 8 characters, including a number.",
+ "احفظ كلمة المرور": "Save password",
+ "مقدرناش ننسخ، انسخها بإيدك": "Couldn't copy — copy it by hand",
+ "حساب المالك كمان (مالوش متاجر تانية) — وإيميله يقدر يسجّل من جديد": "The owner's account too (no other stores) — their email can sign up again",
+ "حسابات الفريق اللي المتجر عملها": "Team accounts the store created"
 }
