@@ -1,6 +1,7 @@
 {
  "ui": {
   " — باقي {0} بس": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -20,6 +21,7 @@
    "app/store/[slug]/order/[orderId]/_components/ShipmentTracking.tsx"
   ],
   " · وفّر {0}٪": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/hendam/product/BuyForm.tsx",
@@ -56,6 +58,7 @@
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx"
   ],
   "· خلال {0}": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
@@ -81,6 +84,7 @@
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
   ],
   "· سعر الكمية": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
@@ -106,6 +110,7 @@
    "app/store/[slug]/_themes/medical/header/SearchBar.tsx"
   ],
   "». جرّب كلمة أبسط.": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
@@ -157,6 +162,7 @@
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx"
   ],
   "{0} — صورة {1}": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/classic/pdp/Gallery.tsx",
@@ -196,6 +202,7 @@
    "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "{0} أيام": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -274,6 +281,7 @@
   ],
   "{0} قسم": [
    "app/store/[slug]/_themes/arena/ui.tsx",
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/farha/categories/FarhaCategories.tsx",
    "app/store/[slug]/_themes/hendam/categories/HendamCategories.tsx",
    "app/store/[slug]/_themes/mawj/categories/MawjCategories.tsx",
@@ -291,6 +299,7 @@
    "app/store/[slug]/_themes/medical/sections/CategoryShelf.tsx"
   ],
   "{0} قطع أو أكتر": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/gym/product/BuyForm.tsx",
@@ -304,6 +313,7 @@
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "{0} قطعة": [
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCart.tsx",
    "app/store/[slug]/_themes/hendam/categories/HendamCategories.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
@@ -318,6 +328,9 @@
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
    "app/store/[slug]/_themes/riwaq/categories/RiwaqCategories.tsx",
    "app/store/[slug]/_themes/riwaq/home/Arcade.tsx"
+  ],
+  "{0} قطعة · من {1}": [
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx"
   ],
   "{0} قطعة في القسم ده": [
    "app/store/[slug]/_themes/riwaq/categories/RiwaqCategories.tsx"
@@ -347,6 +360,8 @@
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx"
   ],
   "{0} للقطعة": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
    "app/store/[slug]/_themes/classic/pdp/PurchasePanel.tsx",
@@ -418,6 +433,12 @@
    "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "{0} منتج": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
@@ -504,6 +525,7 @@
    "app/store/[slug]/_themes/farha/sections/GiftBoxes.tsx"
   ],
   "{0} يوم": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -535,6 +557,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "{0}–{1} قطعة": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
    "app/store/[slug]/_themes/classic/pdp/PurchasePanel.tsx",
    "app/store/[slug]/_themes/dune/product/BuyForm.tsx",
@@ -560,6 +583,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "{0}، الصفحة الرئيسية": [
+   "app/store/[slug]/_themes/beit/header/StoreMark.tsx",
    "app/store/[slug]/_themes/bunn/header/StoreMark.tsx",
    "app/store/[slug]/_themes/farha/header/StoreMark.tsx",
    "app/store/[slug]/_themes/hendam/header/StoreMark.tsx",
@@ -580,6 +604,7 @@
    "app/store/[slug]/_themes/classic/footer/ClassicFooter.tsx"
   ],
   "© {0} {1}. كل الحقوق محفوظة.": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/farha/footer/FarhaFooter.tsx",
    "app/store/[slug]/_themes/hendam/footer/HendamFooter.tsx",
@@ -640,6 +665,8 @@
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/arena/pdp/ArenaProduct.tsx",
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/dune/sections/Testimonials.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
@@ -692,6 +719,7 @@
   ],
   "أرقام الثقة": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -720,6 +748,7 @@
    "app/store/[slug]/_themes/qirat/product/QuickAdd.tsx"
   ],
   "أضف {0} للسلة": [
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/cello/product/CardActions.tsx",
    "app/store/[slug]/_themes/classic/product/QuickAddButton.tsx",
@@ -749,6 +778,9 @@
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "أضف للسلة": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
@@ -805,6 +837,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "أقل من {0}": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/dune/listing/FilterPanel.tsx",
@@ -833,6 +866,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "أكتر من {0}": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/dune/listing/FilterPanel.tsx",
@@ -869,6 +903,7 @@
   ],
   "أنا {0}.\n": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -920,6 +955,7 @@
    "app/store/[slug]/_themes/qirat/info/QiratInfo.tsx"
   ],
   "أهلًا بيك في {0}. اختار اللي يعجبك واطلبه بسهولة، وإحنا هنتواصل معاك نأكد كل التفاصيل.": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/mawj/info/MawjInfo.tsx",
    "app/store/[slug]/_themes/nesma/info/NesmaInfo.tsx"
   ],
@@ -976,6 +1012,7 @@
    "app/store/[slug]/_themes/market/sections/Editorial.tsx"
   ],
   "أول ما ينزل منتج جديد أو عرض، هنبعتلك.": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mawj/sections/Editorial.tsx",
    "app/store/[slug]/_themes/nesma/sections/Editorial.tsx"
   ],
@@ -1000,6 +1037,7 @@
   ],
   "إتمام الطلب": [
    "app/store/[slug]/checkout/page.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
@@ -1040,6 +1078,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "إحنا هنا": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/farha/info/FarhaInfo.tsx",
    "app/store/[slug]/_themes/hendam/info/HendamInfo.tsx",
@@ -1073,6 +1112,7 @@
   ],
   "إزالة": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -1093,6 +1133,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "إزالة {0}": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/dune/cart/CartDrawer.tsx",
@@ -1115,6 +1156,7 @@
    "app/store/[slug]/_themes/mada/product/CardActions.tsx"
   ],
   "إزالة فلتر {0}": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -1161,6 +1203,10 @@
    "app/store/[slug]/_components/offers/OfferHost.tsx",
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx",
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/beit/product/QuickView.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickView.tsx",
@@ -1221,6 +1267,7 @@
    "app/store/[slug]/_themes/stage/product/QuickView.tsx"
   ],
   "إغلاق البحث": [
+   "app/store/[slug]/_themes/beit/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
    "app/store/[slug]/_themes/farha/header/SearchSheet.tsx",
@@ -1238,6 +1285,7 @@
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
   ],
   "إغلاق السلة": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/dune/cart/CartDrawer.tsx",
@@ -1252,6 +1300,7 @@
    "app/store/[slug]/_themes/nesma/cart/CartDrawer.tsx"
   ],
   "إغلاق القائمة": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/cello/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/classic/header/MobileMenu.tsx",
@@ -1278,6 +1327,7 @@
    "app/store/[slug]/order/[orderId]/approve/ApproveOrderForm.tsx"
   ],
   "إلى": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx",
@@ -1329,6 +1379,8 @@
    "app/store/[slug]/_themes/dune/sections/Hero.tsx"
   ],
   "إيقاف العروض": [
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx",
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/farha/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/hendam/sections/HeroSlides.tsx",
@@ -1398,6 +1450,7 @@
   ],
   "ابحث في المتجر": [
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/classic/header/SearchCombobox.tsx",
@@ -1460,6 +1513,7 @@
    "app/store/[slug]/_themes/qirat/cart/WishlistDrawer.tsx"
   ],
   "ابعت المفضلة على واتساب": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/hendam/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
@@ -1467,6 +1521,7 @@
   ],
   "ابعت بالإيميل": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -1495,6 +1550,7 @@
   ],
   "ابعت على واتساب": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -1530,6 +1586,7 @@
   ],
   "ابعتلنا رسالة": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -1582,6 +1639,7 @@
    "app/store/[slug]/_themes/marsam/listing/MarsamListing.tsx"
   ],
   "اتأكد من الكتابة، أو جرّب اسم الخامة أو كلمة أبسط.": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/farha/listing/FarhaListing.tsx",
    "app/store/[slug]/_themes/hendam/listing/HendamListing.tsx",
    "app/store/[slug]/_themes/mawj/listing/MawjListing.tsx",
@@ -1601,6 +1659,7 @@
    "app/store/[slug]/_themes/mada/product/CardActions.tsx"
   ],
   "اتحفظت في المفضلة": [
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
    "app/store/[slug]/_themes/hendam/product/WishButton.tsx",
    "app/store/[slug]/_themes/mawj/product/WishButton.tsx",
@@ -1639,6 +1698,7 @@
    "app/store/[slug]/_themes/marsam/product/QuickAdd.tsx"
   ],
   "اتضافت": [
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/farha/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/hendam/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/mawj/product/QuickAdd.tsx",
@@ -1650,6 +1710,7 @@
    "app/store/[slug]/_themes/qirat/product/QuickAdd.tsx"
   ],
   "اتضافت للسلة: {0}": [
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/farha/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/mawj/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/nesma/product/QuickAdd.tsx"
@@ -1674,6 +1735,7 @@
    "app/store/[slug]/_themes/gym/sections/Calculator.tsx"
   ],
   "احفظ {0} في المفضلة": [
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
    "app/store/[slug]/_themes/hendam/product/WishButton.tsx",
    "app/store/[slug]/_themes/mawj/product/WishButton.tsx",
@@ -1689,12 +1751,14 @@
    "app/store/[slug]/_themes/qirat/product/WishButton.tsx"
   ],
   "احفظها في المفضلة": [
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
    "app/store/[slug]/_themes/hendam/product/WishButton.tsx",
    "app/store/[slug]/_themes/mawj/product/WishButton.tsx",
    "app/store/[slug]/_themes/nesma/product/WishButton.tsx"
   ],
   "اختار": [
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/gym/product/CardActions.tsx",
    "app/store/[slug]/_themes/market/product/Stepper.tsx",
@@ -1724,6 +1788,7 @@
    "app/store/[slug]/_themes/riwaq/pdp/Purchase.tsx"
   ],
   "اختار {0} الأول.": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/hendam/product/BuyForm.tsx",
@@ -1734,6 +1799,7 @@
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "اختار الاختيارات لـ {0}": [
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/farha/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/mawj/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/nesma/product/QuickAdd.tsx"
@@ -1875,6 +1941,7 @@
    "app/store/[slug]/_themes/farha/sections/Occasions.tsx"
   ],
   "اختار وأضف": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/hendam/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
@@ -2028,6 +2095,9 @@
   "اسأل المتجر على واتساب عن التغليف أو الكارت أو ميعاد التوصيل.": [
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx"
   ],
+  "اسأل المتجر على واتساب عن الخامة أو المقاس أو ميعاد التوصيل والتركيب.": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx"
+  ],
   "اسأل المتجر على واتساب عن الخامة أو المقاس أو ميعاد التوصيل.": [
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
    "app/store/[slug]/_themes/nesma/pdp/NesmaProduct.tsx"
@@ -2059,6 +2129,7 @@
   ],
   "استخدام": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -2088,6 +2159,7 @@
   ],
   "استخدم نقاط المكافآت": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -2108,6 +2180,7 @@
   ],
   "استخدمت {0} نقطة": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -2180,6 +2253,7 @@
   "اسمك": [
    "components/storefront/popup-view.tsx",
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -2221,6 +2295,7 @@
    "app/store/[slug]/products/[productSlug]/page.tsx"
   ],
   "اشتري أكتر ووفّر": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/hendam/product/BuyForm.tsx",
@@ -2241,6 +2316,7 @@
    "app/store/[slug]/_themes/riwaq/pdp/Purchase.tsx"
   ],
   "اشتري دلوقتي": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/gym/product/BuyForm.tsx",
    "app/store/[slug]/_themes/hendam/product/BuyForm.tsx",
@@ -2269,6 +2345,7 @@
   ],
   "اضغط هنا واحكي قصة متجرك.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2285,6 +2362,7 @@
   ],
   "اضغط هنا واكتب أرقامك الحقيقية.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2301,6 +2379,7 @@
   ],
   "اضغط هنا واكتب عروضك.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/hendam/home/HendamHome.tsx",
@@ -2313,6 +2392,7 @@
   ],
   "اضغط هنا واكتب عنوان وفقرة.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2325,6 +2405,7 @@
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
   "اضغط هنا واكتب مميزات متجرك.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2339,6 +2420,7 @@
   "اضغط هنا وحط صورتك وكلامك.": [
    "app/store/[slug]/_themes/shared/home-block-placeholder.tsx",
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2352,6 +2434,7 @@
   ],
   "اضغط هنا وضيف آراء عملائك.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -2397,6 +2480,7 @@
   ],
   "اعرف أكتر": [
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/dune/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mada/sections/Merch.tsx",
    "app/store/[slug]/_themes/market/sections/Editorial.tsx",
@@ -2465,6 +2549,7 @@
    "app/store/[slug]/_themes/classic/header/MobileSearch.tsx"
   ],
   "اكتب اسم المنتج اللي بتدوّر عليه.": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
    "app/store/[slug]/_themes/market/header/SearchBar.tsx",
@@ -2490,6 +2575,7 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "اكتب الكود": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
@@ -2514,6 +2600,7 @@
    "app/store/[slug]/_themes/classic/cart/ClassicCheckout.tsx"
   ],
   "اكتب بياناتك والمتجر هيتواصل معاك يأكد الطلب.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/dune/cart/DuneCheckout.tsx",
@@ -2543,6 +2630,7 @@
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx"
   ],
   "اكتب رقم الطلب والموبايل اللي طلبت بيه، وتابع طلبك خطوة بخطوة.": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -2569,6 +2657,7 @@
   ],
   "اكتب سؤالك أو استفسارك…": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -2615,6 +2704,10 @@
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
   ],
   "اكتشف المجموعة": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCheckout.tsx",
@@ -2679,6 +2772,10 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "الأقسام": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
@@ -2751,6 +2848,7 @@
   ],
   "الأكثر طلبًا": [
    "app/store/[slug]/_themes/arena/sections/Games.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx",
@@ -2771,6 +2869,7 @@
    "app/store/[slug]/_themes/arena/ui.tsx",
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx",
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/cello/home/CelloHome.tsx",
    "app/store/[slug]/_themes/classic/home/ClassicHome.tsx",
@@ -2812,6 +2911,7 @@
    "app/store/[slug]/_themes/marsam/product/BuyForm.tsx"
   ],
   "الألوان المتاحة": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
    "app/store/[slug]/_themes/mawj/ui.tsx",
@@ -2834,6 +2934,7 @@
    "app/store/[slug]/order/[orderId]/page.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -2876,6 +2977,7 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "الاختيارات": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/farha/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/gym/listing/FilterPanel.tsx",
@@ -2890,6 +2992,9 @@
   "الارتفاع": [
    "app/store/[slug]/_themes/bunn/pdp/Passport.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx"
+  ],
+  "الارتفاع الكلي": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
   ],
   "الاسم": [
    "app/store/[slug]/order/[orderId]/page.tsx"
@@ -2934,6 +3039,8 @@
    "app/store/[slug]/_themes/arena/sections/BannerSlider.tsx"
   ],
   "البحث": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
@@ -2971,6 +3078,7 @@
    "app/store/[slug]/_themes/riwaq/header/SearchOverlay.tsx"
   ],
   "البحث في المتجر": [
+   "app/store/[slug]/_themes/beit/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/farha/header/SearchSheet.tsx",
    "app/store/[slug]/_themes/hendam/header/SearchSheet.tsx",
@@ -2982,6 +3090,7 @@
    "app/store/[slug]/_themes/stage/header/SearchSheet.tsx"
   ],
   "البحث مش شغال دلوقتي، جرّب تاني.": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
@@ -3003,6 +3112,8 @@
    "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx"
   ],
   "البراند": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
@@ -3036,6 +3147,7 @@
   ],
   "البريد الإلكتروني": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -3064,6 +3176,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "التالي": [
+   "app/store/[slug]/_themes/beit/product/Rail.tsx",
    "app/store/[slug]/_themes/bunn/product/Rail.tsx",
    "app/store/[slug]/_themes/cello/product/Rail.tsx",
    "app/store/[slug]/_themes/farha/product/Rail.tsx",
@@ -3088,6 +3201,7 @@
    "app/store/[slug]/_themes/bunn/ui.tsx"
   ],
   "الترتيب:": [
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/farha/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/hendam/listing/ListingControls.tsx",
@@ -3122,6 +3236,7 @@
   ],
   "التصنيفات": [
    "app/store/[slug]/categories/page.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/cello/categories/CelloCategories.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
@@ -3176,6 +3291,7 @@
    "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "التفاصيل": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
@@ -3199,6 +3315,7 @@
    "app/store/[slug]/_themes/mada/pdp/MadaProduct.tsx"
   ],
   "التقييم {0} من ٥": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/dune/ui.tsx",
@@ -3239,6 +3356,7 @@
   ],
   "التوصيل": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
@@ -3259,6 +3377,7 @@
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
   "التوصيل مجاني على طلبك.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCart.tsx",
@@ -3269,6 +3388,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "التوصيل من {0}": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -3282,6 +3402,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "التوفر": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/dune/listing/FilterPanel.tsx",
@@ -3299,6 +3420,7 @@
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
   ],
   "الجديد": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
@@ -3309,6 +3431,7 @@
    "app/store/[slug]/_themes/stage/header/StageHeader.tsx"
   ],
   "الجديد يوصلك الأول": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mawj/sections/Editorial.tsx",
    "app/store/[slug]/_themes/nesma/sections/Editorial.tsx"
   ],
@@ -3364,6 +3487,9 @@
   "الحكاية من الأول.": [
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
+  "الخامة": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
+  ],
   "الخامة والعناية": [
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx"
   ],
@@ -3373,6 +3499,7 @@
   "الخصم": [
    "lib/notifications/email/layout.ts",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -3394,6 +3521,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "الخطوة الأخيرة": [
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCheckout.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCheckout.tsx",
@@ -3444,6 +3572,12 @@
   ],
   "الرئيسية": [
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
@@ -3566,6 +3700,7 @@
   ],
   "الرجوع للرئيسية": [
    "app/store/[slug]/_themes/arena/states.tsx",
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/cello/states.tsx",
    "app/store/[slug]/_themes/classic/states.tsx",
@@ -3594,6 +3729,7 @@
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
   "السابق": [
+   "app/store/[slug]/_themes/beit/product/Rail.tsx",
    "app/store/[slug]/_themes/bunn/product/Rail.tsx",
    "app/store/[slug]/_themes/cello/product/Rail.tsx",
    "app/store/[slug]/_themes/farha/product/Rail.tsx",
@@ -3614,6 +3750,7 @@
    "app/store/[slug]/_themes/market/pdp/MarketProduct.tsx"
   ],
   "السعر": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx",
@@ -3634,6 +3771,7 @@
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
   ],
   "السعر بعد الخصم:": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/dune/ui.tsx",
@@ -3652,6 +3790,7 @@
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
   "السعر قبل الخصم:": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/classic/ui.tsx",
@@ -3697,6 +3836,7 @@
    "app/store/[slug]/_themes/market/lib/market.ts"
   ],
   "السلام عليكم، عايز أعرف كل جديد {0} أول بأول.": [
+   "app/store/[slug]/_themes/beit/lib/beit.ts",
    "app/store/[slug]/_themes/bunn/lib/coffee.ts",
    "app/store/[slug]/_themes/farha/lib/farha.ts",
    "app/store/[slug]/_themes/hendam/lib/hendam.ts",
@@ -3709,6 +3849,7 @@
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
   "السلام عليكم، عندي استفسار عن: {0}": [
+   "app/store/[slug]/_themes/beit/lib/beit.ts",
    "app/store/[slug]/_themes/farha/lib/farha.ts",
    "app/store/[slug]/_themes/gym/lib/coach.ts",
    "app/store/[slug]/_themes/hendam/lib/hendam.ts",
@@ -3743,6 +3884,11 @@
    "app/store/[slug]/cart/page.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
@@ -3815,6 +3961,7 @@
    "app/store/[slug]/_themes/marsam/header/MarsamHeader.tsx"
   ],
   "السلة، فيها {0} منتج": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/cello/header/CelloHeader.tsx",
    "app/store/[slug]/_themes/classic/header/ClassicHeader.tsx",
    "app/store/[slug]/_themes/dune/header/DuneHeader.tsx",
@@ -3857,6 +4004,7 @@
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
   ],
   "الشحن وأكواد الخصم بتتحسب في السلة وصفحة الدفع.": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
@@ -3871,6 +4019,7 @@
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx"
   ],
   "الشحن والاستبدال": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
@@ -3923,6 +4072,7 @@
   ],
   "الصفحات": [
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -3942,6 +4092,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "الصفحة {0}": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -3961,6 +4112,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "الصفحة التالية": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -3979,6 +4131,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "الصفحة السابقة": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -4004,6 +4157,7 @@
   ],
   "الصفحة دي مش موجودة": [
    "app/store/[slug]/_themes/arena/states.tsx",
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/cello/states.tsx",
    "app/store/[slug]/_themes/classic/states.tsx",
@@ -4023,6 +4177,8 @@
    "app/store/[slug]/_themes/stage/states.tsx"
   ],
   "الصورة {0}": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
+   "app/store/[slug]/_themes/beit/product/QuickView.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickView.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
@@ -4056,6 +4212,7 @@
    "app/store/[slug]/_themes/stage/product/QuickView.tsx"
   ],
   "الصورة التالية": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/classic/pdp/Gallery.tsx",
@@ -4074,6 +4231,7 @@
    "app/store/[slug]/_themes/stage/pdp/Gallery.tsx"
   ],
   "الصورة السابقة": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/classic/pdp/Gallery.tsx",
@@ -4093,6 +4251,9 @@
   ],
   "الصورة جاهزة": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "الضمان": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
   ],
   "الطحنة": [
    "app/store/[slug]/_themes/bunn/ui.tsx",
@@ -4121,7 +4282,12 @@
   "الطول الأشهر للسلاسل الرفيعة والدلّايات": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
+  "العرض": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
+  ],
   "العرض {0}: {1}": [
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx",
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/farha/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/hendam/sections/HeroSlides.tsx",
@@ -4174,6 +4340,9 @@
    "app/store/[slug]/_themes/gym/sections/HeroSlider.tsx",
    "app/store/[slug]/_themes/medical/sections/HeroSlider.tsx"
   ],
+  "العمق": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
+  ],
   "العملاء بيقولوا إيه": [
    "app/store/[slug]/_themes/dune/sections/Testimonials.tsx",
    "app/store/[slug]/_themes/mada/sections/Merch.tsx"
@@ -4195,6 +4364,7 @@
    "app/store/[slug]/order/[orderId]/success/page.tsx"
   ],
   "الفلاتر": [
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/cello/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -4223,6 +4393,7 @@
   ],
   "القائمة": [
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/cello/header/DrawerMenu.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
@@ -4236,6 +4407,7 @@
    "app/store/[slug]/_themes/stage/header/StageHeader.tsx"
   ],
   "القائمة الرئيسية": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/cello/header/CelloHeader.tsx",
    "app/store/[slug]/_themes/cello/header/DrawerMenu.tsx",
@@ -4266,6 +4438,7 @@
    "app/store/[slug]/_themes/qirat/product/WishButton.tsx"
   ],
   "القسم": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
@@ -4288,6 +4461,7 @@
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
   "القسم ده فاضي دلوقتي": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/farha/categories/FarhaCategories.tsx",
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
@@ -4350,6 +4524,8 @@
   ],
   "الكل": [
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
@@ -4387,6 +4563,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "الكمية": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
@@ -4411,6 +4588,7 @@
   ],
   "الكمية {0}": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -4472,6 +4650,7 @@
   ],
   "اللون": [
    "app/store/[slug]/_components/offers/offer-ui.tsx",
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -4552,6 +4731,7 @@
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx"
   ],
   "المتجر بيأكد معاك الطلب وميعاد التوصيل قبل الشحن.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCart.tsx",
@@ -4562,6 +4742,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "المتجر بيأكد معاك قبل الشحن": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -4591,6 +4772,8 @@
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
   ],
   "المتجر بيجهز منتجاته دلوقتي. ارجع تاني قريب.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/cello/home/CelloHome.tsx",
    "app/store/[slug]/_themes/classic/home/ClassicHome.tsx",
@@ -4634,6 +4817,7 @@
   ],
   "المتجر لسه مضافش وسيلة تواصل": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -4657,6 +4841,7 @@
   ],
   "المتجر لسه مفعّلش طريقة دفع. جرب تاني بعد شوية أو كلّم المتجر.": [
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/dune/cart/DuneCheckout.tsx",
@@ -4676,6 +4861,7 @@
   ],
   "المتجر مقفول مؤقتًا": [
    "app/store/[slug]/_themes/arena/states.tsx",
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/cello/states.tsx",
    "app/store/[slug]/_themes/classic/states.tsx",
@@ -4700,6 +4886,7 @@
   ],
   "المتجر هيتواصل معاك على رقمك بعد ما تطلب.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -4728,6 +4915,8 @@
    "app/store/[slug]/_themes/shared/pause/StorePauseDetails.tsx"
   ],
   "المتوفر حالًا": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
@@ -4762,6 +4951,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "المتوفر حالًا بس": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/dune/listing/FilterPanel.tsx",
@@ -4780,6 +4970,7 @@
   ],
   "المجموع": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/gym/cart/CartDrawer.tsx",
@@ -4794,6 +4985,7 @@
   ],
   "المجموع الفرعي": [
    "lib/notifications/email/layout.ts",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
@@ -4819,6 +5011,10 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "المجموعات": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
@@ -4848,6 +5044,7 @@
    "app/store/[slug]/_themes/qirat/sections/Cameos.tsx"
   ],
   "المجموعة": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/farha/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/hendam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mawj/listing/FilterPanel.tsx",
@@ -4861,6 +5058,7 @@
    "app/store/[slug]/_themes/qirat/categories/QiratCategories.tsx"
   ],
   "المجموعة فيها": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
    "app/store/[slug]/_themes/nesma/pdp/NesmaProduct.tsx"
   ],
@@ -4868,6 +5066,7 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "المحتويات": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
    "app/store/[slug]/_themes/nesma/pdp/NesmaProduct.tsx"
   ],
@@ -4915,6 +5114,9 @@
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
   "المفضلة": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
@@ -4932,6 +5134,7 @@
    "app/store/[slug]/_themes/nesma/product/WishButton.tsx"
   ],
   "المفضلة، فيها {0}": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
    "app/store/[slug]/_themes/mada/header/MadaHeader.tsx",
@@ -4939,6 +5142,7 @@
    "app/store/[slug]/_themes/nesma/header/NesmaHeader.tsx"
   ],
   "المفضلة{0}": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
    "app/store/[slug]/_themes/mawj/header/MawjHeader.tsx",
@@ -4946,6 +5150,7 @@
   ],
   "المقاس": [
    "app/store/[slug]/_components/offers/offer-ui.tsx",
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
@@ -4956,6 +5161,7 @@
    "app/store/[slug]/_themes/shared/commerce.ts",
    "app/store/[slug]/_themes/stage/ui.tsx",
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx",
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
    "app/store/[slug]/_themes/classic/pdp/PurchasePanel.tsx",
@@ -4974,6 +5180,7 @@
    "app/store/[slug]/_themes/riwaq/pdp/Purchase.tsx"
   ],
   "المقاس {0}": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/farha/listing/FarhaListing.tsx",
    "app/store/[slug]/_themes/hendam/listing/HendamListing.tsx",
    "app/store/[slug]/_themes/mawj/listing/MawjListing.tsx",
@@ -4997,6 +5204,7 @@
    "app/store/[slug]/_themes/shared/track/TrackedOrderView.tsx"
   ],
   "المقاسات": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
@@ -5067,6 +5275,7 @@
    "app/store/[slug]/_themes/maximize/product/BuyForm.tsx"
   ],
   "المنتج ده خلص دلوقتي. احفظه في المفضلة، أو اسأل المتجر عن ميعاد رجوعه.": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/mawj/product/BuyForm.tsx",
    "app/store/[slug]/_themes/nesma/product/BuyForm.tsx"
   ],
@@ -5079,6 +5288,7 @@
    "app/store/[slug]/_themes/stage/product/BuyForm.tsx"
   ],
   "المنتج ده مش متاح دلوقتي.": [
+   "app/store/[slug]/_themes/beit/product/QuickView.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickView.tsx",
    "app/store/[slug]/_themes/cello/product/QuickView.tsx",
    "app/store/[slug]/_themes/dune/product/QuickView.tsx",
@@ -5112,6 +5322,7 @@
    "app/store/[slug]/_themes/mada/listing/MadaListing.tsx"
   ],
   "المنتجات اللي تختارها هتستناك هنا.": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/nesma/cart/CartDrawer.tsx"
   ],
@@ -5121,6 +5332,7 @@
   ],
   "المنتجات المميزة": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
@@ -5137,6 +5349,7 @@
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx"
   ],
   "المنتجات جاية قريب": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/cello/home/CelloHome.tsx",
    "app/store/[slug]/_themes/classic/home/ClassicHome.tsx",
    "app/store/[slug]/_themes/dune/home/DuneHome.tsx",
@@ -5154,6 +5367,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "المنتجات في السلة": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -5221,6 +5435,7 @@
    "app/store/[slug]/_themes/farha/sections/Occasions.tsx"
   ],
   "النوع": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
@@ -5286,6 +5501,7 @@
    "app/store/[slug]/_themes/hendam/pdp/SizeGuide.tsx"
   ],
   "الوصف": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
@@ -5318,6 +5534,7 @@
   ],
   "الوقت المتبقي على نهاية العرض": [
    "app/store/[slug]/_themes/arena/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/beit/sections/Countdown.tsx",
    "app/store/[slug]/_themes/bunn/sections/Countdown.tsx",
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/farha/sections/Countdown.tsx",
@@ -5369,6 +5586,7 @@
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx"
   ],
   "باقي {0} بس": [
+   "app/store/[slug]/_themes/beit/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/farha/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/gym/sections/ProductRow.tsx",
@@ -5393,6 +5611,7 @@
   ],
   "بانر مخصص": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -5433,6 +5652,7 @@
    "app/store/[slug]/_themes/riwaq/header/RiwaqHeader.tsx"
   ],
   "بحثت عن": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
@@ -5486,6 +5706,7 @@
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx"
   ],
   "بعد ما تبعت الطلب، المتجر هيتواصل معاك يأكد البيانات وميعاد التوصيل.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/dune/cart/DuneCart.tsx",
@@ -5567,6 +5788,7 @@
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx"
   ],
   "بياناتك بتروح للمتجر بس عشان يوصلك الطلب.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/dune/cart/DuneCheckout.tsx",
@@ -5637,6 +5859,7 @@
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx"
   ],
   "تابع الجديد على واتساب": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/farha/sections/Editorial.tsx",
    "app/store/[slug]/_themes/hendam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mawj/sections/Editorial.tsx",
@@ -5653,6 +5876,7 @@
   "تابعنا": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -5697,6 +5921,10 @@
    "lib/notifications/email/order-emails.ts",
    "app/store/[slug]/track/page.tsx",
    "app/store/[slug]/_themes/arena/footer/ArenaFooter.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
@@ -5831,6 +6059,7 @@
    "app/store/[slug]/_themes/classic/footer/ClassicFooter.tsx"
   ],
   "تسوّق": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
    "app/store/[slug]/_themes/cello/header/CelloHeader.tsx",
@@ -5874,6 +6103,9 @@
   ],
   "تسوق الآن": [
    "app/store/[slug]/_components/sections/HeroBannerSection.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/sections/Hero.tsx",
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/classic/home/ClassicHome.tsx",
    "app/store/[slug]/_themes/mawj/info/MawjInfo.tsx",
    "app/store/[slug]/_themes/mawj/sections/Hero.tsx",
@@ -5897,6 +6129,9 @@
   "تسوّق الباقات": [
    "app/store/[slug]/_themes/arena/sections/Hero.tsx"
   ],
+  "تسوّق القطع": [
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx"
+  ],
   "تسوّق الكل": [
    "app/store/[slug]/_themes/stage/sections/Hero.tsx"
   ],
@@ -5906,6 +6141,7 @@
    "app/store/[slug]/_themes/hendam/sections/HeroSlides.tsx"
   ],
   "تسوّق المجموعات": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mawj/sections/Editorial.tsx",
    "app/store/[slug]/_themes/nesma/sections/Editorial.tsx"
   ],
@@ -5934,6 +6170,10 @@
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
+  ],
+  "تسوّق بالأوضة": [
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx",
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx"
   ],
   "تسوّق بالقسم": [
    "app/store/[slug]/_themes/gym/sections/CategoryShelf.tsx"
@@ -5968,6 +6208,7 @@
    "app/store/[slug]/_components/sections/CollectionsPreviewSection.tsx"
   ],
   "تسوّق دلوقتي": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/farha/sections/Editorial.tsx",
    "app/store/[slug]/_themes/gym/sections/Editorial.tsx",
@@ -6005,6 +6246,8 @@
    "app/store/[slug]/_themes/dune/sections/Hero.tsx"
   ],
   "تشغيل العروض": [
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx",
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/farha/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/hendam/sections/HeroSlides.tsx",
@@ -6030,6 +6273,8 @@
    "app/store/[slug]/_themes/mada/sections/CategoryTiles.tsx"
   ],
   "تصفّح الأقسام": [
+   "app/store/[slug]/_themes/beit/sections/Hero.tsx",
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/farha/sections/Hero.tsx",
    "app/store/[slug]/_themes/farha/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/gym/header/SearchBar.tsx",
@@ -6164,6 +6409,7 @@
   ],
   "تطبيق": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -6208,6 +6454,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCheckout.tsx"
   ],
   "تعديل السلة": [
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCheckout.tsx",
@@ -6271,6 +6518,7 @@
    "app/store/[slug]/_themes/qirat/categories/QiratCategories.tsx"
   ],
   "تقدر تتصفح كل المنتجات مباشرةً.": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/cello/categories/CelloCategories.tsx",
    "app/store/[slug]/_themes/classic/categories/ClassicCategories.tsx",
@@ -6293,6 +6541,7 @@
    "app/store/[slug]/_themes/classic/pdp/PurchasePanel.tsx"
   ],
   "تقدر تسأل عن أي تفصيلة قبل ما توصلك": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -6312,6 +6561,9 @@
   ],
   "تقليل الكمية": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
@@ -6379,6 +6631,7 @@
    "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "تكبير الصورة {0}": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/dune/pdp/Gallery.tsx",
@@ -6396,6 +6649,7 @@
    "app/store/[slug]/_themes/stage/pdp/Gallery.tsx"
   ],
   "تكبير: {0}": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/farha/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/hendam/pdp/Gallery.tsx",
@@ -6405,6 +6659,7 @@
    "app/store/[slug]/_themes/qirat/pdp/Gallery.tsx"
   ],
   "تكمّل الطلّة": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/hendam/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/CartDrawer.tsx",
@@ -6473,6 +6728,8 @@
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
    "app/store/[slug]/_themes/arena/categories/ArenaCategories.tsx",
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
@@ -6510,6 +6767,10 @@
    "app/store/[slug]/_themes/arena/footer/ArenaFooter.tsx",
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
@@ -6588,6 +6849,7 @@
    "app/store/[slug]/_themes/riwaq/info/RiwaqInfo.tsx"
   ],
   "توصلك خلال {0}": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -6603,6 +6865,7 @@
    "app/store/[slug]/_components/sections/WhyChooseUsSection.tsx"
   ],
   "توصيل مجاني": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -6631,6 +6894,7 @@
   "ثانية": [
    "app/store/[slug]/_components/sections/UrgencySection.tsx",
    "app/store/[slug]/_themes/arena/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/beit/sections/Countdown.tsx",
    "app/store/[slug]/_themes/bunn/sections/Countdown.tsx",
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/dune/sections/Countdown.tsx",
@@ -6658,6 +6922,7 @@
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "جاري التحميل": [
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/cello/states.tsx",
    "app/store/[slug]/_themes/classic/states.tsx",
@@ -6702,6 +6967,7 @@
    "app/store/[slug]/_themes/hendam/pdp/SizeGuide.tsx"
   ],
   "جديد": [
+   "app/store/[slug]/_themes/beit/product/ProductCard.tsx",
    "app/store/[slug]/_themes/bunn/product/ProductCard.tsx",
    "app/store/[slug]/_themes/cello/product/ProductCard.tsx",
    "app/store/[slug]/_themes/dune/product/ProductCard.tsx",
@@ -6731,6 +6997,7 @@
    "app/store/[slug]/_themes/stage/sections/Spotlight.tsx"
   ],
   "جديدنا": [
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/mawj/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/nesma/sections/HeroSlides.tsx"
   ],
@@ -6753,6 +7020,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "جرّب تشيل فلتر أو اتنين عشان تشوف هدايا أكتر.": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/farha/listing/FarhaListing.tsx",
    "app/store/[slug]/_themes/mawj/listing/MawjListing.tsx",
    "app/store/[slug]/_themes/nesma/listing/NesmaListing.tsx"
@@ -6811,6 +7079,7 @@
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "حاول تاني": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
@@ -6833,6 +7102,7 @@
   ],
   "حذف {0}": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -6874,6 +7144,7 @@
    "app/store/[slug]/_components/offers/CartOffers.tsx",
    "app/store/[slug]/_components/offers/OfferHost.tsx",
    "app/store/[slug]/_themes/shared/use-add-to-cart.ts",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/classic/pdp/PurchasePanel.tsx",
@@ -6907,6 +7178,7 @@
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx"
   ],
   "حط سعر قبل الخصم على منتجاتك وهتظهر هنا، واضبط العداد من هنا.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -6950,6 +7222,8 @@
    "app/store/[slug]/_themes/stage/cart/StageCheckout.tsx"
   ],
   "حكايتنا": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/dune/sections/Editorial.tsx",
@@ -7007,6 +7281,8 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "خدمة العملاء": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/farha/footer/FarhaFooter.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
@@ -7034,6 +7310,7 @@
   ],
   "خصم {0}": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -7059,6 +7336,7 @@
   ],
   "خصم {0}٪": [
    "app/store/[slug]/_themes/arena/ui.tsx",
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
    "app/store/[slug]/_themes/market/ui.tsx",
@@ -7066,6 +7344,7 @@
    "app/store/[slug]/_themes/medical/ui.tsx",
    "app/store/[slug]/_themes/nesma/ui.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/product/ProductCard.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
@@ -7135,6 +7414,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "خلال {0}": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/gym/cart/GymCart.tsx",
@@ -7194,6 +7474,7 @@
   "دقيقة": [
    "app/store/[slug]/_components/sections/UrgencySection.tsx",
    "app/store/[slug]/_themes/arena/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/beit/sections/Countdown.tsx",
    "app/store/[slug]/_themes/bunn/sections/Countdown.tsx",
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/dune/sections/Countdown.tsx",
@@ -7222,6 +7503,7 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "دوّر على أي منتج…": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/mawj/header/MawjHeader.tsx",
    "app/store/[slug]/_themes/nesma/header/NesmaHeader.tsx"
   ],
@@ -7238,6 +7520,7 @@
    "app/store/[slug]/_themes/marsam/header/SearchBar.tsx"
   ],
   "دوّر على فستان، قميص، جاكيت…": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
@@ -7257,6 +7540,7 @@
    "app/store/[slug]/_themes/qirat/cart/WishlistDrawer.tsx"
   ],
   "دوس على القلب فوق أي منتج عجبك، وهتلاقيه هنا لما ترجع.": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/nesma/cart/WishlistDrawer.tsx"
   ],
@@ -7274,6 +7558,7 @@
    "app/store/[slug]/_themes/qirat/lib/qirat.ts"
   ],
   "دي قايمة المفضلة بتاعتي من {0} ✨\n\n{1}": [
+   "app/store/[slug]/_themes/beit/lib/beit.ts",
    "app/store/[slug]/_themes/mawj/lib/mawj.ts",
    "app/store/[slug]/_themes/nesma/lib/nesma.ts"
   ],
@@ -7319,6 +7604,7 @@
   ],
   "رسالة لـ {0}": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -7339,6 +7625,7 @@
   ],
   "رسالتك": [
    "app/store/[slug]/_themes/arena/info/ContactForm.tsx",
+   "app/store/[slug]/_themes/beit/info/ContactForm.tsx",
    "app/store/[slug]/_themes/bunn/info/ContactForm.tsx",
    "app/store/[slug]/_themes/cello/info/ContactForm.tsx",
    "app/store/[slug]/_themes/classic/info/ContactForm.tsx",
@@ -7400,6 +7687,7 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx",
    "app/store/[slug]/order/[orderId]/page.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -7438,6 +7726,7 @@
    "app/store/[slug]/_themes/farha/lib/farha.ts"
   ],
   "روابط إضافية": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
    "app/store/[slug]/_themes/farha/header/FarhaHeader.tsx",
    "app/store/[slug]/_themes/hendam/header/HendamHeader.tsx",
    "app/store/[slug]/_themes/mawj/header/MawjHeader.tsx",
@@ -7474,6 +7763,9 @@
   ],
   "زيادة الكمية": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/product/BuyForm.tsx",
@@ -7540,6 +7832,7 @@
   "ساعة": [
    "app/store/[slug]/_components/sections/UrgencySection.tsx",
    "app/store/[slug]/_themes/arena/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/beit/sections/Countdown.tsx",
    "app/store/[slug]/_themes/bunn/sections/Countdown.tsx",
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/dune/sections/Countdown.tsx",
@@ -7591,6 +7884,8 @@
    "app/store/[slug]/_themes/riwaq/footer/RiwaqFooter.tsx"
   ],
   "سلتك": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
@@ -7608,6 +7903,9 @@
   "سلتك فاضية": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
@@ -7648,6 +7946,7 @@
    "app/store/[slug]/_themes/nesma/cart/NesmaCheckout.tsx"
   ],
   "سم": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/SizeFinderForm.tsx",
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
@@ -7658,6 +7957,7 @@
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
   "سياسات المتجر": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/farha/info/FarhaInfo.tsx",
    "app/store/[slug]/_themes/hendam/info/HendamInfo.tsx",
@@ -7668,6 +7968,7 @@
    "app/store/[slug]/_themes/shared/policies/PolicyDocument.tsx"
   ],
   "سياسة الاستبدال والاسترجاع": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
@@ -7680,6 +7981,7 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "شارك المنتج": [
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/mawj/product/BuyForm.tsx",
    "app/store/[slug]/_themes/nesma/product/BuyForm.tsx"
   ],
@@ -7706,6 +8008,7 @@
   ],
   "شريط العروض": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -7728,6 +8031,7 @@
    "app/store/[slug]/_themes/qirat/listing/QiratListing.tsx"
   ],
   "شفت {0} من {1} منتج": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
@@ -7742,6 +8046,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "شفتها مؤخرًا": [
+   "app/store/[slug]/_themes/beit/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/bunn/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/farha/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/hendam/sections/RecentlyViewed.tsx",
@@ -7826,6 +8131,7 @@
    "app/store/[slug]/_themes/marsam/info/MarsamInfo.tsx"
   ],
   "شوف ده من {0} ✨\n{1}\n{2}": [
+   "app/store/[slug]/_themes/beit/lib/beit.ts",
    "app/store/[slug]/_themes/mawj/lib/mawj.ts",
    "app/store/[slug]/_themes/nesma/lib/nesma.ts"
   ],
@@ -7866,6 +8172,7 @@
    "app/store/[slug]/_themes/market/product/Stepper.tsx"
   ],
   "شيل {0} من القايمة": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/hendam/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
@@ -7873,6 +8180,7 @@
    "app/store/[slug]/_themes/qirat/cart/WishlistDrawer.tsx"
   ],
   "شيل {0} من المفضلة": [
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
    "app/store/[slug]/_themes/hendam/product/WishButton.tsx",
    "app/store/[slug]/_themes/mawj/product/WishButton.tsx",
@@ -7908,6 +8216,7 @@
    "app/store/[slug]/_themes/bunn/sections/BrewGuide.tsx"
   ],
   "صور {0}": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/cello/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/classic/pdp/Gallery.tsx",
@@ -7996,6 +8305,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCheckout.tsx"
   ],
   "ضيف منتجات للسلة الأول وبعدين كمّل طلبك.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCheckout.tsx",
@@ -8021,6 +8331,7 @@
   ],
   "طرق التواصل": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -8040,6 +8351,7 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "طرق الدفع المتاحة": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
    "app/store/[slug]/_themes/dune/footer/DuneFooter.tsx",
@@ -8096,6 +8408,8 @@
   "طلبك": [
    "lib/notifications/email/order-emails.ts",
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
@@ -8185,6 +8499,7 @@
   ],
   "عدد النقاط": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -8204,6 +8519,7 @@
   ],
   "عدد النقاط (أقل حاجة {0})": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -8231,6 +8547,7 @@
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
   "عدّلنا سلتك على حسب المتاح": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -8277,6 +8594,7 @@
    "app/store/[slug]/_themes/medical/product/CardActions.tsx"
   ],
   "عرض السلة كاملة": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/marsam/cart/CartDrawer.tsx",
@@ -8308,6 +8626,7 @@
   ],
   "عرض الكل": [
    "app/store/[slug]/_themes/arena/ui.tsx",
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/classic/ui.tsx",
@@ -8325,6 +8644,7 @@
    "app/store/[slug]/_themes/qirat/ui.tsx",
    "app/store/[slug]/_themes/riwaq/ui.tsx",
    "app/store/[slug]/_themes/stage/ui.tsx",
+   "app/store/[slug]/_themes/beit/product/Rail.tsx",
    "app/store/[slug]/_themes/bunn/product/Rail.tsx",
    "app/store/[slug]/_themes/cello/product/Rail.tsx",
    "app/store/[slug]/_themes/farha/product/Rail.tsx",
@@ -8347,6 +8667,7 @@
    "app/store/[slug]/_themes/dune/sections/Spotlight.tsx"
   ],
   "عرض النتائج": [
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/cello/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/classic/listing/MobileFilterBar.tsx",
@@ -8412,6 +8733,7 @@
   ],
   "عرض لفترة محدودة": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/dune/sections/Countdown.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
@@ -8440,6 +8762,9 @@
   "عروض المتجر": [
    "app/store/[slug]/_themes/arena/sections/BannerSlider.tsx",
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/beit/sections/HeroSlides.tsx",
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx",
    "app/store/[slug]/_themes/bunn/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/sections/HeroSlides.tsx",
    "app/store/[slug]/_themes/farha/sections/Editorial.tsx",
@@ -8466,6 +8791,7 @@
   ],
   "عروض لفترة محدودة": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/mawj/home/MawjHome.tsx",
    "app/store/[slug]/_themes/maximize/home/MaxHome.tsx",
@@ -8491,6 +8817,7 @@
    "app/store/[slug]/_themes/stage/home/StageHome.tsx"
   ],
   "علّم منتجاتك كمميزة وهتظهر هنا.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -8530,6 +8857,10 @@
   "عن {0}": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
@@ -8595,6 +8926,8 @@
    "app/store/[slug]/_themes/arena/footer/ArenaFooter.tsx",
    "app/store/[slug]/_themes/arena/header/ArenaHeader.tsx",
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
@@ -8671,6 +9004,7 @@
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
   "عندك سؤال عن المنتج؟": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/marsam/pdp/MarsamProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
@@ -8697,6 +9031,7 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "عندك سؤال عن منتج أو عن طلب؟ ابعتلنا وهنرد عليك.": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/mawj/info/MawjInfo.tsx",
    "app/store/[slug]/_themes/nesma/info/NesmaInfo.tsx"
   ],
@@ -8713,6 +9048,7 @@
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx"
   ],
   "عندك كود خصم؟": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCart.tsx",
@@ -8846,6 +9182,7 @@
    "app/store/[slug]/_themes/qirat/listing/ListingControls.tsx"
   ],
   "فلترة المنتجات": [
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/cello/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/classic/listing/MobileFilterBar.tsx",
@@ -8867,6 +9204,7 @@
    "app/store/[slug]/_themes/stage/listing/ListingControls.tsx"
   ],
   "فلترة وترتيب": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/cello/categories/CelloCategories.tsx",
    "app/store/[slug]/_themes/classic/categories/ClassicCategories.tsx",
@@ -8898,6 +9236,7 @@
    "app/store/[slug]/_themes/riwaq/home/Hero.tsx"
   ],
   "في المفضلة": [
+   "app/store/[slug]/_themes/beit/product/WishButton.tsx",
    "app/store/[slug]/_themes/farha/product/WishButton.tsx",
    "app/store/[slug]/_themes/hendam/product/WishButton.tsx",
    "app/store/[slug]/_themes/mawj/product/WishButton.tsx",
@@ -8918,6 +9257,7 @@
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx"
   ],
   "في منتجات خلصت أو الكمية المتاحة منها قلّت، فشلناها أو قلّلنا الكمية.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/dune/cart/DuneCart.tsx",
@@ -8936,6 +9276,7 @@
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
   ],
   "في منتجات خلصت، فشلناها.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/marsam/cart/MarsamCart.tsx",
    "app/store/[slug]/_themes/mawj/cart/MawjCart.tsx",
@@ -8958,6 +9299,7 @@
    "app/store/[slug]/_themes/marsam/sections/ProductSections.tsx"
   ],
   "قالوا عننا": [
+   "app/store/[slug]/_themes/beit/sections/Editorial.tsx",
    "app/store/[slug]/_themes/farha/sections/Editorial.tsx",
    "app/store/[slug]/_themes/hendam/sections/Editorial.tsx",
    "app/store/[slug]/_themes/mawj/sections/Editorial.tsx",
@@ -8993,6 +9335,7 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "قسم": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/gym/info/GymInfo.tsx",
    "app/store/[slug]/_themes/market/info/MarketInfo.tsx",
@@ -9030,6 +9373,9 @@
   "قطع مشابهة": [
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
+  ],
+  "قطع من المعرض": [
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx"
   ],
   "قطعة": [
    "app/store/[slug]/_themes/hendam/info/HendamInfo.tsx",
@@ -9116,6 +9462,8 @@
    "app/store/[slug]/_themes/riwaq/categories/RiwaqCategories.tsx"
   ],
   "كل الأقسام": [
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/sections/Categories.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/sections/Hero.tsx",
@@ -9161,6 +9509,7 @@
    "app/store/[slug]/_themes/arena/listing/ArenaListing.tsx"
   ],
   "كل البراندات": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/dune/listing/FilterPanel.tsx",
@@ -9219,6 +9568,7 @@
    "app/store/[slug]/_themes/medical/listing/FilterPanel.tsx"
   ],
   "كل القسم": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/gym/pdp/GymProduct.tsx",
@@ -9255,6 +9605,7 @@
   ],
   "كل المجموعات": [
    "app/store/[slug]/_components/sections/CollectionsPreviewSection.tsx",
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/farha/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/hendam/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/mawj/listing/FilterPanel.tsx",
@@ -9269,10 +9620,16 @@
   ],
   "كل المنتجات": [
    "app/store/[slug]/products/page.tsx",
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/marsam/states.tsx",
    "app/store/[slug]/_themes/mawj/states.tsx",
    "app/store/[slug]/_themes/nesma/states.tsx",
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
@@ -9342,6 +9699,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "كل النتائج لـ «{0}»": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
@@ -9373,6 +9731,7 @@
    "app/store/[slug]/_themes/qirat/product/QuickView.tsx"
   ],
   "كل تفاصيل المنتج": [
+   "app/store/[slug]/_themes/beit/product/QuickView.tsx",
    "app/store/[slug]/_themes/farha/product/QuickView.tsx",
    "app/store/[slug]/_themes/gym/product/QuickView.tsx",
    "app/store/[slug]/_themes/market/product/QuickView.tsx",
@@ -9422,6 +9781,7 @@
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx"
   ],
   "كلّمنا مباشرة": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/dune/info/DuneInfo.tsx",
@@ -9455,6 +9815,8 @@
   ],
   "كمّل الطلب": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
@@ -9485,6 +9847,7 @@
   ],
   "كمّل تسوّق": [
    "components/storefront/popup-view.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/farha/cart/FarhaCart.tsx",
    "app/store/[slug]/_themes/hendam/cart/HendamCart.tsx",
@@ -9509,6 +9872,7 @@
    "app/store/[slug]/_themes/market/product/Stepper.tsx"
   ],
   "كمية قليلة": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/mawj/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
@@ -9545,6 +9909,7 @@
   ],
   "كود الخصم": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -9567,6 +9932,7 @@
    "app/store/[slug]/_themes/qirat/pdp/QiratProduct.tsx"
   ],
   "كود المنتج": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
@@ -9618,6 +9984,7 @@
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
   "لحد {0}": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
@@ -9640,6 +10007,7 @@
    "app/store/[slug]/_themes/qirat/cart/QiratCart.tsx"
   ],
   "لسه ما اخترتش أي منتج. ابدأ من الأقسام أو شوف الجديد.": [
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
    "app/store/[slug]/_themes/mawj/cart/MawjCart.tsx",
    "app/store/[slug]/_themes/nesma/cart/NesmaCart.tsx"
   ],
@@ -9653,6 +10021,7 @@
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx"
   ],
   "لسه ما حفظتش حاجة": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/nesma/cart/WishlistDrawer.tsx"
   ],
@@ -9721,6 +10090,7 @@
    "app/store/[slug]/_themes/qirat/categories/QiratCategories.tsx"
   ],
   "لسه مفيش منتجات": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -9737,6 +10107,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "لسه مفيش منتجات هنا. شوف باقي الأقسام.": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/marsam/categories/MarsamCategories.tsx",
    "app/store/[slug]/_themes/mawj/categories/MawjCategories.tsx",
@@ -9781,6 +10152,7 @@
    "app/store/[slug]/_themes/maximize/cart/CartDrawer.tsx"
   ],
   "لفترة محدودة": [
+   "app/store/[slug]/_themes/beit/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/bunn/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/farha/sections/ProductSections.tsx",
    "app/store/[slug]/_themes/hendam/sections/ProductSections.tsx",
@@ -9811,6 +10183,7 @@
   ],
   "لما تطلب، المتجر هيتواصل معاك على رقم الموبايل اللي هتكتبه.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -9875,6 +10248,7 @@
    "app/store/[slug]/_themes/qirat/sections/Editorial.tsx"
   ],
   "ليه تشتري مننا؟": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -9910,6 +10284,7 @@
   ],
   "متجر مبني على": [
    "app/store/[slug]/_themes/arena/footer/ArenaFooter.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
    "app/store/[slug]/_themes/bunn/footer/BunnFooter.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
    "app/store/[slug]/_themes/classic/footer/ClassicFooter.tsx",
@@ -9960,6 +10335,7 @@
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx"
   ],
   "متوفر وجاهز للشحن": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
    "app/store/[slug]/_themes/mawj/ui.tsx",
@@ -10016,6 +10392,8 @@
   "مجاني": [
    "lib/notifications/email/layout.ts",
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
@@ -10054,6 +10432,7 @@
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
   "مجموعات": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
    "app/store/[slug]/_themes/hendam/header/SearchBar.tsx",
    "app/store/[slug]/_themes/mada/sections/Merch.tsx",
@@ -10133,6 +10512,11 @@
    "app/store/[slug]/_themes/riwaq/home/Hero.tsx"
   ],
   "مختارات المتجر": [
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/farha/footer/FarhaFooter.tsx",
@@ -10165,9 +10549,11 @@
    "app/store/[slug]/_themes/riwaq/home/RiwaqHome.tsx"
   ],
   "مختارات لك": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/nesma/home/NesmaHome.tsx"
   ],
   "مختارات ليك": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/hendam/cart/CartDrawer.tsx",
@@ -10232,6 +10618,7 @@
    "app/store/[slug]/_components/sections/HeroBannerSection.tsx"
   ],
   "مرّر على الصورة للتكبير": [
+   "app/store/[slug]/_themes/beit/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/bunn/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/farha/pdp/Gallery.tsx",
    "app/store/[slug]/_themes/hendam/pdp/Gallery.tsx",
@@ -10246,6 +10633,7 @@
    "app/store/[slug]/_themes/market/lib/market.ts"
   ],
   "مسار التصفح": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/classic/ui.tsx",
@@ -10277,6 +10665,7 @@
    "app/store/[slug]/_themes/stage/footer/StageFooter.tsx"
   ],
   "مسح": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
@@ -10299,6 +10688,7 @@
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
   ],
   "مسح البحث": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/classic/header/SearchCombobox.tsx",
@@ -10317,6 +10707,7 @@
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
   ],
   "مسح السجل": [
+   "app/store/[slug]/_themes/beit/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/bunn/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/cello/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/farha/sections/RecentlyViewed.tsx",
@@ -10332,6 +10723,7 @@
    "app/store/[slug]/_themes/stage/sections/RecentlyViewed.tsx"
   ],
   "مسح الفلاتر": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
@@ -10349,6 +10741,8 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "مسح الكل": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
@@ -10419,6 +10813,7 @@
    "app/store/[slug]/_themes/mada/pdp/ShareButton.tsx"
   ],
   "مشتري مؤكد": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/classic/pdp/ClassicProduct.tsx",
@@ -10452,6 +10847,7 @@
   ],
   "معرض المجموعات": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -10480,6 +10876,7 @@
    "app/store/[slug]/_themes/medical/pdp/DetailTabs.tsx"
   ],
   "مفيش أقسام لسه": [
+   "app/store/[slug]/_themes/beit/categories/BeitCategories.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/farha/categories/FarhaCategories.tsx",
    "app/store/[slug]/_themes/gym/categories/GymCategories.tsx",
@@ -10507,6 +10904,7 @@
   ],
   "مفيش طرق دفع متاحة دلوقتي": [
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCheckout.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCheckout.tsx",
@@ -10545,6 +10943,7 @@
    "app/store/[slug]/_themes/riwaq/header/SearchOverlay.tsx"
   ],
   "مفيش منتجات بالفلاتر دي": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
@@ -10563,6 +10962,7 @@
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx"
   ],
   "مفيش نتائج": [
+   "app/store/[slug]/_themes/beit/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/bunn/listing/ListingControls.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/cello/listing/ListingControls.tsx",
@@ -10589,6 +10989,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "مفيش نتائج لـ «": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/farha/header/SearchBar.tsx",
@@ -10604,6 +11005,7 @@
    "app/store/[slug]/_themes/stage/header/SearchBar.tsx"
   ],
   "مفيش نتائج لـ «{0}»": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/cello/listing/CelloListing.tsx",
    "app/store/[slug]/_themes/classic/listing/ClassicListing.tsx",
@@ -10644,6 +11046,9 @@
   "مقاسات الجسم مش القطعة نفسها. الموديلات الواسعة (Oversize) بتلبس أوسع بمقاس.": [
    "app/store/[slug]/_themes/hendam/pdp/SizeGuide.tsx"
   ],
+  "مقاسات القطعة": [
+   "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
+  ],
   "مقاسك التقريبي": [
    "app/store/[slug]/_themes/hendam/pdp/SizeFinderForm.tsx"
   ],
@@ -10674,6 +11079,7 @@
    "app/store/[slug]/_themes/stage/cart/CartDrawer.tsx"
   ],
   "مقدرناش نحمّل السلة.": [
+   "app/store/[slug]/_themes/beit/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/bunn/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/cello/cart/CartDrawer.tsx",
    "app/store/[slug]/_themes/farha/cart/CartDrawer.tsx",
@@ -10702,6 +11108,8 @@
   "ملخص الطلب": [
    "app/store/[slug]/_themes/arena/cart/ArenaCart.tsx",
    "app/store/[slug]/_themes/arena/cart/ArenaCheckout.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCart.tsx",
+   "app/store/[slug]/_themes/beit/cart/BeitCheckout.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCart.tsx",
    "app/store/[slug]/_themes/bunn/cart/BunnCheckout.tsx",
    "app/store/[slug]/_themes/cello/cart/CelloCart.tsx",
@@ -10751,6 +11159,7 @@
    "app/store/[slug]/_themes/medical/cart/CartDrawer.tsx"
   ],
   "ممكن تعجبك كمان": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
    "app/store/[slug]/_themes/hendam/pdp/HendamProduct.tsx",
@@ -10794,6 +11203,7 @@
    "app/store/[slug]/_themes/riwaq/states.tsx"
   ],
   "ممكن يكون الرابط غلط، أو المنتج اتشال من المتجر. جرّب تدوّر عليه من البحث.": [
+   "app/store/[slug]/_themes/beit/states.tsx",
    "app/store/[slug]/_themes/bunn/states.tsx",
    "app/store/[slug]/_themes/gym/states.tsx",
    "app/store/[slug]/_themes/market/states.tsx",
@@ -10813,6 +11223,7 @@
    "app/store/[slug]/_themes/cello/sections/Editorial.tsx"
   ],
   "من": [
+   "app/store/[slug]/_themes/beit/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/bunn/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/cello/listing/FilterPanel.tsx",
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx",
@@ -10834,6 +11245,7 @@
    "app/store/[slug]/_themes/stage/listing/FilterPanel.tsx"
   ],
   "من ": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
@@ -10853,6 +11265,7 @@
   ],
   "من {0}": [
    "app/store/[slug]/_themes/farha/ui.tsx",
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/categories/BunnCategories.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/bunn/sections/Categories.tsx",
@@ -10880,6 +11293,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "من {0} تقييم": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/dune/pdp/DuneProduct.tsx",
@@ -10914,10 +11328,17 @@
   "من الفكرة للملف النهائي": [
    "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
+  "من المعرض": [
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx"
+  ],
+  "من المعرض · {0}": [
+   "app/store/[slug]/_themes/beit/sections/Showroom.tsx"
+  ],
   "من الموسم": [
    "app/store/[slug]/_themes/hendam/sections/HeroSlides.tsx"
   ],
   "من زيارتك": [
+   "app/store/[slug]/_themes/beit/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/bunn/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/farha/sections/RecentlyViewed.tsx",
    "app/store/[slug]/_themes/hendam/sections/RecentlyViewed.tsx",
@@ -10927,6 +11348,7 @@
    "app/store/[slug]/_themes/qirat/sections/RecentlyViewed.tsx"
   ],
   "من عملاء اشتروا المنتج ده.": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/mawj/pdp/MawjProduct.tsx",
    "app/store/[slug]/_themes/nesma/pdp/NesmaProduct.tsx"
   ],
@@ -10976,6 +11398,7 @@
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
   ],
   "منتج": [
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -10998,6 +11421,7 @@
    "app/store/[slug]/_themes/dune/listing/ListingControls.tsx"
   ],
   "منتجات": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/classic/cart/ClassicCart.tsx",
@@ -11030,6 +11454,7 @@
    "app/store/[slug]/_themes/medical/home/MedicalHome.tsx"
   ],
   "منتجات مختارة بعناية، وتوصيل لحد باب البيت.": [
+   "app/store/[slug]/_themes/beit/sections/Hero.tsx",
    "app/store/[slug]/_themes/mawj/sections/Hero.tsx",
    "app/store/[slug]/_themes/nesma/sections/Hero.tsx"
   ],
@@ -11039,6 +11464,7 @@
    "app/store/[slug]/_themes/maximize/sections/PromotionGrid.tsx"
   ],
   "منتجات مشابهة": [
+   "app/store/[slug]/_themes/beit/pdp/BeitProduct.tsx",
    "app/store/[slug]/_themes/bunn/pdp/BunnProduct.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/farha/pdp/FarhaProduct.tsx",
@@ -11103,6 +11529,7 @@
    "app/store/[slug]/_themes/bunn/lib/coffee.ts"
   ],
   "نتائج «{0}»": [
+   "app/store/[slug]/_themes/beit/listing/BeitListing.tsx",
    "app/store/[slug]/_themes/bunn/listing/BunnListing.tsx",
    "app/store/[slug]/_themes/dune/listing/DuneListing.tsx",
    "app/store/[slug]/_themes/farha/listing/FarhaListing.tsx",
@@ -11117,6 +11544,7 @@
    "app/store/[slug]/_themes/stage/listing/StageListing.tsx"
   ],
   "نتائج البحث": [
+   "app/store/[slug]/_themes/beit/header/SearchBar.tsx",
    "app/store/[slug]/_themes/bunn/header/SearchBar.tsx",
    "app/store/[slug]/_themes/cello/header/SearchBar.tsx",
    "app/store/[slug]/_themes/dune/header/SearchDrawer.tsx",
@@ -11164,6 +11592,7 @@
   ],
   "نص": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -11182,6 +11611,7 @@
    "app/store/[slug]/_themes/stage/pdp/StageProduct.tsx"
   ],
   "نظرة سريعة": [
+   "app/store/[slug]/_themes/beit/product/QuickView.tsx",
    "app/store/[slug]/_themes/bunn/product/QuickView.tsx",
    "app/store/[slug]/_themes/cello/product/CardActions.tsx",
    "app/store/[slug]/_themes/cello/product/QuickView.tsx",
@@ -11228,6 +11658,8 @@
   "نفدت": [
    "app/store/[slug]/_themes/arena/ui.tsx",
    "app/store/[slug]/_themes/arena/game/PackagePicker.tsx",
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
+   "app/store/[slug]/_themes/beit/product/ProductCard.tsx",
    "app/store/[slug]/_themes/farha/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/farha/product/ProductCard.tsx",
    "app/store/[slug]/_themes/hendam/cart/WishlistDrawer.tsx",
@@ -11242,6 +11674,7 @@
   "نفدت الكمية": [
    "app/store/[slug]/_themes/cello/ui.tsx",
    "app/store/[slug]/_themes/maximize/ui.tsx",
+   "app/store/[slug]/_themes/beit/product/QuickAdd.tsx",
    "app/store/[slug]/_themes/cello/pdp/CelloProduct.tsx",
    "app/store/[slug]/_themes/cello/product/BuyForm.tsx",
    "app/store/[slug]/_themes/cello/product/ProductCard.tsx",
@@ -11258,11 +11691,13 @@
    "app/store/[slug]/_themes/riwaq/product/ProductCard.tsx"
   ],
   "نفدت الكمية حاليًا": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
    "app/store/[slug]/_themes/mawj/ui.tsx",
    "app/store/[slug]/_themes/nesma/ui.tsx",
    "app/store/[slug]/_themes/qirat/ui.tsx",
+   "app/store/[slug]/_themes/beit/product/BuyForm.tsx",
    "app/store/[slug]/_themes/farha/product/BuyForm.tsx",
    "app/store/[slug]/_themes/hendam/product/BuyForm.tsx",
    "app/store/[slug]/_themes/mawj/product/BuyForm.tsx",
@@ -11302,6 +11737,7 @@
   ],
   "هتتفتح محادثة واتساب ورسالتك جاهزة.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -11335,6 +11771,7 @@
    "app/store/[slug]/order/[orderId]/_components/ManualPaymentInstructions.tsx"
   ],
   "هتظهر هنا أول ما تضيف تصنيف فيه منتجات.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
    "app/store/[slug]/_themes/hendam/home/HendamHome.tsx",
@@ -11350,6 +11787,7 @@
   ],
   "هتظهر هنا لوحدها أول ما المتجر يبدأ يبيع.": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/bunn/home/BunnHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/gym/home/GymHome.tsx",
@@ -11390,6 +11828,7 @@
   ],
   "هيتفتح الإيميل ورسالتك جاهزة.": [
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
    "app/store/[slug]/_themes/classic/info/ClassicInfoPages.tsx",
@@ -11409,6 +11848,7 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "هيتفتح واتساب والقايمة جاهزة بروابط المنتجات.": [
+   "app/store/[slug]/_themes/beit/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/mawj/cart/WishlistDrawer.tsx",
    "app/store/[slug]/_themes/nesma/cart/WishlistDrawer.tsx"
   ],
@@ -11427,6 +11867,7 @@
    "app/store/[slug]/_themes/market/home/MarketHome.tsx"
   ],
   "هيتملى من تصنيفاتك أول ما يبقى عندك تصنيفين فيهم منتجات.": [
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/farha/home/FarhaHome.tsx",
    "app/store/[slug]/_themes/hendam/home/HendamHome.tsx",
    "app/store/[slug]/_themes/mawj/home/MawjHome.tsx",
@@ -11453,6 +11894,8 @@
   "واتساب": [
    "app/store/[slug]/_themes/arena/footer/ArenaFooter.tsx",
    "app/store/[slug]/_themes/arena/info/ArenaInfo.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/info/BeitInfo.tsx",
    "app/store/[slug]/_themes/bunn/header/BunnHeader.tsx",
    "app/store/[slug]/_themes/bunn/info/BunnInfo.tsx",
    "app/store/[slug]/_themes/cello/info/CelloInfo.tsx",
@@ -11505,6 +11948,9 @@
   ],
   "وصل حديثًا": [
    "app/store/[slug]/_themes/arena/home/ArenaHome.tsx",
+   "app/store/[slug]/_themes/beit/footer/BeitFooter.tsx",
+   "app/store/[slug]/_themes/beit/header/BeitHeader.tsx",
+   "app/store/[slug]/_themes/beit/home/BeitHome.tsx",
    "app/store/[slug]/_themes/cello/footer/CelloFooter.tsx",
    "app/store/[slug]/_themes/cello/header/CelloHeader.tsx",
    "app/store/[slug]/_themes/cello/header/DrawerMenu.tsx",
@@ -11575,6 +12021,7 @@
    "app/store/[slug]/_themes/maximize/sections/PromotionGrid.tsx"
   ],
   "وفّر {0}": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/hendam/ui.tsx",
    "app/store/[slug]/_themes/mawj/ui.tsx",
@@ -11631,6 +12078,7 @@
   ],
   "يوم": [
    "app/store/[slug]/_themes/arena/sections/Countdown.tsx",
+   "app/store/[slug]/_themes/beit/sections/Countdown.tsx",
    "app/store/[slug]/_themes/bunn/sections/Countdown.tsx",
    "app/store/[slug]/_themes/cello/sections/Countdown.tsx",
    "app/store/[slug]/_themes/dune/sections/Countdown.tsx",
@@ -11649,6 +12097,7 @@
    "app/store/[slug]/_themes/stage/sections/Countdown.tsx"
   ],
   "يوم واحد": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -11661,6 +12110,7 @@
    "app/store/[slug]/_themes/stage/ui.tsx"
   ],
   "يومين": [
+   "app/store/[slug]/_themes/beit/ui.tsx",
    "app/store/[slug]/_themes/bunn/ui.tsx",
    "app/store/[slug]/_themes/farha/ui.tsx",
    "app/store/[slug]/_themes/gym/ui.tsx",
@@ -12344,6 +12794,9 @@
   ],
   "مش متاح.": [
    "actions/store/cart-recovery.actions.ts"
+  ],
+  "مش مسموحلك تلغي الطلبات — كلم صاحب المتجر": [
+   "actions/store/orders.actions.ts"
   ],
   "مش مهتم": [
    "lib/popups/popup-config.ts"

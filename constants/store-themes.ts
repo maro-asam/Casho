@@ -1642,6 +1642,105 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       },
     },
   },
+
+  // ── 19. Casho Beit (furniture · the showroom) ──────────────────────────
+  // Furniture and home stores as a showroom: the hero is a whole room on the
+  // full screen with the room's pieces as price tags to shop, categories are
+  // rooms (living, bedroom, dining…) in a bento of tall photos, and the
+  // product page has a spec card — width, depth, height, material and
+  // warranty read from the product's own details (beit/lib/specs.ts).
+  // Linen, espresso and a walnut accent; Noto Naskh headings. Adaptive.
+  // See beit/DESIGN.md.
+  beit: {
+    id: "beit",
+    get name() { return tr("كاشو بيت"); },
+    get description() { return tr("ثيم لمحلات ومعارض الأثاث: الواجهة أوضة كاملة على الشاشة وقطعها عليها بأسعارها، الأقسام أوض (ليفينج، نوم، سفرة…) بصور كبيرة، وفي صفحة المنتج كارت مقاسات وخامة وضمان بيتقري من تفاصيل المنتج. كتان وخشب جوز، فاتح وغامق."); },
+    colorScheme: "light",
+    adaptive: true,
+    categories: ["home", "general"],
+    tokens: {
+      primary: "#2a1f17",
+      primaryForeground: "#f6efe4",
+      secondary: "#ebe1d2",
+      secondaryForeground: "#2a1f17",
+      background: "#f5efe6",
+      foreground: "#2a1f17",
+      surface: "#fbf8f3",
+      surfaceForeground: "#2a1f17",
+      card: "#efe7db",
+      cardForeground: "#2a1f17",
+      muted: "#ede5d9",
+      mutedForeground: "#6e5f50",
+      border: "#ddd2c2",
+      accent: "#a0683a",
+      accentForeground: "#fbf6ee",
+      heroOverlay: "linear-gradient(to top, rgba(26,19,13,.62), rgba(26,19,13,0) 62%)",
+      radius: "0.375rem",
+      shadowSm: "0 1px 2px rgba(42,31,23,0.07)",
+      shadowMd: "0 14px 34px -16px rgba(42,31,23,0.22)",
+      shadowLg: "0 34px 70px -30px rgba(42,31,23,0.32)",
+      glowPrimary: "0 16px 34px -16px rgba(42,31,23,0.45)",
+    },
+    darkTokens: {
+      primary: "#e3c79a",
+      primaryForeground: "#18120d",
+      secondary: "#241b14",
+      secondaryForeground: "#f1e9dc",
+      background: "#18120d",
+      foreground: "#f1e9dc",
+      surface: "#201811",
+      surfaceForeground: "#f1e9dc",
+      card: "#231a13",
+      cardForeground: "#f1e9dc",
+      muted: "#1f1711",
+      mutedForeground: "#b3a491",
+      border: "#3a2d22",
+      accent: "#c9935f",
+      accentForeground: "#18120d",
+      shadowSm: "0 1px 2px rgba(0,0,0,0.5)",
+      shadowMd: "0 14px 34px -16px rgba(0,0,0,0.7)",
+      shadowLg: "0 34px 70px -30px rgba(0,0,0,0.85)",
+      glowPrimary: "0 16px 34px -16px rgba(227,199,154,0.3)",
+    },
+    layout: {
+      navbar: "default",
+      // The showroom: a whole room on the full screen.
+      heroStyle: "fullscreen",
+      productCardStyle: "default",
+      categoryCardStyle: "square",
+      desktopGridCols: 4,
+      density: "spacious",
+      animations: "subtle",
+      buttonStyle: "sharp",
+      imageAspectRatio: "landscape",
+    },
+    sections: {
+      home: {
+        ...DEFAULT_HOME_SECTIONS,
+        showOfferStrip: true,
+        showBestSellers: true,
+        showWhyChooseUs: true,
+        showNewsletter: true,
+        sectionOrder: [
+          "showHero",
+          "showCategories",
+          "showOfferStrip",
+          "showFeaturedProducts",
+          "showHeroBanner",
+          "showBestSellers",
+          "showLatestProducts",
+          "showCollections",
+          "showWhyChooseUs",
+          "showSocialProof",
+          "showTestimonials",
+          "showUrgency",
+          "showAboutBrand",
+          "showRichText",
+          "showNewsletter",
+        ],
+      },
+    },
+  },
 };
 
 // ─── Backward-Compat: Legacy StoreTheme shape ─────────────────────────────

@@ -23,6 +23,7 @@ import { hendamTheme } from "./hendam";
 import { farhaTheme } from "./farha";
 import { nesmaTheme } from "./nesma";
 import { mawjTheme } from "./mawj";
+import { beitTheme } from "./beit";
 import { riwaqTheme } from "./riwaq";
 import type { StorefrontTheme } from "./types";
 
@@ -45,6 +46,7 @@ const THEMES: Record<ThemePresetId, StorefrontTheme> = {
   farha: farhaTheme,
   nesma: nesmaTheme,
   mawj: mawjTheme,
+  beit: beitTheme,
 };
 
 export function getStorefrontTheme(themeId?: string | null): StorefrontTheme {

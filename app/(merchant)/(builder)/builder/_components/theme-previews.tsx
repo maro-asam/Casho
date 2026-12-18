@@ -616,6 +616,43 @@ function MawjThemePreview() {
   );
 }
 
+// ─── 19. Casho Beit ───────────────────────────────────────────────
+function BeitThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#f5efe6]">
+      <div className="relative h-14 bg-gradient-to-br from-[#c9b49a] via-[#a88a6b] to-[#5b4433]">
+        <div className="absolute inset-x-2.5 top-2 flex items-center justify-between">
+          <div className="h-1.5 w-7 rounded-full bg-[#f6efe4]" />
+          <div className="flex gap-1">
+            <div className="h-1 w-4 rounded-full bg-[#f6efe4]/60" />
+            <div className="h-1 w-4 rounded-full bg-[#f6efe4]/60" />
+          </div>
+        </div>
+        <div className="absolute start-2.5 bottom-2 h-1.5 w-12 rounded-full bg-[#f6efe4]" />
+        <div className="absolute start-2.5 bottom-4.5 h-1 w-8 rounded-full bg-[#f6efe4]/70" />
+        <div className="absolute end-6 top-6 size-1.5 rounded-full bg-white ring-2 ring-white/40" />
+        <div className="absolute end-2 bottom-2 h-2.5 w-7 rounded-[2px] bg-[#fbf8f3]" />
+      </div>
+      <div className="grid grid-cols-3 grid-rows-2 gap-1 px-2.5 pt-1.5">
+        <div className="row-span-2 rounded-[2px] bg-[#8c7259]" />
+        <div className="h-5 rounded-[2px] bg-[#b59d82]" />
+        <div className="h-5 rounded-[2px] bg-[#6e5744]" />
+        <div className="h-5 rounded-[2px] bg-[#cdb79c]" />
+        <div className="h-5 rounded-[2px] bg-[#9a7c60]" />
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-1.5 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i}>
+            <div className="aspect-[4/3] rounded-[2px] bg-[#efe7db] ring-1 ring-[#ddd2c2]" />
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#2a1f17]/40" />
+            <div className="mt-0.5 h-0.5 w-1/3 rounded-full bg-[#a0683a]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -637,4 +674,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   farha: FarhaThemePreview,
   nesma: NesmaThemePreview,
   mawj: MawjThemePreview,
+  beit: BeitThemePreview,
 };

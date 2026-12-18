@@ -2,6 +2,7 @@
 // Arabic source text → English, split by storefront area.
 import type { Dictionary } from "../runtime";
 import _arena from "./arena.json";
+import _beit from "./beit.json";
 import _bunn from "./bunn.json";
 import _cello from "./cello.json";
 import _classic from "./classic.json";
@@ -25,5 +26,5 @@ import _reviews from "./reviews.json";
 import _riwaq from "./riwaq.json";
 import _stage from "./stage.json";
 
-const english: Dictionary = Object.assign({}, _arena, _bunn, _cello, _classic, _common, _dune, _emails, _farha, _gym, _hendam, _mada, _market, _marsam, _mawj, _maximize, _medical, _messages, _nesma, _pages, _qirat, _reviews, _riwaq, _stage);
+const english: Dictionary = Object.assign({}, _arena, _beit, _bunn, _cello, _classic, _common, _dune, _emails, _farha, _gym, _hendam, _mada, _market, _marsam, _mawj, _maximize, _medical, _messages, _nesma, _pages, _qirat, _reviews, _riwaq, _stage);
 export default english;

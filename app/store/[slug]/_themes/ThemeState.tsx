@@ -169,6 +169,15 @@ import {
   MawjPageSkeleton,
   MawjProductSkeleton,
 } from "./mawj/states";
+import {
+  BeitCategoriesSkeleton,
+  BeitGridPageSkeleton,
+  BeitHomeSkeleton,
+  BeitListingSkeleton,
+  BeitNotFound,
+  BeitPageSkeleton,
+  BeitProductSkeleton,
+} from "./beit/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -335,6 +344,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: MawjCategoriesSkeleton,
     grid: MawjGridPageSkeleton,
     "not-found": MawjNotFound,
+  },
+  beit: {
+    home: BeitHomeSkeleton,
+    listing: BeitListingSkeleton,
+    product: BeitProductSkeleton,
+    page: BeitPageSkeleton,
+    categories: BeitCategoriesSkeleton,
+    grid: BeitGridPageSkeleton,
+    "not-found": BeitNotFound,
   },
 };
 
