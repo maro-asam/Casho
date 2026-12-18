@@ -91,6 +91,8 @@ export default async function OrderInvoicePage({ params, searchParams }: PagePro
       shipping: true,
       discount: true,
       total: true,
+      depositAmount: true,
+      depositPaidAt: true,
       couponCode: true,
       shippingMethod: { select: { name: true } },
       items: {
@@ -251,6 +253,17 @@ export default async function OrderInvoicePage({ params, searchParams }: PagePro
               <dt className="text-sm font-bold text-neutral-900">{tr("الإجمالي المستحق")}</dt>
               <dd className="text-xl font-bold text-neutral-900 tabular-nums">{formatMoney(order.total)}</dd>
             </div>
+            {!isPaid && order.depositAmount && order.depositPaidAt ? (
+              <>
+                <MetaRow label={tr("العربون المدفوع")}>
+                  <span className="tabular-nums">−{formatMoney(order.depositAmount)}</span>
+                </MetaRow>
+                <div className="flex items-baseline justify-between gap-6 border-t border-neutral-300 pt-2">
+                  <dt className="text-sm font-bold text-neutral-900">{tr("المطلوب عند الاستلام")}</dt>
+                  <dd className="text-lg font-bold text-neutral-900 tabular-nums">{formatMoney(Math.max(0, order.total - order.depositAmount))}</dd>
+                </div>
+              </>
+            ) : null}
           </dl>
         </section>
 

@@ -15,6 +15,13 @@ import { queueOrderPaidEmail, queuePaymentFailedEmail } from "@/lib/notification
 import { queueStoreServerEvent } from "@/lib/pixels/server";
 import { purchaseEventId } from "@/lib/pixels/shared";
 import { prisma } from "@/lib/prisma";
+import { announceNewOrder } from "@/lib/store/order-announce";
+import { DEPOSIT_ONLINE_METHOD } from "@/lib/payments/cod-deposit";
+
+/** A cash-on-delivery order whose deposit (not the whole order) is paid on Paymob. */
+export function isOnlineDeposit(order: { paymentMethod: string; depositAmount: number | null; depositMethod: string | null }) {
+  return order.paymentMethod === "cash_on_delivery" && (order.depositAmount ?? 0) > 0 && order.depositMethod === DEPOSIT_ONLINE_METHOD;
+}
 
 // ─── Storefront orders ───────────────────────────────────────────────────────
 
@@ -33,6 +40,10 @@ export async function settleOrderPayment(input: {
       storeId: true,
       total: true,
       status: true,
+      paymentMethod: true,
+      depositAmount: true,
+      depositMethod: true,
+      depositPaidAt: true,
       phone: true,
       fullName: true,
       items: { select: { productId: true, quantity: true, price: true, product: { select: { name: true } } } },
@@ -42,6 +53,11 @@ export async function settleOrderPayment(input: {
   if (!order) return;
 
   const { paymentStatus, paymentReference } = input;
+
+  if (isOnlineDeposit(order)) {
+    await settleDeposit(order, input);
+    return;
+  }
 
   if (input.paid && order.status !== OrderStatus.PAID) {
     const newlyPaid = await prisma.$transaction(async (tx) => {
@@ -94,6 +110,47 @@ export async function settleOrderPayment(input: {
       } else if (order.status !== OrderStatus.PAID) {
         await tx.order.update({ where: { id: order.id }, data: { paymentStatus, paymentReference } });
       }
+      return canceled.count === 1;
+    });
+    if (released) queuePaymentFailedEmail(order.id);
+  }
+
+  revalidatePath("/dashboard/orders");
+  revalidatePath(`/store/${order.store.slug}/order/${order.id}`);
+}
+
+/**
+ * Cash on delivery with its deposit paid on Paymob: the deposit is recorded and
+ * the order stays cash on delivery for the rest (never PAID). The order was
+ * held back until now, so the merchant hears about it here, once. A failed
+ * deposit cancels the order and gives its stock back, like a failed card order.
+ */
+async function settleDeposit(
+  order: { id: string; storeId: string; status: OrderStatus; depositPaidAt: Date | null; store: { slug: string } },
+  input: { paid: boolean; paymentStatus: string; paymentReference: string | null },
+) {
+  const reference = input.paymentReference;
+  if (input.paid) {
+    const newlyPaid = await prisma.$transaction(async (tx) => {
+      const marked = await tx.order.updateMany({
+        where: { id: order.id, depositPaidAt: null },
+        data: { depositPaidAt: new Date(), depositReference: reference, paymentStatus: "DEPOSIT_PAID" },
+      });
+      if (marked.count === 1 && order.status === OrderStatus.CANCELED) {
+        // Paid after the unpaid order was released — it's back on, with its stock.
+        await tx.order.update({ where: { id: order.id }, data: { status: OrderStatus.PENDING } });
+        await adjustStockForOrderStatus(tx, { storeId: order.storeId, orderId: order.id, direction: "take" });
+      }
+      return marked.count === 1;
+    });
+    if (newlyPaid) await announceNewOrder(order.id);
+  } else {
+    const released = await prisma.$transaction(async (tx) => {
+      const canceled = await tx.order.updateMany({
+        where: { id: order.id, status: OrderStatus.PENDING, depositPaidAt: null },
+        data: { status: OrderStatus.CANCELED, paymentStatus: "DEPOSIT_FAILED", depositReference: reference },
+      });
+      if (canceled.count === 1) await adjustStockForOrderStatus(tx, { storeId: order.storeId, orderId: order.id, direction: "restock" });
       return canceled.count === 1;
     });
     if (released) queuePaymentFailedEmail(order.id);

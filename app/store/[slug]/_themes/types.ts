@@ -259,10 +259,33 @@ export type CheckoutPaymentMethod = {
   transferTo?: string | null;
   /** With `transferTo`: which of the two the merchant requires (the other is optional). */
   proof?: { payer: boolean; screenshot: boolean } | null;
+  /** Cash on delivery only: the store asks for a deposit up front (lib/payments/cod-deposit.ts). */
+  deposit?: CheckoutDeposit | null;
+};
+
+/** A deposit on cash on delivery, as the checkout shows it (amounts in the store's units, like the cart summary). */
+export type CheckoutDeposit = {
+  /** What this order asks for. */
+  amount: number;
+  /**
+   * Only some numbers are asked (risky ones / new customers): the form asks the
+   * server at submit, with the phone typed, whether this one is.
+   */
+  conditional: boolean;
+  /** The merchant's own line to shoppers. */
+  note: string | null;
+  /** How it can be paid, in the store's order: manual transfers (with where to send) and/or "paymob". */
+  methods: { key: string; label: string; transferTo: string | null }[];
+  /** What a transfer must come with (the store's proof rules). */
+  proof: { payer: boolean; screenshot: boolean };
 };
 
 /** What the order action answers when it can't place the order (it redirects when it can). */
-export type CheckoutResult = { error?: string };
+export type CheckoutResult = {
+  error?: string;
+  /** Cash on delivery: the store asks this order for a deposit (CheckoutDeposit.conditional). */
+  depositRequired?: boolean;
+};
 
 export type CheckoutViewProps = {
   storeSlug: string;

@@ -39,7 +39,8 @@ export type StoreAuditAction =
   | "branch.renewal_failed"
   | "pos.refund"
   | "pos.shift_closed"
-  | "order.cancelled";
+  | "order.cancelled"
+  | "order.deposit_confirmed";
 
 export type StoreAuditEntry = {
   storeId: string;

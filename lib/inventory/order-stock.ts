@@ -155,6 +155,8 @@ export async function releaseUnpaidOnlineOrders(now = new Date()) {
     where: {
       status: OrderStatus.PENDING,
       paidAt: null,
+      // A cash order whose deposit was paid online is real (lib/payments/cod-deposit).
+      depositPaidAt: null,
       OR: [
         { paymentProvider: { in: ONLINE_PAYMENT_PROVIDERS }, createdAt: { lt: new Date(now.getTime() - UNPAID_ONLINE_ORDER_TTL_MS) } },
         {
@@ -172,7 +174,7 @@ export async function releaseUnpaidOnlineOrders(now = new Date()) {
     try {
       const done = await prisma.$transaction(async (tx) => {
         const res = await tx.order.updateMany({
-          where: { id: order.id, status: OrderStatus.PENDING, paidAt: null },
+          where: { id: order.id, status: OrderStatus.PENDING, paidAt: null, depositPaidAt: null },
           data:
             order.confirmationStatus === OrderConfirmationStatus.PENDING
               ? { status: OrderStatus.CANCELED, riskSignals: { push: "اتلغى تلقائي — العميل ماأكدش الكود" } }

@@ -37,6 +37,9 @@ import { CART_OFFER_SELECT, priceOfferLines } from "@/lib/offers/cart-offers";
 import { DIGITAL_ADDRESS, stockOf } from "@/lib/products/digital";
 import { isPaused } from "@/lib/store/pause";
 import { PROOF_FOLDER, checkProof, needsPaymentProof, proofRules } from "@/lib/payments/manual-proof";
+import { DEPOSIT_ONLINE_METHOD, DepositRequiredError, depositRequiredFor, isDepositOn } from "@/lib/payments/cod-deposit";
+import { COD_DEPOSIT_SELECT, codDepositSetupFrom } from "@/lib/payments/cod-deposit-server";
+import { formatMoneyFromPiasters } from "@/lib/subscriptions";
 import { uploadImageFromServer } from "@/lib/media/server-upload";
 import { orderBranchWhere, requireStoreAccess } from "@/lib/store/store-guard";
 import { can } from "@/lib/store/permissions";
@@ -203,6 +206,11 @@ export async function CreateOrderAction(
      * and their screenshot (each required or optional per the merchant — lib/payments/manual-proof.ts).
      */
     paymentProof?: { payer: unknown; image: unknown } | null;
+    /**
+     * Cash on delivery with a deposit (lib/payments/cod-deposit.ts): how the shopper pays it —
+     * "paymob" or a manual method; a manual one comes with `paymentProof`.
+     */
+    depositMethod?: string | null;
   },
 ) {
   const { guestSessionId } = await MustSession();
@@ -255,17 +263,8 @@ export async function CreateOrderAction(
           vodafoneCashEnabled: true,
           instapayEnabled: true,
           bankTransferEnabled: true,
-          paymobSecretKeyEncrypted: true,
-          paymobPublicKey: true,
-          paymobHmacSecretEncrypted: true,
-          paymobCardIntegrationId: true,
-          paymobWalletIntegrationId: true,
-          manualPaymentDetails: true,
-          vodafoneCashNumber: true,
-          instapayAddress: true,
-          bankTransferDetails: true,
-          requireTransferPayer: true,
-          requireTransferScreenshot: true,
+          // Transfer details, proof rules, Paymob keys and the deposit rules.
+          ...COD_DEPOSIT_SELECT,
         },
       },
     },
@@ -308,13 +307,16 @@ export async function CreateOrderAction(
   if (risk.blockedByStore) {
     throw new Error("مش هنقدر نكمل طلب من الرقم ده. لو في مشكلة، تواصل مع المتجر مباشرة.");
   }
-  if (isManualPayment && risk.level === OrderRiskLevel.HIGH && fraudSettings?.blockHighRiskOrders) {
-    throw new Error(
+  // Blocked numbers may still order cash on delivery when they pay a deposit online
+  // (the bank vouches for them) — decided below, once the deposit is known.
+  const blockHighRisk = isManualPayment && risk.level === OrderRiskLevel.HIGH && Boolean(fraudSettings?.blockHighRiskOrders);
+  const highRiskRefusal = () =>
+    new Error(
       enabledPaymentMethods.includes("paymob") && supportsOnlinePayment(store.settings?.storeCurrency)
         ? "مش هنقدر نكمل الطلب ده بالدفع عند الاستلام. اختار الدفع أونلاين، أو تواصل مع المتجر."
         : "مش هنقدر نكمل الطلب ده. تواصل مع المتجر مباشرة.",
     );
-  }
+  if (blockHighRisk && data.paymentMethod !== "cash_on_delivery") throw highRiskRefusal();
   // Manual transfer: the shopper pays first, then sends what they paid from and/or a
   // screenshot, as the merchant requires. Checked here, not only in the form, since
   // this action is public.
@@ -327,7 +329,7 @@ export async function CreateOrderAction(
   }
 
   const otpMode = fraudSettings?.orderOtpMode ?? OrderOtpMode.OFF;
-  const needsConfirmation =
+  let needsConfirmation =
     isManualPayment &&
     isOtpConfigured() &&
     (otpMode === OrderOtpMode.ALL || (otpMode === OrderOtpMode.RISKY && risk.level !== OrderRiskLevel.LOW));
@@ -500,6 +502,34 @@ export async function CreateOrderAction(
 
   const total = Math.max(0, subtotal + shipping - discount);
 
+  // Cash on delivery with a deposit: part of the order is paid now, the courier
+  // collects the rest. Re-decided here (the action is public): the amount, who
+  // must pay it and how it may be paid all come from the store's settings.
+  let depositAmount = 0;
+  let depositMethod: string | null = null;
+  if (data.paymentMethod === "cash_on_delivery" && !digitalOnly) {
+    const deposit = codDepositSetupFrom(store.storePaymentSettings, store.settings?.storeCurrency);
+    if (isDepositOn(deposit.config)) {
+      depositAmount = depositRequiredFor(deposit.config, { total, shipping }, { riskLevel: risk.level, deliveredHere: risk.store.delivered });
+    }
+    if (depositAmount > 0) {
+      const picked = typeof data.depositMethod === "string" ? data.depositMethod : "";
+      if (!deposit.methods.includes(picked)) {
+        throw new DepositRequiredError(`الطلب ده محتاج عربون ${formatMoneyFromPiasters(depositAmount)} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.`);
+      }
+      depositMethod = picked;
+      if (picked !== DEPOSIT_ONLINE_METHOD) {
+        const proof = checkProof(deposit.proof, data.paymentProof);
+        if ("error" in proof) throw new Error(proof.error);
+        ({ payer, image: proofImage } = proof);
+      }
+    }
+  }
+  const depositOnline = depositMethod === DEPOSIT_ONLINE_METHOD;
+  if (blockHighRisk && !depositOnline) throw highRiskRefusal();
+  // Paid by card / wallet: the bank already vouched for the number, no phone code.
+  if (depositOnline) needsConfirmation = false;
+
   // Uploaded last, once everything that could still turn the order away has passed.
   let paymentProofUrl: string | null = null;
   if (proofImage) {
@@ -516,7 +546,17 @@ export async function CreateOrderAction(
   // another method, and nothing was written. An unpaid intention just expires.
   const orderId = randomUUID();
   let paymobCheckoutUrl: string | null = null;
-  if (data.paymentMethod === "paymob") {
+  if (depositOnline) {
+    // Only the deposit goes through Paymob; the order is real once it's paid.
+    paymobCheckoutUrl = await openPaymobCheckout({
+      settings: store.storePaymentSettings,
+      orderId,
+      total: depositAmount,
+      storeId: store.id,
+      customer: { fullName: data.fullName, phone: data.phone, address: data.address, city: governorateName(data.governorate) || "" },
+      items: [{ name: `عربون طلب من ${store.name}`.slice(0, 50), amountCents: depositAmount, quantity: 1 }],
+    });
+  } else if (data.paymentMethod === "paymob") {
     paymobCheckoutUrl = await openPaymobCheckout({
       settings: store.storePaymentSettings,
       orderId,
@@ -536,10 +576,11 @@ export async function CreateOrderAction(
         guestSessionId,
         storeId: store.id,
         paymentMethod: data.paymentMethod,
-        paymentProvider: data.paymentMethod === "paymob" ? "PAYMOB" : "MANUAL",
+        paymentProvider: data.paymentMethod === "paymob" || depositOnline ? "PAYMOB" : "MANUAL",
         paymentStatus: "PENDING",
         paymentPayer: payer,
         paymentProofUrl,
+        ...(depositAmount > 0 && { depositAmount, depositMethod }),
         status: OrderStatus.PENDING,
         subtotal,
         shipping,
@@ -700,7 +741,8 @@ export async function CreateOrderAction(
       });
     }
   }
-  if (!awaitingCode) await announceNewOrder(order.id);
+  // An online deposit is announced by the Paymob callback, once it's paid.
+  if (!awaitingCode && !depositOnline) await announceNewOrder(order.id);
 
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/orders");
@@ -849,4 +891,45 @@ export async function UpdateOrderStatusAction(
   revalidatePath(`/store/${store.slug}`);
 
   return { success: true };
+}
+
+/**
+ * Cash on delivery with a deposit sent by transfer: the merchant checked the
+ * money arrived. From then on the courier collects only the rest
+ * (cashDueOnDelivery). An online deposit is confirmed by Paymob, not here.
+ */
+export async function ConfirmOrderDepositAction(orderId: string, storeId: string) {
+  const userId = await requireUserId();
+  const ctx = await requireStoreAccess(storeId, "orders.status");
+  const store = await prisma.store.findUniqueOrThrow({ where: { id: storeId }, select: { slug: true } });
+
+  const order = await prisma.order.findFirst({
+    where: { id: orderId, storeId, ...orderBranchWhere(ctx) },
+    select: { id: true, depositAmount: true, depositMethod: true, depositPaidAt: true, branchId: true },
+  });
+  if (!order || !order.depositAmount) return { success: false, message: "الطلب ده مفيهوش عربون" };
+  if (order.depositMethod === DEPOSIT_ONLINE_METHOD) return { success: false, message: "العربون الأونلاين بيتأكد من Paymob لوحده" };
+  if (order.depositPaidAt) return { success: true, message: "العربون متأكد قبل كده" };
+
+  const marked = await prisma.order.updateMany({
+    where: { id: order.id, depositPaidAt: null },
+    data: { depositPaidAt: new Date(), paymentStatus: "DEPOSIT_PAID" },
+  });
+  if (marked.count === 1) {
+    await recordStoreAudit({
+      storeId,
+      actorId: userId,
+      action: "order.deposit_confirmed",
+      resourceType: "order",
+      resourceId: order.id,
+      branchId: order.branchId,
+      before: { depositPaidAt: null },
+      after: { depositAmount: order.depositAmount, depositMethod: order.depositMethod },
+    });
+  }
+
+  revalidatePath("/dashboard/orders");
+  revalidatePath(`/dashboard/orders/${order.id}`);
+  revalidatePath(`/store/${store.slug}/order/${order.id}`);
+  return { success: true, message: "تمام — العربون اتأكد، والمندوب هيحصّل الباقي بس" };
 }

@@ -137,11 +137,15 @@ function ShipForm({
   carriers,
   defaultCod,
   destination,
+  depositPending = false,
+  afterDeposit = false,
 }: {
   orderId: string;
   carriers: ShipCarrierOption[];
   defaultCod: number;
   destination: string | null;
+  depositPending?: boolean;
+  afterDeposit?: boolean;
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -249,7 +253,15 @@ function ShipForm({
               className={cn(field, "tabular-nums")}
             />
             <p className="px-1 text-[12px] text-muted-foreground">
-              {!carrier.cod ? tr("{0} مابتحصّلش عند الاستلام", carrier.name) : defaultCod > 0 ? tr("إجمالي الطلب — الدفع عند الاستلام") : tr("الطلب مدفوع، مفيش تحصيل")}
+              {!carrier.cod
+                ? tr("{0} مابتحصّلش عند الاستلام", carrier.name)
+                : depositPending
+                  ? tr("إجمالي الطلب — أكّد وصول العربون الأول عشان يتخصم")
+                  : afterDeposit && defaultCod > 0
+                    ? tr("الباقي بعد خصم العربون")
+                    : defaultCod > 0
+                      ? tr("إجمالي الطلب — الدفع عند الاستلام")
+                      : tr("الطلب مدفوع، مفيش تحصيل")}
             </p>
           </div>
 
@@ -561,6 +573,8 @@ export function ShipmentCard({
   shipment,
   defaultCod,
   destination,
+  depositPending,
+  afterDeposit,
   canManage = true,
   isOwner = true,
 }: {
@@ -571,6 +585,10 @@ export function ShipmentCard({
   /** Piasters to collect by default (unpaid cash orders). */
   defaultCod: number;
   destination: string | null;
+  /** Cash on delivery with a deposit sent by transfer, not confirmed yet: the full total is still due. */
+  depositPending?: boolean;
+  /** `defaultCod` is already the rest after a paid deposit. */
+  afterDeposit?: boolean;
   /** The role may ship, change or cancel shipments (manage_orders); staff only see them. */
   canManage?: boolean;
   isOwner?: boolean;
@@ -578,5 +596,5 @@ export function ShipmentCard({
   if (shipment) return <ShipmentDetails shipment={shipment} readOnly={!canManage} />;
   if (orderCanceled || !canManage) return null;
   if (carriers.length === 0) return <NoCarriers isOwner={isOwner} />;
-  return <ShipForm orderId={orderId} carriers={carriers} defaultCod={defaultCod} destination={destination} />;
+  return <ShipForm orderId={orderId} carriers={carriers} defaultCod={defaultCod} destination={destination} depositPending={depositPending} afterDeposit={afterDeposit} />;
 }

@@ -244,5 +244,11 @@
  "يجب أن يكون لديك على الأقل {0} نقطة": "You need at least {0} {0|point|points}",
  "يجب استرداد نقطة واحدة على الأقل": "You must redeem at least 1 point",
  "العميل يحول على الحساب البنكي الخاص بالتاجر.": "Transfer to the store's bank account.",
- "سلتك فاضية. ضيف المنتجات تاني وكمّل طلبك.": "Your cart is empty. Add the products again and complete your order."
+ "سلتك فاضية. ضيف المنتجات تاني وكمّل طلبك.": "Your cart is empty. Add the products again and complete your order.",
+ "الطلب ده محتاج عربون {0} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.": "This order needs a {0} deposit before it's confirmed; the rest is paid on delivery. Choose how to pay the deposit and continue.",
+ "الطلب ده مفيهوش عربون": "This order has no deposit",
+ "العربون الأونلاين بيتأكد من Paymob لوحده": "An online deposit is confirmed by Paymob automatically",
+ "العربون متأكد قبل كده": "The deposit was already confirmed",
+ "تمام — العربون اتأكد، والمندوب هيحصّل الباقي بس": "Done — the deposit is confirmed, and the courier will collect only the rest",
+ "عربون طلب من {0}": "Order deposit at {0}"
 }

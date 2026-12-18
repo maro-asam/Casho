@@ -30,6 +30,7 @@ import { isOrderPaid } from "@/lib/products/digital";
 import { prisma } from "@/lib/prisma";
 import { getPaymentMethodLabel as getCatalogueLabel, isManualPaymentMethod } from "@/constants/welcome/payment-methods";
 import { isOnlinePaymentProvider } from "@/lib/payments/providers";
+import { DEPOSIT_ONLINE_METHOD } from "@/lib/payments/cod-deposit";
 import { orderNumber, orderTrackPath } from "@/lib/orders/tracking";
 
 import {
@@ -128,6 +129,18 @@ function getPaymentStatusLabel(status?: string | null) {
           "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
       };
 
+    case "deposit_paid":
+      return {
+        label: st("العربون اتدفع — الباقي عند الاستلام"),
+        className: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+      };
+
+    case "deposit_failed":
+      return {
+        label: st("فشل دفع العربون"),
+        className: "bg-red-500/10 text-red-600 border-red-500/20",
+      };
+
     case "failed":
     case "cancelled":
     case "canceled":
@@ -205,8 +218,24 @@ function sentProofText(sent: SentProof) {
 }
 
 /** `sent`: the shopper already sent "paid from" and/or a screenshot at checkout. */
-function manualInstructionFor(method?: string | null, settings?: ManualPaymentSettings, sent?: SentProof | null) {
+type OrderDeposit = { amount: number; method: string | null; paid: boolean; remaining: number };
+
+function manualInstructionFor(method?: string | null, settings?: ManualPaymentSettings, sent?: SentProof | null, deposit?: OrderDeposit | null) {
   if (!method) return null;
+
+  if (method === "cash_on_delivery" && deposit) {
+    const via = deposit.method === DEPOSIT_ONLINE_METHOD ? st("أونلاين") : deposit.method ? getCatalogueLabel(deposit.method) : "";
+    return {
+      title: st("عربون + الباقي عند الاستلام"),
+      description: deposit.paid
+        ? st("دفعت عربون {0} {1}. الباقي {2} هتدفعه لمندوب الشحن عند الاستلام.", formatEGPFromCents(deposit.amount), via, formatEGPFromCents(deposit.remaining))
+        : deposit.method === DEPOSIT_ONLINE_METHOD
+          ? st("طلبك مستني دفع العربون {0} أونلاين — الطلب بيتأكد أول ما يتدفع.", formatEGPFromCents(deposit.amount))
+          : st("استلمنا تحويل العربون {0} عن طريق {1}. المتجر هيراجعه ويأكد طلبك، والباقي {2} عند الاستلام.", formatEGPFromCents(deposit.amount), via, formatEGPFromCents(deposit.remaining)),
+      value: null,
+      icon: Banknote,
+    };
+  }
 
   if (method === "cash_on_delivery") {
     return {
@@ -235,12 +264,14 @@ function ManualPaymentInstructions({
   paymentMethod,
   settings,
   sent,
+  deposit,
 }: {
   paymentMethod?: string | null;
   settings?: ManualPaymentSettings;
   sent?: SentProof | null;
+  deposit?: OrderDeposit | null;
 }) {
-  const instruction = manualInstructionFor(paymentMethod, settings, sent);
+  const instruction = manualInstructionFor(paymentMethod, settings, sent, deposit);
 
   if (!instruction) return null;
 
@@ -367,7 +398,17 @@ export default async function OrderDetailsPage({
   // An online order is only a purchase once the gateway confirmed it (it then lands on /success too).
   const awaitingCode = order.confirmationStatus === "PENDING" && order.status === "PENDING";
   const countsAsPurchase =
-    order.source === "ONLINE" && !awaitingCode && (!isOnlinePaymentProvider(order.paymentProvider) || order.paidAt !== null);
+    order.source === "ONLINE" && !awaitingCode && (!isOnlinePaymentProvider(order.paymentProvider) || order.paidAt !== null || order.depositPaidAt !== null);
+  // Cash on delivery with a deposit: what was paid up front and what the courier collects.
+  const deposit: OrderDeposit | null =
+    order.depositAmount && order.depositAmount > 0
+      ? {
+          amount: order.depositAmount,
+          method: order.depositMethod,
+          paid: order.depositPaidAt !== null,
+          remaining: Math.max(0, order.total - order.depositAmount),
+        }
+      : null;
 
   return (
     <div className="wrapper py-6 max-w-screen-2xl mx-auto" dir="rtl">
@@ -661,6 +702,7 @@ export default async function OrderDetailsPage({
               paymentMethod={order.paymentMethod}
               settings={order.store.storePaymentSettings}
               sent={order.paymentProofUrl || order.paymentPayer ? { payer: order.paymentPayer, screenshot: !!order.paymentProofUrl } : null}
+              deposit={deposit}
             />
 
             <Card className="rounded-[28px]">
@@ -719,6 +761,18 @@ export default async function OrderDetailsPage({
                   <div className="text-2xl font-extrabold tracking-tight">
                     {formatEGPFromCents(order.total)}
                   </div>
+                  {deposit && (
+                    <div className="mt-3 space-y-1.5 border-t pt-3 text-sm">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-muted-foreground">{deposit.paid ? st("العربون المدفوع") : st("العربون")}</span>
+                        <span className="font-semibold tabular-nums">{formatEGPFromCents(deposit.amount)}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-muted-foreground">{st("الباقي عند الاستلام")}</span>
+                        <span className="font-bold tabular-nums">{formatEGPFromCents(deposit.remaining)}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-2 rounded-xl border border-dashed p-4 text-sm leading-6 text-muted-foreground">

@@ -88,6 +88,8 @@ export function ManualPaymentDialog({
   pending,
   error,
   onConfirm,
+  deposit,
+  draftKey = method,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -105,6 +107,13 @@ export function ManualPaymentDialog({
   pending: boolean;
   error: string | null;
   onConfirm: (proof: PaymentProof) => void;
+  /**
+   * Cash on delivery with a deposit: `total` is the deposit, and this is what
+   * the courier collects afterwards (same units).
+   */
+  deposit?: { remaining: number } | null;
+  /** Where the draft is kept (a deposit transfer is kept apart from a full one). */
+  draftKey?: string;
 }) {
   const ids = useId();
   const fileInput = useRef<HTMLInputElement>(null);
@@ -124,8 +133,17 @@ export function ManualPaymentDialog({
   const payerGiven = normalizePayer(payer) !== null;
   const payerOk = payerGiven || !requirePayer;
   const imageOk = !!image || !requireScreenshot;
-  const intro =
-    requirePayer && requireScreenshot
+  const intro = deposit
+    ? st("حوّل العربون دلوقتي والباقي تدفعه للمندوب عند الاستلام.") +
+      " " +
+      (requirePayer && requireScreenshot
+        ? st("بعدها ابعتلنا الرقم اللي حوّلت منه وصورة التحويل.")
+        : requirePayer
+          ? st("بعدها اكتب الرقم اللي حوّلت منه.")
+          : requireScreenshot
+            ? st("بعدها ارفع صورة التحويل.")
+            : "")
+    : requirePayer && requireScreenshot
       ? st("حوّل المبلغ، وبعدها ابعتلنا الرقم اللي حوّلت منه وصورة التحويل.")
       : requirePayer
         ? st("حوّل المبلغ، وبعدها اكتب الرقم اللي حوّلت منه.")
@@ -144,7 +162,7 @@ export function ManualPaymentDialog({
   // Back from the wallet app after a reload: what they typed and their screenshot.
   useEffect(() => {
     let alive = true;
-    const draft = readTransferDraft(storeSlug, method);
+    const draft = readTransferDraft(storeSlug, draftKey);
     if (!draft) return;
     queueMicrotask(() => alive && draft.payer && setPayer((p) => p || draft.payer));
     if (draft.image)
@@ -165,14 +183,14 @@ export function ManualPaymentDialog({
     setShot({ file, url });
     if (save)
       fileToDataUrl(file)
-        .then((data) => writeTransferDraft(storeSlug, method, { payer, image: { name: file.name, type: file.type, data } }))
+        .then((data) => writeTransferDraft(storeSlug, draftKey, { payer, image: { name: file.name, type: file.type, data } }))
         .catch(() => {});
   }
 
   function changePayer(value: string) {
     setPayer(value);
-    const saved = readTransferDraft(storeSlug, method);
-    writeTransferDraft(storeSlug, method, { payer: value, image: saved?.image ?? null });
+    const saved = readTransferDraft(storeSlug, draftKey);
+    writeTransferDraft(storeSlug, draftKey, { payer: value, image: saved?.image ?? null });
   }
 
   async function copyDetail() {
@@ -233,7 +251,7 @@ export function ManualPaymentDialog({
               {logo ? <Image src={logo} alt="" width={36} height={36} className="max-h-8 w-auto object-contain" /> : <ShieldCheck className="size-5 text-muted-foreground" />}
             </div>
             <div className="min-w-0 flex-1 space-y-0.5 text-start">
-              <DialogPrimitive.Title className="text-lg font-semibold leading-7">{st("ادفع عن طريق {0}", methodLabel)}</DialogPrimitive.Title>
+              <DialogPrimitive.Title className="text-lg font-semibold leading-7">{deposit ? st("ادفع العربون عن طريق {0}", methodLabel) : st("ادفع عن طريق {0}", methodLabel)}</DialogPrimitive.Title>
               <DialogPrimitive.Description className="text-sm leading-6 text-muted-foreground">
                 {intro}
               </DialogPrimitive.Description>
@@ -248,12 +266,18 @@ export function ManualPaymentDialog({
           </div>
 
           <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-5 py-5">
-            <Step n={1} title={st("حوّل المبلغ")} done={payerGiven || !!image}>
+            <Step n={1} title={deposit ? st("حوّل العربون") : st("حوّل المبلغ")} done={payerGiven || !!image}>
               <div className="overflow-hidden rounded-2xl border">
                 <div className="flex items-baseline justify-between gap-3 bg-muted/50 px-4 py-3">
-                  <span className="text-sm text-muted-foreground">{st("المبلغ المطلوب")}</span>
+                  <span className="text-sm text-muted-foreground">{deposit ? st("العربون المطلوب دلوقتي") : st("المبلغ المطلوب")}</span>
                   <span className="text-xl font-bold tabular-nums">{formatPrice(total)}</span>
                 </div>
+                {deposit && (
+                  <div className="flex items-baseline justify-between gap-3 border-t border-dashed px-4 py-2.5 text-sm">
+                    <span className="text-muted-foreground">{st("الباقي عند الاستلام")}</span>
+                    <span className="font-semibold tabular-nums">{formatPrice(deposit.remaining)}</span>
+                  </div>
+                )}
                 <div className="space-y-2 px-4 py-3">
                   <p className="text-sm text-muted-foreground">{st("على")}</p>
                   <div className="flex items-start justify-between gap-3">
@@ -355,7 +379,9 @@ export function ManualPaymentDialog({
                 st("تأكيد الدفع")
               )}
             </Button>
-            <p className="text-center text-xs leading-5 text-muted-foreground">{st("المتجر هيراجع التحويل ويأكد طلبك.")}</p>
+            <p className="text-center text-xs leading-5 text-muted-foreground">
+              {deposit ? st("المتجر هيراجع تحويل العربون ويأكد طلبك.") : st("المتجر هيراجع التحويل ويأكد طلبك.")}
+            </p>
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
