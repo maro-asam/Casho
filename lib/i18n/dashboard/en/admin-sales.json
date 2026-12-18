@@ -413,5 +413,7 @@
  "مينفعش تعديل عمولة ملغية أو مرفوضة": "A canceled or rejected commission can't be adjusted",
  "متوسط {0} في الشهر": "Average {0} a month",
  "العميل كان متنسب لمندوب غلط": "The customer was attributed to the wrong rep",
- "انقل للمندوب ده العمولات اللي اتسجلت لمندوب تاني على الدفعات من التاريخ ده. لو كانت اتصرفت، بيتسجل خصم على المندوب القديم ومكافأة للجديد في الصرف الجاي.": "Move to this rep the commissions another rep got on payments since that date. If they were already paid out, the old rep gets a deduction and the new rep a bonus on the next payout."
+ "انقل للمندوب ده العمولات اللي اتسجلت لمندوب تاني على الدفعات من التاريخ ده. لو كانت اتصرفت، بيتسجل خصم على المندوب القديم ومكافأة للجديد في الصرف الجاي.": "Move to this rep the commissions another rep got on payments since that date. If they were already paid out, the old rep gets a deduction and the new rep a bonus on the next payout.",
+ "العمولة هترجع معتمدة وتدخل في مستحقات المندوب اللي عليها (لو موقوف هترجع معلّقة). لو العميل كان متنسب له بالغلط، انقلها بعد كده من «نقل لمندوب تاني». التغيير بيتسجل باسمك.": "The commission comes back approved and counts in its rep's payable (on hold if the rep is disabled). If the customer was attributed to that rep by mistake, move it afterwards from «Move to another rep». The change is recorded with your name.",
+ "رجّع": "Reinstate"
 }

@@ -64,7 +64,7 @@ export const assignCustomerSchema = z
 
 export const commissionActionSchema = z.object({
   commissionId: z.string().uuid(),
-  action: z.enum(["approve", "hold", "reject", "reverse"]),
+  action: z.enum(["approve", "hold", "reject", "reverse", "reinstate"]),
   reason: z.string().trim().max(500).optional(),
 });
 

@@ -449,7 +449,9 @@ export function CommissionActions({ commissionId, status, net }: { commissionId:
             <DialogDescription>
               {dialog === "reverse"
                 ? tr("العمولة هتتلغي وتفضل في السجل. العمولة المدفوعة مينفعش تتلغي — استخدم تسوية بالسالب وهتتخصم من الصرف الجاي.")
-                : tr("التغيير بيتسجل باسمك في سجل الإجراءات.")}
+                : dialog === "reinstate"
+                  ? tr("العمولة هترجع معتمدة وتدخل في مستحقات المندوب اللي عليها (لو موقوف هترجع معلّقة). لو العميل كان متنسب له بالغلط، انقلها بعد كده من «نقل لمندوب تاني». التغيير بيتسجل باسمك.")
+                  : tr("التغيير بيتسجل باسمك في سجل الإجراءات.")}
             </DialogDescription>
           </DialogHeader>
           <form className="space-y-4" onSubmit={(e) => statusForm.submit({ ...formValues(e), commissionId, action: dialog })}>

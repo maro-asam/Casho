@@ -18,8 +18,8 @@ describe("commission review transitions", () => {
 
   it("PAID, REJECTED and REVERSED are terminal for status changes", () => {
     expect(availableCommissionActions("PAID")).toEqual([]);
-    expect(availableCommissionActions("REJECTED")).toEqual([]);
-    expect(availableCommissionActions("REVERSED")).toEqual([]);
+    expect(availableCommissionActions("REJECTED")).toEqual(["reinstate"]);
+    expect(availableCommissionActions("REVERSED")).toEqual(["reinstate"]);
     expect(canApplyCommissionAction("PAID", "reverse")).toBe(false);
   });
 });

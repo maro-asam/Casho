@@ -417,11 +417,18 @@ export async function updateCommissionStatusAction(input: unknown): Promise<Sale
     return { success: false, message: "الإجراء ده مش متاح للحالة الحالية" };
   }
 
+  // A commission brought back for a disabled rep waits on hold, as the engine does.
+  let to: SalesCommissionStatus = rule.to;
+  if (action === "reinstate") {
+    const rep = await prisma.salesRep.findUnique({ where: { id: commission.salesRepId }, select: { status: true } });
+    if (rep?.status !== SalesRepStatus.ACTIVE) to = SalesCommissionStatus.ON_HOLD;
+  }
+
   const done = await prisma.$transaction(async (tx) => {
     // Conditional update: a concurrent change (or a payout) makes this a no-op.
     const res = await tx.salesCommission.updateMany({
       where: { id: commission.id, status: { in: [...rule.from] }, payoutId: null },
-      data: { status: rule.to, statusReason: reason || null },
+      data: { status: to, statusReason: reason || null },
     });
     if (res.count !== 1) return false;
     await audit(tx, {
@@ -431,7 +438,7 @@ export async function updateCommissionStatusAction(input: unknown): Promise<Sale
       entityId: commission.id,
       salesRepId: commission.salesRepId,
       before: { status: commission.status },
-      after: { status: rule.to },
+      after: { status: to },
       reason: reason || null,
     });
     return true;
@@ -439,6 +446,12 @@ export async function updateCommissionStatusAction(input: unknown): Promise<Sale
 
   if (!done) return { success: false, message: "حالة العمولة اتغيرت — حدّث الصفحة" };
   revalidateSales();
+  if (action === "reinstate") {
+    return {
+      success: true,
+      message: to === SalesCommissionStatus.ON_HOLD ? "العمولة رجعت، ومعلّقة لأن المندوب موقوف" : "العمولة رجعت ودخلت في مستحقات المندوب",
+    };
+  }
   return { success: true, message: "تم تحديث العمولة" };
 }
 

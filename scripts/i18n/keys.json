@@ -8128,6 +8128,9 @@
   "العمولة هتتلغي وتفضل في السجل. العمولة المدفوعة مينفعش تتلغي — استخدم تسوية بالسالب وهتتخصم من الصرف الجاي.": [
    "app/admin/sales/_components/sales-dialogs.tsx"
   ],
+  "العمولة هترجع معتمدة وتدخل في مستحقات المندوب اللي عليها (لو موقوف هترجع معلّقة). لو العميل كان متنسب له بالغلط، انقلها بعد كده من «نقل لمندوب تاني». التغيير بيتسجل باسمك.": [
+   "app/admin/sales/_components/sales-dialogs.tsx"
+  ],
   "العميل": [
    "app/(merchant)/dashboard/crm/customers/page.tsx",
    "app/(merchant)/dashboard/loyalty/_components/LoyaltyDashboardClient.tsx",
@@ -25953,6 +25956,12 @@
   "العملة الأصلية: {0}": [
    "lib/integrations/import/sink.ts"
   ],
+  "العمولة رجعت ودخلت في مستحقات المندوب": [
+   "actions/admin/sales.actions.ts"
+  ],
+  "العمولة رجعت، ومعلّقة لأن المندوب موقوف": [
+   "actions/admin/sales.actions.ts"
+  ],
   "العمولة مش موجودة": [
    "actions/admin/sales.actions.ts"
   ],
@@ -27730,6 +27739,9 @@
   ],
   "ربط يدوي من الإدارة": [
    "lib/leads/conversion.ts"
+  ],
+  "رجّع": [
+   "lib/sales/workflow.ts"
   ],
   "رجعت علامة Powered by Casho": [
    "actions/admin/admin-store.actions.ts"

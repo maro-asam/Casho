@@ -32,7 +32,7 @@ vi.mock("@/lib/sales/notify", () => ({
   queueWithdrawalRejectedNotice: () => {},
 }));
 
-const { assignCustomerToSalesRepAction } = await import("@/actions/admin/sales.actions");
+const { assignCustomerToSalesRepAction, updateCommissionStatusAction, setSalesRepStatusAction } = await import("@/actions/admin/sales.actions");
 const { getPayableItems } = await import("./queries");
 
 let stop: (() => Promise<void>) | null = null;
@@ -218,6 +218,38 @@ describe.skipIf(!hasPglite)("moving a mistaken rep's commissions", () => {
 
     await assign(heba, mehrael, "2026-11-01", true);
     expect((await commissionsOf(heba))[0]).toMatchObject({ salesRepId: mehrael, rateBps: 2000, amount: 10_000, tier: "GROWTH", customerPosition: 11 });
+  });
+
+  it("a commission canceled by mistake comes back, then moves to the right rep", async () => {
+    const heba = await payingCustomer([["2026-11-05", 50_000]]);
+    await assign(heba, madona, "2026-11-01");
+    const [c] = await commissionsOf(heba);
+    await updateCommissionStatusAction({ commissionId: c.id, action: "reverse", reason: "اتنسب غلط لمادونا" });
+    expect(await payable(madona)).toBe(0);
+
+    // A canceled commission is never moved and the payment can't earn a new one.
+    await assign(heba, mehrael, "2026-11-01", true);
+    expect(await payable(mehrael)).toBe(0);
+
+    const back = await updateCommissionStatusAction({ commissionId: c.id, action: "reinstate", reason: "الإلغاء كان غلط" });
+    expect(back).toMatchObject({ success: true });
+    expect((await commissionsOf(heba))[0]).toMatchObject({ status: "APPROVED", salesRepId: madona });
+
+    await assign(heba, mehrael, "2026-11-01", true);
+    expect((await commissionsOf(heba))[0]).toMatchObject({ status: "APPROVED", salesRepId: mehrael });
+    expect(await payable(madona)).toBe(0);
+    expect(await payable(mehrael)).toBe(8_500);
+  });
+
+  it("reinstating for a disabled rep puts the commission on hold", async () => {
+    const heba = await payingCustomer([["2026-11-05", 50_000]]);
+    await assign(heba, madona, "2026-11-01");
+    const [c] = await commissionsOf(heba);
+    await updateCommissionStatusAction({ commissionId: c.id, action: "reverse", reason: "مراجعة العمولة" });
+    await setSalesRepStatusAction({ salesRepId: madona, status: "DISABLED", reason: "ساب الشغل" });
+
+    await updateCommissionStatusAction({ commissionId: c.id, action: "reinstate", reason: "الإلغاء كان غلط" });
+    expect((await commissionsOf(heba))[0].status).toBe("ON_HOLD");
   });
 
   it("needs a start date", async () => {
