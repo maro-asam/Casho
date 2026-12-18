@@ -73,6 +73,77 @@ function isUniqueViolation(error: unknown) {
   return typeof error === "object" && error !== null && "code" in error && (error as { code: string }).code === "P2002";
 }
 
+export type StoreFacts = { planKey: string | null; pharmacy: boolean };
+
+/** Plan and business type of the paying store (what campaign rates depend on). */
+export async function storeFactsFor(db: Db, storeId: string): Promise<StoreFacts> {
+  const store = await db.store.findUnique({
+    where: { id: storeId },
+    select: { businessCategory: true, plan: { select: { key: true } }, user: { select: { businessType: true } } },
+  });
+  return {
+    planKey: store?.plan?.key ?? null,
+    pharmacy: isPharmacyBusiness(store?.user?.businessType, store?.businessCategory),
+  };
+}
+
+/**
+ * What `salesRepId` earns on one SUBSCRIPTION_CHARGE: the rule's decision, then
+ * the rep's campaign rate for a first payment. null = no commission on it.
+ * Locks the rep for a first payment so tier positions stay consistent.
+ */
+export async function commissionTermsFor(
+  tx: Prisma.TransactionClient,
+  input: {
+    salesRepId: string;
+    attributionId: string;
+    charge: { amount: number; createdAt: Date; storeId: string };
+    isFirstCharge: boolean;
+    eligibleUntil: Date;
+    rule: CommissionRuleSet;
+    facts?: (storeId: string) => Promise<StoreFacts>;
+  },
+) {
+  const { salesRepId, charge, isFirstCharge, rule } = input;
+  let eligibleCountBefore = 0;
+  if (isFirstCharge) {
+    // Serialise acquisitions per rep so tier positions are consistent.
+    await tx.$queryRaw`SELECT "id" FROM "SalesRep" WHERE "id" = ${salesRepId} FOR UPDATE`;
+    eligibleCountBefore = await tx.salesAttribution.count({
+      where: {
+        salesRepId,
+        id: { not: input.attributionId },
+        acquiredAt: { lte: charge.createdAt },
+        eligibleUntil: { gt: charge.createdAt },
+      },
+    });
+  }
+
+  const decision = decideChargeCommission({
+    isFirstCharge,
+    chargeLedgerAmount: charge.amount,
+    chargeAt: charge.createdAt,
+    eligibleUntil: input.eligibleUntil,
+    eligibleCountBefore,
+    rule,
+  });
+  if (decision.kind === "NONE") return null;
+
+  // A campaign member's new customer (first payment) inside the window earns the
+  // better of the two rates. Renewals always follow the normal rules (6%).
+  const campaign = decision.kind === "ACQUISITION" ? await campaignForPayment(tx, salesRepId, charge.createdAt) : null;
+  let rateBps = decision.rateBps;
+  let campaignReason: CampaignReason | null = null;
+  if (campaign) {
+    const facts = await (input.facts ?? ((id: string) => storeFactsFor(tx, id)))(charge.storeId);
+    const applied = applyCampaignRate(decision.rateBps, campaignRateFor(campaign, facts));
+    rateBps = applied.rateBps;
+    campaignReason = applied.reason;
+  }
+  const amount = rateBps === decision.rateBps ? decision.amount : commissionAmount(decision.basisAmount, rateBps);
+  return { decision, campaign, campaignReason, rateBps, amount };
+}
+
 export type SyncResult = { commissions: number; adjustments: number };
 
 export async function syncSalesCommissionsForCustomer(customerUserId: string): Promise<SyncResult> {
@@ -136,23 +207,11 @@ export async function syncSalesCommissionsForCustomer(customerUserId: string): P
         },
       });
 
-      // Plan and business type of the paying store — read once, right after the
-      // charge (the billing hook), so the plan is the one just paid for.
-      const storeFacts = new Map<string, { planKey: string | null; pharmacy: boolean }>();
-      async function factsFor(storeId: string) {
-        const cached = storeFacts.get(storeId);
-        if (cached) return cached;
-        const store = await tx.store.findUnique({
-          where: { id: storeId },
-          select: { businessCategory: true, plan: { select: { key: true } }, user: { select: { businessType: true } } },
-        });
-        const facts = {
-          planKey: store?.plan?.key ?? null,
-          pharmacy: isPharmacyBusiness(store?.user?.businessType, store?.businessCategory),
-        };
-        storeFacts.set(storeId, facts);
-        return facts;
-      }
+      const storeFacts = new Map<string, Promise<StoreFacts>>();
+      const factsFor = (storeId: string) => {
+        if (!storeFacts.has(storeId)) storeFacts.set(storeId, storeFactsFor(tx, storeId));
+        return storeFacts.get(storeId)!;
+      };
 
       const doneCharges = new Set(commissions.map((c) => c.balanceTransactionId));
       const doneRefunds = new Set(commissions.flatMap((c) => c.adjustments.map((a) => a.balanceTransactionId)).filter(Boolean));
@@ -168,42 +227,17 @@ export async function syncSalesCommissionsForCustomer(customerUserId: string): P
 
           const isFirstCharge = row.id === firstCharge.id;
           const rule = await getCommissionRuleAt(tx, row.createdAt);
-
-          let eligibleCountBefore = 0;
-          if (isFirstCharge) {
-            // Serialise acquisitions per rep so tier positions are consistent.
-            await tx.$queryRaw`SELECT "id" FROM "SalesRep" WHERE "id" = ${salesRepId} FOR UPDATE`;
-            eligibleCountBefore = await tx.salesAttribution.count({
-              where: {
-                salesRepId,
-                id: { not: attribution.id },
-                acquiredAt: { lte: row.createdAt },
-                eligibleUntil: { gt: row.createdAt },
-              },
-            });
-          }
-
-          const decision = decideChargeCommission({
+          const terms = await commissionTermsFor(tx, {
+            salesRepId,
+            attributionId: attribution.id,
+            charge: row,
             isFirstCharge,
-            chargeLedgerAmount: row.amount,
-            chargeAt: row.createdAt,
             eligibleUntil,
-            eligibleCountBefore,
             rule,
+            facts: factsFor,
           });
-          if (decision.kind === "NONE") continue;
-
-          // A campaign member's new customer (first payment) inside the window earns the
-          // better of the two rates. Renewals always follow the normal rules (6%).
-          const campaign = decision.kind === "ACQUISITION" ? await campaignForPayment(tx, salesRepId, row.createdAt) : null;
-          let rateBps = decision.rateBps;
-          let campaignReason: CampaignReason | null = null;
-          if (campaign) {
-            const applied = applyCampaignRate(decision.rateBps, campaignRateFor(campaign, await factsFor(row.storeId)));
-            rateBps = applied.rateBps;
-            campaignReason = applied.reason;
-          }
-          const amount = rateBps === decision.rateBps ? decision.amount : commissionAmount(decision.basisAmount, rateBps);
+          if (!terms) continue;
+          const { decision, campaign, campaignReason, rateBps, amount } = terms;
 
           const rep = await tx.salesRep.findUniqueOrThrow({ where: { id: salesRepId }, select: { status: true } });
           // Auto-approve; a disabled rep's new commissions wait for an admin decision.

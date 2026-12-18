@@ -10,6 +10,9 @@ export const COMMISSION_ACTIONS = {
   hold: { from: [S.PENDING, S.APPROVED], to: S.ON_HOLD, reasonRequired: true, label: "تعليق" },
   reject: { from: [S.PENDING, S.ON_HOLD], to: S.REJECTED, reasonRequired: true, label: "رفض" },
   reverse: { from: [S.PENDING, S.APPROVED, S.ON_HOLD], to: S.REVERSED, reasonRequired: true, label: "إلغاء (عكس)" },
+  // Undo a rejection or reversal made by mistake. Never paid (both need payoutId null), so it's payable again.
+  // The action holds it instead when the rep is disabled.
+  reinstate: { from: [S.REJECTED, S.REVERSED], to: S.APPROVED, reasonRequired: true, label: "رجّع" },
 } as const satisfies Record<string, { from: S[]; to: S; reasonRequired: boolean; label: string }>;
 
 export type CommissionAction = keyof typeof COMMISSION_ACTIONS;

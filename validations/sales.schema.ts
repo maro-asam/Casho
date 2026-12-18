@@ -55,12 +55,16 @@ export const assignCustomerSchema = z
       .regex(/^\d{4}-\d{2}-\d{2}$/, "التاريخ غير صحيح")
       .optional()
       .or(z.literal("")),
+    /** Super admins only, with creditFrom: the earlier attribution was a mistake — move the
+     *  commissions another rep got on payments since creditFrom to this rep. */
+    moveEarned: z.boolean().optional(),
   })
-  .refine((d) => d.customerUserId || d.customerEmail, { message: "حدد العميل", path: ["customerEmail"] });
+  .refine((d) => d.customerUserId || d.customerEmail, { message: "حدد العميل", path: ["customerEmail"] })
+  .refine((d) => !d.moveEarned || !!d.creditFrom, { message: "اختار من إمتى الدفعات تتحسب له", path: ["creditFrom"] });
 
 export const commissionActionSchema = z.object({
   commissionId: z.string().uuid(),
-  action: z.enum(["approve", "hold", "reject", "reverse"]),
+  action: z.enum(["approve", "hold", "reject", "reverse", "reinstate"]),
   reason: z.string().trim().max(500).optional(),
 });
 

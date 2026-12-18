@@ -283,5 +283,12 @@
  "غيّر كلمة المرور بتاعتك من صفحة الأمان في إعدادات حسابك": "Change your own password from the security page in your account settings",
  "اتغيرت كلمة المرور، والمستخدم هيدخل بيها من دلوقتي": "Password changed — the user signs in with it from now on",
  "حصل خطأ أثناء تغيير كلمة المرور": "Something went wrong while changing the password",
- "اتحذف متجر «{0}» وحساب صاحبه {1} نهائيًا — الإيميل ده يقدر يسجّل من جديد": "Store «{0}» and its owner's account {1} were deleted permanently — that email can sign up again"
+ "اتحذف متجر «{0}» وحساب صاحبه {1} نهائيًا — الإيميل ده يقدر يسجّل من جديد": "Store «{0}» and its owner's account {1} were deleted permanently — that email can sign up again",
+ "{0} — مكانش فيه عمولات عند مندوب تاني على الدفعات دي": "{0} — no other rep had commissions on those payments",
+ "{0} — اتنقل للمندوب {1} عمولة من مندوب تاني ({2} منهم كانت اتصرفت، فاتسجل خصم للمندوب القديم ومكافأة للجديد)": "{0} — {1} {1|commission|commissions} moved to the rep from another rep ({2} already paid out, so the old rep got a deduction and the new one a bonus)",
+ "{0} — اتنقل للمندوب {1} عمولة من مندوب تاني": "{0} — {1} {1|commission|commissions} moved to the rep from another rep",
+ "عمولة من عمولات العميل اتغيرت دلوقتي — حدّث الصفحة وجرّب تاني": "One of this customer's commissions just changed — refresh and try again",
+ "اختار من إمتى الدفعات تتحسب له": "Pick the date payments count for them from",
+ "العمولة رجعت، ومعلّقة لأن المندوب موقوف": "The commission is back, on hold because the rep is disabled",
+ "العمولة رجعت ودخلت في مستحقات المندوب": "The commission is back and counts in the rep's payable"
 }

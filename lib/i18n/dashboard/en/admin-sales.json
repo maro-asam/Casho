@@ -170,7 +170,7 @@
  "هيتقفل دخوله فورًا ورابط الإحالة هيبطل ينسب تسجيلات جديدة. عملاؤه وعمولاته السابقة محفوظة، وأي عمولة جديدة هتتسجل معلّقة لحد ما تقرر.": "Their sign-in is closed right away and their referral link stops attributing new signups. Their customers and past commissions are kept, and any new commission is recorded on hold until you decide.",
  "هيقدر يدخل تاني ورابطه هيرجع يشتغل.": "They'll be able to sign in again and their link works again.",
  "نقل العميل لمندوب تاني": "Move the customer to another rep",
- "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب.": "You can credit the rep with the payments the customer made since a date you pick, if nobody earned a commission on them. Commissions recorded for another rep stay with them. The decision is recorded with your name and the reason.",
+ "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه، إلا لو العميل كان متنسب له بالغلط. القرار بيتسجل باسمك والسبب.": "You can credit the rep with the payments the customer made since a date you pick, if nobody earned a commission on them. Commissions recorded for another rep stay with them, unless the customer was attributed to that rep by mistake. The decision is recorded with your name and the reason.",
  "العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب.": "Commissions already recorded stay with the rep who earned them. Only upcoming payments count for the new rep. The decision is recorded with your name and the reason.",
  "بريد التاجر": "Merchant's email",
  "اختار مندوب نشط": "Pick an active rep",
@@ -411,5 +411,9 @@
  "عرض الإطلاق · صيدلية": "Launch offer · pharmacy",
  "عرض الإطلاق · كاشير": "Launch offer · POS",
  "مينفعش تعديل عمولة ملغية أو مرفوضة": "A canceled or rejected commission can't be adjusted",
- "متوسط {0} في الشهر": "Average {0} a month"
+ "متوسط {0} في الشهر": "Average {0} a month",
+ "العميل كان متنسب لمندوب غلط": "The customer was attributed to the wrong rep",
+ "انقل للمندوب ده العمولات اللي اتسجلت لمندوب تاني على الدفعات من التاريخ ده. لو كانت اتصرفت، بيتسجل خصم على المندوب القديم ومكافأة للجديد في الصرف الجاي.": "Move to this rep the commissions another rep got on payments since that date. If they were already paid out, the old rep gets a deduction and the new rep a bonus on the next payout.",
+ "العمولة هترجع معتمدة وتدخل في مستحقات المندوب اللي عليها (لو موقوف هترجع معلّقة). لو العميل كان متنسب له بالغلط، انقلها بعد كده من «نقل لمندوب تاني». التغيير بيتسجل باسمك.": "The commission comes back approved and counts in its rep's payable (on hold if the rep is disabled). If the customer was attributed to that rep by mistake, move it afterwards from «Move to another rep». The change is recorded with your name.",
+ "رجّع": "Reinstate"
 }
