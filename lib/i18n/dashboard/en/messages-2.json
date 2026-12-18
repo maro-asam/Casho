@@ -448,5 +448,20 @@
   "طريقة الشحن مش متاحة": "This top-up method isn't available",
   "مش مسموحلك تعمل ده في المتجر ده": "You're not allowed to do this in this store",
   "إشعارات المتجر بيمسحها صاحب المتجر بس": "Only the store owner can delete the store's notifications",
-  "صفحة دفع Kashier ما اتفتحتش": "The Kashier payment page didn't open"
+  "صفحة دفع Kashier ما اتفتحتش": "The Kashier payment page didn't open",
+  "اكتب مبلغ العربون": "Enter the deposit amount",
+  "الحد الأقصى أقل من الحد الأدنى": "The maximum is below the minimum",
+  "الطلب ده محتاج عربون {0} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.": "This order needs a {0} deposit before it's confirmed; the rest is paid on delivery. Choose how to pay the deposit and continue.",
+  "الطلب ده مفيهوش عربون": "This order has no deposit",
+  "العربون اتحفظ وظاهر في صفحة الدفع": "Deposit saved and live at checkout",
+  "العربون اتقفل — الدفع عند الاستلام كامل زي الأول": "Deposit turned off — cash on delivery is paid in full again",
+  "العربون الأونلاين بيتأكد من Paymob لوحده": "An online deposit is confirmed by Paymob automatically",
+  "العربون متأكد قبل كده": "The deposit was already confirmed",
+  "العميل محتاج طريقة يدفع بيها العربون: اربط Paymob أو اكتب بيانات تحويل (InstaPay أو محفظة)": "Customers need a way to pay the deposit: connect Paymob or add transfer details (InstaPay or a wallet)",
+  "المبلغ كبير أوي": "The amount is too large",
+  "المبلغ لازم يكون موجب": "The amount must be positive",
+  "النسبة رقم صحيح من ١ لـ ١٠٠": "The percent is a whole number from 1 to 100",
+  "تمام — العربون اتأكد، والمندوب هيحصّل الباقي بس": "Done — the deposit is confirmed, and the courier will collect only the rest",
+  "خلي الرسالة أقل من {0} حرف": "Keep the message under {0} characters",
+  "عربون طلب من {0}": "Order deposit at {0}"
 }

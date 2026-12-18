@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { PaymobSheetBody } from "./paymob-sheet";
 import { PaymobCoverage } from "@/components/payments/PaymobCoverage";
 import { ManualSheetBody } from "./manual-sheet";
+import { DepositCard, transferKeysFrom } from "./deposit-card";
 import { REGIONS } from "./method-meta";
 import { MethodLogo } from "./shared";
 import { isRtl, lazyIntl, tdir, tr, trv } from "@/lib/i18n/dashboard";
@@ -117,7 +118,11 @@ export function PaymentsStudio({ initial }: { initial: PaymentMethodsSettingsDat
   if (paymobTest) checks.push({ tone: "danger", text: tr("Paymob على مفاتيح التجربة — الدفع الأونلاين مش حقيقي والفلوس مش هتوصلك."), action: { label: tr("حط مفاتيح الـ live"), key: "paymob" } });
   else if (paymobOn) checks.push({ tone: "ok", text: tr("الدفع بالكارت والمحافظ شغال — الطلبات المدفوعة بتتعلّم لوحدها.") });
   else checks.push({ tone: "tip", text: tr("مفيش دفع أونلاين. الدفع المسبق بالكارت أو المحفظة بيقلل الطلبات اللي بتترفض عند الاستلام."), action: { label: paymobConnected ? tr("فعّل Paymob") : tr("اربط Paymob"), key: "paymob" } });
-  if (isOn("cash_on_delivery")) checks.push({ tone: "ok", text: tr("الدفع عند الاستلام متاح.") });
+  if (isOn("cash_on_delivery"))
+    checks.push({
+      tone: "ok",
+      text: initial.codDeposit.mode !== "OFF" ? tr("الدفع عند الاستلام متاح بعربون مقدم.") : tr("الدفع عند الاستلام متاح."),
+    });
   const manualOn = enabled.filter((k) => PAYMENT_METHODS_BY_KEY[k]?.manual);
   if (manualOn.length) checks.push({ tone: "ok", text: tr("{0} طريقة تحويل — العميل بيحوّل ويبعت الإثبات قبل ما يأكد الطلب.", nf.format(manualOn.length)) });
 
@@ -201,6 +206,15 @@ export function PaymentsStudio({ initial }: { initial: PaymentMethodsSettingsDat
             <MethodRow methodKey="cash_on_delivery" on={isOn("cash_on_delivery")} busy={busyKey === "cash_on_delivery"} onToggle={(v) => toggle("cash_on_delivery", v)} />
           </div>
         </Card>
+
+        {/* ── Deposit on cash on delivery ─────────────────────── */}
+        <DepositCard
+          initial={initial.codDeposit}
+          codOn={isOn("cash_on_delivery")}
+          transferKeys={transferKeysFrom(details)}
+          paymobAvailable={paymobConnected && initial.onlineCurrency}
+          onNeedSetup={openSetup}
+        />
 
         {/* ── Manual transfers ────────────────────────────────── */}
         <Card

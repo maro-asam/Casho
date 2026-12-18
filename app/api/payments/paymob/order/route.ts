@@ -9,7 +9,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { storePublicUrl, type StoreAddress } from "@/helpers/BuildStoreURL";
 import { transactionFromRedirect, transactionFromWebhook, verifyPaymobHmac, type PaymobTransaction } from "@/lib/paymob";
-import { settleOrderPayment } from "@/lib/payments/settle";
+import { isOnlineDeposit, settleOrderPayment } from "@/lib/payments/settle";
 import { prisma } from "@/lib/prisma";
 import { decryptSecret } from "@/lib/secrets";
 
@@ -23,6 +23,9 @@ async function settle(tx: PaymobTransaction | null, hmac: string | null): Promis
     select: {
       id: true,
       total: true,
+      paymentMethod: true,
+      depositAmount: true,
+      depositMethod: true,
       store: { select: { slug: true, customDomain: true, customDomainStatus: true, storePaymentSettings: { select: { paymobHmacSecretEncrypted: true } } } },
     },
   });
@@ -40,8 +43,10 @@ async function settle(tx: PaymobTransaction | null, hmac: string | null): Promis
     console.error("[paymob order] invalid hmac", { orderId: order.id, transactionId: tx.id });
     return { outcome: "invalid", order: ref };
   }
-  if (tx.amountCents !== order.total || tx.currency !== "EGP") {
-    console.error("[paymob order] amount mismatch", { orderId: order.id, expected: order.total, received: tx.amountCents });
+  // A cash-on-delivery order paid only its deposit on Paymob (lib/payments/cod-deposit.ts).
+  const expected = isOnlineDeposit(order) ? order.depositAmount! : order.total;
+  if (tx.amountCents !== expected || tx.currency !== "EGP") {
+    console.error("[paymob order] amount mismatch", { orderId: order.id, expected, received: tx.amountCents });
     return { outcome: "invalid", order: ref };
   }
   // Kiosk-style payments report pending first; the final webhook settles them.

@@ -37,6 +37,9 @@ async function loadOrder(orderId: string) {
       paymentMethod: true,
       paymentPayer: true,
       paymentProofUrl: true,
+      depositAmount: true,
+      depositMethod: true,
+      depositPaidAt: true,
       status: true,
       returnedAt: true,
       riskLevel: true,
@@ -166,7 +169,14 @@ export function buildMerchantNewOrderEmail(order: EmailOrder, dashboardUrl: stri
       { label: "الموبايل", value: order.phone, ltr: true },
       { label: "الإيميل", value: order.email, ltr: true },
       { label: "العنوان", value: shippingAddress(order) },
-      { label: "طريقة الدفع", value: getPaymentMethodLabel(order.paymentMethod) },
+      { label: "طريقة الدفع", value: order.depositAmount ? "عربون + الباقي عند الاستلام" : getPaymentMethodLabel(order.paymentMethod) },
+      {
+        label: "العربون",
+        value: order.depositAmount
+          ? `${money(order.depositAmount)} — ${order.depositMethod === "paymob" ? "اتدفع أونلاين" : `تحويل ${getPaymentMethodLabel(order.depositMethod ?? "")}، راجعه وأكّده من صفحة الطلب`}`
+          : null,
+      },
+      { label: "المندوب يحصّل", value: order.depositAmount ? money(Math.max(0, order.total - order.depositAmount)) : null },
       { label: "حوّل من", value: order.paymentPayer, ltr: true },
       { label: "صورة التحويل", value: order.paymentProofUrl ? "العميل بعتها — راجعها في صفحة الطلب" : null },
       { label: "ملاحظات", value: order.notes },
@@ -190,6 +200,7 @@ export function buildMerchantNewOrderEmail(order: EmailOrder, dashboardUrl: stri
     shippingAddress(order),
     `الإجمالي: ${money(order.total)}`,
     `طريقة الدفع: ${getPaymentMethodLabel(order.paymentMethod)}`,
+    order.depositAmount ? `العربون: ${money(order.depositAmount)} — الباقي عند الاستلام: ${money(Math.max(0, order.total - order.depositAmount))}` : "",
     order.paymentPayer ? `حوّل من: ${order.paymentPayer}` : "",
     order.paymentProofUrl ? "بعت صورة التحويل — راجعها في صفحة الطلب" : "",
     `افتح الطلب: ${dashboardUrl}`,
@@ -223,6 +234,8 @@ export function buildCustomerConfirmationEmail(order: EmailOrder) {
         { label: t("رقم الطلب"), value: orderNumber(order) },
         { label: t("العنوان"), value: shippingAddress(order) },
         { label: t("طريقة الدفع"), value: t(getPaymentMethodLabel(order.paymentMethod)) },
+        { label: t("العربون"), value: order.depositAmount ? money(order.depositAmount) : null },
+        { label: t("الباقي عند الاستلام"), value: order.depositAmount ? money(Math.max(0, order.total - order.depositAmount)) : null },
       ],
       lang,
     ) +

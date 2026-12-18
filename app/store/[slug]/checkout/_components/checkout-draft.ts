@@ -14,6 +14,8 @@ export type CheckoutDraft = {
   paymentMethod?: string;
   /** The transfer window was open. */
   paying?: boolean;
+  /** Cash on delivery with a deposit: how the shopper chose to pay it. */
+  depositMethod?: string;
 };
 
 export type TransferDraft = {

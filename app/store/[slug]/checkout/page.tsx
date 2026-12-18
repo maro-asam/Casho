@@ -9,7 +9,10 @@ import { isGovernorateCode } from "@/constants/egypt-governorates";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
 import { POLICY_LABELS, consentPolicyTypes, policyPath } from "@/lib/store-policies";
 import { loadPolicySettings } from "@/lib/store-policies/server";
-import type { CheckoutLegal, CheckoutResult } from "../_themes/types";
+import type { CheckoutDeposit, CheckoutLegal, CheckoutResult } from "../_themes/types";
+import { getPaymentMethodLabel } from "@/constants/payment-methods";
+import { DEPOSIT_ONLINE_METHOD, DepositRequiredError, depositAmountFor, depositDependsOnPhone, isDepositOn } from "@/lib/payments/cod-deposit";
+import { loadCodDepositSetup } from "@/lib/payments/cod-deposit-server";
 import { getStorefrontTheme } from "../_themes";
 import { getManualTransferDetails, getStoreThemeId, getStorefrontClosure } from "../_lib/storefront";
 import { PixelEvent } from "../_components/pixels/PixelEvent";
@@ -51,6 +54,30 @@ async function checkoutLegal(storeId: string, slug: string): Promise<CheckoutLeg
     .sort((a, b) => (a === "terms" ? -1 : b === "terms" ? 1 : 0))
     .map((type) => ({ label: st(POLICY_LABELS[type].title), href: buildStoreUrl(slug, policyPath(type)) }));
   return { requireConsent: data.requireTermsAtCheckout && links.length > 0, links };
+}
+
+/**
+ * Cash on delivery with a deposit, for this cart (lib/payments/cod-deposit.ts).
+ * The cart summary is in whole units; the rules work in hundredths.
+ */
+function checkoutDeposit(
+  setup: Awaited<ReturnType<typeof loadCodDepositSetup>>,
+  cart: { digitalOnly: boolean; summary: { total: number; shipping: number } },
+): CheckoutDeposit | null {
+  if (cart.digitalOnly || !isDepositOn(setup.config)) return null;
+  const amount = depositAmountFor(setup.config, { total: Math.round(cart.summary.total * 100), shipping: Math.round(cart.summary.shipping * 100) });
+  if (amount <= 0) return null;
+  return {
+    amount: amount / 100,
+    conditional: depositDependsOnPhone(setup.config),
+    note: setup.config.note,
+    methods: setup.methods.map((key) => ({
+      key,
+      label: key === DEPOSIT_ONLINE_METHOD ? st("كارت أو محفظة إلكترونية") : st(getPaymentMethodLabel(key)),
+      transferTo: setup.transferTo[key] ?? null,
+    })),
+    proof: setup.proof,
+  };
 }
 
 /** Validates the form and places the order (CreateOrderAction redirects to the order page). */
@@ -98,6 +125,7 @@ async function placeOrder(slug: string, formData: FormData) {
     paymentMethod: paymentMethodValue,
     termsAccepted: requireConsent && termsAccepted,
     paymentProof: { payer: formData.get("paymentPayer"), image: formData.get("paymentProof") },
+    depositMethod: paymentMethodValue === "cash_on_delivery" ? String(formData.get("depositMethod") ?? "") || null : null,
   });
 }
 
@@ -121,15 +149,23 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
 
   // Digital-only carts can't be paid on delivery — there is no delivery.
   const offered = cartData.digitalOnly ? paymentMethods.filter((method) => method.key !== "cash_on_delivery") : paymentMethods;
-  const [legal, transfers] = await Promise.all([
+  const [legal, transfers, depositSetup] = await Promise.all([
     checkoutLegal(cartData.store.id, slug),
     getManualTransferDetails(cartData.store.id, offered.map((method) => method.key)),
+    loadCodDepositSetup(cartData.store.id),
   ]);
+  const deposit = checkoutDeposit(depositSetup, cartData);
   // A manual method with details asks for "paid from" + a screenshot (required as the
   // merchant set) before the order is placed.
   const checkoutMethods = offered.map((method) => {
     const transferTo = transfers.details[method.key] ?? null;
-    return { ...method, label: st(method.label), transferTo, proof: transferTo ? transfers.rules : null };
+    return {
+      ...method,
+      label: st(method.label),
+      transferTo,
+      proof: transferTo ? transfers.rules : null,
+      ...(method.key === "cash_on_delivery" && deposit && { deposit }),
+    };
   });
 
   async function handleCreateOrder(formData: FormData): Promise<CheckoutResult> {
@@ -138,7 +174,7 @@ export default async function CheckoutPage({ params }: CheckoutPageProps) {
       await placeOrder(slug, formData);
     } catch (error) {
       unstable_rethrow(error); // the redirect to the order page (or Paymob)
-      return { error: shopperMessage(error) };
+      return { error: shopperMessage(error), ...(error instanceof DepositRequiredError && { depositRequired: true }) };
     }
     return {};
   }

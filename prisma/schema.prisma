@@ -1117,6 +1117,15 @@ model Order {
   paymentPayer     String?
   paymentProofUrl  String?
 
+  /// Cash on delivery with a deposit (lib/payments/cod-deposit.ts): what was asked up front
+  /// (piasters) and how it was paid ("paymob" or a manual method key — its proof is
+  /// paymentPayer / paymentProofUrl). The courier collects total − depositAmount once paid.
+  depositAmount    Int?
+  depositMethod    String?
+  /// Paymob confirmed it, or the merchant confirmed the transfer arrived.
+  depositPaidAt    DateTime?
+  depositReference String?
+
   posShiftId  String?
   posShift    PosShift? @relation(fields: [posShiftId], references: [id], onDelete: SetNull)
   /// Set for POS sales (the branch of the shift). Online orders have no branch.
@@ -1178,6 +1187,19 @@ model OrderItem {
   @@index([offerId])
 }
 
+enum CodDepositMode {
+  OFF
+  FIXED
+  PERCENT
+  SHIPPING
+}
+
+enum CodDepositAudience {
+  ALL
+  RISKY
+  NEW_CUSTOMERS
+}
+
 enum KashierMode {
   TEST
   LIVE
@@ -1227,6 +1249,22 @@ model StorePaymentSettings {
   /// before the order is placed. Off = still asked for, but optional.
   requireTransferPayer      Boolean @default(true)
   requireTransferScreenshot Boolean @default(true)
+
+  /// Deposit (عربون) on cash on delivery (lib/payments/cod-deposit.ts): the shopper pays part
+  /// up front, the rest to the courier. OFF = plain cash on delivery.
+  codDepositMode        CodDepositMode     @default(OFF)
+  /// FIXED: piasters. PERCENT: whole percent (1–100). SHIPPING: unused.
+  codDepositValue       Int                @default(0)
+  /// Bounds on the computed deposit, piasters (null = none). Mostly for PERCENT.
+  codDepositMin         Int?
+  codDepositMax         Int?
+  /// Only orders whose total reaches this (piasters) ask for a deposit (null = every order).
+  codDepositMinOrder    Int?
+  codDepositAudience    CodDepositAudience @default(ALL)
+  /// How the deposit can be paid: manual method keys with transfer details and/or "paymob". Empty = every one available.
+  codDepositMethods     String[]           @default([])
+  /// The merchant's own line to shoppers ("العربون بيتخصم من الإجمالي…").
+  codDepositNote        String?
 
   kashierEnabled         Boolean     @default(false)
   kashierMode            KashierMode @default(TEST)

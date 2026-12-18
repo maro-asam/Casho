@@ -14,6 +14,8 @@ import { Card, LargeTitle, Row, Rows, StatusText, Tag, appleButton, initialOf } 
 import { assessPhoneRisk } from "@/lib/fraud/reputation";
 import { canonicalPhone } from "@/lib/fraud/phone";
 import { BlockPhoneButton } from "./_components/block-phone-button";
+import { ConfirmDepositButton } from "./_components/confirm-deposit-button";
+import { DEPOSIT_ONLINE_METHOD, cashDueOnDelivery, depositState } from "@/lib/payments/cod-deposit";
 import { CopyButton } from "./_components/copy-button";
 import { OrderProgress } from "./_components/order-progress";
 import { WhatsAppConfirmButton } from "../_components/whatsapp-confirm-button";
@@ -144,6 +146,9 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
     order.paymentStatus === "PAID" ||
     (order.paymentMethod !== "cash_on_delivery" && ["PAID", "SHIPPED", "DELIVERED"].includes(order.status)) ||
     order.status === "DELIVERED";
+  // Cash on delivery with a deposit (lib/payments/cod-deposit.ts).
+  const deposit = depositState(order);
+  const cashDue = cashDueOnDelivery(order);
 
   // Mylerz prices by area: Cairo/Giza need one picked from its list; most governorates have a single area.
   const governorateEn = governorateNameEn(order.governorate);
@@ -245,7 +250,9 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
               orderCanceled={order.status === "CANCELED"}
               carriers={shipCarriers}
               shipment={shipmentView}
-              defaultCod={isPaid ? 0 : order.total}
+              defaultCod={isPaid ? 0 : cashDue}
+              depositPending={deposit === "review"}
+              afterDeposit={deposit === "paid"}
               destination={destination}
               canManage={canManageOrders}
               isOwner={isOwner}
@@ -473,11 +480,17 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
 
           <Card title={tr("الدفع")}>
             <Rows>
-              <Row label={tr("الطريقة")}>{paymentMethodLabel(order.paymentMethod)}</Row>
+              <Row label={tr("الطريقة")}>{deposit !== "none" ? tr("عربون + الباقي عند الاستلام") : paymentMethodLabel(order.paymentMethod)}</Row>
               <Row label={tr("الحالة")}>
-                <StatusText tone={isPaid ? "success" : "warning"}>
+                <StatusText tone={isPaid || deposit === "paid" ? "success" : "warning"}>
                   {isPaid
                     ? tr("مدفوع")
+                    : deposit === "paid"
+                      ? tr("العربون وصل — الباقي عند الاستلام")
+                      : deposit === "review"
+                        ? tr("العميل بعت تحويل العربون — راجعه")
+                        : deposit === "awaiting"
+                          ? tr("مستني دفع العربون أونلاين")
                     : order.paymentMethod === "cash_on_delivery"
                       ? tr("هيتدفع عند الاستلام")
                       : order.paymentProofUrl || order.paymentPayer
@@ -485,6 +498,32 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
                         : tr("مستني الدفع")}
                 </StatusText>
               </Row>
+              {deposit !== "none" && (
+                <>
+                  <Row label={tr("العربون")}>
+                    <span className="tabular-nums">
+                      {formatMoney(order.depositAmount ?? 0)}
+                      {order.depositMethod && (
+                        <span className="text-muted-foreground">
+                          {" · "}
+                          {order.depositMethod === DEPOSIT_ONLINE_METHOD ? tr("أونلاين (Paymob)") : paymentMethodLabel(order.depositMethod)}
+                        </span>
+                      )}
+                    </span>
+                  </Row>
+                  <Row label={tr("المندوب يحصّل")}>
+                    <span className="font-semibold tabular-nums">{formatMoney(isPaid ? 0 : cashDue)}</span>
+                  </Row>
+                  {order.depositPaidAt && <Row label={tr("العربون وصل في")}>{shortDate.format(order.depositPaidAt)}</Row>}
+                  {order.depositReference && (
+                    <Row label={tr("مرجع العربون")}>
+                      <span className="font-mono text-[13px]" dir="ltr">
+                        {order.depositReference}
+                      </span>
+                    </Row>
+                  )}
+                </>
+              )}
               {order.paymentPayer && (
                 <Row label={tr("حوّل من")}>
                   <span className="inline-flex items-center gap-1">
@@ -521,8 +560,15 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
                   />
                 </a>
                 <p className="mt-2 text-[12px] leading-5 text-muted-foreground">
-                  {tr("اتأكد إن المبلغ وصلك، وبعدها غيّر حالة الطلب لمدفوع.")}
+                  {deposit !== "none"
+                    ? tr("اتأكد إن العربون وصلك، وبعدها دوس «العربون وصل» عشان المندوب يحصّل الباقي بس.")
+                    : tr("اتأكد إن المبلغ وصلك، وبعدها غيّر حالة الطلب لمدفوع.")}
                 </p>
+              </div>
+            )}
+            {deposit === "review" && can(ctx, "orders.status") && order.status !== "CANCELED" && (
+              <div className="border-t-[0.5px] border-border px-5 py-4">
+                <ConfirmDepositButton orderId={order.id} storeId={store.id} amountLabel={formatMoney(order.depositAmount ?? 0)} />
               </div>
             )}
           </Card>

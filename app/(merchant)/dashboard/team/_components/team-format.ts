@@ -80,6 +80,8 @@ export function activityLabel(action: string): string {
       return tr("قفل وردية");
     case "order.cancelled":
       return tr("لغى طلب");
+    case "order.deposit_confirmed":
+      return tr("أكد وصول عربون طلب");
     default:
       return action;
   }

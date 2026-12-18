@@ -332,6 +332,7 @@
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx",
    "app/(merchant)/dashboard/apps/confirm-it/_components/ConfirmItClient.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/form-section.tsx"
   ],
@@ -592,7 +593,8 @@
    "app/(merchant)/(builder)/builder/page.tsx",
    "app/(merchant)/pos/_components/pos-format.ts",
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx",
-   "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
+   "app/(merchant)/dashboard/offers/_components/offer-form.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "{0} جاب {1} من صافي المبيعات.": [
    "app/(merchant)/dashboard/reports/_lib/reports-data.ts"
@@ -1819,6 +1821,9 @@
   "أرقام بتطمّن الزائر: عملاء، تقييم، توصيل.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
+  "أرقام رفضت استلام أو اتلغالها طلبات قبل كده": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "أرقام طرق الدفع (Integration ID)": [
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
@@ -2147,6 +2152,9 @@
   "أكّد وابدأ الاستيراد": [
    "components/leads/import-runner.tsx"
   ],
+  "أكد وصول عربون طلب": [
+   "app/(merchant)/dashboard/team/_components/team-format.ts"
+  ],
   "أكّده": [
    "app/admin/users/[userId]/page.tsx"
   ],
@@ -2330,6 +2338,9 @@
   "أو ابعت": [
    "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx"
   ],
+  "أو اربط Paymob": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "أو اكتب السبب…": [
    "app/admin/topup-requests/_components/topup-review.tsx"
   ],
@@ -2338,6 +2349,9 @@
   ],
   "أو كلّم الدعم": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "أو محفظة": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "أورنج كاش": [
    "components/payments/PaymobCoverage.tsx",
@@ -2518,6 +2532,9 @@
    "app/(merchant)/dashboard/orders/_components/order-meta.ts",
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
   ],
+  "أونلاين (Paymob)": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "أي تفاصيل إضافية...": [
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
@@ -2526,6 +2543,9 @@
   ],
   "أي صفحة": [
    "app/admin/analytics/funnels/page.tsx"
+  ],
+  "أي طلب دفع عند الاستلام": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "أي عميل جديد": [
    "app/admin/sales/campaign/page.tsx"
@@ -2566,6 +2586,9 @@
   ],
   "أيوه احظره": [
    "app/(merchant)/dashboard/orders/[id]/_components/block-phone-button.tsx"
+  ],
+  "أيوه وصل": [
+   "app/(merchant)/dashboard/orders/[id]/_components/confirm-deposit-button.tsx"
   ],
   "إبراز مميزات المنتج": [
    "app/(merchant)/dashboard/services/page.tsx"
@@ -2633,6 +2656,9 @@
   ],
   "إجمالي الصرف": [
    "app/(merchant)/dashboard/reports/_components/tab-customers.tsx"
+  ],
+  "إجمالي الطلب — أكّد وصول العربون الأول عشان يتخصم": [
+   "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx"
   ],
   "إجمالي الطلب — الدفع عند الاستلام": [
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx"
@@ -3623,11 +3649,17 @@
   "اتأرشف": [
    "lib/leads/constants.ts"
   ],
+  "اتأكد إن العربون وصلك، وبعدها دوس «العربون وصل» عشان المندوب يحصّل الباقي بس.": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "اتأكد إن المبلغ وصلك، وبعدها غيّر حالة الطلب لمدفوع.": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
   "اتأكد إنك لغيتها من حسابك في {0}. هنا هتتسجّل ملغية وتقدر تشحن الطلب تاني.": [
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx"
+  ],
+  "اتأكدت إن {0} وصلوك فعلاً؟": [
+   "app/(merchant)/dashboard/orders/[id]/_components/confirm-deposit-button.tsx"
   ],
   "اتباع": [
    "app/(merchant)/dashboard/products/_components/products-table.tsx"
@@ -4163,6 +4195,9 @@
   "احفظ الخطة": [
    "app/admin/sharks/_components/plan-controls.tsx"
   ],
+  "احفظ العربون": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "احفظ المحتوى": [
    "app/admin/sharks/_components/story-controls.tsx"
   ],
@@ -4373,11 +4408,15 @@
   ],
   "اختياري": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx"
   ],
   "اختياري — أول مخزن في حسابك": [
    "lib/shipping/carriers.ts"
+  ],
+  "اختياري — سيبه فاضي لكل الطلبات": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "اختياري — لو ضفت عناوين، المفتاح هيشتغل منها بس.": [
    "app/(merchant)/dashboard/api-keys/_components/create-key-form.tsx"
@@ -5075,6 +5114,9 @@
   "اطلب رقم الموبايل قبل الكود": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
+  "اطلب عربون": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "اطلب معلومات": [
    "app/admin/sharks/_components/application-controls.tsx"
   ],
@@ -5372,6 +5414,9 @@
   "اكتب بريدك للتأكيد:": [
    "app/(merchant)/dashboard/settings/_components/DeleteAccount.tsx"
   ],
+  "اكتب بيانات InstaPay": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "اكتب بياناتك وسنتواصل معك بخصوص الخدمة في أسرع وقت.": [
    "app/(merchant)/dashboard/services/_components/RequestServiceDialog.tsx"
   ],
@@ -5601,6 +5646,9 @@
   ],
   "الأرقام المشبوهة لازم تأكد قبل ما الطلب يوصلك، والنصابين مش هيقدروا يطلبوا كاش.": [
    "app/(merchant)/dashboard/fraud/page.tsx"
+  ],
+  "الأرقام المشكوك فيها بس": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "الأرقام دي عن آخر ٩٠ يوم. علّم الطلب \"مرتجع\" من صفحته لما العميل يرفض الاستلام — ده اللي بيبني سمعة الرقم.": [
    "app/(merchant)/dashboard/fraud/page.tsx"
@@ -6042,6 +6090,9 @@
   "الباقة والاشتراك": [
    "app/(merchant)/dashboard/change-plan/page.tsx"
   ],
+  "الباقي بعد خصم العربون": [
+   "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx"
+  ],
   "الباقي للعميل": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx"
   ],
@@ -6351,6 +6402,9 @@
   ],
   "التحويل بيتسجل لوحده مع أول اشتراك — أو اربط الليد بحسابه من صفحته": [
    "components/leads/pipeline-board.tsx"
+  ],
+  "التحويل بيطلب نفس إثبات التحويل اللي محدده تحت، وPaymob بيأكد العربون لوحده. طرق التحويل اللي عليها بيانات بس هي اللي بتظهر هنا.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "التحويل بيكون بين فرعين. افتح فرع تاني من صفحة الفروع الأول.": [
    "app/(merchant)/dashboard/inventory/transfers/new/page.tsx"
@@ -6955,6 +7009,12 @@
    "app/(merchant)/dashboard/orders/_components/order-meta.ts",
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx",
    "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
+  "الدفع عند الاستلام بالكامل": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
+  "الدفع عند الاستلام متاح بعربون مقدم.": [
+   "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
   "الدفع عند الاستلام متاح.": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
@@ -7808,6 +7868,9 @@
    "app/(merchant)/dashboard/orders/_components/orders-table.tsx",
    "app/(merchant)/dashboard/inventory/transfers/[transferId]/_components/transfer-workflow.tsx"
   ],
+  "الطلب (شامل الشحن)": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "الطلب اتبعت": [
    "app/(merchant)/dashboard/sharks/page.tsx"
   ],
@@ -7915,6 +7978,22 @@
   "العائد (ROAS)": [
    "app/admin/analytics/campaigns/page.tsx"
   ],
+  "العربون": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
+  "العربون المدفوع": [
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
+  "العربون وصل": [
+   "app/(merchant)/dashboard/orders/[id]/_components/confirm-deposit-button.tsx"
+  ],
+  "العربون وصل — الباقي عند الاستلام": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
+  "العربون وصل في": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "العرض": [
    "app/admin/leads/list/page.tsx",
    "app/admin/sales/_components/sales-admin-nav.tsx",
@@ -7976,6 +8055,9 @@
   ],
   "العملاء {0}–{1}": [
    "components/sales/sales-summary.tsx"
+  ],
+  "العملاء الجداد بس": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "العملاء الذين أعادوا الشراء": [
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
@@ -8074,11 +8156,20 @@
   "العميل بعت إثبات التحويل — راجعه": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
+  "العميل بعت تحويل العربون — راجعه": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "العميل بيحوّل الأول وبعدين يأكد طلبه. اختار إيه اللي لازم يبعته — اللي تقفله بيفضل ظاهر له كاختياري.": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
   "العميل بيختار منها في صفحة الدفع.": [
    "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx"
+  ],
+  "العميل بيدفع العربون قبل ما يأكد الطلب": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
+  "العميل بيدفع مصاريف الشحن مقدم وتمن المنتجات عند الاستلام. الطلبات اللي شحنها مجاني مش بيتطلب عليها عربون.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
@@ -8106,6 +8197,9 @@
   ],
   "العميل لسه ماأكدش الطلب بالكود. لو ماأكدش خلال ٦ ساعات، الطلب هيتلغى لوحده والمخزون يرجع.": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
+  "العميل محتاج طريقة يدفع بيها العربون.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "العميل منسوب لمندوب غير اللي ماسك الليد. العمولة بتروح للمنسوب (رابط الإحالة هو المرجع) — ولو محتاج تغيير، من": [
    "app/admin/leads/[leadId]/page.tsx"
@@ -8148,6 +8242,9 @@
   ],
   "العميل يدفع أو يحول على حساب PayPal الخاص بالتاجر.": [
    "constants/welcome/payment-methods.ts"
+  ],
+  "العميل يدفع العربون بـ": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "العميل يدفع كاش عند استلام الطلب.": [
    "constants/welcome/payment-methods.ts"
@@ -8720,6 +8817,9 @@
   "اللي كاشو بتسجله لوحدها — وتقدر تضيف أحداث جديدة من الكود": [
    "app/admin/analytics/events/page.tsx"
   ],
+  "اللي ماستلموش منك طلب قبل كده": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "اللي مش داخل في الخطة": [
    "app/admin/sharks/_components/plan-controls.tsx"
   ],
@@ -8795,6 +8895,9 @@
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx",
    "app/(merchant)/dashboard/orders/_components/orders-table.tsx",
    "app/(merchant)/dashboard/balance/history/export/route.ts"
+  ],
+  "المبلغ (ج.م)": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "المبلغ (جنيه)": [
    "app/admin/stores/[storeSlug]/_components/store-manage.tsx"
@@ -9205,6 +9308,9 @@
   "المصدر والمبيعات": [
    "components/leads/lead-form.tsx"
   ],
+  "المطلوب عند الاستلام": [
+   "app/(merchant)/print/orders/[id]/invoice/page.tsx"
+  ],
   "المظهر": [
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
   ],
@@ -9504,6 +9610,9 @@
   "المندوب موقوف — محتاج إسناد": [
    "components/leads/lead-detail.tsx"
   ],
+  "المندوب يحصّل": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "المندوب: {0}": [
    "components/leads/lead-detail.tsx"
   ],
@@ -9674,6 +9783,9 @@
   ],
   "النسبة % (كل اللي بعده)": [
    "app/admin/sales/_components/rules-form.tsx"
+  ],
+  "النسبة ٪": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "النشاط": [
    "components/leads/lead-detail.tsx",
@@ -10306,6 +10418,9 @@
   ],
   "بحث مدفوع": [
    "lib/analytics/channel.ts"
+  ],
+  "بحد أقصى (ج.م)": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "بحد أقصى {0} ج.م": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"
@@ -13812,6 +13927,9 @@
   "خلّي العملاء يكتبوا تقييمات": [
    "app/(merchant)/dashboard/reviews/_components/customer-reviews-switch.tsx"
   ],
+  "خلي العميل يدفع جزء من الطلب مقدم والباقي للمندوب — بيقلل الطلبات الوهمية واللي بتترفض عند الاستلام.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "خلّي جوجل يعرف متجرك وكل منتجاته بسرعة.": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
   ],
@@ -13996,8 +14114,14 @@
   "ده قرار — هيتسجل باسمك ووقته، والتاجر هيوصله إشعار. القبول مش بيعمل أي التزام مالي، ولا بينشر أي حاجة.": [
    "app/admin/sharks/_components/application-controls.tsx"
   ],
+  "ده للأرقام المشكوك فيها بس — الباقي بيدفع عند الاستلام كامل.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "ده للعلم بس، ومش طلب تمويل. Casho Investment مسار مستقبلي، وكاشو مفيهاش تمويل أو استثمار متاح دلوقتي.": [
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
+  ],
+  "ده للعملاء الجداد بس — اللي استلم منك قبل كده بيدفع عند الاستلام كامل.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "ده متجرك — هيتبني قدامك مع كل اختيار.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
@@ -14388,6 +14512,7 @@
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/block-phone-button.tsx",
+   "app/(merchant)/dashboard/orders/[id]/_components/confirm-deposit-button.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx",
    "app/(merchant)/dashboard/team/[memberId]/_components/member-actions.tsx",
@@ -14484,6 +14609,9 @@
   ],
   "رسالة للزوار (اختياري)": [
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
+  ],
+  "رسالة للعميل": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "رسايل بتظهر في أول الصفحة الرئيسية عند كل المندوبين، بنفس الشكل اللي تحت.": [
    "app/admin/sales/announcements/page.tsx"
@@ -16723,6 +16851,12 @@
    "app/(merchant)/_components/main/dashboard-nav.ts",
    "app/(merchant)/dashboard/abandoned-carts/page.tsx"
   ],
+  "عربون + الباقي عند الاستلام": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
+  "عربون الدفع عند الاستلام": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "عربي": [
    "app/(merchant)/(builder)/builder/_components/panels/FontsPanel.tsx"
   ],
@@ -16905,6 +17039,9 @@
   "على أي طلب": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx",
    "app/(merchant)/dashboard/coupons/_components/coupons-table.tsx"
+  ],
+  "على الأقل (ج.م)": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "على الشاشات الكبيرة بس.": [
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
@@ -17116,6 +17253,9 @@
   ],
   "عناوين IP المسموحة": [
    "app/(merchant)/dashboard/api-keys/_components/create-key-form.tsx"
+  ],
+  "عند الاستلام": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "عند الشركة": [
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx",
@@ -17552,6 +17692,9 @@
   ],
   "فعّل اشتراكك من الرصيد": [
    "app/(merchant)/dashboard/trial-expired/page.tsx"
+  ],
+  "فعّل الدفع عند الاستلام الأول": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "فعّل الروابط الدائمة في ووردبريس الأول: الإعدادات ← الروابط الدائمة ← «اسم المقالة»، وبعدين جرّب تاني.": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
@@ -17999,6 +18142,9 @@
   "قيمة الطلبات المتتبعة": [
    "app/admin/analytics/page.tsx"
   ],
+  "قيمة العربون": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "قيمة المخزون": [
    "app/(merchant)/dashboard/inventory/page.tsx"
   ],
@@ -18033,7 +18179,8 @@
    "lib/balance-ui/meta.ts"
   ],
   "كارت أو محفظة (Paymob)": [
-   "lib/balance-ui/meta.ts"
+   "lib/balance-ui/meta.ts",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "كارت أو محفظة إلكترونية": [
    "constants/welcome/payment-methods.ts"
@@ -18165,6 +18312,9 @@
   "كده صفحة الدفع عند عميلك": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
+  "كده هيبقى على طلبات زي دي": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "كده هيظهر في جوجل": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
   ],
@@ -18270,7 +18420,8 @@
   "كل الطلبات": [
    "app/admin/topup-requests/page.tsx",
    "app/admin/sharks/[id]/page.tsx",
-   "app/admin/stores/[storeSlug]/page.tsx"
+   "app/admin/stores/[storeSlug]/page.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "كل الطلبات اتراجعت ومفيش متاجر متعثرة.": [
    "app/admin/page.tsx"
@@ -18858,6 +19009,9 @@
   "لازم الموقع يكون شغال بـ HTTPS، وهتحتاج تدخل لوحة ووردبريس بحساب أدمن عشان توافق.": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
   ],
+  "لازم تسيب طريقة واحدة على الأقل للعربون": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "لازم تكمّل الربط بنفس الحساب اللي بدأت بيه.": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
   ],
@@ -19184,6 +19338,9 @@
   "للسوبر أدمن بس": [
    "app/admin/analytics/journeys/page.tsx",
    "app/admin/analytics/journeys/[sessionId]/page.tsx"
+  ],
+  "للطلبات من (ج.م)": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "للمتصفح قبل التسجيل.": [
    "app/admin/analytics/acquisition/page.tsx"
@@ -19597,7 +19754,8 @@
   ],
   "مبلغ ثابت": [
    "app/(merchant)/dashboard/coupons/page.tsx",
-   "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"
+   "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "مبلغ ثابت تضيفه أو تخصمه من حسابه — بيدخل في الصرف الجاي": [
    "app/admin/sales/reps/[repId]/page.tsx"
@@ -20038,6 +20196,9 @@
   ],
   "مثال: الخامة أحسن من الصور": [
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx"
+  ],
+  "مثال: العربون بيتخصم من إجمالي الطلب، ومش بيترد لو الطلب اترفض عند الاستلام.": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "مثال: المادة": [
    "app/(merchant)/dashboard/products/_components/AttributesInput.tsx"
@@ -20546,6 +20707,9 @@
   "مرتجعة": [
    "app/(merchant)/dashboard/shipping/shipments/_components/shipment-filters.ts"
   ],
+  "مرجع العربون": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
   "مرجع حركة الرصيد (SUBSCRIPTION_CHARGE)": [
    "components/sales/commissions-table.tsx"
   ],
@@ -20680,6 +20844,9 @@
    "app/(merchant)/dashboard/inventory/transfers/_components/transfer-meta.ts"
   ],
   "مستني تأكيد العميل": [
+   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+  ],
+  "مستني دفع العربون أونلاين": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
   "مستني مراجعة": [
@@ -20952,6 +21119,9 @@
   "مصادر الزيارات": [
    "app/admin/analytics/_components/analytics-nav.tsx"
   ],
+  "مصاريف الشحن": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "مصدر التسجيل": [
    "app/admin/users/[userId]/page.tsx"
   ],
@@ -21121,6 +21291,9 @@
   "مفعّلة": [
    "app/(merchant)/dashboard/page.tsx",
    "app/admin/plans/[planId]/_components/PlanFeatureMatrix.tsx"
+  ],
+  "مفيش": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "مفيش — كل الصفوف سليمة": [
    "app/admin/leads/imports/[importId]/page.tsx"
@@ -21750,9 +21923,11 @@
   ],
   "مقدرناش نحفظ. جرّب تاني.": [
    "app/(merchant)/dashboard/balance/_components/auto-renew-switch.tsx",
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/manual-sheet.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx",
-   "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
+   "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx",
+   "app/(merchant)/dashboard/orders/[id]/_components/confirm-deposit-button.tsx"
   ],
   "مقدرناش نحمّل التحليلات": [
    "app/admin/analytics/error.tsx"
@@ -22669,6 +22844,9 @@
   "مين وافق": [
    "app/admin/sharks/_components/story-controls.tsx"
   ],
+  "مين يدفع عربون؟": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
   "مين يوصله؟": [
    "app/admin/notifications/_components/broadcast-form.tsx"
   ],
@@ -22829,6 +23007,9 @@
   ],
   "نسبة مئوية %": [
    "app/(merchant)/pos/_components/DiscountDialog.tsx"
+  ],
+  "نسبة من الطلب": [
+   "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "نسخ": [
    "components/sales/copy-button.tsx",
@@ -24979,6 +25160,9 @@
   "اكتب مبلغ أكبر من صفر": [
    "validations/sales.schema.ts"
   ],
+  "اكتب مبلغ العربون": [
+   "actions/payment-methods/payment-methods.actions.ts"
+  ],
   "اكتب مبلغ صحيح أكبر من صفر": [
    "actions/admin/admin-store.actions.ts"
   ],
@@ -25365,6 +25549,9 @@
   "الحد الأقصى ٦٠ حرف": [
    "lib/showcase/validation.ts"
   ],
+  "الحد الأقصى أقل من الحد الأدنى": [
+   "actions/payment-methods/payment-methods.actions.ts"
+  ],
   "الحذف الإجباري متاح للسوبر أدمن بس": [
    "actions/admin/admin-delete.actions.ts"
   ],
@@ -25655,11 +25842,17 @@
   "الطلب ده مبقاش ينفع يتغيّر — كلّم المتجر لو محتاج حاجة.": [
    "actions/store/order-confirmation.actions.ts"
   ],
+  "الطلب ده محتاج عربون {0} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.": [
+   "actions/store/orders.actions.ts"
+  ],
   "الطلب ده مش بتاع المتجر ده": [
    "lib/branches/billing.ts"
   ],
   "الطلب ده مش فيه المنتج ده أو اتلغى.": [
    "actions/products/reviews.actions.ts"
+  ],
+  "الطلب ده مفيهوش عربون": [
+   "actions/store/orders.actions.ts"
   ],
   "الطلب عليه خطة دعم أو قصة — اقفلهم الأول قبل ما تعيد فتحه": [
    "lib/sharks/workflow.ts"
@@ -25689,6 +25882,18 @@
   ],
   "الطلب ملغي — رجّعه الأول لو عايز تشحنه": [
    "actions/store/shipments.actions.ts"
+  ],
+  "العربون اتحفظ وظاهر في صفحة الدفع": [
+   "actions/payment-methods/payment-methods.actions.ts"
+  ],
+  "العربون اتقفل — الدفع عند الاستلام كامل زي الأول": [
+   "actions/payment-methods/payment-methods.actions.ts"
+  ],
+  "العربون الأونلاين بيتأكد من Paymob لوحده": [
+   "actions/store/orders.actions.ts"
+  ],
+  "العربون متأكد قبل كده": [
+   "actions/store/orders.actions.ts"
   ],
   "العرض ده بالكمية دي بس — لو عايز قطع زيادة ضيفها من صفحة المنتج.": [
    "actions/store/cart.actions.ts"
@@ -25739,6 +25944,9 @@
    "actions/crm/customer-wallet.actions.ts",
    "actions/crm/customers.actions.ts",
    "actions/store/loyalty.actions.ts"
+  ],
+  "العميل محتاج طريقة يدفع بيها العربون: اربط Paymob أو اكتب بيانات تحويل (InstaPay أو محفظة)": [
+   "actions/payment-methods/payment-methods.actions.ts"
   ],
   "العميل منسوب للمندوب ده بالفعل": [
    "actions/admin/sales.actions.ts"
@@ -26043,11 +26251,17 @@
   "المبلغ غير صالح": [
    "actions/pos/shift.actions.ts"
   ],
+  "المبلغ كبير أوي": [
+   "actions/payment-methods/payment-methods.actions.ts"
+  ],
   "المبلغ كبير جدًا": [
    "validations/sales.schema.ts"
   ],
   "المبلغ لازم يكون أكبر من صفر": [
    "actions/admin/analytics.actions.ts"
+  ],
+  "المبلغ لازم يكون موجب": [
+   "actions/payment-methods/payment-methods.actions.ts"
   ],
   "المبلغ يجب أن يكون أكبر من صفر": [
    "actions/crm/customer-wallet.actions.ts"
@@ -26358,6 +26572,9 @@
   ],
   "النافذة مش موجودة.": [
    "actions/store/popups.actions.ts"
+  ],
+  "النسبة رقم صحيح من ١ لـ ١٠٠": [
+   "actions/payment-methods/payment-methods.actions.ts"
   ],
   "النسبة لازم تكون 0 أو أكتر": [
    "validations/sales.schema.ts"
@@ -27079,6 +27296,9 @@
   "تم نقل العميل للمندوب الجديد": [
    "actions/admin/sales.actions.ts"
   ],
+  "تمام — العربون اتأكد، والمندوب هيحصّل الباقي بس": [
+   "actions/store/orders.actions.ts"
+  ],
   "تمام! إنت على {0} — مفيش أي خصم لحد ما التجربة تخلص": [
    "actions/subscription/change-plan.actions.ts"
   ],
@@ -27359,6 +27579,9 @@
   ],
   "خلصت في {0} ث، بس وقع فيها: {1}": [
    "actions/admin/cron.actions.ts"
+  ],
+  "خلي الرسالة أقل من {0} حرف": [
+   "actions/payment-methods/payment-methods.actions.ts"
   ],
   "خليها أقل من ١٠٠٠ حرف": [
    "actions/payment-methods/payment-methods.actions.ts"
@@ -27863,6 +28086,9 @@
   ],
   "عدد النقاط لازم يكون رقم صحيح": [
    "actions/store/loyalty.actions.ts"
+  ],
+  "عربون طلب من {0}": [
+   "actions/store/orders.actions.ts"
   ],
   "عرض الإطلاق": [
    "lib/sales/campaign.ts"
@@ -28471,9 +28697,6 @@
   ],
   "مفتاح الربط مع {0} اتلغى أو اتغيرت صلاحياته — أعد ربط الموقع ثم استكمل الاستيراد": [
    "lib/integrations/import/errors.ts"
-  ],
-  "مفيش": [
-   "validations/leads.schema.ts"
   ],
   "مفيش بيانات جديدة للّيد الموجود": [
    "lib/leads/import-server.ts"

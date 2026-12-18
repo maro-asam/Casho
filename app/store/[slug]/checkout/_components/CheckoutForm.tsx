@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { SaveCheckoutContactAction } from "@/actions/store/cart-recovery.actions";
+import { QuoteCodDepositAction } from "@/actions/store/cod-deposit.actions";
 import { EGYPT_GOVERNORATES } from "@/constants/egypt-governorates";
 import { selectGovernorateAction } from "../../cart/actions";
 import {
   AlertCircle,
   CheckCircle2,
   CreditCard,
+  HandCoins,
   Loader2,
   Mail,
   MapPin,
@@ -28,8 +30,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import type { CheckoutLegal, CheckoutPaymentMethod, CheckoutResult } from "../../_themes/types";
-import { st, storeDir, storeLocale, stv } from "@/lib/i18n/storefront";
+import type { CheckoutDeposit, CheckoutLegal, CheckoutPaymentMethod, CheckoutResult } from "../../_themes/types";
+import { formatPrice, st, storeDir, storeLocale, stv } from "@/lib/i18n/storefront";
 import { clearCheckoutDrafts, readCheckoutDraft, writeCheckoutDraft } from "./checkout-draft";
 import { ManualPaymentDialog, type PaymentProof } from "./ManualPaymentDialog";
 
@@ -118,7 +120,7 @@ function LegalConsent({ legal }: { legal: CheckoutLegal }) {
   );
 }
 
-function SubmitButton({ pending, toPayment }: { pending: boolean; toPayment: boolean }) {
+function SubmitButton({ pending, toPayment, deposit = false }: { pending: boolean; toPayment: boolean; deposit?: boolean }) {
   return (
     <Button
       type="submit"
@@ -131,6 +133,8 @@ function SubmitButton({ pending, toPayment }: { pending: boolean; toPayment: boo
           {st("جاري تأكيد الطلب...")}
           <Loader2 className="size-4 animate-spin" />
         </>
+      ) : deposit ? (
+        st("ادفع العربون وأكّد الطلب")
       ) : toPayment ? (
         st("كمّل للدفع")
       ) : (
@@ -169,6 +173,109 @@ function PaymentMethodLogo({
       ) : (
         <CreditCard className="size-6 text-muted-foreground" />
       )}
+    </div>
+  );
+}
+
+/** The online way to pay a deposit (lib/payments/cod-deposit.ts DEPOSIT_ONLINE_METHOD). */
+const DEPOSIT_ONLINE = "paymob";
+
+/**
+ * Cash on delivery with a deposit: what's paid now, what the courier collects,
+ * and how the shopper pays the deposit. Shown under the methods while cash on
+ * delivery is picked.
+ */
+function DepositPanel({
+  deposit,
+  total,
+  asked,
+  method,
+  onMethod,
+}: {
+  deposit: CheckoutDeposit;
+  total: number;
+  /** The store asks this order (false only while a conditional deposit is not decided yet). */
+  asked: boolean;
+  method: string;
+  onMethod: (key: string) => void;
+}) {
+  const remaining = Math.max(0, total - deposit.amount);
+
+  if (!asked) {
+    return (
+      <p className="flex items-start gap-2 rounded-xl bg-muted/50 p-3 text-xs leading-5 text-muted-foreground">
+        <HandCoins className="mt-0.5 size-4 shrink-0 text-primary" />
+        {st("بعض الطلبات بيتطلب عليها عربون {0} قبل التأكيد والباقي عند الاستلام — هنقولك قبل ما تأكد.", formatPrice(deposit.amount))}
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-4 rounded-2xl border border-primary/30 bg-primary/5 p-4 text-start">
+      <div className="flex items-start gap-3">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <HandCoins className="size-5" />
+        </div>
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="font-semibold">{st("عربون لتأكيد الطلب")}</p>
+          <p className="text-sm leading-6 text-muted-foreground">
+            {deposit.note ?? st("ادفع جزء صغير دلوقتي عشان نأكد طلبك، والباقي تدفعه للمندوب لما الطلب يوصلك.")}
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 overflow-hidden rounded-xl border bg-background text-center">
+        <div className="space-y-0.5 p-3">
+          <p className="text-xs text-muted-foreground">{st("تدفعه دلوقتي")}</p>
+          <p className="text-lg font-bold tabular-nums text-primary">{formatPrice(deposit.amount)}</p>
+        </div>
+        <div className="space-y-0.5 border-s p-3">
+          <p className="text-xs text-muted-foreground">{st("الباقي عند الاستلام")}</p>
+          <p className="text-lg font-bold tabular-nums">{formatPrice(remaining)}</p>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-sm font-medium">{st("هتدفع العربون إزاي؟")}</p>
+        <div role="radiogroup" aria-label={st("هتدفع العربون إزاي؟")} className="grid gap-2 sm:grid-cols-2">
+          {deposit.methods.map((m) => {
+            const active = method === m.key;
+            const logo = getPaymentMethodByKey(m.key)?.logo;
+            return (
+              <button
+                key={m.key}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => onMethod(m.key)}
+                className={cn(
+                  "flex items-center gap-3 rounded-xl border bg-background p-3 text-start transition-all hover:border-primary/50",
+                  active ? "border-primary ring-1 ring-primary/20" : "border-border",
+                )}
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-white p-1">
+                  {logo ? <Image src={logo} alt="" width={32} height={32} className="max-h-7 w-auto object-contain" /> : <CreditCard className="size-4 text-muted-foreground" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold">{m.label}</span>
+                  <span className="block text-xs leading-5 text-muted-foreground">
+                    {m.key === DEPOSIT_ONLINE ? st("ادفع دلوقتي في صفحة دفع آمنة") : st("حوّل وابعت صورة التحويل")}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "flex size-5 shrink-0 items-center justify-center rounded-full border",
+                    active ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/30",
+                  )}
+                >
+                  {active && <CheckCircle2 className="size-3.5" />}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
@@ -242,12 +349,23 @@ export default function CheckoutForm({
   // order is created only from its "confirm payment", with the proof attached.
   const selected = paymentMethods.find((method) => method.key === paymentMethod);
   const transferTo = selected?.transferTo ?? null;
+
+  // Cash on delivery with a deposit: asked of every order, or — when the store
+  // asks only some numbers — once the server said this phone is one of them.
+  const codDeposit = paymentMethods.find((method) => method.key === "cash_on_delivery")?.deposit ?? null;
+  const [depositAsked, setDepositAsked] = useState(false);
+  const [quotedPhone, setQuotedPhone] = useState<string | null>(null);
+  const [depositMethod, setDepositMethod] = useState(codDeposit?.methods[0]?.key ?? "");
+  const depositNeeded = paymentMethod === "cash_on_delivery" && !!codDeposit && (!codDeposit.conditional || depositAsked);
+  const depositChoice = depositNeeded ? (codDeposit!.methods.find((m) => m.key === depositMethod) ?? null) : null;
+  const depositTransferTo = depositChoice?.transferTo ?? null;
+  const [checkingDeposit, setCheckingDeposit] = useState(false);
   const [isPlacing, startPlacing] = useTransition();
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [payOpen, setPayOpen] = useState(false);
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
-  const pending = isPlacing || redirecting;
+  const pending = isPlacing || redirecting || checkingDeposit;
 
   function place(proof?: PaymentProof) {
     const form = formRef.current;
@@ -255,12 +373,17 @@ export default function CheckoutForm({
     const data = new FormData(form);
     if (proof?.payer) data.set("paymentPayer", proof.payer);
     if (proof?.image) data.set("paymentProof", proof.image, proof.image.name);
+    if (depositNeeded && depositMethod) data.set("depositMethod", depositMethod);
     setError(null);
     startPlacing(async () => {
       try {
         const result = await action(data);
         // No answer = the action redirected: keep the spinner until the order page opens.
-        if (result?.error) setError(stv(result.error));
+        if (result?.error) {
+          setError(stv(result.error));
+          // The store decided this order needs a deposit after all (the number's record changed).
+          if (result.depositRequired && paymentMethod === "cash_on_delivery") setDepositAsked(true);
+        }
         else {
           clearCheckoutDrafts(storeSlug);
           setRedirecting(true);
@@ -280,7 +403,7 @@ export default function CheckoutForm({
 
   // Keep what's typed on the device, and bring it back after a reload (the
   // shopper went to their wallet app to transfer and the phone reloaded the page).
-  function saveDraft(paying = payOpen, method = paymentMethod) {
+  function saveDraft(paying = payOpen, method = paymentMethod, deposit = depositMethod) {
     const form = formRef.current;
     if (!form) return;
     const data = new FormData(form);
@@ -289,7 +412,7 @@ export default function CheckoutForm({
       const value = data.get(name);
       if (typeof value === "string" && value) fields[name] = value;
     }
-    writeCheckoutDraft(storeSlug, { fields, paymentMethod: method, paying });
+    writeCheckoutDraft(storeSlug, { fields, paymentMethod: method, paying, depositMethod: deposit });
   }
 
   useEffect(() => {
@@ -306,8 +429,13 @@ export default function CheckoutForm({
       }
       const method = paymentMethods.find((m) => m.key === draft.paymentMethod);
       if (method) setPaymentMethod(method.key);
+      const savedDeposit = method?.deposit?.methods.find((m) => m.key === draft.depositMethod);
+      if (savedDeposit) setDepositMethod(savedDeposit.key);
+      // Left mid-deposit: they were already asked for it.
+      const payingDeposit = draft.paying && !!savedDeposit?.transferTo;
+      if (payingDeposit) setDepositAsked(true);
       // Back from the wallet app: reopen the transfer window where they left it.
-      if (draft.paying && method?.transferTo && form.checkValidity()) {
+      if (draft.paying && (method?.transferTo || payingDeposit) && form.checkValidity()) {
         setPortalRoot(form.closest<HTMLElement>(".store-theme-root"));
         setPayOpen(true);
       }
@@ -320,6 +448,43 @@ export default function CheckoutForm({
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); // the browser already checked the required fields
     if (pending) return;
+
+    if (paymentMethod === "cash_on_delivery" && codDeposit?.conditional && !depositAsked) {
+      // Is this number one the store asks a deposit of? Ask once per phone typed.
+      const phone = String(new FormData(event.currentTarget).get("phone") ?? "").trim();
+      if (quotedPhone !== phone) {
+        setCheckingDeposit(true);
+        setError(null);
+        QuoteCodDepositAction(storeSlug, phone)
+          .then(({ amount }) => {
+            setQuotedPhone(phone);
+            if (amount > 0) {
+              setDepositAsked(true);
+              setError(st("الطلب ده محتاج عربون قبل التأكيد. اختار هتدفعه إزاي ودوس تأكيد تاني."));
+            } else place();
+          })
+          .catch(() => place()) // the order action decides again anyway
+          .finally(() => setCheckingDeposit(false));
+        return;
+      }
+    }
+
+    if (depositNeeded) {
+      if (!depositChoice) {
+        setError(st("اختار هتدفع العربون إزاي."));
+        return;
+      }
+      if (depositTransferTo) {
+        setError(null);
+        setPortalRoot(formRef.current?.closest<HTMLElement>(".store-theme-root") ?? null);
+        setPayOpen(true);
+        saveDraft(true);
+        return;
+      }
+      place(); // online: the order action opens the payment page for the deposit
+      return;
+    }
+
     if (transferTo) {
       setError(null);
       setPortalRoot(formRef.current?.closest<HTMLElement>(".store-theme-root") ?? null);
@@ -536,6 +701,20 @@ export default function CheckoutForm({
             );
           })}
         </div>
+
+        {paymentMethod === "cash_on_delivery" && codDeposit && (
+          <DepositPanel
+            deposit={codDeposit}
+            total={total}
+            asked={depositNeeded}
+            method={depositMethod}
+            onMethod={(key) => {
+              setDepositMethod(key);
+              setError(null);
+              saveDraft(false, paymentMethod, key);
+            }}
+          />
+        )}
       </div>
 
       <div className="rounded-2xl border bg-muted/40 p-4">
@@ -565,7 +744,7 @@ export default function CheckoutForm({
         </p>
       )}
 
-      <SubmitButton pending={pending && !payOpen} toPayment={!!transferTo} />
+      <SubmitButton pending={pending && !payOpen} toPayment={!!transferTo} deposit={depositNeeded} />
 
       {transferTo && selected && (
         <ManualPaymentDialog
@@ -583,6 +762,30 @@ export default function CheckoutForm({
           total={total}
           requirePayer={selected.proof?.payer ?? true}
           requireScreenshot={selected.proof?.screenshot ?? true}
+          pending={pending}
+          error={payOpen ? error : null}
+          onConfirm={(proof) => place(proof)}
+        />
+      )}
+
+      {depositNeeded && depositChoice && depositTransferTo && (
+        <ManualPaymentDialog
+          key={`deposit:${depositChoice.key}`}
+          draftKey={`deposit:${depositChoice.key}`}
+          open={payOpen}
+          onOpenChange={(open) => {
+            setPayOpen(open);
+            saveDraft(open);
+          }}
+          storeSlug={storeSlug}
+          container={portalRoot}
+          method={depositChoice.key}
+          methodLabel={getPaymentMethodByKey(depositChoice.key)?.label ?? depositChoice.label}
+          transferTo={depositTransferTo}
+          total={codDeposit!.amount}
+          deposit={{ remaining: Math.max(0, total - codDeposit!.amount) }}
+          requirePayer={codDeposit!.proof.payer}
+          requireScreenshot={codDeposit!.proof.screenshot}
           pending={pending}
           error={payOpen ? error : null}
           onConfirm={(proof) => place(proof)}

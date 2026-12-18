@@ -14,6 +14,17 @@ import { PaymobError, createPaymobCheckout, paymobKeyMode, type PaymobMode } fro
 import { PAYMENT_METHODS, isAvailablePaymentMethod, type PaymentMethodKey } from "@/constants/welcome/payment-methods";
 import { proofRules } from "@/lib/payments/manual-proof";
 import { supportsOnlinePayment } from "@/lib/store/currency";
+import {
+  COD_DEPOSIT_AUDIENCES,
+  COD_DEPOSIT_MODES,
+  DEPOSIT_AMOUNT_LIMIT,
+  DEPOSIT_NOTE_MAX_LENGTH,
+  DEPOSIT_ONLINE_METHOD,
+  readCodDepositConfig,
+  type CodDepositAudience,
+  type CodDepositMode,
+} from "@/lib/payments/cod-deposit";
+import { paymobReady } from "@/lib/payments/cod-deposit-server";
 
 const manualPaymentMethodKeys = PAYMENT_METHODS.filter((method) => method.manual).map((method) => method.key);
 
@@ -34,6 +45,11 @@ export type PaymentMethodsSettingsData = {
   /** Where the money lands (transfer details, Paymob keys) is the owner's; a team member only turns methods on/off and orders them. */
   canEditDestinations: boolean;
 
+  /** Deposit on cash on delivery (lib/payments/cod-deposit.ts); amounts in EGP here. */
+  codDeposit: CodDepositSettings;
+  /** Store currency is EGP: Paymob can take a deposit. */
+  onlineCurrency: boolean;
+
   paymob: {
     connected: boolean;
     /** From the saved keys' prefix. */
@@ -44,6 +60,18 @@ export type PaymentMethodsSettingsData = {
     cardIntegrationId: number | null;
     walletIntegrationId: number | null;
   };
+};
+
+export type CodDepositSettings = {
+  mode: CodDepositMode;
+  /** FIXED: EGP. PERCENT: percent. */
+  value: number;
+  min: number | null;
+  max: number | null;
+  minOrder: number | null;
+  audience: CodDepositAudience;
+  methods: string[];
+  note: string;
 };
 
 // Retired methods (Kashier) silently drop out of every list.
@@ -88,7 +116,7 @@ async function getOwnedStore(permission: StorePermission = "finance.payment_meth
       customDomain: true,
       customDomainStatus: true,
       paymentMethods: true,
-      settings: { select: { primaryColor: true } },
+      settings: { select: { primaryColor: true, storeCurrency: true } },
       storePaymentSettings: {
         select: {
           enabledPaymentMethods: true,
@@ -104,11 +132,21 @@ async function getOwnedStore(permission: StorePermission = "finance.payment_meth
           paymobHmacSecretEncrypted: true,
           paymobCardIntegrationId: true,
           paymobWalletIntegrationId: true,
+          codDepositMode: true,
+          codDepositValue: true,
+          codDepositMin: true,
+          codDepositMax: true,
+          codDepositMinOrder: true,
+          codDepositAudience: true,
+          codDepositMethods: true,
+          codDepositNote: true,
         },
       },
     },
   });
 }
+
+const toEgp = (piasters: number | null) => (piasters === null ? null : piasters / 100);
 
 export async function GetPaymentMethodsSettingsAction(): Promise<PaymentMethodsSettingsData> {
   const ctx = await getDashboardStoreFor("finance.payment_methods");
@@ -135,6 +173,8 @@ export async function GetPaymentMethodsSettingsAction(): Promise<PaymentMethodsS
     manualPaymentDetails,
     transferProof: proofRules(settings),
     canEditDestinations: ctx.isOwner,
+    codDeposit: depositSettingsFrom(settings),
+    onlineCurrency: supportsOnlinePayment(store.settings?.storeCurrency),
     paymob: {
       connected: paymobReady(settings),
       mode: settings?.paymobPublicKey ? paymobKeyMode(settings.paymobPublicKey, "public") : null,
@@ -202,21 +242,6 @@ function currentDetails(store: OwnedStore) {
   if (s?.instapayAddress && !details.instapay) details.instapay = s.instapayAddress;
   if (s?.bankTransferDetails && !details.bank_transfer) details.bank_transfer = s.bankTransferDetails;
   return details;
-}
-
-type PaymobColumns = {
-  paymobSecretKeyEncrypted: string | null;
-  paymobPublicKey: string | null;
-  paymobHmacSecretEncrypted: string | null;
-  paymobCardIntegrationId: number | null;
-  paymobWalletIntegrationId: number | null;
-};
-
-/** Every piece a checkout + its callback needs is saved. */
-function paymobReady(s: PaymobColumns | null | undefined) {
-  return Boolean(
-    s?.paymobSecretKeyEncrypted && s.paymobPublicKey && s.paymobHmacSecretEncrypted && (s.paymobCardIntegrationId || s.paymobWalletIntegrationId),
-  );
 }
 
 /** Writes the enabled list + details and keeps the legacy per-method columns in sync. */
@@ -477,5 +502,101 @@ export async function DisconnectPaymobAction(): Promise<PaymentActionResult> {
   } catch (error) {
     console.error("DisconnectPaymobAction error:", error);
     return { success: false, message: "مقدرناش نفصل Paymob. جرّب تاني." };
+  }
+}
+
+// ─── Deposit on cash on delivery ─────────────────────────────────────────
+
+function depositSettingsFrom(row: Parameters<typeof readCodDepositConfig>[0]): CodDepositSettings {
+  // Shown as saved (even a rule that can't work yet), so the form never loses what was typed.
+  const mode = (COD_DEPOSIT_MODES as readonly string[]).includes(row?.codDepositMode ?? "") ? (row!.codDepositMode as CodDepositMode) : "OFF";
+  const clean = readCodDepositConfig(row);
+  return {
+    mode,
+    value: mode === "FIXED" ? (row?.codDepositValue ?? 0) / 100 : (row?.codDepositValue ?? 0),
+    min: toEgp(row?.codDepositMin ?? null),
+    max: toEgp(row?.codDepositMax ?? null),
+    minOrder: toEgp(row?.codDepositMinOrder ?? null),
+    audience: clean.mode === "OFF" ? ((row?.codDepositAudience as CodDepositAudience) ?? "ALL") : clean.audience,
+    methods: row?.codDepositMethods ?? [],
+    note: row?.codDepositNote ?? "",
+  };
+}
+
+const egpAmount = z
+  .number()
+  .finite()
+  .min(0, "المبلغ لازم يكون موجب")
+  .max(DEPOSIT_AMOUNT_LIMIT / 100, "المبلغ كبير أوي")
+  .nullable();
+
+const codDepositSchema = z
+  .object({
+    mode: z.enum(COD_DEPOSIT_MODES),
+    value: z.number().finite().min(0),
+    min: egpAmount,
+    max: egpAmount,
+    minOrder: egpAmount,
+    audience: z.enum(COD_DEPOSIT_AUDIENCES),
+    methods: z.array(z.string().max(40)).max(30),
+    note: z.string().trim().max(DEPOSIT_NOTE_MAX_LENGTH, `خلي الرسالة أقل من ${DEPOSIT_NOTE_MAX_LENGTH} حرف`),
+  })
+  .superRefine((d, ctx) => {
+    if (d.mode === "FIXED" && (d.value <= 0 || d.value > DEPOSIT_AMOUNT_LIMIT / 100))
+      ctx.addIssue({ code: "custom", path: ["value"], message: "اكتب مبلغ العربون" });
+    if (d.mode === "PERCENT" && (!Number.isInteger(d.value) || d.value < 1 || d.value > 100))
+      ctx.addIssue({ code: "custom", path: ["value"], message: "النسبة رقم صحيح من ١ لـ ١٠٠" });
+    if (d.min !== null && d.max !== null && d.min > d.max)
+      ctx.addIssue({ code: "custom", path: ["max"], message: "الحد الأقصى أقل من الحد الأدنى" });
+  });
+
+const piasters = (egp: number | null) => (egp === null || egp <= 0 ? null : Math.round(egp * 100));
+
+/**
+ * The store's deposit rule for cash on delivery: how much, from whom, and how
+ * it can be paid. Turning it on needs a way to pay it (a transfer with details
+ * or Paymob) — otherwise shoppers would be asked for money they can't send.
+ */
+export async function SaveCodDepositAction(input: z.input<typeof codDepositSchema>): Promise<PaymentActionResult> {
+  try {
+    const parsed = codDepositSchema.safeParse(input);
+    if (!parsed.success) {
+      const errors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) errors[String(issue.path[0])] ??= issue.message;
+      return { success: false, message: parsed.error.issues[0]?.message ?? "في بيانات ناقصة", errors };
+    }
+    const store = await getOwnedStore();
+    if (!store) return { success: false, message: "مش لاقيين متجرك" };
+    const d = parsed.data;
+
+    const details = currentDetails(store);
+    const ways = [
+      ...manualPaymentMethodKeys.filter((key) => details[key]?.trim()),
+      ...(paymobReady(store.storePaymentSettings) && supportsOnlinePayment(store.settings?.storeCurrency) ? [DEPOSIT_ONLINE_METHOD] : []),
+    ];
+    const methods = d.methods.filter((m) => ways.includes(m));
+    if (d.mode !== "OFF") {
+      if (!currentEnabled(store).includes("cash_on_delivery"))
+        return { success: false, message: "فعّل الدفع عند الاستلام الأول" };
+      if (ways.length === 0)
+        return { success: false, needsSetup: true, message: "العميل محتاج طريقة يدفع بيها العربون: اربط Paymob أو اكتب بيانات تحويل (InstaPay أو محفظة)" };
+    }
+
+    const fields = {
+      codDepositMode: d.mode,
+      codDepositValue: d.mode === "FIXED" ? Math.round(d.value * 100) : d.mode === "PERCENT" ? Math.round(d.value) : 0,
+      codDepositMin: piasters(d.min),
+      codDepositMax: piasters(d.max),
+      codDepositMinOrder: piasters(d.minOrder),
+      codDepositAudience: d.audience,
+      codDepositMethods: methods,
+      codDepositNote: d.note || null,
+    };
+    await prisma.storePaymentSettings.upsert({ where: { storeId: store.id }, update: fields, create: { storeId: store.id, ...fields } });
+    revalidateStorePayments(store.slug);
+    return { success: true, message: d.mode === "OFF" ? "العربون اتقفل — الدفع عند الاستلام كامل زي الأول" : "العربون اتحفظ وظاهر في صفحة الدفع" };
+  } catch (error) {
+    console.error("SaveCodDepositAction error:", error);
+    return { success: false, message: "مقدرناش نحفظ. جرّب تاني." };
   }
 }

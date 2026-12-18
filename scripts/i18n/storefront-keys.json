@@ -1030,6 +1030,7 @@
    "app/store/[slug]/_themes/arena/sections/Editorial.tsx"
   ],
   "أونلاين": [
+   "app/store/[slug]/order/[orderId]/page.tsx",
    "app/store/[slug]/order/[orderId]/approve/page.tsx"
   ],
   "أيوه، طوّر اختياري": [
@@ -1934,6 +1935,9 @@
   "اختار من فين تبدأ.": [
    "app/store/[slug]/_themes/stage/categories/StageCategories.tsx"
   ],
+  "اختار هتدفع العربون إزاي.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
   "اختار هديتك": [
    "app/store/[slug]/_themes/farha/info/FarhaInfo.tsx",
    "app/store/[slug]/_themes/farha/sections/Hero.tsx",
@@ -2054,6 +2058,18 @@
    "app/store/[slug]/_themes/shared/reviews/WriteReview.tsx"
   ],
   "ادفع أونلاين بالكارت أو المحفظة دلوقتي.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
+  "ادفع العربون عن طريق {0}": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "ادفع العربون وأكّد الطلب": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
+  "ادفع جزء صغير دلوقتي عشان نأكد طلبك، والباقي تدفعه للمندوب لما الطلب يوصلك.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
+  "ادفع دلوقتي في صفحة دفع آمنة": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "ادفع عن طريق {0}": [
@@ -2216,6 +2232,9 @@
   ],
   "استلمنا بيانات التحويل. المتجر هيراجعها ويبدأ يجهّز طلبك.": [
    "lib/notifications/email/order-emails.ts"
+  ],
+  "استلمنا تحويل العربون {0} عن طريق {1}. المتجر هيراجعه ويأكد طلبك، والباقي {2} عند الاستلام.": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "استلمنا صورة التحويل من {0}. المتجر هيراجعها ويأكد طلبك.": [
    "app/store/[slug]/order/[orderId]/page.tsx"
@@ -3034,6 +3053,12 @@
    "app/store/[slug]/_themes/maximize/pdp/MaxProduct.tsx",
    "app/store/[slug]/_themes/medical/pdp/MedicalProduct.tsx",
    "app/store/[slug]/_themes/riwaq/pdp/RiwaqProduct.tsx"
+  ],
+  "الباقي عند الاستلام": [
+   "lib/notifications/email/order-emails.ts",
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx",
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx",
+   "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "البانر {0}": [
    "app/store/[slug]/_themes/arena/sections/BannerSlider.tsx"
@@ -4276,11 +4301,27 @@
   "الطلب ده اتلغى لأنه ماتأكدش في الوقت المحدد. تقدر تعمل طلب جديد من المتجر.": [
    "app/store/[slug]/order/[orderId]/confirm/page.tsx"
   ],
+  "الطلب ده محتاج عربون قبل التأكيد. اختار هتدفعه إزاي ودوس تأكيد تاني.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
   "الطول": [
    "app/store/[slug]/_themes/hendam/pdp/SizeFinderForm.tsx"
   ],
   "الطول الأشهر للسلاسل الرفيعة والدلّايات": [
    "app/store/[slug]/_themes/qirat/pdp/SizeGuide.tsx"
+  ],
+  "العربون": [
+   "lib/notifications/email/order-emails.ts",
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "العربون اتدفع — الباقي عند الاستلام": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "العربون المدفوع": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "العربون المطلوب دلوقتي": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
   "العرض": [
    "app/store/[slug]/_themes/beit/pdp/SpecCard.tsx"
@@ -4906,6 +4947,9 @@
    "app/store/[slug]/_themes/stage/info/StageInfo.tsx"
   ],
   "المتجر هيراجع التحويل ويأكد طلبك.": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "المتجر هيراجع تحويل العربون ويأكد طلبك.": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
   "المتجر واخد استراحة": [
@@ -5724,6 +5768,18 @@
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx",
    "app/store/[slug]/_themes/stage/cart/StageCart.tsx"
   ],
+  "بعدها ابعتلنا الرقم اللي حوّلت منه وصورة التحويل.": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "بعدها ارفع صورة التحويل.": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "بعدها اكتب الرقم اللي حوّلت منه.": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "بعض الطلبات بيتطلب عليها عربون {0} قبل التأكيد والباقي عند الاستلام — هنقولك قبل ما تأكد.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
   "بكرة": [
    "app/store/[slug]/_themes/farha/sections/Occasions.tsx"
   ],
@@ -6022,6 +6078,9 @@
   ],
   "تخفيض": [
    "app/store/[slug]/_themes/maximize/product/ProductCard.tsx"
+  ],
+  "تدفعه دلوقتي": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "ترتيب": [
    "app/store/[slug]/_themes/dune/listing/ListingControls.tsx",
@@ -7247,6 +7306,12 @@
   "حمّل فورًا": [
    "app/store/[slug]/_themes/marsam/sections/Process.tsx"
   ],
+  "حوّل العربون": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
+  "حوّل العربون دلوقتي والباقي تدفعه للمندوب عند الاستلام.": [
+   "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
+  ],
   "حوّل المبلغ": [
    "app/store/[slug]/checkout/_components/ManualPaymentDialog.tsx"
   ],
@@ -7278,6 +7343,9 @@
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "حوّل من محفظتك (فودافون كاش أو أي محفظة) على رقم المتجر.": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
+  "حوّل وابعت صورة التحويل": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "خدمة العملاء": [
@@ -7470,6 +7538,9 @@
   ],
   "دعم على مدار الساعة": [
    "app/store/[slug]/_components/sections/WhyChooseUsSection.tsx"
+  ],
+  "دفعت عربون {0} {1}. الباقي {2} هتدفعه لمندوب الشحن عند الاستلام.": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
   ],
   "دقيقة": [
    "app/store/[slug]/_components/sections/UrgencySection.tsx",
@@ -8465,6 +8536,9 @@
   "طلبك متأكد": [
    "app/store/[slug]/order/[orderId]/approve/page.tsx"
   ],
+  "طلبك مستني دفع العربون {0} أونلاين — الطلب بيتأكد أول ما يتدفع.": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
   "طلبك مع {0}": [
    "app/store/[slug]/order/[orderId]/_components/ShipmentTracking.tsx"
   ],
@@ -8562,6 +8636,12 @@
    "app/store/[slug]/_themes/medical/cart/MedicalCart.tsx",
    "app/store/[slug]/_themes/nesma/cart/NesmaCart.tsx",
    "app/store/[slug]/_themes/riwaq/cart/RiwaqCart.tsx"
+  ],
+  "عربون + الباقي عند الاستلام": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
+  "عربون لتأكيد الطلب": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
   "عرض": [
    "app/store/[slug]/_themes/classic/listing/FilterForm.tsx",
@@ -9154,6 +9234,9 @@
   "فشل الدفع": [
    "app/store/[slug]/order/[orderId]/page.tsx"
   ],
+  "فشل دفع العربون": [
+   "app/store/[slug]/order/[orderId]/page.tsx"
+  ],
   "فكرة التصميم": [
    "app/store/[slug]/_themes/shared/commerce.ts"
   ],
@@ -9435,6 +9518,9 @@
   ],
   "قيس من الحيطة للعلامة بالسنتيمتر — بالليل أحسن، الرجل بتكون أكبر شوية.": [
    "app/store/[slug]/_themes/hendam/pdp/SizeGuide.tsx"
+  ],
+  "كارت أو محفظة إلكترونية": [
+   "app/store/[slug]/checkout/page.tsx"
   ],
   "كارت الإهداء": [
    "app/store/[slug]/_themes/farha/ui.tsx"
@@ -11766,6 +11852,9 @@
   "هتحوّل المبلغ وترفع صورة التحويل قبل تأكيد الطلب": [
    "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
   ],
+  "هتدفع العربون إزاي؟": [
+   "app/store/[slug]/checkout/_components/CheckoutForm.tsx"
+  ],
   "هتدفع قيمة الطلب لمندوب الشحن عند الاستلام.": [
    "app/store/[slug]/order/[orderId]/page.tsx",
    "app/store/[slug]/order/[orderId]/_components/ManualPaymentInstructions.tsx"
@@ -12356,8 +12445,20 @@
   "الطلب ده مبقاش ينفع يتغيّر — كلّم المتجر لو محتاج حاجة.": [
    "actions/store/order-confirmation.actions.ts"
   ],
+  "الطلب ده محتاج عربون {0} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.": [
+   "actions/store/orders.actions.ts"
+  ],
+  "الطلب ده مفيهوش عربون": [
+   "actions/store/orders.actions.ts"
+  ],
   "الطلب مش موجود.": [
    "actions/store/order-confirmation.actions.ts"
+  ],
+  "العربون الأونلاين بيتأكد من Paymob لوحده": [
+   "actions/store/orders.actions.ts"
+  ],
+  "العربون متأكد قبل كده": [
+   "actions/store/orders.actions.ts"
   ],
   "العرض ده بالكمية دي بس — لو عايز قطع زيادة ضيفها من صفحة المنتج.": [
    "actions/store/cart.actions.ts"
@@ -12580,6 +12681,9 @@
   "تم حفظ إعدادات نظام النقاط": [
    "actions/store/loyalty.actions.ts"
   ],
+  "تمام — العربون اتأكد، والمندوب هيحصّل الباقي بس": [
+   "actions/store/orders.actions.ts"
+  ],
   "تنبيه مخزون منخفض": [
    "actions/store/orders.actions.ts"
   ],
@@ -12702,6 +12806,9 @@
   "عدد النقاط لازم يكون رقم صحيح": [
    "actions/store/loyalty.actions.ts"
   ],
+  "عربون طلب من {0}": [
+   "actions/store/orders.actions.ts"
+  ],
   "عرض موسمي": [
    "lib/popups/popup-config.ts"
   ],
@@ -12734,9 +12841,6 @@
   ],
   "قطع محدودة — الحق اختار قبل ما المقاسات تخلص.": [
    "lib/popups/popup-config.ts"
-  ],
-  "كارت أو محفظة إلكترونية": [
-   "constants/welcome/payment-methods.ts"
   ],
   "كمّل تحويل المبلغ على بيانات الدفع اللي ظهرتلك بعد الطلب، والمتجر هيأكّده أول ما يوصل.": [
    "lib/orders/tracking.ts"
