@@ -279,6 +279,7 @@ export function AssignCustomerDialog({
   const [repId, setRepId] = useState("");
   const [pick, setPick] = useState<CreditPick>(credit ? defaultCredit : "none");
   const [customDay, setCustomDay] = useState(credit?.thisMonth ?? "");
+  const [moveEarned, setMoveEarned] = useState(false);
   const { submit, pending, errors } = useSalesForm(assignCustomerToSalesRepAction, () => setOpen(false));
   // A super admin may pick the current rep too, to credit them for earlier payments.
   const choices = credit ? reps : reps.filter((r) => r.id !== currentRepId);
@@ -314,7 +315,7 @@ export function AssignCustomerDialog({
           <DialogTitle>{moving ? tr("نقل العميل لمندوب تاني") : tr("نسب عميل لمندوب")}</DialogTitle>
           <DialogDescription>
             {credit
-              ? tr("تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب.")
+              ? tr("تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه، إلا لو العميل كان متنسب له بالغلط. القرار بيتسجل باسمك والسبب.")
               : tr("العمولات اللي اتسجلت قبل كده بتفضل مع المندوب اللي كسبها. الدفعات الجاية بس هي اللي هتتحسب للمندوب الجديد. القرار بيتسجل باسمك والسبب.")}
           </DialogDescription>
         </DialogHeader>
@@ -322,7 +323,13 @@ export function AssignCustomerDialog({
           className="space-y-4"
           onSubmit={(e) => {
             const v = formValues(e);
-            submit({ ...v, toSalesRepId: repId, creditFrom, ...(customerUserId ? { customerUserId } : { customerEmail: v.customerEmail }) });
+            submit({
+              ...v,
+              toSalesRepId: repId,
+              creditFrom,
+              moveEarned: !!creditFrom && !!currentRepId && moveEarned,
+              ...(customerUserId ? { customerUserId } : { customerEmail: v.customerEmail }),
+            });
           }}
         >
           {customerLabel && <p className="rounded-xl bg-(--fill-3) px-3.5 py-2.5 text-[15px] font-medium">{customerLabel}</p>}
@@ -372,6 +379,17 @@ export function AssignCustomerDialog({
                 />
               )}
             </Field>
+          )}
+          {credit && moving && pick !== "none" && (
+            <label className="flex cursor-pointer items-center gap-3 rounded-[12px] bg-(--fill-3) px-3.5 py-3">
+              <span className="min-w-0 flex-1 text-[15px]">
+                <span className="block font-medium">{tr("العميل كان متنسب لمندوب غلط")}</span>
+                <span className="text-[13px] text-muted-foreground">
+                  {tr("انقل للمندوب ده العمولات اللي اتسجلت لمندوب تاني على الدفعات من التاريخ ده. لو كانت اتصرفت، بيتسجل خصم على المندوب القديم ومكافأة للجديد في الصرف الجاي.")}
+                </span>
+              </span>
+              <Switch checked={moveEarned} onCheckedChange={setMoveEarned} aria-label={tr("العميل كان متنسب لمندوب غلط")} className="apple-switch" />
+            </label>
           )}
           <Field label={tr("سبب القرار")} name="reason" error={errors.reason}>
             <Textarea id="reason" name="reason" rows={3} required minLength={5} />

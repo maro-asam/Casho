@@ -23,7 +23,8 @@ import {
   validateAdjustment,
 } from "@/lib/sales/workflow";
 import { SALES_CURRENCY, cairoDayFromKey } from "@/lib/sales/rules";
-import { queuePayoutNotice, queueWithdrawalRejectedNotice } from "@/lib/sales/notify";
+import { queueCommissionNotices, queuePayoutNotice, queueWithdrawalRejectedNotice } from "@/lib/sales/notify";
+import { moveCommissionsToRep, type MoveCommissionsResult } from "@/lib/sales/move";
 import {
   assignCustomerSchema,
   cancelRepAdjustmentSchema,
@@ -273,6 +274,7 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
   const parsed = assignCustomerSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   const { customerUserId, customerEmail, toSalesRepId, reason } = parsed.data;
+  const moveEarned = !!parsed.data.moveEarned;
 
   let creditFrom: Date | null = null;
   if (parsed.data.creditFrom) {
@@ -297,6 +299,7 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
   if (!target) return { success: false, message: "المندوب مش موجود" };
   if (target.status !== SalesRepStatus.ACTIVE) return { success: false, message: "مينفعش تنسب عملاء لمندوب موقوف" };
 
+  let moved: MoveCommissionsResult | null = null;
   const outcome = await prisma.$transaction(async (tx) => {
     const existing = await tx.salesAttribution.findUnique({ where: { customerUserId: customer.id }, select: { id: true } });
     if (existing) await tx.$queryRaw`SELECT "id" FROM "SalesAttribution" WHERE "id" = ${existing.id} FOR UPDATE`;
@@ -342,13 +345,30 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
       entityId: attribution.id,
       salesRepId: target.id,
       before: { salesRepId: current?.salesRepId ?? null },
-      after: { salesRepId: target.id, customerUserId: customer.id, creditFrom: creditFrom?.toISOString() ?? null },
+      after: { salesRepId: target.id, customerUserId: customer.id, creditFrom: creditFrom?.toISOString() ?? null, moveEarned },
       reason,
     });
+
+    // Fixing a mistake: what another rep got on these payments goes to this rep.
+    if (moveEarned && creditFrom) {
+      moved = await moveCommissionsToRep(tx, {
+        attributionId: attribution.id,
+        toSalesRepId: target.id,
+        from: creditFrom,
+        actorUserId: admin.id,
+        reason,
+      });
+    }
     return kind;
+  }, { timeout: 20_000 }).catch((error: unknown) => {
+    if (error instanceof Error && error.message === "COMMISSION_CHANGED") return "changed" as const;
+    throw error;
   });
 
   if (outcome === "same") return { success: false, message: "العميل منسوب للمندوب ده بالفعل" };
+  if (outcome === "changed") return { success: false, message: "عمولة من عمولات العميل اتغيرت دلوقتي — حدّث الصفحة وجرّب تاني" };
+  const movedResult = moved as MoveCommissionsResult | null;
+  if (movedResult?.commissionIds.length) queueCommissionNotices(movedResult.commissionIds);
 
   // Fills acquisition dates for a customer who already paid, and — when
   // backdated — creates the commissions for the payments it now covers.
@@ -361,13 +381,18 @@ export async function assignCustomerToSalesRepAction(input: unknown): Promise<Sa
   const base =
     outcome === "reassigned" ? "تم نقل العميل للمندوب الجديد" : outcome === "backdated" ? "تم تعديل بداية النسب" : "تم نسب العميل للمندوب";
   if (!creditFrom) return { success: true, message: base };
-  if (!synced) return { success: true, message: `${base} — العمولات هتتسجل مع المراجعة الجاية` };
-  return {
-    success: true,
-    message: synced.commissions
-      ? `${base} — اتسجل للمندوب ${synced.commissions} عمولة على دفعات فاتت`
-      : `${base} — مفيش دفعات من التاريخ ده من غير عمولة`,
-  };
+  // Moving a mistaken rep's commissions: say how many moved, then what the sync added.
+  const movedCount = movedResult ? movedResult.moved + movedResult.settled : 0;
+  const head = !movedResult
+    ? base
+    : !movedCount
+      ? `${base} — مكانش فيه عمولات عند مندوب تاني على الدفعات دي`
+      : movedResult.settled
+        ? `${base} — اتنقل للمندوب ${movedCount} عمولة من مندوب تاني (${movedResult.settled} منهم كانت اتصرفت، فاتسجل خصم للمندوب القديم ومكافأة للجديد)`
+        : `${base} — اتنقل للمندوب ${movedCount} عمولة من مندوب تاني`;
+  if (!synced) return { success: true, message: `${head} — العمولات هتتسجل مع المراجعة الجاية` };
+  if (synced.commissions) return { success: true, message: `${head} — اتسجل للمندوب ${synced.commissions} عمولة على دفعات فاتت` };
+  return { success: true, message: movedResult ? head : `${base} — مفيش دفعات من التاريخ ده من غير عمولة` };
 }
 
 // ─── Commission review ──────────────────────────────────────────────────────

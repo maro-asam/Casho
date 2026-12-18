@@ -8192,6 +8192,9 @@
   "العميل رفض يستلم الطلب؟": [
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx"
   ],
+  "العميل كان متنسب لمندوب غلط": [
+   "app/admin/sales/_components/sales-dialogs.tsx"
+  ],
   "العميل لازم يوافق على الشروط قبل الطلب": [
    "app/(merchant)/dashboard/policies/_components/PoliciesEditor.tsx"
   ],
@@ -10182,6 +10185,9 @@
   ],
   "انقل بضاعة من فرع لفرع. تقدر تنفّذه على طول أو تسيبه طلب لحد ما تراجعه.": [
    "app/(merchant)/dashboard/inventory/transfers/new/page.tsx"
+  ],
+  "انقل للمندوب ده العمولات اللي اتسجلت لمندوب تاني على الدفعات من التاريخ ده. لو كانت اتصرفت، بيتسجل خصم على المندوب القديم ومكافأة للجديد في الصرف الجاي.": [
+   "app/admin/sales/_components/sales-dialogs.tsx"
   ],
   "انقل لمندوب تاني": [
    "components/leads/admin-lead-actions.tsx",
@@ -12188,7 +12194,7 @@
   "تقارير الورديات": [
    "app/(merchant)/pos/shifts/page.tsx"
   ],
-  "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه. القرار بيتسجل باسمك والسبب.": [
+  "تقدر تحسب للمندوب الدفعات اللي العميل دفعها من تاريخ تختاره، لو محدش أخد عليها عمولة. العمولات اللي اتسجلت لمندوب تاني بتفضل معاه، إلا لو العميل كان متنسب له بالغلط. القرار بيتسجل باسمك والسبب.": [
    "app/admin/sales/_components/sales-dialogs.tsx"
   ],
   "تقدر تستخدم Markdown زي: ## عنوان، **نص عريض**، - نقاط، وروابط.": [
@@ -24119,6 +24125,12 @@
   "{0} — اتسجل للمندوب {1} عمولة على دفعات فاتت": [
    "actions/admin/sales.actions.ts"
   ],
+  "{0} — اتنقل للمندوب {1} عمولة من مندوب تاني": [
+   "actions/admin/sales.actions.ts"
+  ],
+  "{0} — اتنقل للمندوب {1} عمولة من مندوب تاني ({2} منهم كانت اتصرفت، فاتسجل خصم للمندوب القديم ومكافأة للجديد)": [
+   "actions/admin/sales.actions.ts"
+  ],
   "{0} — العمولات هتتسجل مع المراجعة الجاية": [
    "actions/admin/sales.actions.ts"
   ],
@@ -24126,6 +24138,9 @@
    "lib/leads/import-server.ts"
   ],
   "{0} — مفيش دفعات من التاريخ ده من غير عمولة": [
+   "actions/admin/sales.actions.ts"
+  ],
+  "{0} — مكانش فيه عمولات عند مندوب تاني على الدفعات دي": [
    "actions/admin/sales.actions.ts"
   ],
   "{0} (نسخة)": [
@@ -24809,6 +24824,9 @@
    "lib/sharks/validation.ts"
   ],
   "اختار مكافأة أو خصم": [
+   "validations/sales.schema.ts"
+  ],
+  "اختار من إمتى الدفعات تتحسب له": [
    "validations/sales.schema.ts"
   ],
   "اختار منتج من منتجاتك.": [
@@ -28116,6 +28134,9 @@
   ],
   "عملة غير مدعومة": [
    "actions/settings/store-currency.actions.ts"
+  ],
+  "عمولة من عمولات العميل اتغيرت دلوقتي — حدّث الصفحة وجرّب تاني": [
+   "actions/admin/sales.actions.ts"
   ],
   "عميل جديد من النافذة المنبثقة": [
    "actions/store/popups.actions.ts"
