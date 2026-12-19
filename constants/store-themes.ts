@@ -1612,7 +1612,8 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
       animations: "subtle",
       buttonStyle: "pill",
       imageAspectRatio: "square",
-      giftNote: true,
+      // The gift card is opt-in here: the merchant turns it on in the Studio.
+      giftNote: false,
     },
     sections: {
       home: {

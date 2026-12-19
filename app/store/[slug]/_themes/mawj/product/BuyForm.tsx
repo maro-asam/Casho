@@ -122,7 +122,8 @@ export default function BuyForm({
   const [selected, setSelected] = useState<Record<OptionKey, string | null>>({ size: null, color: null });
   const [missing, setMissing] = useState<OptionKey[]>([]);
   const [note, setNote] = useState(EMPTY_NOTE);
-  const noteOn = useOptionalStoreTheme()?.layout.giftNote !== false;
+  // Opt-in: only a store that turned the card on in the Studio shows it.
+  const noteOn = useOptionalStoreTheme()?.layout.giftNote === true;
   const [showBar, setShowBar] = useState(false);
   const ctaRef = useRef<HTMLDivElement>(null);
 
