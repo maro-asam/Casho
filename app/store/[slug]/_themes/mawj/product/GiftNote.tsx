@@ -24,8 +24,8 @@ export function giftNoteFeatures(v: GiftNoteValue): Record<string, string> {
 /** Mawj's gift card — the store's pieces are often gifts: a switch that opens
  *  a small editor (who it's to, the message, who it's from — all optional)
  *  beside a live postcard with a shell stamp. It rides with the piece to the
- *  order (lib/orders/account-fields), so the store writes it on the card. The
- *  Studio's `layout.giftNote` turns it off. */
+ *  order (lib/orders/account-fields), so the store writes it on the card. It is
+ *  opt-in: it shows only once the Studio turns `layout.giftNote` on. */
 export default function GiftNote({ value, onChange }: { value: GiftNoteValue; onChange: (v: GiftNoteValue) => void }) {
   const id = useId();
   const set = (patch: Partial<GiftNoteValue>) => onChange({ ...value, ...patch });

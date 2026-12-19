@@ -30,9 +30,9 @@ describe("Casho Mawj preset", () => {
     expect(themesOpenTo("fiyonka")).toHaveLength(THEME_PRESET_IDS.length - 1);
   });
 
-  it("defaults to the shore: banners whole, postcards, the gift card on", () => {
+  it("defaults to the shore: banners whole, postcards, the gift card off until the merchant turns it on", () => {
     const { layout } = getThemePreset("mawj");
-    expect(layout).toMatchObject({ heroStyle: "fullscreen", categoryCardStyle: "square", imageAspectRatio: "square", giftNote: true });
+    expect(layout).toMatchObject({ heroStyle: "fullscreen", categoryCardStyle: "square", imageAspectRatio: "square", giftNote: false });
   });
 
   it("is adaptive: brand colors reach dark mode, surfaces don't", () => {

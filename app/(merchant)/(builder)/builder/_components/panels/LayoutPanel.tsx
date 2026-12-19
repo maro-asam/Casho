@@ -203,7 +203,7 @@ export default function LayoutPanel() {
             tint="bg-(--sys-red)"
             label={tr("كارت إهداء مع الهدية")}
             description={tr("خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).")}
-            checked={layout.giftNote !== false}
+            checked={theme.presetId === "mawj" ? layout.giftNote === true : layout.giftNote !== false}
             onCheckedChange={(v) => set("giftNote", v)}
           />
         </Group>
