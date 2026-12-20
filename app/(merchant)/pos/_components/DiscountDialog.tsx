@@ -64,7 +64,7 @@ export default function DiscountDialog({ open, onOpenChange, currentDiscount, su
               type="number"
               min="0"
               max={type === "percentage" ? 100 : subtotal / 100}
-              step={type === "percentage" ? "1" : "0.5"}
+              step={type === "percentage" ? "0.01" : "any"}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="0"

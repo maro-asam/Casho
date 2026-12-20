@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Clock, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { egpNumber } from "./pos-format";
 import { Tile } from "./pos-ui";
-import { OpenShiftAction, CloseShiftAction } from "@/actions/pos/shift.actions";
-import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
+import { OpenShiftAction, CloseShiftAction, GetOpenShiftCashAction } from "@/actions/pos/shift.actions";
+import { intlLocale, tdir, tr, trv } from "@/lib/i18n/dashboard";
 
 type ActiveShift = {
   id: string;
@@ -34,23 +34,36 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
   const [isPending, start] = useTransition();
   const [confirmClose, setConfirmClose] = useState(false);
   const [now] = useState(() => Date.now());
+  /** The drawer's expected cash as the server counts it (card sales, cash in/out and refunds included). */
+  const [cash, setCash] = useState<{ shiftId: string; expectedCash: number } | null>(null);
+
+  useEffect(() => {
+    if (!open || !activeShift) return;
+    let cancelled = false;
+    GetOpenShiftCashAction()
+      .then((res) => {
+        if (!cancelled && res) setCash({ shiftId: activeShift.id, expectedCash: res.expectedCash });
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [open, activeShift]);
 
   const handleOpen = () => {
     setError(null);
     start(async () => {
       try {
         const val = parseFloat(openingBalance || "0");
-        const shift = await OpenShiftAction(val);
-        onShiftOpened({
-          id: shift.id,
-          openingBalance: shift.openingBalance,
-          totalSales: shift.totalSales,
-          transactionCount: shift.transactionCount,
-          openedAt: shift.openedAt.toISOString(),
-        });
+        const res = await OpenShiftAction(val);
+        if (!res.ok) {
+          setError(trv(res.error));
+          return;
+        }
+        onShiftOpened(res.data);
         setOpeningBalance("");
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : tr("حدث خطأ"));
+      } catch {
+        setError(tr("حدث خطأ — اتأكد من النت وجرّب تاني"));
       }
     });
   };
@@ -60,25 +73,34 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
     setError(null);
     start(async () => {
       try {
-        await CloseShiftAction({
+        const res = await CloseShiftAction({
           shiftId: activeShift.id,
           closingBalance: parseFloat(closingBalance || "0"),
           notes: notes || undefined,
         });
+        if (!res.ok) {
+          setError(trv(res.error));
+          return;
+        }
         onShiftClosed();
         setClosingBalance("");
         setNotes("");
         setConfirmClose(false);
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : tr("حدث خطأ"));
+      } catch {
+        setError(tr("حدث خطأ — اتأكد من النت وجرّب تاني"));
       }
     });
   };
 
   const openedAt = activeShift ? new Date(activeShift.openedAt) : null;
   const duration = openedAt ? Math.floor((now - openedAt.getTime()) / 60000) : 0;
-  const expectedCash = activeShift ? activeShift.openingBalance + activeShift.totalSales : 0;
-  const counted = closingBalance ? parseFloat(closingBalance) * 100 : null;
+  // Until the server answers: the float plus all sales (right when everything was paid cash).
+  const expectedCash = !activeShift
+    ? 0
+    : cash?.shiftId === activeShift.id
+      ? cash.expectedCash
+      : activeShift.openingBalance + activeShift.totalSales;
+  const counted = closingBalance && Number.isFinite(parseFloat(closingBalance)) ? Math.round(parseFloat(closingBalance) * 100) : null;
   const diff = counted === null ? null : counted - expectedCash;
 
   const money = (p: number) => tr("{0} ج", egpNumber(p));
@@ -90,7 +112,7 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
         type="number"
         inputMode="decimal"
         min="0"
-        step="0.5"
+        step="any"
         autoFocus={autoFocus}
         value={value}
         onChange={(e) => set(e.target.value)}

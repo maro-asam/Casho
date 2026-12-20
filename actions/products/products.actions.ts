@@ -31,6 +31,19 @@ function normalizeOptional(value: FormDataEntryValue | null) {
   return text.length ? text : null;
 }
 
+/**
+ * The POS finds a product by its barcode: two products in one store with the same
+ * code would make a scan pick either. Returns the message to refuse with, or null.
+ */
+async function barcodeTakenMessage(storeId: string, barcode: string | null, exceptProductId?: string) {
+  if (!barcode) return null;
+  const other = await prisma.product.findFirst({
+    where: { storeId, barcode: { equals: barcode, mode: "insensitive" }, ...(exceptProductId ? { id: { not: exceptProductId } } : {}) },
+    select: { name: true },
+  });
+  return other ? `الباركود ده مستخدم بالفعل على منتج "${other.name}" — كل منتج لازم يبقى له باركود مختلف` : null;
+}
+
 function parseOptionalNumber(value: FormDataEntryValue | null) {
   const text = String(value ?? "").trim();
   if (!text) return null;
@@ -238,6 +251,9 @@ export async function CreateProductAction(
       return { success: false, message: "يجب إضافة منتجات للباقة" };
     }
 
+    const barcodeTaken = await barcodeTakenMessage(store.id, barcode);
+    if (barcodeTaken) return { success: false, message: barcodeTaken };
+
     const category = await prisma.category.findFirst({
       where: { id: categoryId, storeId: store.id },
       select: { id: true, name: true },
@@ -441,6 +457,9 @@ export async function UpdateProductAction(
     if (type === "BUNDLE" && (!bundleItems || bundleItems.length === 0)) {
       return { success: false, message: "يجب إضافة منتجات للباقة" };
     }
+
+    const barcodeTaken = await barcodeTakenMessage(store.id, barcode, productId);
+    if (barcodeTaken) return { success: false, message: barcodeTaken };
 
     const category = await prisma.category.findFirst({
       where: {

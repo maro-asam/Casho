@@ -314,6 +314,9 @@
   "«مربع» بيعرض صورة كل قسم كاملة واسمه تحتها، فينفع تصمم صور أقسامك بكلامها.": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "«مفيش منتج بالكود»": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "«نشط دلوقتي» يعني": [
    "app/admin/analytics/settings/settings-form.tsx"
   ],
@@ -382,6 +385,9 @@
   ],
   "{0} · {1} · {2} صف": [
    "app/admin/leads/imports/page.tsx"
+  ],
+  "{0} · {1} · {2} متاح في الفرع": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "{0} · {1} · يتجدد {2}": [
    "components/sales/customer-detail.tsx",
@@ -584,7 +590,6 @@
    "app/(merchant)/pos/returns/page.tsx",
    "app/(merchant)/pos/shifts/page.tsx",
    "app/(merchant)/dashboard/products/_components/ImportProductsForm.tsx",
-   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx",
    "app/(merchant)/pos/shifts/[shiftId]/page.tsx",
    "app/(merchant)/dashboard/inventory/suppliers/[supplierId]/page.tsx"
   ],
@@ -1259,6 +1264,9 @@
   ],
   "🎉 ألف مبروك! تم تفعيل متجرك لمدة 30 يوم من دلوقتي": [
    "app/(merchant)/_components/ActivateStoreBtn.tsx"
+  ],
+  "🏷️ الخصم: {0} ج\n": [
+   "app/(merchant)/pos/_components/ReceiptDialog.tsx"
   ],
   "💡 نصيحة": [
    "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx"
@@ -2550,6 +2558,9 @@
   "أي عميل جديد": [
    "app/admin/sales/campaign/page.tsx"
   ],
+  "أي قارئ USB أو بلوتوث بيشتغل مع الكاشير في دقيقة.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "أي متجر على المنصة": [
    "app/admin/notifications/_components/broadcast-form.tsx"
   ],
@@ -3265,7 +3276,8 @@
   "إنستاباي": [
    "lib/balance-ui/meta.ts",
    "app/(merchant)/pos/_components/pos-ui.tsx",
-   "app/(merchant)/dashboard/orders/_components/order-meta.ts"
+   "app/(merchant)/dashboard/orders/_components/order-meta.ts",
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "إنستجرام": [
    "components/leads/lead-detail.tsx",
@@ -3642,6 +3654,9 @@
   ],
   "ابعتها للي بيظبطلك الدومين": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
+  ],
+  "ابعتها واتساب": [
+   "app/(merchant)/pos/_components/ReceiptDialog.tsx"
   ],
   "ات": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
@@ -5229,6 +5244,9 @@
   "افتح @{0}": [
    "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx"
   ],
+  "افتح Notepad وامسح: لو مكتبش حاجة، يبقى القارئ نفسه مش متوصل أو محتاج شحن.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "افتح Search Console": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
   ],
@@ -5304,6 +5322,9 @@
   ],
   "افتح وردية عشان تبدأ تبيع": [
    "app/(merchant)/pos/_components/CartPanel.tsx"
+  ],
+  "افتح وردية وامسح المنتج: بيدخل الفاتورة على طول، حتى لو مش واقف في خانة البحث. لو مسحته تاني الكمية بتزيد.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "افتحه بس لو الفريق أو الشركاء يقدروا يقدّموه فعلًا دلوقتي.": [
    "app/admin/sharks/_components/program-form.tsx"
@@ -5435,11 +5456,11 @@
   "اكتب رابط يبدأ بـ https:// أو مسار في متجرك يبدأ بـ /": [
    "app/(merchant)/(builder)/builder/_components/block-editor.tsx"
   ],
-  "اكتب رقم الطلب واختار اللي راجع.": [
-   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
-  ],
   "اكتب رقم العملية أو ارفع صورة الإيصال عشان نلاقي التحويل.": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
+  ],
+  "اكتب رقم الفاتورة أو امسح الباركود اللي على الإيصال، واختار اللي راجع.": [
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "اكتب رقم المحفظة": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
@@ -5680,6 +5701,9 @@
   "الأسعار": [
    "app/(merchant)/_components/shared/footer/index.tsx",
    "app/(merchant)/_components/shared/header/index.tsx"
+  ],
+  "الأسعار أو المخزون اتغيروا من وقت التعليق — راجع الفاتورة": [
+   "app/(merchant)/pos/_components/HeldOrdersDialog.tsx"
   ],
   "الأسعار بالجنيه وبتتخصم من رصيدك — من غير كارت ولا دولار. الدومين بيتربط بمتجرك لوحده.": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
@@ -6247,6 +6271,9 @@
   ],
   "البيزنس شغال من إمتى؟": [
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
+  ],
+  "البيعة اتسجّلت، بس مقدرناش نحمّل الإيصال — تقدر تطبعه من الطلبات": [
+   "app/(merchant)/pos/_components/ReceiptDialog.tsx"
   ],
   "البيكسل وتتبع الإعلانات": [
    "app/(merchant)/_components/main/dashboard-nav.ts",
@@ -8511,6 +8538,12 @@
   "القائمة العلوية": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "القارئ شغال، بس مفيش منتج متسجل بالكود ده — ضيفه في خانة «الباركود» في صفحة المنتج.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
+  "القارئ لازم يبعت Enter بعد الكود. ده الإعداد الافتراضي في أغلب القرّايات؛ لو مش بيبعته، امسح باركود «Add CR / Enter suffix» من الكتالوج اللي جاي مع القارئ.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "القاهرة، مصر": [
    "app/(merchant)/dashboard/crm/_components/CreateCustomerDialog.tsx",
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
@@ -8732,8 +8765,14 @@
   "الكود اتستخدم في طلبات، فهنحتفظ بيه عشان التقارير — بس محدش هيقدر يستخدمه تاني لحد ما تشغّله.": [
    "app/(merchant)/dashboard/coupons/_components/coupon-row-actions.tsx"
   ],
+  "الكود اللي اتقرى:": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "الكود بيتطبق لوحده لما يفتح اللينك.": [
    "app/(merchant)/dashboard/abandoned-carts/_components/recover-dialog.tsx"
+  ],
+  "الكود بيتكتب في خانة تانية": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "الكود فاتح على خلفية غامقة — موبايلات كتير مش هتقراه": [
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
@@ -9191,6 +9230,9 @@
   ],
   "المرتجع": [
    "app/admin/profit/page.tsx"
+  ],
+  "المرتجع اتسجّل — رجّع للعميل {0}": [
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "المرتجعات": [
    "app/(merchant)/dashboard/reports/_components/tab-overview.tsx",
@@ -10640,6 +10682,9 @@
   "بعد عمولات المبيعات ({0}) · {1}": [
    "app/admin/page.tsx"
   ],
+  "بعد كل بيعة اضغط «فاتورة جديدة» (أو Enter) قبل ما تمسح منتجات العميل اللي بعده.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "بعد ما فريق كاشو يراجع الطلب، حسابك ومتجرك ومنتجاتك وطلباتك وعملاءك هيتمسحوا ومش هينفع ترجعهم.": [
    "app/(merchant)/dashboard/settings/_components/DeleteAccount.tsx"
   ],
@@ -10723,6 +10768,9 @@
   ],
   "بنحوّلك لـ Shopify…": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
+  ],
+  "بندوّر…": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "بنرات وكفرات احترافية للعروض والمنتجات بشكل يلفت العميل بسرعة.": [
    "app/(merchant)/dashboard/services/page.tsx"
@@ -12952,6 +13000,9 @@
   "جرّب الثيمات وشوف متجرك بيتغيّر هنا.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "جرّب القارئ هنا": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "جرّب بمنتجات تجريبية": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
@@ -13006,6 +13057,9 @@
   ],
   "جرّبه بكاميرا موبايلك قبل ما تطبع. أقل مقاس للطباعة ٢×٢ سم.": [
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+  ],
+  "جرّبه في الخانة تحت: لو اتقرى صح، يبقى الكود مش متسجل على المنتج أو المنتج متوقف.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "جرد": [
    "app/(merchant)/dashboard/inventory/_components/StockMovementBadge.tsx"
@@ -13208,16 +13262,17 @@
    "app/admin/analytics/events/page.tsx"
   ],
   "حدث خطأ": [
-   "app/(merchant)/pos/_components/ShiftModal.tsx",
    "app/(merchant)/dashboard/api-keys/_components/create-key-form.tsx",
    "app/(merchant)/dashboard/settings/_components/ActiveSessions.tsx",
    "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx",
-   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierForm.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/_components/POActions.tsx"
+  ],
+  "حدث خطأ — اتأكد من النت وجرّب تاني": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
   ],
   "حدث خطأ أثناء إرسال الطلب": [
    "app/(merchant)/_components/PoweredByCashoCard.tsx"
@@ -13378,6 +13433,9 @@
   "حروف إنجليزي وأرقام — سهل يتكتب ويتفتكر.": [
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"
   ],
+  "حروف ناقصة أو غلط": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "حروف وأرقام إنجليزي، تحت اسم البيكسل.": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
@@ -13509,6 +13567,9 @@
   ],
   "حصلت مشكلة": [
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx"
+  ],
+  "حصلت مشكلة — اتأكد من النت وجرّب تاني": [
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "حصلت مشكلة — جرّب تاني": [
    "components/leads/admin-lead-actions.tsx",
@@ -14187,6 +14248,12 @@
   "دوس على لون عشان تضيفه، أو اكتب أي اسم — زي \"كحلي غامق\" أو \"أسود × أبيض\" — والعميل هيشوفه كلون.": [
    "app/(merchant)/dashboard/products/_components/ColorInput.tsx"
   ],
+  "دوس في أي حتة فاضية برّه الخانات أو اضغط Esc، وبعدين امسح.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
+  "دوس هنا وامسح أي منتج": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "دولي": [
    "app/(merchant)/dashboard/payment-methods/_components/method-meta.ts",
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
@@ -14415,6 +14482,10 @@
   ],
   "ربط صفحتك التجارية على Facebook لاستقبال وتحليل طلبات الرسائل تلقائياً بالذكاء الاصطناعي.": [
    "app/(merchant)/dashboard/integrations/facebook/page.tsx"
+  ],
+  "ربط قارئ الباركود": [
+   "app/(merchant)/pos/_components/PosTerminal.tsx",
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "ربط قنوات التواصل الاجتماعي لاكتشاف الطلبات تلقائياً بالذكاء الاصطناعي": [
    "app/(merchant)/dashboard/integrations/page.tsx"
@@ -14813,15 +14884,16 @@
   "رقم الطلب الكامل": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
-  "رقم الطلب...": [
-   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
-  ],
   "رقم العملية": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx",
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
   ],
   "رقم الفاتورة": [
-   "app/(merchant)/pos/_components/ReceiptDialog.tsx"
+   "app/(merchant)/pos/_components/ReceiptDialog.tsx",
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
+  ],
+  "رقم الفاتورة (زي A1B2C3) أو امسح باركود الإيصال": [
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "رقم المحفظة واسم صاحبها — العميل بيطمّن لما يشوف الاسم.": [
    "app/(merchant)/dashboard/payment-methods/_components/method-meta.ts"
@@ -15234,6 +15306,9 @@
    "app/(merchant)/_components/main/dashboard-nav.ts",
    "app/(merchant)/dashboard/team/page.tsx",
    "app/(merchant)/dashboard/team/activity/page.tsx"
+  ],
+  "سجّل باركود كل منتج: صفحة المنتج ← خانة «الباركود» (تقدر تمسحه جوه الخانة نفسها). الـ SKU بيتقري برضه.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "سجّل تقييمك": [
    "app/admin/sharks/_components/application-controls.tsx"
@@ -16548,9 +16623,6 @@
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/new/page.tsx"
   ],
-  "طلب غير موجود": [
-   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
-  ],
   "طلب في المتجر (مؤكد)": [
    "lib/analytics/constants.ts"
   ],
@@ -17051,6 +17123,9 @@
   ],
   "على الأقل (ج.م)": [
    "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
+  ],
+  "على التابلت أو الموبايل: استخدم قارئ بلوتوث في وضع HID (كيبورد). كاميرا الموبايل مش بتشتغل كقارئ.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "على الشاشات الكبيرة بس.": [
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
@@ -17772,7 +17847,8 @@
    "app/(merchant)/pos/_components/pos-ui.tsx",
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
-   "app/(merchant)/dashboard/orders/_components/order-meta.ts"
+   "app/(merchant)/dashboard/orders/_components/order-meta.ts",
+   "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
   "فودافون كاش / محفظة الكترونية": [
    "constants/welcome/payment-methods.ts"
@@ -17908,6 +17984,9 @@
   "فيسبوك وإنستجرام (Meta)": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
+  "فيه أكتر من منتج — اختار من النتايج": [
+   "app/(merchant)/pos/_components/PosTerminal.tsx"
+  ],
   "فيه تغييرات متحفظتش": [
    "app/(merchant)/dashboard/team/[memberId]/_components/member-access-form.tsx"
   ],
@@ -17919,6 +17998,9 @@
   ],
   "فيه غلط": [
    "lib/leads/constants.ts"
+  ],
+  "فيه فاتورة شغالة — علّقها أو فضّيها الأول": [
+   "app/(merchant)/pos/_components/HeldOrdersDialog.tsx"
   ],
   "فيه مشكلة": [
    "app/(merchant)/dashboard/settings/page.tsx",
@@ -18096,6 +18178,9 @@
   "قلّل الكمية": [
    "app/(merchant)/pos/_components/CartPanel.tsx",
    "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
+  ],
+  "قلّل سرعة الإرسال (Transmit speed) أو خلّي لغة القارئ US من الكتالوج بتاعه.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "قم بالترقية": [
    "components/entitlements/UsageBar.tsx"
@@ -18345,6 +18430,9 @@
   ],
   "كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
+  ],
+  "كل إيصال مطبوع عليه باركود رقم الفاتورة: في المرتجعات امسحه بدل ما تكتب الرقم.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "كل الأجهزة": [
    "lib/analytics/filters.ts"
@@ -18696,6 +18784,9 @@
   ],
   "كل منتج لازم يبقى تحت تصنيف (زي: تيشيرتات، شنط، إكسسوارات) عشان العملاء يلاقوه بسهولة. ضيف تصنيف وارجع هنا.": [
    "app/(merchant)/dashboard/products/new/page.tsx"
+  ],
+  "كل منتج لازم يكون له باركود مختلف. المنتجات المستوردة من Shopify أو WooCommerce بتتقري بباركود الـ variant بتاعها.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "كل منتج يمر بفحص دقيق قبل الشحن": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
@@ -19274,6 +19365,9 @@
   "لصاحب المتجر بس — مينفعش تتدّى لحد": [
    "app/(merchant)/dashboard/team/_components/access-editor.tsx"
   ],
+  "لغة الكيبورد عربي؟ عادي — الكاشير بيقرا الكود صح بالعربي والإنجليزي.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "لغة المتجر": [
    "app/(merchant)/dashboard/settings/page.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
@@ -19486,6 +19580,9 @@
   ],
   "لو حابب تشيل عبارة \"يتم التشغيل بواسطة Casho\" من فوتر متجرك، ابعت طلب من هنا وهيظهر للإدارة للمراجعة والتفعيل.": [
    "app/(merchant)/_components/PoweredByCashoCard.tsx"
+  ],
+  "لو حاجة مش ماشية": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "لو رقّيت في نص الشهر هدفع كام؟": [
    "app/(merchant)/dashboard/change-plan/page.tsx"
@@ -21328,6 +21425,9 @@
   "مفيش أمثلة لسه": [
    "app/admin/showcase/page.tsx"
   ],
+  "مفيش أي رد فعل": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "مفيش أي مشاكل — كمّل ضيف منتجات بأوصاف كويسة.": [
    "app/(merchant)/dashboard/seo/_components/seo-health.tsx"
   ],
@@ -21768,6 +21868,9 @@
   "مفيش منتج بالكود {0}": [
    "app/(merchant)/pos/_components/PosTerminal.tsx"
   ],
+  "مفيش منتج بالكود أو الاسم ده": [
+   "app/(merchant)/pos/_components/PosTerminal.tsx"
+  ],
   "مفيش منتجات اتباعت في الفترة دي": [
    "app/(merchant)/dashboard/reports/_components/tab-products.tsx"
   ],
@@ -21923,6 +22026,9 @@
   "مقدرناش نجهّز تفاصيل التغيير. جرّب تاني.": [
    "app/(merchant)/dashboard/change-plan/_components/plan-change-dialog.tsx"
   ],
+  "مقدرناش نحذف الطلب — جرّب تاني": [
+   "app/(merchant)/pos/_components/HeldOrdersDialog.tsx"
+  ],
   "مقدرناش نحفظ الترتيب": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
@@ -21941,8 +22047,20 @@
   "مقدرناش نحمّل التحليلات": [
    "app/admin/analytics/error.tsx"
   ],
+  "مقدرناش نحمّل المنتجات — اتأكد من النت": [
+   "app/(merchant)/pos/_components/PosTerminal.tsx"
+  ],
+  "مقدرناش ندوّر — اتأكد من النت": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
+  ],
   "مقدرناش ندوّر دلوقتي. جرّب تاني.": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
+  ],
+  "مقدرناش ندوّر على الكود — اتأكد من النت وجرّب تاني": [
+   "app/(merchant)/pos/_components/PosTerminal.tsx"
+  ],
+  "مقدرناش نرجّع الطلب — جرّب تاني": [
+   "app/(merchant)/pos/_components/HeldOrdersDialog.tsx"
   ],
   "مقدرناش نعلّق الفاتورة": [
    "app/(merchant)/pos/_components/CartPanel.tsx"
@@ -23650,7 +23768,6 @@
    "app/(merchant)/dashboard/integrations/page.tsx",
    "app/(merchant)/dashboard/settings/page.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
-   "app/(merchant)/pos/_components/ReceiptDialog.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
    "app/(merchant)/dashboard/integrations/whatsapp/page.tsx",
    "app/(merchant)/dashboard/orders/[id]/page.tsx",
@@ -23800,6 +23917,9 @@
   ],
   "وصف واضح وجذاب": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "وصّل القارئ في أي منفذ USB، أو اعمله Pair بالبلوتوث زي أي كيبورد. مش محتاج برنامج ولا تعريف.": [
+   "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
   ],
   "وصّل حسابك التجاري على انستجرام واترك الذكاء الاصطناعي يكتشف طلبات الشراء من محادثاتك تلقائياً": [
    "app/(merchant)/dashboard/instagram/page.tsx"
@@ -24118,6 +24238,9 @@
   ],
   "\"{0}\" فاضل منه {1} قطعة بس.": [
    "actions/store/orders.actions.ts"
+  ],
+  "\"{0}\" مبقاش متاح للبيع — شيله من الفاتورة": [
+   "actions/pos/pos.actions.ts"
   ],
   "{0} — {1}": [
    "lib/billing/renewal.ts"
@@ -24814,6 +24937,9 @@
   "اختار طريقة الاستلام": [
    "validations/sales.schema.ts"
   ],
+  "اختار طريقة الدفع": [
+   "actions/pos/pos.actions.ts"
+  ],
   "اختار كود الخصم اللي هيظهر للعميل.": [
    "actions/store/popups.actions.ts"
   ],
@@ -25023,6 +25149,9 @@
   ],
   "اشرح المشكلة اللي محتاج مساعدة فيها (٢٠ حرف على الأقل)": [
    "lib/sharks/validation.ts"
+  ],
+  "افتح وردية الأول — الفلوس الكاش بتطلع من الدرج": [
+   "actions/pos/returns.actions.ts"
   ],
   "افتح وردية الأول عشان تقدر تبيع": [
    "actions/pos/pos.actions.ts"
@@ -25333,6 +25462,9 @@
   "الاشتراك ملغي — فعّل التجديد التلقائي الأول": [
    "actions/admin/admin-store.actions.ts",
    "actions/subscription/subscription.actions.ts"
+  ],
+  "الباركود ده مستخدم بالفعل على منتج \"{0}\" — كل منتج لازم يبقى له باركود مختلف": [
+   "actions/products/products.actions.ts"
   ],
   "الباقة دي مش متاحة دلوقتي": [
    "actions/subscription/change-plan.actions.ts"
@@ -25833,7 +25965,13 @@
   "الطلب اتغيّر من شوية — حدّث الصفحة": [
    "actions/admin/sharks.actions.ts"
   ],
-  "الطلب المعلق غير موجود": [
+  "الطلب الأونلاين يترجع بعد ما يتسلّم للعميل": [
+   "lib/pos/refund.ts"
+  ],
+  "الطلب المعلق اترجع من جهاز تاني": [
+   "actions/pos/pos.actions.ts"
+  ],
+  "الطلب المعلق غير موجود — يمكن حد تاني رجّعه": [
    "actions/pos/pos.actions.ts"
   ],
   "الطلب المقترح غير موجود": [
@@ -25863,6 +26001,9 @@
   "الطلب ده مبقاش ينفع يتغيّر — كلّم المتجر لو محتاج حاجة.": [
    "actions/store/order-confirmation.actions.ts"
   ],
+  "الطلب ده متلغي — مفيش حاجة ترجع منه": [
+   "lib/pos/refund.ts"
+  ],
   "الطلب ده محتاج عربون {0} قبل التأكيد، والباقي بيتدفع عند الاستلام. اختار هتدفع العربون إزاي وكمّل.": [
    "actions/store/orders.actions.ts"
   ],
@@ -25885,7 +26026,6 @@
   "الطلب غير موجود": [
    "actions/admin/powered-by-casho.actions.ts",
    "actions/admin/service-requests.actions.ts",
-   "actions/pos/returns.actions.ts",
    "actions/store/shipments.actions.ts"
   ],
   "الطلب مش صحيح. دوّر على الدومين تاني.": [
@@ -26402,6 +26542,9 @@
   "المخزون غير كافٍ في الفرع للمنتج: {0} (متاح: {1})": [
    "actions/pos/pos.actions.ts"
   ],
+  "المدفوع بالكارت أو المحفظة أكبر من الإجمالي": [
+   "actions/pos/pos.actions.ts"
+  ],
   "المراجعة مش موجودة.": [
    "actions/products/reviews.actions.ts"
   ],
@@ -26515,8 +26658,7 @@
    "actions/pos/returns.actions.ts"
   ],
   "المنتج غير موجود: {0}": [
-   "actions/inventory/adjustments.actions.ts",
-   "actions/pos/pos.actions.ts"
+   "actions/inventory/adjustments.actions.ts"
   ],
   "المنتج مش موجود.": [
    "actions/products/products.actions.ts",
@@ -27888,7 +28030,7 @@
   "زيادة": [
    "actions/pos/shift.actions.ts"
   ],
-  "سعر \"{0}\" اتغير — حدّث الصفحة": [
+  "سعر \"{0}\" اتغير لـ {1} ج — شيله من الفاتورة وضيفه تاني": [
    "actions/pos/pos.actions.ts"
   ],
   "سعر {0} غير صالح": [
@@ -28021,8 +28163,14 @@
   "طريقة الشحن مش متاحة": [
    "actions/balance/topup.actions.ts"
   ],
+  "طريقة دفع غير معروفة": [
+   "actions/pos/pos.actions.ts"
+  ],
   "طريقة دفع مش معروفة": [
    "actions/payment-methods/payment-methods.actions.ts"
+  ],
+  "طريقة رد فلوس غير معروفة": [
+   "actions/pos/returns.actions.ts"
   ],
   "طلب {0} أصبح {1}.": [
    "actions/admin/service-requests.actions.ts",
@@ -28781,6 +28929,12 @@
   "مفيش عناصر فاشلة": [
    "actions/integrations/store-import.actions.ts"
   ],
+  "مفيش فاتورة بالرقم ده": [
+   "actions/pos/returns.actions.ts"
+  ],
+  "مفيش فاتورة بالرقم ده — اكتب الرقم اللي على الإيصال (زي A1B2C3)": [
+   "actions/pos/returns.actions.ts"
+  ],
   "مفيش فرع متاح ليك — كلم صاحب المتجر": [
    "lib/pos/pos-context.ts",
    "lib/store/branch-context.ts"
@@ -29091,6 +29245,9 @@
   ],
   "نوع غير صالح": [
    "actions/settings/theme.actions.ts"
+  ],
+  "نوع مرتجع غير معروف": [
+   "actions/pos/returns.actions.ts"
   ],
   "هذا البريد مستخدم بالفعل": [
    "actions/auth/register.actions.ts"

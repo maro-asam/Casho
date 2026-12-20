@@ -9,6 +9,7 @@ import { canManageOthersShifts, requirePosContext } from "@/lib/pos/pos-context"
 import { expectedDrawerCash } from "@/lib/pos/cash";
 import { BranchAccessError, requireBranchScope, type BranchAccessContext } from "@/lib/store/branch-context";
 import { recordStoreAudit } from "@/lib/audit/store-audit";
+import { PosError, posResult, type PosResult } from "@/lib/pos/errors";
 
 const egp = (piasters: number) => `${(piasters / 100).toFixed(2)} ج`;
 
@@ -60,12 +61,43 @@ export async function GetActiveShiftAction() {
   });
 }
 
-export async function OpenShiftAction(openingBalance: number) {
+export type OpenedShift = { id: string; openingBalance: number; totalSales: number; transactionCount: number; openedAt: string };
+
+export async function OpenShiftAction(openingBalance: number): Promise<PosResult<OpenedShift>> {
+  return posResult(async () => {
+    const shift = await openShift(openingBalance);
+    return {
+      id: shift.id,
+      openingBalance: shift.openingBalance,
+      totalSales: shift.totalSales,
+      transactionCount: shift.transactionCount,
+      openedAt: shift.openedAt.toISOString(),
+    };
+  });
+}
+
+/**
+ * What the cashier's open drawer should hold now — the same sum the close uses
+ * (float + the cash part of sales + cash in/out − cash refunds), for the count preview.
+ */
+export async function GetOpenShiftCashAction() {
+  const ctx = await requirePosContext();
+  if (!ctx.shift) return null;
+  const shift = await prisma.posShift.findUnique({
+    where: { id: ctx.shift.id },
+    select: { id: true, openingBalance: true, totalSales: true, totalReturns: true, transactionCount: true },
+  });
+  if (!shift) return null;
+  const expectedCash = await prisma.$transaction((tx) => computeExpectedCash(tx, shift));
+  return { expectedCash, totalSales: shift.totalSales, totalReturns: shift.totalReturns, transactionCount: shift.transactionCount };
+}
+
+async function openShift(openingBalance: number) {
   const ctx = await requirePosContext("pos.register");
   await assertCanUse(ctx.storeId, FEATURE_KEYS.POS);
 
-  if (ctx.shift) throw new Error("عندك وردية مفتوحة بالفعل");
-  if (!Number.isFinite(openingBalance) || openingBalance < 0) throw new Error("رصيد الافتتاح غير صالح");
+  if (ctx.shift) throw new PosError("عندك وردية مفتوحة بالفعل");
+  if (!Number.isFinite(openingBalance) || openingBalance < 0) throw new PosError("رصيد الافتتاح غير صالح");
 
   const openingBalancePiasters = Math.round(openingBalance * 100);
 
@@ -93,7 +125,7 @@ export async function OpenShiftAction(openingBalance: number) {
     });
   } catch (error) {
     // Unique index: one open shift per cashier (double click / two tabs).
-    if ((error as { code?: string }).code === "P2002") throw new Error("عندك وردية مفتوحة بالفعل");
+    if ((error as { code?: string }).code === "P2002") throw new PosError("عندك وردية مفتوحة بالفعل");
     throw error;
   }
 
@@ -116,9 +148,16 @@ export async function CloseShiftAction(input: {
   shiftId: string;
   closingBalance: number;
   notes?: string;
-}) {
+}): Promise<PosResult<{ id: string; expectedCash: number | null; cashDifference: number | null }>> {
+  return posResult(async () => {
+    const closed = await closeShift(input);
+    return { id: closed.id, expectedCash: closed.expectedCash, cashDifference: closed.cashDifference };
+  });
+}
+
+async function closeShift(input: { shiftId: string; closingBalance: number; notes?: string }) {
   const ctx = await requirePosContext("pos.register");
-  if (!Number.isFinite(input.closingBalance) || input.closingBalance < 0) throw new Error("المبلغ غير صالح");
+  if (!Number.isFinite(input.closingBalance) || input.closingBalance < 0) throw new PosError("المبلغ غير صالح");
 
   const isOwn = ctx.shift?.id === input.shiftId;
   const shift = await prisma.posShift.findFirst({
@@ -132,7 +171,7 @@ export async function CloseShiftAction(input: {
       cashier: { select: { name: true, email: true } },
     },
   });
-  if (!shift) throw new Error("الوردية غير موجودة أو مغلقة بالفعل");
+  if (!shift) throw new PosError("الوردية غير موجودة أو مغلقة بالفعل");
 
   const closingBalancePiasters = Math.round(input.closingBalance * 100);
 
@@ -152,7 +191,7 @@ export async function CloseShiftAction(input: {
         notes: input.notes,
       },
     });
-    if (res.count === 0) throw new Error("الوردية اتقفلت بالفعل");
+    if (res.count === 0) throw new PosError("الوردية اتقفلت بالفعل");
 
     await tx.posShiftEntry.create({
       data: {
@@ -200,12 +239,16 @@ export async function AddCashMovementAction(input: {
   type: "CASH_IN" | "CASH_OUT";
   amount: number;
   note?: string;
-}) {
+}): Promise<PosResult<{ success: true }>> {
+  return posResult(() => addCashMovement(input));
+}
+
+async function addCashMovement(input: { shiftId: string; type: "CASH_IN" | "CASH_OUT"; amount: number; note?: string }) {
   const ctx = await requirePosContext("pos.register");
 
   // Only into your own drawer.
-  if (!ctx.shift || ctx.shift.id !== input.shiftId) throw new Error("الوردية غير موجودة أو مغلقة");
-  if (!Number.isFinite(input.amount)) throw new Error("المبلغ غير صالح");
+  if (!ctx.shift || ctx.shift.id !== input.shiftId) throw new PosError("الوردية غير موجودة أو مغلقة");
+  if (!Number.isFinite(input.amount) || input.amount === 0) throw new PosError("المبلغ غير صالح");
 
   const amountPiasters = Math.round(Math.abs(input.amount) * 100);
 
@@ -219,7 +262,7 @@ export async function AddCashMovementAction(input: {
   });
 
   revalidatePath("/pos");
-  return { success: true };
+  return { success: true as const };
 }
 
 export async function GetShiftsAction(limit = 20, branch?: string | null) {

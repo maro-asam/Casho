@@ -1,3 +1,6 @@
+/** How a till sale can be paid (keys of PAYMENT_META in the POS UI). Only "cash" goes in the drawer. */
+export const POS_PAYMENT_METHODS = ["cash", "card", "vodafone_cash", "instapay", "bank_transfer"] as const;
+
 type ShiftOrder = {
   total: number;
   paymentMethod: string;

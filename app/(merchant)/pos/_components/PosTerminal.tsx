@@ -30,6 +30,8 @@ import { BranchSwitcher } from "@/components/branch/BranchSwitcher";
 import { StoreSwitcher } from "@/components/branch/StoreSwitcher";
 import { egp } from "./pos-format";
 import { isRtl, tr } from "@/lib/i18n/dashboard";
+import { usKeyChar } from "@/lib/pos/barcode";
+import ScannerHelpDialog from "./ScannerHelpDialog";
 
 // ─── Cart state ───────────────────────────────────────────────
 
@@ -69,6 +71,8 @@ export type CartAction =
   | { type: "LOAD"; state: CartState };
 
 const clampQty = (qty: number, stock: number) => Math.max(1, Math.min(qty, stock));
+/** A line discount can't be more than the line once its quantity goes down. */
+const fitDiscount = (i: CartItem): CartItem => ({ ...i, discountAmount: Math.min(i.discountAmount, i.price * i.quantity) });
 
 function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
@@ -94,7 +98,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return {
         ...state,
         items: state.items
-          .map((i) => (i.productId === action.productId ? { ...i, quantity: i.quantity - 1 } : i))
+          .map((i) => (i.productId === action.productId ? fitDiscount({ ...i, quantity: i.quantity - 1 }) : i))
           .filter((i) => i.quantity > 0),
       };
     case "REMOVE":
@@ -102,12 +106,14 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     case "SET_QUANTITY":
       return {
         ...state,
-        items: state.items.map((i) => (i.productId === action.productId ? { ...i, quantity: clampQty(action.qty, i.stock) } : i)),
+        items: state.items.map((i) => (i.productId === action.productId ? fitDiscount({ ...i, quantity: clampQty(action.qty, i.stock) }) : i)),
       };
     case "SET_ITEM_DISCOUNT":
       return {
         ...state,
-        items: state.items.map((i) => (i.productId === action.productId ? { ...i, discountAmount: Math.max(0, action.amount) } : i)),
+        items: state.items.map((i) =>
+          i.productId === action.productId ? fitDiscount({ ...i, discountAmount: Number.isFinite(action.amount) ? Math.max(0, Math.round(action.amount)) : 0 }) : i,
+        ),
       };
     case "SET_INVOICE_DISCOUNT":
       return { ...state, invoiceDiscount: action.discount };
@@ -210,6 +216,9 @@ export default function PosTerminal({
   const [search, setSearch] = useState("");
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
   const [products, setProducts] = useState<CartItem[]>([]);
+  /** The search the products on screen answer (results arrive after the typing). */
+  const [productsQuery, setProductsQuery] = useState<string | null>(null);
+  const [showScannerHelp, setShowScannerHelp] = useState(false);
   const [loading, startSearch] = useTransition();
   const [showShiftModal, setShowShiftModal] = useState(!initialShift);
   const [showHeldOrders, setShowHeldOrders] = useState(false);
@@ -219,8 +228,9 @@ export default function PosTerminal({
   const isDesktop = useIsDesktop();
   const { isFullscreen, toggle: toggleFullscreen } = useFullscreen();
   const searchRef = useRef<HTMLInputElement>(null);
-  const barcodeBuffer = useRef("");
-  const barcodeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // What a scanner is typing, read from the physical keys (an Arabic keyboard layout
+  // would turn "coty" into "ؤخحغ"). See lib/pos/barcode.ts.
+  const scan = useRef({ code: "", first: 0, last: 0 });
 
   const { total, itemCount } = calcTotals(cart);
 
@@ -241,21 +251,34 @@ export default function PosTerminal({
     [cart.items],
   );
 
+  /** Looks a scanned / typed code up and adds it; false when no product has it. */
   const addByCode = useCallback(
-    (code: string) => {
-      startSearch(async () => {
-        const product = await FindProductByBarcodeAction(code);
-        if (product) addToCart(toCartItem(product));
-        else toast.error(tr("مفيش منتج بالكود {0}", code));
-      });
-    },
+    (code: string, quiet = false) =>
+      new Promise<boolean>((resolve) => {
+        startSearch(async () => {
+          try {
+            const product = await FindProductByBarcodeAction(code);
+            if (product) addToCart(toCartItem(product));
+            else if (!quiet) toast.error(tr("مفيش منتج بالكود {0}", code));
+            resolve(!!product);
+          } catch {
+            toast.error(tr("مقدرناش ندوّر على الكود — اتأكد من النت وجرّب تاني"));
+            resolve(false);
+          }
+        });
+      }),
     [addToCart],
   );
 
   const loadProducts = useCallback((q: string, catId: string | null) => {
     startSearch(async () => {
-      const results = await SearchPosProductsAction(q, catId ?? undefined);
-      setProducts(results.map(toCartItem));
+      try {
+        const results = await SearchPosProductsAction(q, catId ?? undefined);
+        setProducts(results.map(toCartItem));
+        setProductsQuery(q.trim());
+      } catch {
+        toast.error(tr("مقدرناش نحمّل المنتجات — اتأكد من النت"));
+      }
     });
   }, []);
 
@@ -264,7 +287,38 @@ export default function PosTerminal({
     return () => clearTimeout(timeout);
   }, [search, activeCategoryId, loadProducts]);
 
-  // Keyboard: F1 search · F2 held · F9 pay · USB barcode scanners (fast keys + Enter).
+  /**
+   * The code a scanner just typed, or null when a person was typing. Scanners send
+   * every key within a few milliseconds; nobody types 3+ keys at ≤ 50 ms each.
+   */
+  const takeScan = useCallback(() => {
+    const s = scan.current;
+    const code = s.code;
+    s.code = "";
+    if (code.length < 3 || performance.now() - s.last > 150) return null;
+    return (s.last - s.first) / (code.length - 1) <= 50 ? code : null;
+  }, []);
+
+  // Every key, before anything else sees it: build up what a scanner may be typing.
+  useEffect(() => {
+    const record = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const ch = usKeyChar(e.code, e.shiftKey) ?? (e.key.length === 1 ? e.key : null);
+      if (!ch) return;
+      const now = performance.now();
+      const s = scan.current;
+      if (!s.code || now - s.last > 100) {
+        s.code = "";
+        s.first = now;
+      }
+      s.code += ch;
+      s.last = now;
+    };
+    window.addEventListener("keydown", record, true);
+    return () => window.removeEventListener("keydown", record, true);
+  }, []);
+
+  // Keyboard: F1 search · F2 held · F9 pay · a scan anywhere on the screen.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "F1") {
@@ -283,44 +337,47 @@ export default function PosTerminal({
         if (activeShift && cart.items.length > 0) setPaymentOpen(true);
         return;
       }
+      if (e.key !== "Enter") return;
 
+      // The search box handles its own Enter; other fields and open windows keep theirs.
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
-      if (document.querySelector("[role=dialog]")) return;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) return;
+      // (The invoice sheet on tablets is a dialog too, but scanning into it is the point.)
+      if (document.querySelector("[role=dialog]:not([data-pos-cart]), [role=alertdialog]")) return;
 
-      if (e.key.length === 1) {
-        barcodeBuffer.current += e.key;
-        if (barcodeTimer.current) clearTimeout(barcodeTimer.current);
-        barcodeTimer.current = setTimeout(() => (barcodeBuffer.current = ""), 100);
-      }
-      if (e.key === "Enter" && barcodeBuffer.current.length >= 3) {
+      const code = takeScan();
+      if (code) {
         e.preventDefault();
-        const code = barcodeBuffer.current;
-        barcodeBuffer.current = "";
-        addByCode(code);
+        void addByCode(code);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeShift, cart.items.length, addByCode]);
+  }, [activeShift, cart.items.length, addByCode, takeScan]);
 
-  // Enter in the search box: a scanned code or the only match goes straight into the cart.
-  function onSearchEnter() {
+  // Enter in the search box: a scan goes straight into the cart; so does a typed
+  // code or name with exactly one match. A name with several matches stays for picking.
+  async function onSearchEnter() {
+    const scanned = takeScan();
+    if (scanned) {
+      setSearch("");
+      await addByCode(scanned);
+      return;
+    }
     const q = search.trim();
     if (!q) return;
-    if (products.length === 1) {
+    const settled = productsQuery === q;
+    if (settled && products.length === 1) {
       addToCart(products[0]);
       setSearch("");
       return;
     }
-    const exact = products.find((p) => p.sku === q);
-    if (exact) {
-      addToCart(exact);
+    if (await addByCode(q, true)) {
       setSearch("");
       return;
     }
-    addByCode(q);
-    setSearch("");
+    if (settled && products.length > 1) toast.info(tr("فيه أكتر من منتج — اختار من النتايج"));
+    else if (settled || !products.length) toast.error(tr("مفيش منتج بالكود أو الاسم ده"));
   }
 
   const handleLoadHeld = (data: HeldCartData) => {
@@ -429,6 +486,14 @@ export default function PosTerminal({
               </Link>
               <Tooltip>
                 <TooltipTrigger asChild>
+                  <button type="button" className={iconButton} onClick={() => setShowScannerHelp(true)} aria-label={tr("ربط قارئ الباركود")}>
+                    <ScanBarcode className="size-[18px]" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent>{tr("ربط قارئ الباركود")}</TooltipContent>
+              </Tooltip>
+              <Tooltip>
+                <TooltipTrigger asChild>
                   <button type="button" className={cn(iconButton, "hidden lg:grid")} aria-label={tr("اختصارات الكيبورد")}>
                     <Keyboard className="size-[18px]" />
                   </button>
@@ -466,7 +531,7 @@ export default function PosTerminal({
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      onSearchEnter();
+                      void onSearchEnter();
                     }
                     if (e.key === "Escape") setSearch("");
                   }}
@@ -543,7 +608,7 @@ export default function PosTerminal({
 
         {!isDesktop && (
           <Sheet open={cartSheetOpen} onOpenChange={setCartSheetOpen}>
-            <SheetContent side={isRtl() ? "left" : "right"} className="apple-ui apple-form w-full bg-card p-0 text-foreground sm:max-w-md [&>button]:hidden">
+            <SheetContent data-pos-cart side={isRtl() ? "left" : "right"} className="apple-ui apple-form w-full bg-card p-0 text-foreground sm:max-w-md [&>button]:hidden">
               <SheetTitle className="sr-only">{tr("الفاتورة")}</SheetTitle>
               {cartPanel}
             </SheetContent>
@@ -565,7 +630,9 @@ export default function PosTerminal({
           }}
         />
 
-        <HeldOrdersDialog open={showHeldOrders} onOpenChange={setShowHeldOrders} onResume={handleLoadHeld} onCountChange={setHeldCount} />
+        <ScannerHelpDialog open={showScannerHelp} onOpenChange={setShowScannerHelp} />
+
+        <HeldOrdersDialog open={showHeldOrders} onOpenChange={setShowHeldOrders} onResume={handleLoadHeld} onCountChange={setHeldCount} cartInProgress={cart.items.length > 0} />
       </div>
     </TooltipProvider>
   );

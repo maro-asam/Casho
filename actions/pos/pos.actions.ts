@@ -8,6 +8,9 @@ import { queueLowStockEmails } from "@/lib/notifications/email/store-alerts";
 import { NotificationType } from "@prisma/client";
 import { assertCanSellInBranch, assertPosPermission, requirePosContext } from "@/lib/pos/pos-context";
 import { changeBranchStock, getBranchQuantities } from "@/lib/inventory/branch-stock";
+import { PosError, posResult, type PosResult } from "@/lib/pos/errors";
+import { scanCandidates } from "@/lib/pos/barcode";
+import { POS_PAYMENT_METHODS } from "@/lib/pos/cash";
 
 /** Replaces Product.stock (store-wide) with what this branch actually has. */
 async function withBranchStock<T extends { id: string; stock: number }>(branchId: string, products: T[]): Promise<T[]> {
@@ -66,27 +69,49 @@ export async function GetPosCategoriesAction() {
   });
 }
 
+const POS_PRODUCT_SELECT = {
+  id: true,
+  name: true,
+  image: true,
+  price: true,
+  costPrice: true,
+  stock: true,
+  lowStockThreshold: true,
+  sku: true,
+  barcode: true,
+} as const;
+
+/**
+ * The product a scanned or typed code belongs to: its barcode or SKU, ignoring
+ * case, spaces and an Arabic keyboard layout (lib/pos/barcode.ts). A variant's
+ * barcode (products imported from Shopify / WooCommerce keep theirs on the
+ * variant) finds its product. An exact match wins over a case-insensitive one.
+ */
 export async function FindProductByBarcodeAction(barcode: string) {
   const ctx = await requirePosContext();
+  const codes = scanCandidates(barcode);
+  if (!codes.length) return null;
 
-  const product = await prisma.product.findFirst({
-    where: {
-      storeId: ctx.storeId,
-      isActive: true,
-      OR: [{ barcode }, { sku: barcode }],
-    },
-    select: {
-      id: true,
-      name: true,
-      image: true,
-      price: true,
-      costPrice: true,
-      stock: true,
-      lowStockThreshold: true,
-      sku: true,
-      barcode: true,
-    },
+  const anyCase = (field: "barcode" | "sku") => codes.map((code) => ({ [field]: { equals: code, mode: "insensitive" as const } }));
+  const matches = await prisma.product.findMany({
+    where: { storeId: ctx.storeId, isActive: true, OR: [...anyCase("barcode"), ...anyCase("sku")] },
+    select: POS_PRODUCT_SELECT,
+    orderBy: { updatedAt: "desc" },
+    take: 10,
   });
+  let product: (typeof matches)[number] | undefined =
+    matches.find((p) => codes.includes(p.barcode ?? "")) ??
+    matches.find((p) => codes.includes(p.sku ?? "")) ??
+    matches[0];
+
+  if (!product) {
+    const variant = await prisma.productVariant.findFirst({
+      where: { storeId: ctx.storeId, isActive: true, product: { isActive: true }, OR: [...anyCase("barcode"), ...anyCase("sku")] },
+      select: { product: { select: POS_PRODUCT_SELECT } },
+      orderBy: { updatedAt: "desc" },
+    });
+    product = variant?.product;
+  }
   return product ? (await withBranchStock(ctx.branch.id, [product]))[0] : null;
 }
 
@@ -114,8 +139,13 @@ export type HeldCartData = {
 export async function HoldOrderAction(input: {
   label?: string;
   cartData: HeldCartData;
-}) {
+}): Promise<PosResult<{ id: string }>> {
+  return posResult(() => holdOrder(input));
+}
+
+async function holdOrder(input: { label?: string; cartData: HeldCartData }) {
   const ctx = await requirePosContext("pos.sell");
+  if (!input.cartData.items.length) throw new PosError("السلة فارغة");
 
   const itemCount = input.cartData.items.reduce((sum, i) => sum + i.quantity, 0);
   const subtotal = input.cartData.items.reduce(
@@ -128,11 +158,12 @@ export async function HoldOrderAction(input: {
       storeId: ctx.storeId,
       branchId: ctx.branch.id,
       cashierId: ctx.userId,
-      label: input.label ?? `طلب ${new Date().toLocaleTimeString("ar-EG")}`,
+      label: input.label?.trim().slice(0, 60) || `طلب ${new Date().toLocaleTimeString("ar-EG", { timeZone: "Africa/Cairo", hour: "numeric", minute: "2-digit" })}`,
       cartData: input.cartData as object,
       itemCount,
       total: subtotal,
     },
+    select: { id: true },
   });
 
   revalidatePath("/pos");
@@ -157,19 +188,59 @@ export async function GetHeldOrdersAction() {
   });
 }
 
-export async function ResumeHeldOrderAction(heldOrderId: string): Promise<HeldCartData> {
-  const ctx = await requirePosContext("pos.sell");
+/**
+ * Puts a held cart back on the till with today's prices and this branch's stock:
+ * a product switched off since is dropped, a price that moved is updated (the
+ * sale would refuse the old one), and quantities are capped at what's left.
+ */
+export async function ResumeHeldOrderAction(heldOrderId: string): Promise<PosResult<HeldCartData & { changed: boolean }>> {
+  return posResult(async () => {
+    const ctx = await requirePosContext("pos.sell");
 
-  const held = await prisma.posHeldOrder.findFirst({
-    where: { id: heldOrderId, storeId: ctx.storeId, branchId: ctx.branch.id },
-    select: { id: true, cartData: true },
+    const held = await prisma.posHeldOrder.findFirst({
+      where: { id: heldOrderId, storeId: ctx.storeId, branchId: ctx.branch.id },
+      select: { id: true, cartData: true },
+    });
+    if (!held) throw new PosError("الطلب المعلق غير موجود — يمكن حد تاني رجّعه");
+
+    const data = held.cartData as HeldCartData;
+    const ids = [...new Set(data.items.map((i) => i.productId))];
+    const products = await withBranchStock(
+      ctx.branch.id,
+      await prisma.product.findMany({ where: { id: { in: ids }, storeId: ctx.storeId, isActive: true }, select: POS_PRODUCT_SELECT }),
+    );
+    const byId = new Map(products.map((p) => [p.id, p]));
+
+    let changed = false;
+    const items: HeldCartItem[] = [];
+    for (const item of data.items) {
+      const p = byId.get(item.productId);
+      if (!p || p.stock <= 0) {
+        changed = true;
+        continue;
+      }
+      const price = Math.round(p.price * 100);
+      const quantity = Math.min(item.quantity, p.stock);
+      if (price !== item.price || quantity !== item.quantity) changed = true;
+      items.push({
+        ...item,
+        name: p.name,
+        image: p.image,
+        price,
+        costPrice: Math.round((p.costPrice ?? 0) * 100),
+        quantity,
+        stock: p.stock,
+        discountAmount: Math.min(item.discountAmount, price * quantity),
+      });
+    }
+
+    // Claim it: two registers resuming the same held cart — only one gets it.
+    const claimed = await prisma.posHeldOrder.deleteMany({ where: { id: held.id } });
+    if (claimed.count === 0) throw new PosError("الطلب المعلق اترجع من جهاز تاني");
+
+    revalidatePath("/pos");
+    return { ...data, items, changed };
   });
-  if (!held) throw new Error("الطلب المعلق غير موجود");
-
-  await prisma.posHeldOrder.delete({ where: { id: heldOrderId } });
-
-  revalidatePath("/pos");
-  return held.cartData as HeldCartData;
 }
 
 export async function DeleteHeldOrderAction(heldOrderId: string) {
@@ -207,16 +278,20 @@ export async function CompletePOSSaleAction(input: {
   payments: SplitPaymentEntry[];
   customer?: { name: string; phone: string };
   notes?: string;
-}) {
+}): Promise<PosResult<{ orderId: string; total: number }>> {
+  return posResult(() => completeSale(input));
+}
+
+async function completeSale(input: Parameters<typeof CompletePOSSaleAction>[0]) {
   const ctx = await requirePosContext("pos.sell");
   const { userId, storeId } = ctx;
 
-  if (input.cartItems.length === 0) throw new Error("السلة فارغة");
+  if (input.cartItems.length === 0) throw new PosError("السلة فارغة");
 
   // The shift (and so the branch) comes from the server, never from the client.
   const shift = ctx.shift;
-  if (!shift) throw new Error("افتح وردية الأول عشان تقدر تبيع");
-  if (input.shiftId && input.shiftId !== shift.id) throw new Error("الوردية دي مش ورديتك المفتوحة — حدّث الصفحة");
+  if (!shift) throw new PosError("افتح وردية الأول عشان تقدر تبيع");
+  if (input.shiftId && input.shiftId !== shift.id) throw new PosError("الوردية دي مش ورديتك المفتوحة — حدّث الصفحة");
   assertCanSellInBranch(ctx);
   const branchId = shift.branchId;
 
@@ -227,25 +302,27 @@ export async function CompletePOSSaleAction(input: {
     select: { id: true, price: true, costPrice: true, name: true, lowStockThreshold: true },
   });
   const productMap = new Map(products.map((p) => [p.id, p]));
+  const settings = await prisma.storeSettings.findUnique({ where: { storeId }, select: { defaultLowStockThreshold: true } });
+  const defaultThreshold = settings?.defaultLowStockThreshold ?? 5;
   const branchStock = await getBranchQuantities(prisma, branchId, productIds);
 
   const wanted = new Map<string, number>();
   for (const item of input.cartItems) {
     const product = productMap.get(item.productId);
-    if (!product) throw new Error(`المنتج غير موجود: ${item.productId}`);
-    if (!Number.isInteger(item.quantity) || item.quantity <= 0) throw new Error("كمية غير صالحة");
+    if (!product) throw new PosError(`"${item.name}" مبقاش متاح للبيع — شيله من الفاتورة`);
+    if (!Number.isInteger(item.quantity) || item.quantity <= 0) throw new PosError("كمية غير صالحة");
     if (item.price !== Math.round(product.price * 100)) {
-      throw new Error(`سعر "${product.name}" اتغير — حدّث الصفحة`);
+      throw new PosError(`سعر "${product.name}" اتغير لـ ${product.price} ج — شيله من الفاتورة وضيفه تاني`);
     }
-    if (item.discountAmount < 0 || item.discountAmount > item.price * item.quantity) {
-      throw new Error(`خصم غير صالح على "${product.name}"`);
+    if (!Number.isInteger(item.discountAmount) || item.discountAmount < 0 || item.discountAmount > item.price * item.quantity) {
+      throw new PosError(`خصم غير صالح على "${product.name}"`);
     }
     wanted.set(item.productId, (wanted.get(item.productId) ?? 0) + item.quantity);
   }
   for (const [productId, qty] of wanted) {
     const available = branchStock.get(productId) ?? 0;
     if (available < qty) {
-      throw new Error(`المخزون غير كافٍ في الفرع للمنتج: ${productMap.get(productId)!.name} (متاح: ${available})`);
+      throw new PosError(`المخزون غير كافٍ في الفرع للمنتج: ${productMap.get(productId)!.name} (متاح: ${available})`);
     }
   }
 
@@ -278,10 +355,16 @@ export async function CompletePOSSaleAction(input: {
   const profitTotal = total - costTotal;
 
   // Validate payments cover the total
-  if (input.payments.some((p) => !Number.isFinite(p.amount) || p.amount < 0)) throw new Error("مبلغ دفع غير صالح");
+  if (!input.payments.length && total > 0) throw new PosError("اختار طريقة الدفع");
+  if (input.payments.some((p) => !Number.isInteger(p.amount) || p.amount < 0)) throw new PosError("مبلغ دفع غير صالح");
+  if (input.payments.some((p) => !(POS_PAYMENT_METHODS as readonly string[]).includes(p.paymentMethod))) throw new PosError("طريقة دفع غير معروفة");
   const totalPaid = input.payments.reduce((sum, p) => sum + p.amount, 0);
+  // Only cash can be over-paid (the change goes back); a card or wallet pays the amount due at most.
+  if (input.payments.filter((p) => p.paymentMethod !== "cash").reduce((s, p) => s + p.amount, 0) > total) {
+    throw new PosError("المدفوع بالكارت أو المحفظة أكبر من الإجمالي");
+  }
   if (totalPaid < total) {
-    throw new Error(`المبلغ المدفوع (${(totalPaid / 100).toFixed(2)}) أقل من الإجمالي (${(total / 100).toFixed(2)})`);
+    throw new PosError(`المبلغ المدفوع (${(totalPaid / 100).toFixed(2)}) أقل من الإجمالي (${(total / 100).toFixed(2)})`);
   }
 
   // Determine primary payment method label
@@ -348,7 +431,7 @@ export async function CompletePOSSaleAction(input: {
       const product = productMap.get(productId)!;
       const moved = await changeBranchStock(tx, { storeId, branchId, productId, delta: -quantity, requireAvailable: true });
       if (!moved) {
-        throw new Error(`الكمية المطلوبة من "${product.name}" مبقتش متاحة في الفرع`);
+        throw new PosError(`الكمية المطلوبة من "${product.name}" مبقتش متاحة في الفرع`);
       }
 
       await tx.stockMovement.create({
@@ -366,7 +449,7 @@ export async function CompletePOSSaleAction(input: {
         },
       });
 
-      const threshold = product.lowStockThreshold ?? 5;
+      const threshold = product.lowStockThreshold ?? defaultThreshold;
       if (moved.after <= threshold) lowStock.push({ id: productId, name: product.name, left: moved.after, threshold });
     }
 

@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 import { Stepper } from "../../_components/pos-ui";
 import { GetOrderForReturnAction, ProcessReturnAction } from "@/actions/pos/returns.actions";
 import { useRouter } from "next/navigation";
-import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
+import { toast } from "sonner";
+import { intlLocale, tdir, tr, trv } from "@/lib/i18n/dashboard";
+import { egp } from "../../_components/pos-format";
 
 type OrderItem = {
   id: string;
@@ -26,6 +28,8 @@ type Order = {
   total: number;
   items: OrderItem[];
   posReturns: { items: { productId: string; quantity: number }[] }[];
+  /** Per product, from the server: pieces that can still come back and what one refunds. */
+  returnable: Record<string, { quantity: number; unitRefund: number }>;
 };
 
 export default function ReturnsClient({ storeId: _storeId }: { storeId: string }) {
@@ -46,37 +50,37 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
     setLoading(true);
     setError(null);
     try {
-      const data = await GetOrderForReturnAction(orderId.trim());
-      setOrder(data as Order);
+      const res = await GetOrderForReturnAction(orderId.trim());
+      if (!res.ok) {
+        setOrder(null);
+        setError(trv(res.error));
+        return;
+      }
+      setOrder(res.data as Order);
+      setReturnType("PARTIAL_RETURN");
       // Initialize return quantities to 0
       const initial: Record<string, number> = {};
-      data.items.forEach((item) => { initial[item.productId] = 0; });
+      res.data.items.forEach((item) => { initial[item.productId] = 0; });
       setReturnItems(initial);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : tr("طلب غير موجود"));
+    } catch {
+      setError(tr("حصلت مشكلة — اتأكد من النت وجرّب تاني"));
     } finally {
       setLoading(false);
     }
   };
 
-  const getReturnableQty = (item: OrderItem) => {
-    const alreadyReturned = order?.posReturns
-      .flatMap((r) => r.items)
-      .filter((i) => i.productId === item.productId)
-      .reduce((sum, i) => sum + i.quantity, 0) ?? 0;
-    return item.quantity - alreadyReturned;
-  };
+  const getReturnableQty = (item: OrderItem) => order?.returnable[item.productId]?.quantity ?? 0;
 
+  // What the customer paid (line and invoice discounts taken off); the server works out the exact piasters.
   const refundAmount = order
-    ? order.items.reduce((sum, item) => {
-        const qty = returnItems[item.productId] ?? 0;
-        return sum + item.price * qty;
-      }, 0)
+    ? Object.entries(returnItems).reduce((sum, [productId, qty]) => sum + (order.returnable[productId]?.unitRefund ?? 0) * qty, 0)
     : 0;
+  // A product on two lines of the order shows once.
+  const orderLines = order ? order.items.filter((item, i) => order.items.findIndex((o) => o.productId === item.productId) === i) : [];
 
   const handleSubmit = () => {
     if (!order) return;
-    const itemsToReturn = order.items
+    const itemsToReturn = orderLines
       .filter((item) => (returnItems[item.productId] ?? 0) > 0)
       .map((item) => ({
         productId: item.productId,
@@ -92,24 +96,29 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
 
     start(async () => {
       try {
-        await ProcessReturnAction({
+        const res = await ProcessReturnAction({
           originalOrderId: order.id,
           type: returnType,
           items: itemsToReturn,
           reason,
           refundMethod,
         });
+        if (!res.ok) {
+          setError(trv(res.error));
+          return;
+        }
+        toast.success(tr("المرتجع اتسجّل — رجّع للعميل {0}", egp(res.data.refundAmount)));
         setOpen(false);
         setOrder(null);
         setOrderId("");
         router.refresh();
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : tr("حدث خطأ"));
+      } catch {
+        setError(tr("حصلت مشكلة — اتأكد من النت وجرّب تاني"));
       }
     });
   };
 
-  const money = (p: number) => tr("{0} ج", (p / 100).toFixed(0));
+  const money = egp;
   const field = "h-11 w-full rounded-[10px] bg-(--fill-3) px-3 text-[15px] outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
@@ -130,7 +139,7 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
               <RotateCcw className="size-5" />
             </span>
             <DialogTitle className="pt-1">{tr("معالجة مرتجع")}</DialogTitle>
-            <DialogDescription className="text-[13px]">{tr("اكتب رقم الطلب واختار اللي راجع.")}</DialogDescription>
+            <DialogDescription className="text-[13px]">{tr("اكتب رقم الفاتورة أو امسح الباركود اللي على الإيصال، واختار اللي راجع.")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-5 px-4 pb-5">
@@ -144,12 +153,13 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
             >
               <label className="flex h-11 flex-1 items-center gap-2 rounded-[12px] bg-card px-3">
                 <Search className="size-4 shrink-0 text-muted-foreground" />
-                <span className="sr-only">{tr("رقم الطلب...")}</span>
+                <span className="sr-only">{tr("رقم الفاتورة")}</span>
                 <input
                   autoFocus
                   value={orderId}
                   onChange={(e) => setOrderId(e.target.value)}
-                  placeholder={tr("رقم الطلب...")}
+                  placeholder={tr("رقم الفاتورة (زي A1B2C3) أو امسح باركود الإيصال")}
+                  dir="auto"
                   className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
                 />
               </label>
@@ -182,7 +192,7 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
                     setReturnType(t);
                     if (t === "FULL_RETURN") {
                       const full: Record<string, number> = {};
-                      order.items.forEach((i) => {
+                      orderLines.forEach((i) => {
                         full[i.productId] = getReturnableQty(i);
                       });
                       setReturnItems(full);
@@ -196,15 +206,16 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
                 />
 
                 <ul className="apple-rows max-h-64 overflow-y-auto rounded-[14px] bg-card [--row-inset:72px]">
-                  {order.items.map((item) => {
+                  {orderLines.map((item) => {
                     const returnable = getReturnableQty(item);
+                    const sold = order.items.filter((i) => i.productId === item.productId).reduce((s, i) => s + i.quantity, 0);
                     const qty = returnItems[item.productId] ?? 0;
                     return (
                       <li key={item.productId} className="flex items-center gap-3 px-4 py-2.5">
                         <Image src={item.product.image || "/images/product-placeholder.png"} alt="" width={44} height={44} className="size-11 shrink-0 rounded-[10px] bg-(--fill-3) object-cover" />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-[15px] font-medium">{item.product.name}</p>
-                          <p className="text-[12px] text-muted-foreground tabular-nums">{tr("قابل للإرجاع: {0} من {1}", returnable, item.quantity)}</p>
+                          <p className="text-[12px] text-muted-foreground tabular-nums">{tr("قابل للإرجاع: {0} من {1}", returnable, sold)}</p>
                         </div>
                         <Stepper
                           value={qty}
@@ -231,6 +242,8 @@ export default function ReturnsClient({ storeId: _storeId }: { storeId: string }
                     >
                       <option value="cash">{tr("نقداً")}</option>
                       <option value="card">{tr("بطاقة")}</option>
+                      <option value="vodafone_cash">{tr("فودافون كاش")}</option>
+                      <option value="instapay">{tr("إنستاباي")}</option>
                       <option value="store_credit">{tr("رصيد بالمتجر")}</option>
                     </select>
                   </label>

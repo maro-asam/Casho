@@ -2,12 +2,13 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { Pause, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { GetHeldOrdersAction, ResumeHeldOrderAction, DeleteHeldOrderAction } from "@/actions/pos/pos.actions";
 import type { HeldCartData } from "@/actions/pos/pos.actions";
 import { egp } from "./pos-format";
 import { Tile } from "./pos-ui";
-import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
+import { intlLocale, tdir, tr, trv } from "@/lib/i18n/dashboard";
 
 type HeldOrder = {
   id: string;
@@ -23,9 +24,11 @@ type Props = {
   onOpenChange: (v: boolean) => void;
   onResume: (data: HeldCartData) => void;
   onCountChange: (count: number) => void;
+  /** The till already has a cart going: resuming would throw it away. */
+  cartInProgress: boolean;
 };
 
-export default function HeldOrdersDialog({ open, onOpenChange, onResume, onCountChange }: Props) {
+export default function HeldOrdersDialog({ open, onOpenChange, onResume, onCountChange, cartInProgress }: Props) {
   const [orders, setOrders] = useState<HeldOrder[]>([]);
   const [loading, setLoading] = useState(false);
   const [isPending, start] = useTransition();
@@ -52,20 +55,39 @@ export default function HeldOrdersDialog({ open, onOpenChange, onResume, onCount
   }, [open]);
 
   const handleResume = (id: string) => {
+    if (cartInProgress) {
+      toast.error(tr("فيه فاتورة شغالة — علّقها أو فضّيها الأول"));
+      return;
+    }
     start(async () => {
-      const data = await ResumeHeldOrderAction(id);
-      setOrders((prev) => prev.filter((o) => o.id !== id));
-      onCountChange(orders.length - 1);
-      onResume(data);
+      try {
+        const res = await ResumeHeldOrderAction(id);
+        const updated = orders.filter((o) => o.id !== id);
+        setOrders(updated);
+        onCountChange(updated.length);
+        if (!res.ok) {
+          toast.error(trv(res.error));
+          return;
+        }
+        const { changed, ...data } = res.data;
+        if (changed) toast.warning(tr("الأسعار أو المخزون اتغيروا من وقت التعليق — راجع الفاتورة"));
+        onResume(data);
+      } catch {
+        toast.error(tr("مقدرناش نرجّع الطلب — جرّب تاني"));
+      }
     });
   };
 
   const handleDelete = (id: string) => {
     start(async () => {
-      await DeleteHeldOrderAction(id);
-      const updated = orders.filter((o) => o.id !== id);
-      setOrders(updated);
-      onCountChange(updated.length);
+      try {
+        await DeleteHeldOrderAction(id);
+        const updated = orders.filter((o) => o.id !== id);
+        setOrders(updated);
+        onCountChange(updated.length);
+      } catch {
+        toast.error(tr("مقدرناش نحذف الطلب — جرّب تاني"));
+      }
     });
   };
 

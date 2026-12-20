@@ -14,7 +14,7 @@ import ReceiptDialog from "./ReceiptDialog";
 import type { CartAction, CartItem, CartState } from "./PosTerminal";
 import { egp } from "./pos-format";
 import { Stepper } from "./pos-ui";
-import { tr } from "@/lib/i18n/dashboard";
+import { tr, trv } from "@/lib/i18n/dashboard";
 
 type Shift = { id: string; openingBalance: number; totalSales: number; transactionCount: number; openedAt: string };
 
@@ -80,7 +80,7 @@ export default function CartPanel({
     if (empty) return;
     startTransition(async () => {
       try {
-        await HoldOrderAction({
+        const held = await HoldOrderAction({
           cartData: {
             items: cart.items.map(({ productId, name, image, price, costPrice, quantity, discountAmount, stock, sku }) => ({
               productId,
@@ -98,6 +98,10 @@ export default function CartPanel({
             note: cart.note,
           },
         });
+        if (!held.ok) {
+          toast.error(trv(held.error));
+          return;
+        }
         toast.success(tr("الفاتورة اتعلّقت. تقدر ترجعلها من «معلّق»."));
         onHoldComplete();
       } catch (e) {
@@ -109,7 +113,7 @@ export default function CartPanel({
   const handleCompleteSale = (payments: PaymentEntry[]) => {
     startTransition(async () => {
       try {
-        const result = await CompletePOSSaleAction({
+        const res = await CompletePOSSaleAction({
           shiftId: activeShift?.id,
           cartItems: cart.items.map(({ productId, name, price, costPrice, quantity, discountAmount }) => ({
             productId,
@@ -124,6 +128,11 @@ export default function CartPanel({
           customer: cart.customer ?? undefined,
           notes: cart.note || undefined,
         });
+        if (!res.ok) {
+          toast.error(trv(res.error));
+          return;
+        }
+        const result = res.data;
         onPaymentOpenChange(false);
         setCompletedOrderId(result.orderId);
         if (activeShift) {
@@ -394,9 +403,9 @@ function CartItemRow({
                   inputMode="decimal"
                   min="0"
                   max={(item.price * item.quantity) / 100}
-                  step="0.5"
+                  step="any"
                   defaultValue={item.discountAmount ? item.discountAmount / 100 : ""}
-                  onChange={(e) => onDiscountChange(Math.min(item.price * item.quantity, Math.round(parseFloat(e.target.value || "0") * 100)))}
+                  onChange={(e) => onDiscountChange(Math.min(item.price * item.quantity, Math.round((parseFloat(e.target.value) || 0) * 100)))}
                   placeholder="0"
                   className="w-12 bg-transparent text-[13px] tabular-nums outline-none"
                 />

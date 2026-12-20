@@ -174,7 +174,7 @@ function PaymentDialogBody({ open, onOpenChange, total, onConfirm, loading }: Pr
                         type="number"
                         inputMode="decimal"
                         min="0"
-                        step="0.5"
+                        step="any"
                         value={received}
                         onChange={(e) => {
                           setReceived(e.target.value);
@@ -255,7 +255,7 @@ function PaymentDialogBody({ open, onOpenChange, total, onConfirm, loading }: Pr
                       type="number"
                       inputMode="decimal"
                       min="0"
-                      step="0.5"
+                      step="any"
                       value={entry.amount}
                       onChange={(e) => setEntry(i, { amount: e.target.value })}
                       onFocus={() => {

@@ -6,6 +6,34 @@ import { Check, MessageCircle, Printer } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GetPOSOrderAction } from "@/actions/pos/pos.actions";
 import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
+import { toast } from "sonner";
+import BarcodeDisplay from "./BarcodeDisplay";
+
+/**
+ * The receipt number as a CODE128 barcode (lowercase: a scanner on an Arabic
+ * keyboard then types letters the returns screen can undo — lib/pos/barcode.ts).
+ */
+export const receiptBarcodeValue = (orderId: string) => orderId.slice(-6).toLowerCase();
+
+async function receiptBarcodeSvg(orderId: string) {
+  try {
+    const { default: JsBarcode } = await import("jsbarcode");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    JsBarcode(svg, receiptBarcodeValue(orderId), { format: "CODE128", width: 2, height: 40, displayValue: false, margin: 0, background: "#ffffff", lineColor: "#000000" });
+    return svg.outerHTML;
+  } catch {
+    return "";
+  }
+}
+
+/** A customer's Egyptian mobile as wa.me wants it (2010…); null when there's none. */
+function whatsappPhone(phone: string | null | undefined) {
+  const digits = (phone ?? "").replace(/\D/g, "");
+  if (digits.length < 8) return null;
+  if (/^01\d{9}$/.test(digits)) return `2${digits}`;
+  if (/^1\d{9}$/.test(digits)) return `20${digits}`;
+  return digits.replace(/^00/, "");
+}
 
 type Order = Awaited<ReturnType<typeof GetPOSOrderAction>>;
 
@@ -23,11 +51,14 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
 
   useEffect(() => {
     if (!open) return;
-    GetPOSOrderAction(orderId).then(setOrder);
+    GetPOSOrderAction(orderId)
+      .then(setOrder)
+      .catch(() => toast.error(tr("البيعة اتسجّلت، بس مقدرناش نحمّل الإيصال — تقدر تطبعه من الطلبات")));
   }, [open, orderId]);
 
-  const handlePrint = () => {
+  const handlePrint = async () => {
     if (!order) return;
+    const barcodeSvg = await receiptBarcodeSvg(orderId);
 
     const receiptNo = orderId.slice(-6).toUpperCase();
     const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -113,6 +144,7 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
     .payments td { padding: 2px 0; }
     .payments td:last-child { text-align: ${end}; }
     .footer { text-align: center; margin-top: 10px; font-size: 10.5px; color: #666; line-height: 1.8; border-top: 2px solid #111; padding-top: 8px; }
+    .barcode svg { display: block; margin: 6px auto 0; max-width: 100%; height: 40px; }
     .barcode-text { font-family: 'Courier New', monospace; font-size: 13px; letter-spacing: 3px; color: #222; margin: 4px 0; }
     @media print { body { padding: 0; } .receipt { width: 100%; } }
   </style>
@@ -157,7 +189,8 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
     <div class="dashed"></div>
     <table class="payments">${paymentsHtml}</table>
     <div class="footer">
-      <div class="barcode-text">|||  #${receiptNo}  |||</div>
+      <div class="barcode">${barcodeSvg}</div>
+      <div class="barcode-text">#${receiptNo}</div>
       <div>${tr("شكراً لتسوقكم معنا")}</div>
       <div>${tr("يسعدنا خدمتكم دائماً")}</div>
     </div>
@@ -184,18 +217,21 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
 
   const handleWhatsApp = () => {
     if (!order) return;
-    const phone = store.settings?.whatsappNumber?.replace(/\D/g, "");
-    if (!phone) return;
-    const items = order.items.map((i) => tr("• {0} ×{1} = {2} ج", i.product.name, i.quantity, (i.price * i.quantity / 100).toFixed(0))).join("\n");
+    // To the customer on the invoice; with no number, WhatsApp asks who to send it to.
+    const phone = whatsappPhone(order.phone);
+    const items = order.items
+      .map((i) => tr("• {0} ×{1} = {2} ج", i.product.name, i.quantity, ((i.price * i.quantity - (i.discountAmount ?? 0)) / 100).toFixed(2)))
+      .join("\n");
     const msg = encodeURIComponent(
       tr("🧾 فاتورة #{0}\n", orderId.slice(-6).toUpperCase()) +
       `👤 ${order.fullName}\n\n` +
       `${items}\n\n` +
       `━━━━━━━━━━━━\n` +
-      tr("💰 الإجمالي: {0} ج\n", (order.total / 100).toFixed(0)) +
+      (order.discount > 0 ? tr("🏷️ الخصم: {0} ج\n", (order.discount / 100).toFixed(2)) : "") +
+      tr("💰 الإجمالي: {0} ج\n", (order.total / 100).toFixed(2)) +
       `📅 ${new Date(order.createdAt).toLocaleString(intlLocale())}`,
     );
-    window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+    window.open(phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`, "_blank");
   };
 
   const paymentLabels: Record<string, string> = {
@@ -268,6 +304,7 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
                 ))}
                 <div className="border-t border-dashed border-border" />
                 <p className="text-center text-[12px] text-muted-foreground">{tr("الكاشير: {0}", cashierName)}</p>
+                <BarcodeDisplay value={receiptBarcodeValue(orderId)} height={36} width={1.6} displayValue={false} className="mx-auto block max-w-full dark:invert" />
               </>
             ) : (
               <div className="space-y-2 py-2" aria-busy="true" aria-label={tr("جاري التحميل...")}>
@@ -280,27 +317,25 @@ export default function ReceiptDialog({ open, onClose, orderId, store, cashierNa
 
         {/* Actions */}
         <div className="space-y-2 px-5 pt-5 pb-5">
-          <div className={cn("grid gap-2", store.settings?.whatsappNumber ? "grid-cols-2" : "grid-cols-1")}>
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={handlePrint}
+              onClick={() => void handlePrint()}
               disabled={!order}
               className="apple-press flex h-11 items-center justify-center gap-2 rounded-full bg-card text-[15px] font-medium disabled:opacity-50"
             >
               <Printer className="size-4" />
               {tr("طباعة")}
             </button>
-            {store.settings?.whatsappNumber && (
-              <button
-                type="button"
-                onClick={handleWhatsApp}
-                disabled={!order}
-                className="apple-press flex h-11 items-center justify-center gap-2 rounded-full bg-(--sys-green)/12 text-[15px] font-medium text-(--sys-green) disabled:opacity-50"
-              >
-                <MessageCircle className="size-4" />
-                {tr("واتساب")}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleWhatsApp}
+              disabled={!order}
+              className="apple-press flex h-11 items-center justify-center gap-2 rounded-full bg-(--sys-green)/12 text-[15px] font-medium text-(--sys-green) disabled:opacity-50"
+            >
+              <MessageCircle className="size-4" />
+              {tr("ابعتها واتساب")}
+            </button>
           </div>
           <button
             type="button"
