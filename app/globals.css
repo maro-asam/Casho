@@ -743,6 +743,10 @@ body:has(.apple-auto) :is([data-slot="select-content"], [data-slot="dropdown-men
 .admin-ui .apple-card table :is(th, td):last-child { padding-inline-end: 20px; }
 .admin-ui .apple-card table td { font-size: 15px; }
 .admin-ui .apple-card .divide-y > :not(:last-child) { border-bottom-width: 0.5px; }
+/* A grid item's default min-width is its content, so a wide table (even inside
+   overflow-x-auto) or a row of buttons stretched its column — and the whole page —
+   past a phone's width. Zero specificity: an explicit min-w-* class still wins. */
+.admin-ui :where(.grid) > * { min-width: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .apple-press, .apple-press:active { transition: none; transform: none; }
