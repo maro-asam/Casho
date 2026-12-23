@@ -207,10 +207,21 @@ async function purgeWith<A>(provider: Provider<A> | null, assets: A[]) {
 }
 
 /**
+ * Deleting files is off unless MEDIA_PURGE=on. While media moves from
+ * Cloudinary to R2 (docs/media/r2.md) nothing may be deleted anywhere: a
+ * deleted store's rows still go, its files stay where they are.
+ */
+export const mediaPurgeEnabled = () => process.env.MEDIA_PURGE?.trim().toLowerCase() === "on";
+
+/**
  * Deletes the files no row points at any more. Call only after the rows are
  * gone. Each provider on its own: a failed re-check on one deletes nothing there.
  */
 export async function purgeUnusedMedia(media: StoreMedia) {
+  if (!mediaPurgeEnabled()) {
+    console.info(`[media] deleting files is paused (MEDIA_PURGE isn't "on"): kept ${media.cloudinary.length} Cloudinary and ${media.r2.length} R2 file(s)`);
+    return { cloudinary: "paused", r2: "paused" } as const;
+  }
   const [cloudinary, r2] = await Promise.allSettled([
     purgeWith(cloudinaryProvider(), media.cloudinary),
     purgeWith(r2Provider(), media.r2),

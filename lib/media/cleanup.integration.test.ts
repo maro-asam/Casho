@@ -73,6 +73,7 @@ beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME", "democloud");
   vi.stubEnv("CLOUDINARY_API_KEY", "ck");
   vi.stubEnv("CLOUDINARY_API_SECRET", "cs");
+  vi.stubEnv("MEDIA_PURGE", "on");
 });
 
 afterEach(() => {
@@ -144,6 +145,18 @@ describe.skipIf(!hasPglite)("store media cleanup", () => {
     expect(r2Deletes).toEqual(["/casho-media/casho/uploads/products/a-own.webp", "/casho-media/casho/uploads/sections/art.png"]);
     expect(calls.every((c) => c.method === "DELETE")).toBe(true);
     expect(calls.find((c) => c.url.startsWith("https://api.cloudinary.com/"))?.url).toContain("public_ids%5B%5D=casho%2Fuploads%2Fproducts%2Fc-own");
+  });
+
+  it("deletes nothing anywhere unless MEDIA_PURGE=on", async () => {
+    const fetchSpy = vi.fn(async () => new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchSpy);
+    const media = { cloudinary: [{ resourceType: "image" as const, publicId: "casho/uploads/products/x" }], r2: ["casho/uploads/products/y.webp"] };
+
+    for (const value of ["", "off", "1", "true"]) {
+      vi.stubEnv("MEDIA_PURGE", value);
+      expect(await purgeUnusedMedia(media)).toEqual({ cloudinary: "paused", r2: "paused" });
+    }
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("deletes nothing on R2 when R2 isn't configured", async () => {

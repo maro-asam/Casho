@@ -44,3 +44,4 @@ next-env.d.ts
 
 # Cloudinary → R2 migration state (plan, copied list, DB backups) — scripts/media/migrate-cloudinary.mjs
 /media-migration/
+/media-backup/
