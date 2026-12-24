@@ -7,26 +7,29 @@ import { useBuilder, type PanelId } from "./BuilderContext";
 import { SECTION_META, isSectionKey } from "./section-meta";
 import { isBlockSlot } from "@/lib/home-blocks/blocks";
 import HomePanel from "./panels/HomePanel";
+import DesignPanel from "./panels/DesignPanel";
+import SalesPanel from "./panels/SalesPanel";
 import ThemePanel from "./panels/ThemePanel";
 import FeaturesPanel from "./panels/FeaturesPanel";
-import ColorsPanel from "./panels/ColorsPanel";
-import FontsPanel from "./panels/FontsPanel";
-import LayoutPanel from "./panels/LayoutPanel";
 import IdentityPanel from "./panels/IdentityPanel";
 import SectionsPanel from "./panels/SectionsPanel";
 import PopupsPanel from "./panels/PopupsPanel";
 import WhatsAppPanel from "./panels/WhatsAppPanel";
 import SocialProofPanel from "./panels/SocialProofPanel";
 import { cn } from "@/lib/utils";
+import { isDesignGroup, isRootScreen, parentOf } from "./studio-tabs";
 import { isRtl, tr } from "@/lib/i18n/dashboard";
 
 const PANELS: Record<PanelId, React.ComponentType> = {
   home: HomePanel,
+  design: DesignPanel,
+  sales: SalesPanel,
   theme: ThemePanel,
   features: FeaturesPanel,
-  colors: ColorsPanel,
-  fonts: FontsPanel,
-  layout: LayoutPanel,
+  // Colors, font and layout open in place on the design screen.
+  colors: DesignPanel,
+  fonts: DesignPanel,
+  layout: DesignPanel,
   identity: IdentityPanel,
   sections: SectionsPanel,
   popups: PopupsPanel,
@@ -35,13 +38,15 @@ const PANELS: Record<PanelId, React.ComponentType> = {
 };
 
 export const PANEL_TITLES: Record<PanelId, string> = {
-  get home() { return tr("تخصيص المتجر"); },
-  get theme() { return tr("الثيم"); },
+  get home() { return tr("الصفحة"); },
+  get design() { return tr("التصميم"); },
+  get sales() { return tr("أدوات البيع"); },
+  get theme() { return tr("اختار ثيم"); },
   get features() { return tr("مميزات الثيم"); },
-  get colors() { return tr("الألوان والمظهر"); },
-  get fonts() { return tr("الخط واللغة"); },
-  get layout() { return tr("شكل العرض"); },
-  get identity() { return tr("الهوية واللوجو"); },
+  get colors() { return tr("التصميم"); },
+  get fonts() { return tr("التصميم"); },
+  get layout() { return tr("التصميم"); },
+  get identity() { return tr("الهيدر والفوتر"); },
   get sections() { return tr("أقسام الرئيسية"); },
   get popups() { return tr("النوافذ المنبثقة"); },
   get whatsapp() { return tr("زر واتساب"); },
@@ -52,6 +57,7 @@ function screenTitle(panel: PanelId, section: string | null, themeName: string) 
   if (panel === "features") return tr("مميزات {0}", themeName);
   if (panel === "sections" && section === "library") return tr("إضافة قسم أو صورة");
   if (panel === "sections" && isSectionKey(section)) return SECTION_META[section].label;
+  if (panel === "sections" && !section) return PANEL_TITLES.home;
   if (panel === "sections" && isBlockSlot(section)) return tr("صورة أو بانر");
   return PANEL_TITLES[panel];
 }
@@ -64,17 +70,20 @@ function screenTitle(panel: PanelId, section: string | null, themeName: string) 
 export default function StudioNavigator({ bottomInset = false }: { bottomInset?: boolean }) {
   const { panel, section, back, revision, theme } = useBuilder();
   const reduceMotion = useReducedMotion();
-  const depth = panel === "home" ? 0 : section ? 2 : 1;
+  const depth = isRootScreen(panel, section) ? 0 : 1;
   // Push vs. pop decides the slide direction.
   const [nav, setNav] = useState({ depth, forward: true });
   if (nav.depth !== depth) setNav({ depth, forward: depth > nav.depth });
   const forward = nav.depth !== depth ? depth > nav.depth : nav.forward;
 
-  const Panel = PANELS[panel];
-  const parentTitle = section ? PANEL_TITLES[panel] : PANEL_TITLES.home;
+  // The section list is the page screen itself.
+  const Panel = panel === "sections" && !section ? HomePanel : PANELS[panel];
+  const parentTitle = PANEL_TITLES[panel === "sections" ? "home" : parentOf(panel)];
   // Pushed screens come from the trailing edge (the left in RTL).
   const offset = (forward ? 1 : -1) * (isRtl() ? -28 : 28);
-  const key = `${panel}:${section ?? ""}:${revision}`;
+  // Design groups share one screen: switching between them doesn't slide.
+  const screen = isDesignGroup(panel) ? "design" : panel === "sections" && !section ? "home" : panel;
+  const key = `${screen}:${section ?? ""}:${revision}`;
 
   return (
     <div className="relative min-h-0 flex-1 overflow-hidden">
@@ -85,7 +94,7 @@ export default function StudioNavigator({ bottomInset = false }: { bottomInset?:
           animate={{ opacity: 1, x: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -offset / 2 }}
           transition={{ type: "spring", stiffness: 420, damping: 38, mass: 0.8 }}
-          className={cn("absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]", bottomInset && "pb-24")}
+          className={cn("absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-gutter:stable]", bottomInset && "pb-40")}
         >
           <div className="px-4 pt-3 pb-2">
             {depth > 0 ? (

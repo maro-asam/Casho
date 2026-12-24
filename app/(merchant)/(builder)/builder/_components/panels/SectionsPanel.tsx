@@ -253,7 +253,8 @@ function SortableRow({
   );
 }
 
-function SectionList() {
+/** The home page's visible sections, top to bottom: drag to reorder, eye to hide, + to add a picture below. */
+export function HomeSectionTree() {
   const { navigate } = useBuilder();
   const { enabled, blocks, reorder, setShown, addBlock, removeBlock } = useSections();
   const sensors = useSensors(
@@ -267,40 +268,23 @@ function SectionList() {
   }
 
   return (
-    <PanelBody>
-      <p className="-mt-1 px-1 text-[13px] leading-[18px] text-muted-foreground">
-        {tr("ده ترتيب صفحتك الرئيسية من فوق لتحت. اسحب عشان ترتّب، أو اضغط على قسم في المعاينة عشان تفتحه. علامة + بتضيف صورة أو بانر تحت أي قسم.")}
-      </p>
-
-      <section className="space-y-1.5">
-        <h3 className="px-4 text-[13px] text-muted-foreground">{tr("في صفحتك · {0}", nf.format(enabled.length))}</h3>
-        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-          <SortableContext items={enabled} strategy={verticalListSortingStrategy}>
-            <div className="apple-rows overflow-hidden rounded-[14px] bg-card [--row-inset:84px]">
-              {enabled.map((key) => (
-                <SortableRow
-                  key={key}
-                  id={key}
-                  block={isBlockSlot(key) ? blocks[blockIdOf(key)] : undefined}
-                  onOpen={() => navigate("sections", key)}
-                  onHide={() => (isBlockSlot(key) ? void removeBlock(key) : setShown(key, false))}
-                  onAddBelow={(kind) => void addBlock(kind, key)}
-                />
-              ))}
-              {enabled.length === 0 && <p className="px-4 py-6 text-center text-[13px] text-muted-foreground">{tr("الصفحة الرئيسية فاضية — ضيف قسم.")}</p>}
-            </div>
-          </SortableContext>
-        </DndContext>
-      </section>
-
-      <button type="button" onClick={() => navigate("sections", "library")} className={cn(appleButton.filled, "w-full")}>
-        <Plus className="size-4" strokeWidth={2.4} />
-        {tr("إضافة قسم أو صورة")}
-      </button>
-      <p className="-mt-3 px-4 text-center text-[12px] leading-[17px] text-muted-foreground">
-        {tr("الأقسام المخفية بتفضل بمحتواها، وترجع زي ما هي لما تضيفها تاني.")}
-      </p>
-    </PanelBody>
+    <DndContext id="studio-home-sections" sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
+      <SortableContext items={enabled} strategy={verticalListSortingStrategy}>
+        <div className="apple-rows overflow-hidden rounded-[14px] bg-card [--row-inset:84px]">
+          {enabled.map((key) => (
+            <SortableRow
+              key={key}
+              id={key}
+              block={isBlockSlot(key) ? blocks[blockIdOf(key)] : undefined}
+              onOpen={() => navigate("sections", key)}
+              onHide={() => (isBlockSlot(key) ? void removeBlock(key) : setShown(key, false))}
+              onAddBelow={(kind) => void addBlock(kind, key)}
+            />
+          ))}
+          {enabled.length === 0 && <p className="px-4 py-6 text-center text-[13px] text-muted-foreground">{tr("الصفحة الرئيسية فاضية — ضيف قسم.")}</p>}
+        </div>
+      </SortableContext>
+    </DndContext>
   );
 }
 
@@ -569,5 +553,6 @@ export default function SectionsPanel() {
   if (section === "library") return <SectionLibrary />;
   if (isSectionKey(section)) return <SectionDetail sectionKey={section} />;
   if (isBlockSlot(section)) return <BlockDetail slot={section} />;
-  return <SectionList />;
+  // The list itself is the page screen («الصفحة», HomePanel); the navigator shows that.
+  return null;
 }

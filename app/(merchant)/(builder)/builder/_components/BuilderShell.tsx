@@ -3,13 +3,15 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Eye, Hand, MousePointerClick, X } from "lucide-react";
+import { ChevronRight, Eye, Hand, MousePointerClick, Search, X } from "lucide-react";
 import { appleButton } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import { useBuilder, type PreviewDevice } from "./BuilderContext";
 import BuilderTopBar, { PublishControl, SaveStatus } from "./BuilderTopBar";
 import BuilderPreviewFrame from "./BuilderPreviewFrame";
 import StudioNavigator from "./StudioNavigator";
+import { StudioSearch } from "./StudioSearch";
+import { STUDIO_TABS, tabOf } from "./studio-tabs";
 import { PopupEditorDialog } from "./popups/popup-editor";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 
@@ -43,6 +45,59 @@ function useShortcuts() {
   }, [setPreviewDevice, reloadPreview, undo, redo, status.canUndo, status.canRedo, editMode, setEditMode]);
 }
 
+/** The four places, as a vertical rail (desktop) or a tab bar (phones). */
+function StudioTabs({ orientation, onSearch }: { orientation: "rail" | "bar"; onSearch?: () => void }) {
+  const { panel, navigate } = useBuilder();
+  const current = tabOf(panel);
+  const rail = orientation === "rail";
+  return (
+    <nav
+      aria-label={tr("أجزاء الاستوديو")}
+      className={cn(rail ? "flex w-[4.5rem] shrink-0 flex-col items-center gap-1 py-3" : "flex items-stretch justify-around")}
+    >
+      {rail && onSearch && (
+        <button
+          type="button"
+          onClick={onSearch}
+          aria-label={tr("ابحث في الإعدادات")}
+          title={tr("ابحث في الإعدادات (Ctrl+K)")}
+          className="apple-press mb-2 grid size-11 place-items-center rounded-[14px] bg-card text-foreground/70 shadow-[0_1px_2px_rgba(0,0,0,0.06)] hover:text-foreground"
+        >
+          <Search className="size-[18px]" />
+        </button>
+      )}
+      {STUDIO_TABS.map((t) => {
+        const active = current === t.id;
+        return (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => navigate(t.root)}
+            aria-current={active ? "page" : undefined}
+            title={t.hint}
+            className={cn(
+              "apple-press group flex flex-col items-center gap-1 text-[11px] leading-none transition-colors",
+              rail ? "w-full py-1.5" : "min-w-0 flex-1 py-1.5",
+              active ? "font-semibold text-primary" : "text-foreground/60 hover:text-foreground",
+            )}
+          >
+            <span
+              className={cn(
+                "grid place-items-center rounded-[12px] transition-colors",
+                rail ? "h-9 w-12" : "h-7 w-12",
+                active ? "bg-primary/12" : "group-hover:bg-foreground/6",
+              )}
+            >
+              <t.icon className="size-[19px]" strokeWidth={active ? 2.3 : 1.9} />
+            </span>
+            {t.label}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
 const DESKTOP = "(min-width: 1024px)";
 /** One layout at a time — two would mount two canvases fighting over one iframe ref. */
 function useIsDesktop() {
@@ -58,7 +113,7 @@ function useIsDesktop() {
 }
 
 /** Phone & small tablets: settings full screen; the store opens in a sheet. */
-function CompactStudio() {
+function CompactStudio({ setSearchOpen }: { setSearchOpen: (v: boolean) => void }) {
   const { panel, editMode, setEditMode } = useBuilder();
   const [previewOpen, setPreviewOpen] = useState(false);
 
@@ -79,13 +134,23 @@ function CompactStudio() {
           <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
           {tr("لوحة التحكم")}
         </Link>
-        <SaveStatus compact />
+        <div className="flex items-center gap-1">
+          <SaveStatus compact />
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label={tr("ابحث في الإعدادات")}
+            className="apple-press grid size-9 place-items-center rounded-full text-foreground/70 hover:bg-foreground/6"
+          >
+            <Search className="size-[18px]" />
+          </button>
+        </div>
       </header>
 
       <StudioNavigator bottomInset />
 
-      {/* Floating toolbar (Liquid Glass) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-4 pb-[max(env(safe-area-inset-bottom),16px)]">
+      {/* Floating toolbar (Liquid Glass) over the tab bar */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),8px)+58px)] flex justify-center px-4">
         <div className="apple-glass pointer-events-auto flex items-center gap-1.5 rounded-full p-1.5">
           <button type="button" className={cn(appleButton.tinted, "h-10 bg-transparent text-primary")} onClick={() => setPreviewOpen(true)}>
             <Eye className="size-4" />
@@ -93,6 +158,10 @@ function CompactStudio() {
           </button>
           <PublishControl className="h-10" />
         </div>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 border-t-[0.5px] border-border bg-background/95 px-2 pt-1 pb-[max(env(safe-area-inset-bottom),8px)] backdrop-blur-xl">
+        <StudioTabs orientation="bar" />
       </div>
 
       <AnimatePresence>
@@ -150,6 +219,7 @@ function CompactStudio() {
 export default function BuilderShell() {
   const { editingPopup, storeId, coupons, theme } = useBuilder();
   const desktop = useIsDesktop();
+  const [searchOpen, setSearchOpen] = useState(false);
   useShortcuts();
 
   return (
@@ -159,15 +229,20 @@ export default function BuilderShell() {
         <div className="flex h-dvh flex-col">
           <BuilderTopBar />
           <div className="flex min-h-0 flex-1 gap-3 p-3">
-            <aside className="flex w-[24rem] shrink-0 flex-col overflow-hidden rounded-[22px] bg-(--sys-gray)/8 ring-1 ring-black/3">
-              <StudioNavigator />
+            <aside className="flex shrink-0 overflow-hidden rounded-[22px] bg-(--sys-gray)/8 ring-1 ring-black/3">
+              <StudioTabs orientation="rail" onSearch={() => setSearchOpen(true)} />
+              <div className="flex w-[23rem] flex-col overflow-hidden border-s-[0.5px] border-border bg-(--sys-gray)/4">
+                <StudioNavigator />
+              </div>
             </aside>
             <BuilderPreviewFrame />
           </div>
         </div>
       ) : (
-        <CompactStudio />
+        <CompactStudio setSearchOpen={setSearchOpen} />
       )}
+
+      <StudioSearch open={searchOpen} onOpenChange={setSearchOpen} />
 
       {editingPopup && (
         <PopupEditorDialog

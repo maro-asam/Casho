@@ -10,6 +10,7 @@ import type { SectionContentMap, ThemeLayout, ThemePresetId, ThemeSections, Them
 import { DiscardStudioDraftAction, PublishStudioDraftAction, StepStudioHistoryAction } from "@/actions/studio/studio.actions";
 import type { EditorCoupon, EditorPopup } from "./popups/popup-editor";
 import { isPanelId, type PanelId } from "./panel-ids";
+import { parentOf } from "./studio-tabs";
 import { regionLabel, regionTarget } from "./section-meta";
 import { tr, trv } from "@/lib/i18n/dashboard";
 
@@ -172,7 +173,8 @@ export function BuilderProvider({ children, initialDevice = "desktop", ...data }
     [pathname, router, searchParams],
   );
 
-  const back = useCallback(() => (section ? navigate(panel) : navigate("home")), [navigate, panel, section]);
+  // One level under a tab at most: back goes to the tab's own screen.
+  const back = useCallback(() => navigate(panel === "sections" ? "home" : parentOf(panel)), [navigate, panel]);
 
   const reloadPreview = useCallback(() => {
     setPreviewKey((k) => k + 1);

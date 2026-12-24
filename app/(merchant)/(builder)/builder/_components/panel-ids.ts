@@ -3,6 +3,8 @@
 
 export const PANEL_IDS = [
   "home",
+  "design",
+  "sales",
   "theme",
   "features",
   "colors",
