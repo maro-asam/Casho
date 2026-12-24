@@ -1,0 +1,204 @@
+import { BookOpen, ClipboardPlus, Coffee, Gamepad2, Gift, PenLine, type LucideIcon } from "lucide-react";
+import type { SectionKey, ThemeLayout, ThemePresetId } from "@/types/store-theme.types";
+import { tr } from "@/lib/i18n/dashboard";
+import { SECTION_META } from "./section-meta";
+
+/**
+ * What each theme has that the others don't, in one place: its own switches
+ * (`ThemeLayout` booleans), its own home sections (read from `SECTION_META`'s
+ * `themes`) and how to get the most out of it. The Studio's «مميزات الثيم»
+ * screen, its home card and the theme picker all read this, so a new theme
+ * only adds its entry here.
+ */
+
+type BoolLayoutKey = { [K in keyof ThemeLayout]-?: NonNullable<ThemeLayout[K]> extends boolean ? K : never }[keyof ThemeLayout];
+
+export type ThemeSwitch = {
+  key: BoolLayoutKey;
+  icon: LucideIcon;
+  tint: string;
+  label: string;
+  description: string;
+  /** When to turn it off. */
+  footer: string;
+  /** Value when the merchant never touched it. */
+  defaultOn: boolean;
+};
+
+export type ThemeTip = { title: string; body: string; href?: string; hrefLabel?: string };
+
+type Entry = { switches?: () => ThemeSwitch[]; tips?: () => ThemeTip[] };
+
+const PRODUCT_DETAILS = () => tr("المنتجات ← تعديل المنتج ← «خصائص مخصصة»");
+
+const giftNote = (defaultOn: boolean): ThemeSwitch => ({
+  key: "giftNote",
+  icon: Gift,
+  tint: "bg-(--sys-red)",
+  label: tr("كارت إهداء مع الهدية"),
+  description: tr("خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري)."),
+  footer: tr("العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت."),
+  defaultOn,
+});
+
+const FEATURES: Partial<Record<ThemePresetId, Entry>> = {
+  medical: {
+    switches: () => [
+      {
+        key: "pharmacy",
+        icon: ClipboardPlus,
+        tint: "bg-(--sys-teal)",
+        label: tr("مميزات الصيدلية"),
+        description: tr("الروشتة على واتساب، اسأل الصيدلي، وتنبيه الاستشارة الطبية."),
+        footer: tr("اقفلها لو متجرك مش صيدلية: الشكل زي ما هو، وزراير الروشتة بتبقى «كلّمنا واتساب»."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [{ title: tr("حط رقم واتساب"), body: tr("الروشتة وسؤال الصيدلي بيروحوا على رقم الواتساب بتاع المتجر."), href: "/settings", hrefLabel: tr("الإعدادات") }],
+  },
+  gym: {
+    tips: () => [
+      {
+        title: tr("بيتغيّر لوحده حسب منتجاتك"),
+        body: tr("النكهات وحاسبة البروتين بيظهروا بس لو أسامي منتجاتك أو أقسامك فيها مكملات (بروتين، كرياتين…). غير كده الثيم بيفضل عام."),
+      },
+    ],
+  },
+  market: {
+    tips: () => [{ title: tr("قائمة المشتريات"), body: tr("العميل بيكتب اللي محتاجه وبيتبعتلك على واتساب، حتى لو المنتج مش متضاف على المتجر.") }],
+  },
+  arena: {
+    switches: () => [
+      {
+        key: "playerId",
+        icon: Gamepad2,
+        tint: "bg-(--sys-indigo)",
+        label: tr("معرّف اللاعب"),
+        description: tr("صفحة اللعبة بتطلب معرّف اللاعب (ID) واسمه، ويظهرولك في الطلب."),
+        footer: tr("اقفلها لو بتبيع أكواد أو كروت هدايا مش محتاجة حساب: الطلب بيتأكد من غير خانة المعرّف."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [
+      { title: tr("كل لعبة قسم"), body: tr("اعمل قسم لكل لعبة بصورتها، وكل باقة شحن منتج جواه. كارت اللعبة بيكتب «يبدأ من» أرخص باقة."), href: "/categories", hrefLabel: tr("التصنيفات") },
+    ],
+  },
+  bunn: {
+    switches: () => [
+      {
+        key: "grind",
+        icon: Coffee,
+        tint: "bg-(--sys-orange)",
+        label: tr("اختيار الطحنة"),
+        description: tr("البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب."),
+        footer: tr("اقفلها لو بتبيع البن مطحون جاهز: صفحة البن هتطلب من غير الطحنة."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [
+      {
+        title: tr("كارت البن بيتملى من بيانات منتجك"),
+        body: tr("اكتب في {0}: المنشأ، المعالجة، التحميص، النكهات، الوزن. هيظهروا على الكارت ومقياس التحميص وخريطة المنشأ.", PRODUCT_DETAILS()),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+    ],
+  },
+  marsam: {
+    switches: () => [
+      {
+        key: "brief",
+        icon: PenLine,
+        tint: "bg-(--sys-indigo)",
+        label: tr("البريف مع الطلب"),
+        description: tr("العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب."),
+        footer: tr("بيظهر في الخدمات بس: المنتجات اللي في خصائصها «مدة التسليم» أو «التعديلات» أو «المقترحات»."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [
+      {
+        title: tr("خلّي المنتج خدمة"),
+        body: tr("اكتب في {0}: مدة التسليم، التعديلات، المقترحات، الملفات. المنتج هيظهر كخدمة بمدتها وعدد تعديلاتها.", PRODUCT_DETAILS()),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+    ],
+  },
+  hendam: {
+    tips: () => [
+      {
+        title: tr("جدول المقاسات بيظهر لوحده"),
+        body: tr("لو مقاسات منتجاتك حروف (S، M، L…) أو أرقام جزم، صفحة المنتج بتعرض جدول مقاسات بالمقاسات اللي عندك بس."),
+      },
+    ],
+  },
+  farha: {
+    switches: () => [giftNote(true)],
+    tips: () => [
+      { title: tr("المناسبات الجاية"), body: tr("سمّي قسم باسم المناسبة (عيد الأم، عيد الحب، رمضان…) وكارت المناسبة هيودّي عليه."), href: "/categories", hrefLabel: tr("التصنيفات") },
+    ],
+  },
+  mawj: { switches: () => [giftNote(false)] },
+  nesma: {
+    tips: () => [{ title: tr("صورك بتظهر كاملة"), body: tr("صمّم البانرات وصور الأقسام والكلام جواها: الثيم بيعرضها بمقاسها من غير قص."), href: "/banners", hrefLabel: tr("البانرز") }],
+  },
+  beit: {
+    tips: () => [
+      {
+        title: tr("كارت المقاسات"),
+        body: tr("اكتب في {0}: العرض، العمق، الارتفاع (أو الأبعاد 220×92×84)، الخامة، الضمان. صفحة المنتج هترسم القطعة بمقاساتها.", PRODUCT_DETAILS()),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+    ],
+  },
+  waraq: {
+    switches: () => [
+      {
+        key: "books",
+        icon: BookOpen,
+        tint: "bg-(--sys-indigo)",
+        label: tr("شكل الكتب"),
+        description: tr("الكتاب يظهر بغلاف وكعب واسم المؤلف، وفي صفحته كارت فيه دار النشر وعدد الصفحات والطبعة."),
+        footer: tr("بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [
+      {
+        title: tr("خلّي المنتج كتاب"),
+        body: tr("اكتب في {0}: المؤلف، دار النشر، عدد الصفحات، ISBN. المنتج هيظهر كتاب بغلاف واسم المؤلف.", PRODUCT_DETAILS()),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+    ],
+  },
+};
+
+export function themeSwitches(id: ThemePresetId): ThemeSwitch[] {
+  return FEATURES[id]?.switches?.() ?? [];
+}
+
+export function themeTips(id: ThemePresetId): ThemeTip[] {
+  return FEATURES[id]?.tips?.() ?? [];
+}
+
+/** Home sections only this theme (or a few) offers. */
+export function themeSections(id: ThemePresetId): SectionKey[] {
+  return (Object.keys(SECTION_META) as SectionKey[]).filter((k) => SECTION_META[k].themes?.includes(id));
+}
+
+/** Switches + sections: what the picker and the home card count. */
+export function themeFeatureCount(id: ThemePresetId) {
+  return themeSwitches(id).length + themeSections(id).length;
+}
+
+export function hasThemeFeatures(id: ThemePresetId) {
+  return themeFeatureCount(id) > 0 || themeTips(id).length > 0;
+}
+
+export function switchValue(sw: ThemeSwitch, layout: ThemeLayout) {
+  const v = layout[sw.key];
+  return v === undefined ? sw.defaultOn : v === true;
+}

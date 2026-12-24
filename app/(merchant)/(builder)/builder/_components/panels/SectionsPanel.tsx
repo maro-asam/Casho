@@ -53,7 +53,7 @@ function useBlocks() {
   return { ...Object.fromEntries(justAdded), ...saved } as Record<string, HomeBlock>;
 }
 
-function useSections() {
+export function useSections() {
   const { storeId, theme, save, navigate } = useBuilder();
   const blocks = useBlocks();
   const home = theme.sections.home;

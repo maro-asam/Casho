@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { UpdateThemeAction } from "@/actions/settings/theme.actions";
 import { STORE_THEMES, THEME_CATEGORY_LIST, themesOpenTo, type StoreThemeId } from "@/constants/store-themes";
@@ -10,7 +10,10 @@ import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
 import { Group, PanelBody } from "../studio-ui";
 import { THEME_PREVIEWS } from "../theme-previews";
-import { tr } from "@/lib/i18n/dashboard";
+import { lazyIntl, tr } from "@/lib/i18n/dashboard";
+import { themeFeatureCount } from "../theme-features";
+
+const nf = lazyIntl.number();
 
 export default function ThemePanel() {
   const { storeId, storeSlug, theme, save, undo } = useBuilder();
@@ -87,6 +90,14 @@ export default function ThemePanel() {
                   <div className="min-w-0">
                     <p className="text-[15px] leading-5 font-semibold">{t.name}</p>
                     <p className="text-[12px] leading-[17px] text-muted-foreground">{t.description}</p>
+                    {themeFeatureCount(t.id) > 0 && (
+                      <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-(--sys-indigo)/10 px-2 py-0.5 text-[11px] font-medium text-(--sys-indigo)">
+                        <Sparkles className="size-3" />
+                        {themeFeatureCount(t.id) === 1
+                          ? tr("إضافة مش في أي ثيم تاني")
+                          : tr("{0} إضافات مش في أي ثيم تاني", nf.format(themeFeatureCount(t.id)))}
+                      </p>
+                    )}
                   </div>
                   {isActive ? (
                     <span className="flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[12px] font-medium text-primary">

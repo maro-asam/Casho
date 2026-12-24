@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ChevronLeft,
   Droplets,
   GalleryHorizontal,
   Layers,
@@ -18,6 +19,8 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useBuilder, type ReadinessItem } from "../BuilderContext";
 import { Group, NavRow, PanelBody } from "../studio-ui";
+import { SECTION_META } from "../section-meta";
+import { hasThemeFeatures, themeSections, themeSwitches } from "../theme-features";
 import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 
 const nf = lazyIntl.number();
@@ -112,6 +115,10 @@ function StoreCard() {
         </dl>
       </div>
 
+      <div className="pt-2">
+        <ThemeFeaturesCard />
+      </div>
+
       {next.length > 0 && (
         <Group title={tr("خطوات تخلّي متجرك أحسن")}>
           {next.map((item) => (
@@ -126,6 +133,32 @@ function StoreCard() {
         </Group>
       )}
     </section>
+  );
+}
+
+/** The current theme's own options, up front: they exist only in this theme, so they're easy to miss. */
+function ThemeFeaturesCard() {
+  const { theme, navigate } = useBuilder();
+  const id = theme.presetId;
+  if (!hasThemeFeatures(id)) return null;
+  const names = [...themeSwitches(id).map((s) => s.label), ...themeSections(id).map((k) => SECTION_META[k].label)];
+  return (
+    <button
+      type="button"
+      onClick={() => navigate("features")}
+      className="apple-press flex w-full items-center gap-3 rounded-[18px] bg-card p-3.5 text-start ring-1 ring-primary/15 transition-shadow hover:ring-primary/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+    >
+      <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-primary text-primary-foreground">
+        <Sparkles className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] leading-5 font-semibold">{tr("مميزات {0}", theme.presetName)}</span>
+        <span className="mt-0.5 line-clamp-2 block text-[13px] leading-[18px] text-muted-foreground">
+          {names.length ? names.join(" · ") : tr("إزاي تستفيد من الثيم ده")}
+        </span>
+      </span>
+      <ChevronLeft className="size-4 shrink-0 text-(--label-3) ltr:-scale-x-100" strokeWidth={2.4} />
+    </button>
   );
 }
 

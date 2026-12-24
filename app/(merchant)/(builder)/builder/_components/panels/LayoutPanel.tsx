@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { BookOpen, ClipboardPlus, Coffee, Gamepad2, Gift, PenLine } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { UpdateThemeLayoutAction } from "@/actions/settings/theme.actions";
 import { SegmentedButtons } from "@/components/saas-page";
 import type { ThemeLayout } from "@/types/store-theme.types";
 import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
-import { ChoiceTiles, Group, PanelBody, Row, SwitchRow } from "../studio-ui";
+import { ChoiceTiles, Group, NavRow, PanelBody, Row } from "../studio-ui";
+import { hasThemeFeatures } from "../theme-features";
 import { tr } from "@/lib/i18n/dashboard";
 
 // ─── Schematic previews ──────────────────────────────────────────────────────
@@ -144,7 +145,7 @@ function ColsPreview({ cols }: { cols: number }) {
 // ─── Panel ────────────────────────────────────────────────────────────────────
 
 export default function LayoutPanel() {
-  const { storeId, theme, save } = useBuilder();
+  const { storeId, theme, save, navigate } = useBuilder();
   const [layout, setLayout] = useState<ThemeLayout>(theme.layout);
 
   function set<K extends keyof ThemeLayout>(key: K, value: ThemeLayout[K]) {
@@ -157,81 +158,9 @@ export default function LayoutPanel() {
 
   return (
     <PanelBody>
-      {theme.presetId === "arena" && (
-        <Group title={tr("خاص بالثيم")} footer={tr("اقفلها لو بتبيع أكواد أو كروت هدايا مش محتاجة حساب: الطلب بيتأكد من غير خانة المعرّف.")}>
-          <SwitchRow
-            icon={Gamepad2}
-            tint="bg-(--sys-indigo)"
-            label={tr("معرّف اللاعب")}
-            description={tr("صفحة اللعبة بتطلب معرّف اللاعب (ID) واسمه، ويظهرولك في الطلب.")}
-            checked={layout.playerId !== false}
-            onCheckedChange={(v) => set("playerId", v)}
-          />
-        </Group>
-      )}
-
-      {theme.presetId === "bunn" && (
-        <Group title={tr("خاص بالثيم")} footer={tr("اقفلها لو بتبيع البن مطحون جاهز: صفحة البن هتطلب من غير الطحنة.")}>
-          <SwitchRow
-            icon={Coffee}
-            tint="bg-(--sys-orange)"
-            label={tr("اختيار الطحنة")}
-            description={tr("البن الحبوب بيطلب من العميل يختار الطحنة (حبوب، إسبريسو، تركي، فلتر…)، وبتظهرلك في الطلب.")}
-            checked={layout.grind !== false}
-            onCheckedChange={(v) => set("grind", v)}
-          />
-        </Group>
-      )}
-
-      {theme.presetId === "marsam" && (
-        <Group title={tr("خاص بالثيم")} footer={tr("بيظهر في الخدمات بس: المنتجات اللي في خصائصها «مدة التسليم» أو «التعديلات» أو «المقترحات».")}>
-          <SwitchRow
-            icon={PenLine}
-            tint="bg-(--sys-indigo)"
-            label={tr("البريف مع الطلب")}
-            description={tr("العميل بيكتب اسم البراند وفكرته وهو بيطلب الخدمة (اختياري)، وبيظهرولك في الطلب.")}
-            checked={layout.brief !== false}
-            onCheckedChange={(v) => set("brief", v)}
-          />
-        </Group>
-      )}
-
-      {(theme.presetId === "farha" || theme.presetId === "mawj") && (
-        <Group title={tr("خاص بالثيم")} footer={tr("العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.")}>
-          <SwitchRow
-            icon={Gift}
-            tint="bg-(--sys-red)"
-            label={tr("كارت إهداء مع الهدية")}
-            description={tr("خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).")}
-            checked={theme.presetId === "mawj" ? layout.giftNote === true : layout.giftNote !== false}
-            onCheckedChange={(v) => set("giftNote", v)}
-          />
-        </Group>
-      )}
-
-      {theme.presetId === "waraq" && (
-        <Group title={tr("خاص بالثيم")} footer={tr("بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.")}>
-          <SwitchRow
-            icon={BookOpen}
-            tint="bg-(--sys-indigo)"
-            label={tr("شكل الكتب")}
-            description={tr("الكتاب يظهر بغلاف وكعب واسم المؤلف، وفي صفحته كارت فيه دار النشر وعدد الصفحات والطبعة.")}
-            checked={layout.books !== false}
-            onCheckedChange={(v) => set("books", v)}
-          />
-        </Group>
-      )}
-
-      {theme.presetId === "medical" && (
-        <Group title={tr("خاص بالثيم")} footer={tr("اقفلها لو متجرك مش صيدلية: الشكل زي ما هو، وزراير الروشتة بتبقى «كلّمنا واتساب».")}>
-          <SwitchRow
-            icon={ClipboardPlus}
-            tint="bg-(--sys-teal)"
-            label={tr("مميزات الصيدلية")}
-            description={tr("الروشتة على واتساب، اسأل الصيدلي، وتنبيه الاستشارة الطبية.")}
-            checked={layout.pharmacy !== false}
-            onCheckedChange={(v) => set("pharmacy", v)}
-          />
+      {hasThemeFeatures(theme.presetId) && (
+        <Group footer={tr("الزراير والأقسام اللي في {0} بس بقت في مكان واحد.", theme.presetName)}>
+          <NavRow icon={Sparkles} tint="bg-(--sys-indigo)" label={tr("مميزات {0}", theme.presetName)} onClick={() => navigate("features")} />
         </Group>
       )}
 

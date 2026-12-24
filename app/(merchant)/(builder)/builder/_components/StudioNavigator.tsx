@@ -8,6 +8,7 @@ import { SECTION_META, isSectionKey } from "./section-meta";
 import { isBlockSlot } from "@/lib/home-blocks/blocks";
 import HomePanel from "./panels/HomePanel";
 import ThemePanel from "./panels/ThemePanel";
+import FeaturesPanel from "./panels/FeaturesPanel";
 import ColorsPanel from "./panels/ColorsPanel";
 import FontsPanel from "./panels/FontsPanel";
 import LayoutPanel from "./panels/LayoutPanel";
@@ -22,6 +23,7 @@ import { isRtl, tr } from "@/lib/i18n/dashboard";
 const PANELS: Record<PanelId, React.ComponentType> = {
   home: HomePanel,
   theme: ThemePanel,
+  features: FeaturesPanel,
   colors: ColorsPanel,
   fonts: FontsPanel,
   layout: LayoutPanel,
@@ -35,6 +37,7 @@ const PANELS: Record<PanelId, React.ComponentType> = {
 export const PANEL_TITLES: Record<PanelId, string> = {
   get home() { return tr("تخصيص المتجر"); },
   get theme() { return tr("الثيم"); },
+  get features() { return tr("مميزات الثيم"); },
   get colors() { return tr("الألوان والمظهر"); },
   get fonts() { return tr("الخط واللغة"); },
   get layout() { return tr("شكل العرض"); },
@@ -45,7 +48,8 @@ export const PANEL_TITLES: Record<PanelId, string> = {
   get "social-proof"() { return tr("إشعارات الشراء"); },
 };
 
-function screenTitle(panel: PanelId, section: string | null) {
+function screenTitle(panel: PanelId, section: string | null, themeName: string) {
+  if (panel === "features") return tr("مميزات {0}", themeName);
   if (panel === "sections" && section === "library") return tr("إضافة قسم أو صورة");
   if (panel === "sections" && isSectionKey(section)) return SECTION_META[section].label;
   if (panel === "sections" && isBlockSlot(section)) return tr("صورة أو بانر");
@@ -58,7 +62,7 @@ function screenTitle(panel: PanelId, section: string | null) {
  */
 /** `bottomInset`: leave room for the floating toolbar on phones. */
 export default function StudioNavigator({ bottomInset = false }: { bottomInset?: boolean }) {
-  const { panel, section, back, revision } = useBuilder();
+  const { panel, section, back, revision, theme } = useBuilder();
   const reduceMotion = useReducedMotion();
   const depth = panel === "home" ? 0 : section ? 2 : 1;
   // Push vs. pop decides the slide direction.
@@ -96,7 +100,7 @@ export default function StudioNavigator({ bottomInset = false }: { bottomInset?:
             ) : (
               <div className="h-1" />
             )}
-            <h1 className="text-[28px] leading-[34px] font-bold ltr:tracking-[-0.02em]">{screenTitle(panel, section)}</h1>
+            <h1 className="text-[28px] leading-[34px] font-bold ltr:tracking-[-0.02em]">{screenTitle(panel, section, theme.presetName)}</h1>
           </div>
           <Panel />
         </motion.div>

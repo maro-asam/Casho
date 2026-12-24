@@ -4,6 +4,7 @@
 export const PANEL_IDS = [
   "home",
   "theme",
+  "features",
   "colors",
   "fonts",
   "layout",
