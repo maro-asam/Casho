@@ -29,6 +29,7 @@ import ApplePricing from "./_components/apple/ApplePricing";
 import AppleFAQ from "./_components/apple/AppleFAQ";
 import FinalCTA from "./_components/apple/FinalCTA";
 import SharksTeaser from "./_components/sharks/SharksTeaser";
+import { getSeasonalSettings } from "@/lib/seasonal/settings";
 
 // Cached (ISR): plan and example edits revalidate "/" right away
 // (actions/admin/admin-plans.actions.ts, actions/admin/showcase.actions.ts),
@@ -39,7 +40,7 @@ export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Page() {
-  const [allPlans, showcase] = await Promise.all([getAllActivePlans(), getPublishedShowcase()]);
+  const [allPlans, showcase, seasonal] = await Promise.all([getAllActivePlans(), getPublishedShowcase(), getSeasonalSettings()]);
   const plans: WelcomePlan[] = allPlans.map((plan) => ({
     id: plan.id,
     key: plan.key,
@@ -68,7 +69,7 @@ export default async function Page() {
   return (
     <div className="al">
       <LandingPageTracker />
-      <HeroBlueprint />
+      <HeroBlueprint snow={seasonal.christmas} />
       <PosStage />
       <Bento />
       <ThemesRail />

@@ -21,6 +21,8 @@ import { SUBSCRIPTION_META, TX_TYPE_META, fmtDate, fmtMoney, fmtNum, fmtRelative
 import { getAdminOverview } from "./_lib/overview-data";
 import { CronStatusCard, healthMeta } from "./_components/cron-status";
 import { requireAdminPage } from "@/lib/admin/page-guard";
+import { getSeasonalSettings } from "@/lib/seasonal/settings";
+import { ChristmasSwitch } from "./_components/christmas-switch";
 import { loadCronStatus } from "@/lib/cron/heartbeat";
 import { stepLabel } from "@/lib/cron/jobs";
 import { lazyIntl, numberFormat, tr } from "@/lib/i18n/dashboard";
@@ -67,7 +69,7 @@ function CardHeader({ title, href, linkLabel }: { title: string; href?: string; 
 export default async function AdminOverviewPage() {
   await requireAdminPage();
   const now = new Date();
-  const [data, cron] = await Promise.all([getAdminOverview(), loadCronStatus(now)]);
+  const [data, cron, seasonal] = await Promise.all([getAdminOverview(), loadCronStatus(now), getSeasonalSettings()]);
   const q = data.queues;
   const active = data.statusCounts.ACTIVE ?? 0;
 
@@ -275,6 +277,8 @@ export default async function AdminOverviewPage() {
       </section>
 
       {cron && <CronStatusCard status={cron} now={now} />}
+
+      <ChristmasSwitch initial={seasonal.christmas} />
 
       <div className="grid gap-6 lg:grid-cols-5">
         <section className="apple-card overflow-hidden lg:col-span-3">

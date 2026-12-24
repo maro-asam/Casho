@@ -3,6 +3,7 @@ import { ChevronLeft, Video } from "lucide-react";
 import DeltaBadge from "./DeltaBadge";
 import { formatMoney, formatNumber, percentChange } from "./format";
 import { tr } from "@/lib/i18n/dashboard";
+import { WelcomeSnowPile, WelcomeSnowToggle } from "./WelcomeSnow";
 
 type DayTotals = { revenue: number; orders: number; visits: number };
 
@@ -15,6 +16,8 @@ type Props = {
   yesterday: DayTotals | null;
   /** Set for merchants in their first days — swaps today's numbers for an onboarding call offer. */
   onboarding: { href: string; external: boolean } | null;
+  /** Christmas snow is on Casho-wide (admin switch); each merchant can still turn it off. */
+  snow?: boolean;
 };
 
 /** Change vs yesterday; two empty days read as "flat" rather than "new". */
@@ -23,7 +26,7 @@ function dayDelta(today: number, yesterday: number) {
   return percentChange(today, yesterday);
 }
 
-export default function WelcomeBanner({ greeting, storeName, quote, today, yesterday, onboarding }: Props) {
+export default function WelcomeBanner({ greeting, storeName, quote, today, yesterday, onboarding, snow = false }: Props) {
   const stats =
     today && yesterday
       ? [
@@ -34,6 +37,9 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
       : [];
 
   return (
+    // The snow cap sits on the card's top edge, outside its clipped corners.
+    <div className="relative">
+      {snow && <WelcomeSnowPile />}
     <section
       aria-label={tr("رسالة ترحيب")}
       className="apple-card relative isolate flex flex-col gap-5 overflow-hidden px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
@@ -53,6 +59,7 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
           >
             {storeName}
           </span>
+          {snow && <WelcomeSnowToggle />}
         </h2>
         <p className="mt-0.5 line-clamp-2 max-w-xl text-[14px] leading-6 text-muted-foreground lg:line-clamp-1">
           <span className="sr-only">{tr("جملة النهارده")}: </span>
@@ -92,5 +99,6 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
         </dl>
       )}
     </section>
+    </div>
   );
 }

@@ -23,6 +23,7 @@ import { getDailyQuote, getGreeting } from "./_components/overview/daily-quote";
 import { formatMoneyFromPiasters } from "@/lib/subscriptions";
 import { formatMoney, formatNumber } from "./_components/overview/format";
 import { getOverviewData } from "./_components/overview/overview-data";
+import { getSeasonalSettings } from "@/lib/seasonal/settings";
 import { lazyIntl, tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -79,7 +80,11 @@ const MerchantDashboardRoute = async () => {
     );
   }
 
-  const [data, setup] = await Promise.all([getOverviewData(store.id), isOwner ? loadStoreSetup(store.id) : null]);
+  const [data, setup, seasonal] = await Promise.all([
+    getOverviewData(store.id),
+    isOwner ? loadStoreSetup(store.id) : null,
+    getSeasonalSettings(),
+  ]);
 
   const stepDone = (id: string) => Boolean(setup?.steps.find((s) => s.id === id)?.done);
   const hasPaymentMethods = stepDone("payment");
@@ -164,6 +169,7 @@ const MerchantDashboardRoute = async () => {
         today={showSales ? data.today : null}
         yesterday={showSales ? data.yesterday : null}
         onboarding={onboarding}
+        snow={seasonal.christmas}
       />
 
       {setup && guideSubscription ? (

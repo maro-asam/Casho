@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "../../_i18n/LanguageContext";
 import { useLandingCopy } from "./copy";
+import Snowfall from "@/components/seasonal/snowfall";
 import "./hero-blueprint.css";
 
 /**
@@ -45,7 +46,8 @@ const box = (left: number, top: number, width: number, height: number, extra?: C
   ...extra,
 });
 
-export default function HeroBlueprint() {
+/** `snow`: the Christmas snow, on while the admin's seasonal switch is. */
+export default function HeroBlueprint({ snow = false }: { snow?: boolean }) {
   const c = useLandingCopy().blueprint;
   const { lang } = useLang();
   const Chevron = lang === "ar" ? ChevronLeft : ChevronRight;
@@ -53,6 +55,7 @@ export default function HeroBlueprint() {
   return (
     <section aria-labelledby="hero-title" className="al-blue hb relative isolate overflow-hidden">
       <div aria-hidden className="hb-grid" />
+      {snow && <Snowfall mode="fall" density={7000} maxFlakes={160} className="absolute inset-0 z-[1] size-full text-white" />}
       <i aria-hidden className="hb-crop is-ts" />
       <i aria-hidden className="hb-crop is-te" />
       <i aria-hidden className="hb-crop is-bs" />

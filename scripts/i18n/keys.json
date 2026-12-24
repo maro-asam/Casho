@@ -8655,6 +8655,15 @@
   "الكروت (Online Card)": [
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
+  "الكريسماس": [
+   "app/admin/_components/christmas-switch.tsx"
+  ],
+  "الكريسماس اتقفل في كاشو كلها": [
+   "app/admin/_components/christmas-switch.tsx"
+  ],
+  "الكريسماس اشتغل في كاشو": [
+   "app/admin/_components/christmas-switch.tsx"
+  ],
   "الكل": [
    "components/common/ThemeCategoryFilter.tsx",
    "lib/analytics/filters.ts",
@@ -12327,6 +12336,9 @@
   "تكلفة العميل وعائد الإعلان بيظهروا بس للحملات اللي دخلت تكلفتها تحت — مفيش تقدير. التكلفة بتتوزع بالتساوي على أيام الحملة، وبنحسب الجزء اللي جوه الفترة.": [
    "app/admin/analytics/campaigns/page.tsx"
   ],
+  "تلج نازل في الصفحة الرئيسية، وتلج بيتكوّم على كارت الترحيب في لوحة كل تاجر. التاجر يقدر يقفله عنده بس.": [
+   "app/admin/_components/christmas-switch.tsx"
+  ],
   "تلغي {0}؟": [
    "app/(merchant)/dashboard/api-keys/_components/api-keys-list.tsx"
   ],
@@ -13585,6 +13597,7 @@
    "app/(merchant)/pos/_components/CartPanel.tsx"
   ],
   "حصلت مشكلة، جرّب تاني": [
+   "app/admin/_components/christmas-switch.tsx",
    "lib/i18n/dashboard/use-switch-locale.ts"
   ],
   "حط أرقام حقيقية — الثقة بتتبني بالصدق.": [
@@ -15776,6 +15789,9 @@
   ],
   "شغّل التجديد التلقائي": [
    "app/admin/stores/[storeSlug]/page.tsx"
+  ],
+  "شغّل التلج": [
+   "app/(merchant)/dashboard/_components/overview/WelcomeSnow.tsx"
   ],
   "شغّل حساب": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
@@ -23997,6 +24013,9 @@
   "وقعت:": [
    "app/admin/_components/cron-status.tsx"
   ],
+  "وقّف التلج": [
+   "app/(merchant)/dashboard/_components/overview/WelcomeSnow.tsx"
+  ],
   "وقّف حساب": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
@@ -26940,6 +26959,7 @@
    "lib/integrations/import/errors.ts"
   ],
   "بيانات غير صحيحة": [
+   "actions/admin/seasonal.actions.ts",
    "actions/crm/customer-segments.actions.ts",
    "actions/crm/customer-tags.actions.ts"
   ],

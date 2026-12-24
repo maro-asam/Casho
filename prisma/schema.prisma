@@ -4388,3 +4388,12 @@ model LeadConversionMatch {
   @@index([status, createdAt])
   @@index([userId])
 }
+
+/// Seasonal touches across Casho (singleton row "default"; defaults until an admin saves it).
+model SeasonalSettings {
+  id          String   @id @default("default")
+  /// Christmas snow: the landing page hero and the merchant dashboard's greeting card.
+  christmas   Boolean  @default(true)
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
