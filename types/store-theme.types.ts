@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit", "waraq"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -28,6 +28,7 @@ export const THEME_CATEGORY_IDS = [
   "jewelry",
   "digital",
   "gifts",
+  "books",
 ] as const;
 
 export type ThemeCategoryId = (typeof THEME_CATEGORY_IDS)[number];
@@ -113,6 +114,11 @@ export type ThemeLayout = {
    *  `giftMessage` / `giftFrom` features (lib/orders/account-fields). Off = no
    *  card. Missing = on. */
   giftNote?: boolean;
+  /** Casho Waraq only: a product whose details give an author, a publisher or
+   *  an ISBN (lib/products/books.ts) is drawn as a book — a cover with a spine
+   *  on its card, the author under its name — and its page gets a card with
+   *  the book's facts. Off = every product is a plain product. Missing = on. */
+  books?: boolean;
 };
 
 // ─── Section Content Types ────────────────────────────────────────────────────
@@ -338,7 +344,8 @@ export type SectionKey =
   | "showProcess"
   | "showPackages"
   | "showSizeFinder"
-  | "showOccasions";
+  | "showOccasions"
+  | "showSupplyList";
 
 /**
  * Recommended default section order for new stores.
@@ -370,6 +377,7 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showPackages",
   "showSizeFinder",
   "showOccasions",
+  "showSupplyList",
 ];
 
 export type HomePageSections = {
@@ -402,6 +410,7 @@ export type HomePageSections = {
   showPackages: boolean;
   showSizeFinder: boolean;
   showOccasions: boolean;
+  showSupplyList: boolean;
   /** Render order (sections and `block:<id>` slots) — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: HomeSlot[];
 };

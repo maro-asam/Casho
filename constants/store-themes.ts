@@ -36,6 +36,7 @@ export const THEME_CATEGORIES: Record<ThemeCategoryId, { label: string; descript
   jewelry: { get label() { return tr("مجوهرات وإكسسوارات"); }, get description() { return tr("دهب، فضة، إكسسوارات، ساعات، وهدايا"); } },
   digital: { get label() { return tr("ألعاب وشحن رقمي"); }, get description() { return tr("شحن ألعاب، بطاقات رقمية، اشتراكات، وخدمات أونلاين"); } },
   gifts: { get label() { return tr("هدايا ومناسبات"); }, get description() { return tr("بوكسات هدايا، ورد، شوكولاتة، وهدايا المناسبات"); } },
+  books: { get label() { return tr("مكتبات وأدوات مكتبية"); }, get description() { return tr("كتب، أدوات مكتبية ومدرسية، ورق، وألوان"); } },
 };
 
 export const THEME_CATEGORY_LIST = THEME_CATEGORY_IDS.map((id) => ({ id, ...THEME_CATEGORIES[id] }));
@@ -79,6 +80,7 @@ const DEFAULT_HOME_SECTIONS = {
   showPackages: false,
   showSizeFinder: false,
   showOccasions: false,
+  showSupplyList: false,
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1729,6 +1731,109 @@ export const THEME_PRESETS: Record<ThemePresetId, ThemePreset> = {
           "showFeaturedProducts",
           "showHeroBanner",
           "showBestSellers",
+          "showLatestProducts",
+          "showCollections",
+          "showWhyChooseUs",
+          "showSocialProof",
+          "showTestimonials",
+          "showUrgency",
+          "showAboutBrand",
+          "showRichText",
+          "showNewsletter",
+        ],
+      },
+    },
+  },
+
+  // ── 20. Casho Waraq (stationery & bookshops · the desk) ────────────────
+  // Stationery shops, bookshops and school suppliers as the desk itself: the
+  // hero is an open spiral notebook (the banner taped on one page, its words
+  // on the ruled one), categories are sticky notes, cards are index cards and
+  // titles get a highlighter stroke. Copy stays neutral, so it fits any store.
+  // Optional extras: books drawn as books with a facts card (layout.books, read
+  // from the product's own details — lib/products/books.ts) and the
+  // «جهّز طلبك» ready list (showSupplyList). Adaptive. See waraq/DESIGN.md.
+  waraq: {
+    id: "waraq",
+    get name() { return tr("كاشو ورق"); },
+    get description() { return tr("ثيم للمكتبات ومحلات الأدوات المكتبية، وينفع لأي مجال: الواجهة كشكول مفتوح بسلك وبانرك متلزّق على صفحته، الأقسام ورق ملاحظات ملوّن، الكروت كروت مسطّرة، والعناوين عليها خط هايلايتر. واختياري: الكتب تظهر بغلاف وكارت بياناتها، وقايمة «جهّز طلبك» تضيف من كل قسم حاجة بضغطة. فاتح وغامق."); },
+    colorScheme: "light",
+    adaptive: true,
+    categories: ["books", "general", "digital"],
+    tokens: {
+      primary: "#23367a",
+      primaryForeground: "#fbf8f1",
+      secondary: "#f1ead9",
+      secondaryForeground: "#1b2540",
+      background: "#fbf8f1",
+      foreground: "#1b2540",
+      surface: "#ffffff",
+      surfaceForeground: "#1b2540",
+      card: "#fffdf8",
+      cardForeground: "#1b2540",
+      muted: "#f2ede1",
+      mutedForeground: "#5d6275",
+      border: "#e3dccb",
+      accent: "#d9412b",
+      accentForeground: "#ffffff",
+      heroOverlay: "linear-gradient(to top, rgba(27,37,64,.55), rgba(27,37,64,0) 60%)",
+      radius: "0.5rem",
+      shadowSm: "0 1px 2px rgba(27,37,64,0.08)",
+      shadowMd: "0 12px 28px -14px rgba(27,37,64,0.25)",
+      shadowLg: "0 28px 60px -28px rgba(27,37,64,0.35)",
+      glowPrimary: "0 14px 30px -14px rgba(35,54,122,0.45)",
+    },
+    darkTokens: {
+      primary: "#f2cf5b",
+      primaryForeground: "#121722",
+      secondary: "#1b2130",
+      secondaryForeground: "#ece6d6",
+      background: "#121722",
+      foreground: "#ece6d6",
+      surface: "#181e2b",
+      surfaceForeground: "#ece6d6",
+      card: "#1a2030",
+      cardForeground: "#ece6d6",
+      muted: "#191f2c",
+      mutedForeground: "#a7a596",
+      border: "#2c3446",
+      accent: "#ff7a5c",
+      accentForeground: "#121722",
+      shadowSm: "0 1px 2px rgba(0,0,0,0.5)",
+      shadowMd: "0 12px 28px -14px rgba(0,0,0,0.7)",
+      shadowLg: "0 28px 60px -28px rgba(0,0,0,0.85)",
+      glowPrimary: "0 14px 30px -14px rgba(242,207,91,0.3)",
+    },
+    layout: {
+      navbar: "default",
+      // The open notebook.
+      heroStyle: "fullscreen",
+      productCardStyle: "default",
+      // Sticky notes.
+      categoryCardStyle: "square",
+      desktopGridCols: 4,
+      density: "default",
+      animations: "subtle",
+      buttonStyle: "rounded",
+      imageAspectRatio: "square",
+      books: true,
+    },
+    sections: {
+      home: {
+        ...DEFAULT_HOME_SECTIONS,
+        showOfferStrip: true,
+        showBestSellers: true,
+        showWhyChooseUs: true,
+        showNewsletter: true,
+        showSupplyList: true,
+        sectionOrder: [
+          "showHero",
+          "showCategories",
+          "showOfferStrip",
+          "showFeaturedProducts",
+          "showSupplyList",
+          "showBestSellers",
+          "showHeroBanner",
           "showLatestProducts",
           "showCollections",
           "showWhyChooseUs",

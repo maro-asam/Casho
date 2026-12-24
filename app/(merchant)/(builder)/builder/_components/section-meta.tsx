@@ -8,6 +8,7 @@ import {
   Calculator,
   CalendarHeart,
   ListChecks,
+  ListTodo,
   Clock,
   Focus,
   FolderOpen,
@@ -235,6 +236,14 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("أقرب ٤ مناسبات بمواعيدها الحقيقية وفاضل عليها كام يوم، وكل مناسبة بتودّي على قسمها لو عندك قسم باسمها."); },
     group: "sales",
     themes: ["farha"],
+  },
+  showSupplyList: {
+    icon: ListTodo,
+    tint: "bg-(--sys-orange)",
+    get label() { return tr("جهّز طلبك"); },
+    get description() { return tr("قايمة فيها حاجة من كل قسم، والعميل يعلّم على اللي محتاجه ويضيفه كله للسلة بضغطة. بتتملى لوحدها من منتجاتك."); },
+    group: "sales",
+    themes: ["waraq"],
   },
 };
 
@@ -536,6 +545,23 @@ function thumb(id: SectionKey) {
               <div className="grid flex-1 place-items-center text-[7px] font-bold text-[#3b1426]">{d}</div>
             </div>
           ))}
+        </div>
+      );
+    case "showSupplyList":
+      return (
+        <div className="flex h-full gap-1.5 rounded-[6px] bg-[#fbf8f1] p-1.5 ring-1 ring-[#e3dccb]">
+          <div className="flex flex-1 flex-col justify-center gap-1 border-s border-[#d9412b]/60 ps-1.5">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex items-center gap-1">
+                <div className={cn("size-1.5 rounded-[2px] border border-[#23367a]", i !== 1 && "bg-[#23367a]")} />
+                <div className="h-0.5 flex-1 rounded-full bg-[#1b2540]/30" />
+              </div>
+            ))}
+          </div>
+          <div className="flex w-1/3 flex-col justify-end gap-1">
+            <div className="h-0.5 w-2/3 rounded-full bg-[#1b2540]/40" />
+            <div className="h-2 rounded-[3px] bg-[#23367a]" />
+          </div>
         </div>
       );
     case "showRichText":

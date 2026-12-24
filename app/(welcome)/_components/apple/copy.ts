@@ -290,6 +290,7 @@ const ar = {
       { id: "farha", name: "كاشو فَرحة", note: "علب هدايا وكارت إهداء. محلات الهدايا." },
       { id: "nesma", name: "كاشو نَسمة", note: "بانراتك زي ما صممتها. لأي مجال." },
       { id: "beit", name: "كاشو بيت", note: "أوضة كاملة وقطعها بأسعارها. محلات الأثاث." },
+      { id: "waraq", name: "كاشو ورق", note: "كشكول مفتوح وورق ملاحظات. المكتبات وأي مجال." },
     ],
   },
   showcase: {
@@ -635,6 +636,7 @@ const en: LandingCopy = {
       { id: "farha", name: "Casho Farha", note: "Wrapped boxes and gift cards. Gift shops." },
       { id: "nesma", name: "Casho Nesma", note: "Your banners exactly as designed. Any field." },
       { id: "beit", name: "Casho Beit", note: "A whole room, its pieces priced. Furniture stores." },
+      { id: "waraq", name: "Casho Waraq", note: "An open notebook and sticky notes. Stationers, and any field." },
     ],
   },
   showcase: {

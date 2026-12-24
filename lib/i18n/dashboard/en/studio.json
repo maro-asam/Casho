@@ -279,5 +279,10 @@
  "أقرب ٤ مناسبات بمواعيدها الحقيقية وفاضل عليها كام يوم، وكل مناسبة بتودّي على قسمها لو عندك قسم باسمها.": "The next 4 occasions with their real dates and how many days are left; each one links to its section if you have one by that name.",
  "العميل بيكتب لمين الهدية والرسالة ومن مين، وبتظهرلك في الطلب عشان تكتبها على الكارت.": "Shoppers write who the gift is for, the message and who it's from; you see it on the order so you can write the card.",
  "كارت إهداء مع الهدية": "Gift card with the gift",
- "خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).": "A field on the product page where shoppers write the card's message (optional)."
+ "خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).": "A field on the product page where shoppers write the card's message (optional).",
+ "جهّز طلبك": "Build your order",
+ "قايمة فيها حاجة من كل قسم، والعميل يعلّم على اللي محتاجه ويضيفه كله للسلة بضغطة. بتتملى لوحدها من منتجاتك.": "A list with one thing from each category; the shopper ticks what they need and adds it all to the cart in one tap. It fills itself from your products.",
+ "بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.": "Only applies to products whose details include \"المؤلف\" (author), \"دار النشر\" (publisher) or \"ISBN\"; every other product stays as it is.",
+ "شكل الكتب": "Book look",
+ "الكتاب يظهر بغلاف وكعب واسم المؤلف، وفي صفحته كارت فيه دار النشر وعدد الصفحات والطبعة.": "Books show as a cover with a spine and the author's name, and their page gets a card with the publisher, pages and edition."
 }

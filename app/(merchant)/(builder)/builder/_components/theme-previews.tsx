@@ -653,6 +653,51 @@ function BeitThemePreview() {
   );
 }
 
+// ─── 20. Casho Waraq ──────────────────────────────────────────────
+function WaraqThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#fbf8f1]">
+      <div className="flex items-center justify-between border-b-2 border-double border-[#d9412b]/50 px-2.5 py-1.5">
+        <div className="h-1.5 w-7 rounded-full bg-[#23367a]" />
+        <div className="flex gap-1">
+          <div className="h-1 w-4 rounded-full bg-[#1b2540]/30" />
+          <div className="h-1 w-4 rounded-full bg-[#1b2540]/30" />
+        </div>
+      </div>
+      <div className="relative mx-2.5 mt-1.5 grid h-12 grid-cols-2 rounded-[3px] bg-white shadow-sm ring-1 ring-[#e3dccb]">
+        <div className="flex flex-col justify-center gap-1 border-e border-[#e3dccb] bg-[repeating-linear-gradient(#fff_0_5px,#dfe6f3_5px_6px)] ps-3">
+          <div className="h-1.5 w-3/4 rounded-full bg-[#1b2540]" />
+          <div className="h-1 w-1/2 rounded-full bg-[#f2cf5b]" />
+          <div className="mt-0.5 h-2 w-8 rounded-[3px] bg-[#23367a]" />
+        </div>
+        <div className="relative p-1.5">
+          <div className="h-full rounded-[2px] bg-[#d7e0ef]" />
+          <div className="absolute -top-0.5 start-3 h-1.5 w-4 -rotate-6 bg-[#f2cf5b]/80" />
+        </div>
+        <div className="absolute inset-y-1 start-1/2 flex -translate-x-1/2 flex-col justify-between">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-0.5 w-2 rounded-full bg-[#9aa0ae]" />
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-2">
+        {["#fde68a", "#bfdbfe", "#fecaca", "#bbf7d0"].map((c, i) => (
+          <div key={c} className="aspect-square rounded-[2px] shadow-sm" style={{ background: c, rotate: `${[-3, 2, -1.5, 3][i]}deg` }} />
+        ))}
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-1.5 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-[3px] border-t-2 border-[#d9412b]/70 bg-white p-0.5 ring-1 ring-[#e3dccb]">
+            <div className="aspect-square rounded-[2px] bg-[#f2ede1]" />
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#1b2540]/40" />
+            <div className="mt-0.5 h-0.5 w-1/3 rounded-full bg-[#23367a]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -675,4 +720,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   nesma: NesmaThemePreview,
   mawj: MawjThemePreview,
   beit: BeitThemePreview,
+  waraq: WaraqThemePreview,
 };

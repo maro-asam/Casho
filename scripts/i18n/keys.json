@@ -8652,6 +8652,9 @@
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
    "app/(merchant)/pos/returns/page.tsx"
   ],
+  "الكتاب يظهر بغلاف وكعب واسم المؤلف، وفي صفحته كارت فيه دار النشر وعدد الصفحات والطبعة.": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "الكروت (Online Card)": [
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
@@ -11070,6 +11073,9 @@
   "بيدير الفرع: الطلبات والمنتجات والمخزون والكاشير والتقارير. مش بيدير الفريق ولا الإعدادات.": [
    "app/(merchant)/dashboard/team/_components/access-editor.tsx"
   ],
+  "بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "بيشتغل في الخلفية": [
    "app/(merchant)/dashboard/integrations/_import/import-ui.tsx"
   ],
@@ -12775,6 +12781,9 @@
   "ثيم للمصممين والاستوديوهات والمنتجات الرقمية، وينفع لأي متجر: المتجر كأنه ملف تصميم — كانفاس منقّط ومساطر، كل منتج فريم باسمه وسعره في بادج المقاس، تحديد بمقابض ومؤشرات متعاونين. صفحة المنتج لوحة خصائص فيها مدة التسليم والتعديلات والملفات من خصائص المنتج، والخدمات بتطلب البريف مع الطلب. مقارنة باقات، وخطوات شغل بمسار قلم. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
+  "ثيم للمكتبات ومحلات الأدوات المكتبية، وينفع لأي مجال: الواجهة كشكول مفتوح بسلك وبانرك متلزّق على صفحته، الأقسام ورق ملاحظات ملوّن، الكروت كروت مسطّرة، والعناوين عليها خط هايلايتر. واختياري: الكتب تظهر بغلاف وكارت بياناتها، وقايمة «جهّز طلبك» تضيف من كل قسم حاجة بضغطة. فاتح وغامق.": [
+   "constants/store-themes.ts"
+  ],
   "ثيم لمحلات الهدايا: ورق تغليف وشريطة ستان بلون براندك بتربط الصفحة، الواجهة علبة هدية متغلفة بفيونكة، السعر على تيكيت هدية، المناسبات الجاية بمواعيدها الحقيقية، مساعد يختار الهدية بالميزانية والنوع، كارت إهداء برسالة مع كل هدية، وقايمة أمنيات تتبعت لحد يهاديك. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
@@ -13126,6 +13135,9 @@
   "جهّز طرق الدفع": [
    "lib/sales/call-list.ts",
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
+  ],
+  "جهّز طلبك": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "جهّز عرض": [
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
@@ -15819,6 +15831,9 @@
    "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/HomePanel.tsx"
   ],
+  "شكل الكتب": [
+   "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
   "شكل المنتج في المتجر تقريبًا.": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
@@ -18081,6 +18096,9 @@
   "قايمة المشتريات": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
+  "قايمة فيها حاجة من كل قسم، والعميل يعلّم على اللي محتاجه ويضيفه كله للسلة بضغطة. بتتملى لوحدها من منتجاتك.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "قبل": [
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx"
@@ -18383,6 +18401,9 @@
   "كاشو هيعمل البوليصة على حسابك في {0} ويجيب حالة الشحنة منهم لوحده.": [
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
   ],
+  "كاشو ورق": [
+   "constants/store-themes.ts"
+  ],
   "كاشير (أونلاين)": [
    "app/(merchant)/dashboard/orders/_components/order-meta.ts"
   ],
@@ -18406,6 +18427,9 @@
   ],
   "كتابة وصف المنتجات": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "كتب، أدوات مكتبية ومدرسية، ورق، وألوان": [
+   "constants/store-themes.ts"
   ],
   "كتبها العميل": [
    "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
@@ -22176,6 +22200,9 @@
   "مكان": [
    "app/admin/sales/_components/sales-dialogs.tsx",
    "app/admin/sales/campaign/page.tsx"
+  ],
+  "مكتبات وأدوات مكتبية": [
+   "constants/store-themes.ts"
   ],
   "مكتمل": [
    "app/admin/_lib/format.ts"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardPlus, Coffee, Gamepad2, Gift, PenLine } from "lucide-react";
+import { BookOpen, ClipboardPlus, Coffee, Gamepad2, Gift, PenLine } from "lucide-react";
 import { UpdateThemeLayoutAction } from "@/actions/settings/theme.actions";
 import { SegmentedButtons } from "@/components/saas-page";
 import type { ThemeLayout } from "@/types/store-theme.types";
@@ -205,6 +205,19 @@ export default function LayoutPanel() {
             description={tr("خانة في صفحة المنتج يكتب فيها العميل رسالة الكارت (اختياري).")}
             checked={theme.presetId === "mawj" ? layout.giftNote === true : layout.giftNote !== false}
             onCheckedChange={(v) => set("giftNote", v)}
+          />
+        </Group>
+      )}
+
+      {theme.presetId === "waraq" && (
+        <Group title={tr("خاص بالثيم")} footer={tr("بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.")}>
+          <SwitchRow
+            icon={BookOpen}
+            tint="bg-(--sys-indigo)"
+            label={tr("شكل الكتب")}
+            description={tr("الكتاب يظهر بغلاف وكعب واسم المؤلف، وفي صفحته كارت فيه دار النشر وعدد الصفحات والطبعة.")}
+            checked={layout.books !== false}
+            onCheckedChange={(v) => set("books", v)}
           />
         </Group>
       )}

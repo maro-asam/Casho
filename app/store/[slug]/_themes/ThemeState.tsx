@@ -178,6 +178,15 @@ import {
   BeitPageSkeleton,
   BeitProductSkeleton,
 } from "./beit/states";
+import {
+  WaraqCategoriesSkeleton,
+  WaraqGridPageSkeleton,
+  WaraqHomeSkeleton,
+  WaraqListingSkeleton,
+  WaraqNotFound,
+  WaraqPageSkeleton,
+  WaraqProductSkeleton,
+} from "./waraq/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -353,6 +362,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: BeitCategoriesSkeleton,
     grid: BeitGridPageSkeleton,
     "not-found": BeitNotFound,
+  },
+  waraq: {
+    home: WaraqHomeSkeleton,
+    listing: WaraqListingSkeleton,
+    product: WaraqProductSkeleton,
+    page: WaraqPageSkeleton,
+    categories: WaraqCategoriesSkeleton,
+    grid: WaraqGridPageSkeleton,
+    "not-found": WaraqNotFound,
   },
 };
 
