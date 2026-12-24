@@ -94,7 +94,8 @@ async function writeCell(pool, col, id, before, after) {
 /** What the bucket holds at `key`: null, or { bytes, sha256 } from its metadata. */
 async function headObject(bucket, key) {
   const res = await retry(async () => {
-    const r = await fetch(bucket.sign("HEAD", key), { method: "HEAD", signal: AbortSignal.timeout(30_000) });
+    // identity: R2 gzips some types (SVG) on the fly and then drops content-length.
+    const r = await fetch(bucket.sign("HEAD", key), { method: "HEAD", headers: { "accept-encoding": "identity" }, signal: AbortSignal.timeout(30_000) });
     if (r.status >= 500) throw new Error(`R2 HEAD ${r.status}`);
     return r;
   });
@@ -104,9 +105,12 @@ async function headObject(bucket, key) {
 }
 
 async function readObject(bucket, key) {
-  const res = await fetch(bucket.sign("GET", key), { signal: AbortSignal.timeout(120_000) });
-  if (!res.ok) throw new Error(`R2 GET ${res.status}`);
-  return Buffer.from(await res.arrayBuffer());
+  return retry(async () => {
+    const res = await fetch(bucket.sign("GET", key), { headers: { "accept-encoding": "identity" }, signal: AbortSignal.timeout(120_000) });
+    if (res.status === 404) throw Object.assign(new Error("R2 GET 404"), { permanent: true });
+    if (!res.ok) throw new Error(`R2 GET ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  });
 }
 
 // ─── Commands ────────────────────────────────────────────────────────────────

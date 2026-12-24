@@ -13,7 +13,7 @@
 //               of the folder (external drive…) too.
 //
 //   node scripts/media/backup-cloudinary.mjs inventory [--dir media-backup]
-//   node scripts/media/backup-cloudinary.mjs download [--concurrency 4]
+//   node scripts/media/backup-cloudinary.mjs download [--concurrency 4] [--timeout 120]  (seconds per file)
 //   node scripts/media/backup-cloudinary.mjs check
 //
 // Needs NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET (env or .env).
@@ -85,6 +85,8 @@ async function download() {
   const queue = inv.resources.filter((r) => !done.has(resourceId(r.resource_type, r.public_id) + `@${r.type}`));
   console.log(`${inv.resources.length} in the inventory, ${done.size} already saved, ${queue.length} to go.`);
 
+  // Seconds one file may take; raise it on a slow line for the big videos.
+  const timeoutMs = Math.max(30, Number(option(args, "timeout", "120")) || 120) * 1000;
   let saved = 0;
   let failed = 0;
   let bytes = 0;
@@ -101,7 +103,7 @@ async function download() {
       if (r.type !== "upload") throw Object.assign(new Error(`${r.type} file: needs a signed link`), { permanent: true });
 
       const body = await retry(async () => {
-        const res = await fetch(c.download(r.secure_url), { signal: AbortSignal.timeout(120_000) });
+        const res = await fetch(c.download(r.secure_url), { signal: AbortSignal.timeout(timeoutMs) });
         if (res.status === 404 || res.status === 410) throw Object.assign(new Error(`Cloudinary answers ${res.status}`), { permanent: true });
         if (!res.ok) throw new Error(`Cloudinary answers ${res.status}`);
         const buf = Buffer.from(await res.arrayBuffer());
