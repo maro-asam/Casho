@@ -9,6 +9,9 @@ export type SecurityEvent =
   | "LOGIN_SUCCESS"
   | "LOGIN_FAILURE"
   | "LOGIN_BLOCKED"
+  /** lib/auth/signup-guard counts these per IP; SIGNUP_BLOCKED = refused (limit or honeypot). */
+  | "SIGNUP_CREATED"
+  | "SIGNUP_BLOCKED"
   | "LOGOUT"
   | "PASSWORD_CHANGED"
   | "PASSWORD_RESET_REQUESTED"

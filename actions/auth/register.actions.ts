@@ -14,7 +14,9 @@ import { TrackStoreRegistrationAction } from "@/actions/tracking/tracking.action
 import { recordSignup } from "@/lib/analytics/server-events";
 import { getFreeTrialEndDate } from "@/lib/subscriptions";
 import { generateReferralCode } from "@/lib/referral";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { logSecurityEvent } from "@/lib/auth/security-log";
+import { isHoneypotFilled, signupAllowedFrom } from "@/lib/auth/signup-guard";
 import { SIGNUP_REF_COOKIE, createSignupAttribution, readSignupFormReferral } from "@/lib/sales/attribution";
 import { queueSignupNotice } from "@/lib/sales/notify";
 import { signupRefCookieDelete } from "@/lib/sales/ref-cookie";
@@ -66,6 +68,18 @@ export async function RegisterAction(
     password: formData.get("password")?.toString() ?? "",
     confirmPassword: formData.get("confirmPassword")?.toString() ?? "",
   };
+
+  // Bots: a filled hidden field, or too many accounts from one IP.
+  const h = await headers();
+  const ipAddress = h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || null;
+  if (isHoneypotFilled(formData)) {
+    logSecurityEvent({ event: "SIGNUP_BLOCKED", ipAddress, metadata: { reason: "honeypot" } });
+    return { error: "حصلت مشكلة، حاول تاني" };
+  }
+  if (!(await signupAllowedFrom(ipAddress))) {
+    logSecurityEvent({ event: "SIGNUP_BLOCKED", ipAddress, metadata: { reason: "ip_limit" } });
+    return { error: "اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة، أو كلّمنا لو محتاج مساعدة." };
+  }
 
   const parsed = registerSchema.safeParse(rawData);
 
@@ -186,6 +200,7 @@ export async function RegisterAction(
     cookieStore.delete(signupRefCookieDelete());
     if (referral?.salesRepId) queueSignupNotice(created.id);
     await createUserSession(created.id);
+    logSecurityEvent({ event: "SIGNUP_CREATED", userId: created.id, ipAddress });
 
     // A failed send is fine: the verify page offers "send again".
     await sendVerificationCode(created.id).catch((error) => console.error("[register] verification code", error));

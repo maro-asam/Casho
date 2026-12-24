@@ -21,12 +21,13 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { runPendingJobs } from "@/lib/queue/ig-job-runner";
+import { bearerMatches } from "@/lib/security/bearer";
 
 async function handler(req: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = req.headers.get("authorization");
 
-  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
+  if (!bearerMatches(authHeader, cronSecret)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

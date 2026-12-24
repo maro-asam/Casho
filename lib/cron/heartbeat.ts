@@ -20,6 +20,7 @@ import {
   type CronSource,
 } from "./jobs";
 import { cronSteps, type CronStep } from "./registry";
+import { bearerMatches } from "@/lib/security/bearer";
 
 export type CronRunResult =
   | { job: CronJobKey; ran: false; reason: "busy" }
@@ -101,7 +102,7 @@ export async function runCronJob(
 /** `Authorization: Bearer <CRON_SECRET>` — what cron-job.org sends, and what Vercel Cron sends by itself when CRON_SECRET is set. */
 export function isCronRequest(req: NextRequest) {
   const secret = process.env.CRON_SECRET;
-  return !!secret && req.headers.get("authorization") === `Bearer ${secret}`;
+  return bearerMatches(req.headers.get("authorization"), secret);
 }
 
 /**

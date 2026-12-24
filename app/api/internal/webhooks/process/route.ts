@@ -8,11 +8,12 @@
  */
 
 import { processRetryQueue } from "@/lib/webhooks/engine";
+import { bearerMatches } from "@/lib/security/bearer";
 
 export async function POST(req: Request) {
   // Fail closed: without a configured secret nobody may trigger the queue.
   const secret = process.env.INTERNAL_API_SECRET;
-  if (!secret || req.headers.get("Authorization") !== `Bearer ${secret}`) {
+  if (!bearerMatches(req.headers.get("Authorization"), secret)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 

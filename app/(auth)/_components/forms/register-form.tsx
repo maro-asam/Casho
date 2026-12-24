@@ -1,5 +1,6 @@
 "use client";
 
+import { SIGNUP_HONEYPOT } from "@/lib/auth/signup-honeypot";
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -241,6 +242,13 @@ export function RegisterForm({
           }}
           className="space-y-5"
         >
+          {/* Honeypot: off screen and out of the tab order — people never fill it, bots do (lib/auth/signup-guard). */}
+          <div aria-hidden className="pointer-events-none absolute size-0 overflow-hidden opacity-0">
+            <label>
+              Website
+              <input type="text" name={SIGNUP_HONEYPOT} tabIndex={-1} autoComplete="off" defaultValue="" />
+            </label>
+          </div>
           {/* Single source of truth for what gets submitted. */}
           <input type="hidden" name="storeName" value={storeName} />
           <input type="hidden" name="name" value={name} />

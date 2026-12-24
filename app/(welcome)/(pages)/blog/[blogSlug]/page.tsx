@@ -14,6 +14,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ShareButtons } from "../_components/share-buttons";
 import type { Metadata } from "next";
+import { jsonLd as safeJsonLd } from "@/lib/seo/store-seo";
 
 type BlogDetailsRouteProps = {
   params: Promise<{
@@ -151,7 +152,7 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <main className="py-10 md:py-14 lg:py-20">
         <div className="wrapper">
