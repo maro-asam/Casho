@@ -15,6 +15,7 @@ import {
   type ThemePresetId,
 } from "@/constants/store-themes";
 import { ARABIC_FONTS } from "@/constants/arabic-fonts";
+import { findThemeStyle } from "@/lib/studio/theme-styles";
 import { ENGLISH_FONTS } from "@/constants/english-fonts";
 import type { StoreNavbarVariant } from "@/constants/store-navbar";
 import type { Appearance } from "@/lib/studio/appearance";
@@ -193,6 +194,47 @@ export async function ResetThemeColorsAction({ storeId, target }: { storeId: str
   } catch (error) {
     console.error("ResetThemeColorsAction:", error);
     return { success: false, message: "حصل خطأ أثناء حفظ الألوان" };
+  }
+}
+
+// ─── Ready-made styles ────────────────────────────────────────────────────────
+
+/** One of the current theme's ready-made styles: brand colors + its font, in one step (one undo). */
+export async function ApplyThemeStyleAction({ storeId, styleId, target }: { storeId: string; styleId: string } & Target): Promise<ActionResult> {
+  try {
+    await guard(storeId);
+    let found = true;
+    await mutateAppearance(
+      storeId,
+      (a) => {
+        const presetId = a.themeConfig.presetId;
+        const style = isThemePresetId(presetId) ? findThemeStyle(presetId, styleId) : null;
+        if (!style) {
+          found = false;
+          return a;
+        }
+        const { colorScheme } = resolveStoreTheme(presetId, a.themeConfig, a.primaryColor, a.secondaryColor);
+        const merged = mergeTokenOverrides(a.themeConfig, { primary: style.primary, secondary: style.secondary, accent: style.accent }, colorScheme);
+        const tokenOverrides = { ...(merged.tokenOverrides ?? {}) };
+        // Text on the new colors is worked out again.
+        delete tokenOverrides.primaryForeground;
+        delete tokenOverrides.secondaryForeground;
+        delete tokenOverrides.accentForeground;
+        return {
+          ...a,
+          themeConfig: { ...merged, tokenOverrides },
+          primaryColor: style.primary,
+          secondaryColor: style.secondary,
+          ...(a.storeLanguage === "ar" && style.font in ARABIC_FONTS ? { fontId: style.font } : {}),
+        };
+      },
+      target,
+    );
+    if (!found) return { success: false, message: "الستايل ده مش موجود في الثيم ده" };
+    return { success: true, message: "اتطبق الستايل" };
+  } catch (error) {
+    console.error("ApplyThemeStyleAction:", error);
+    return { success: false, message: "حصل خطأ أثناء حفظ الستايل" };
   }
 }
 

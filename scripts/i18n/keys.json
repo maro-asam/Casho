@@ -1754,6 +1754,9 @@
   "أحمد محمد": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
+  "أحمر": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "أخّر \"{0}\"": [
    "app/(merchant)/dashboard/banners/_components/banner-move-buttons.tsx"
   ],
@@ -1762,7 +1765,8 @@
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "أخضر": [
-   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "أخطاء JavaScript وملفات ما اتحملتش": [
    "app/admin/analytics/performance/page.tsx"
@@ -1853,6 +1857,9 @@
   "أرقام محظورة": [
    "app/(merchant)/dashboard/fraud/page.tsx"
   ],
+  "أزرق": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "أزرق ثقة": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
   ],
@@ -1881,7 +1888,8 @@
    "app/(merchant)/(builder)/builder/page.tsx"
   ],
   "أسود": [
-   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "أسود فاخر": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
@@ -2225,11 +2233,17 @@
    "app/(merchant)/_components/main/QuickCustomizeSheet.tsx",
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx"
   ],
+  "ألوان الثيم": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "ألوان الخلفية والكلام اللي تحت للوضع {0}، والوضع التاني بياخد ألوان البراند بس.": [
    "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
   ],
   "ألوان المتجر": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx"
+  ],
+  "ألوان بس": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "ألوان جاهزة": [
    "app/(merchant)/dashboard/products/_components/ColorInput.tsx"
@@ -2243,8 +2257,14 @@
   "ألوان متقدمة": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
   ],
+  "ألوان مختارة للثيم ده. خطك الإنجليزي بيفضل زي ما هو.": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "ألوان مناسبة للهوية": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "ألوان وخط مختارين للثيم ده. تقدر تعدّل أي حاجة بعدها.": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "ألوانك": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
@@ -4020,6 +4040,9 @@
   "اتطبق ثيم {0} على المسودة": [
    "app/(merchant)/(builder)/builder/_components/panels/ThemePanel.tsx"
   ],
+  "اتطبق ستايل {0}": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "اتطلب": [
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx"
   ],
@@ -5452,6 +5475,9 @@
   "اقرأ المقال لمعرفة تفاصيل أكثر تساعدك في تطوير متجرك.": [
    "app/(merchant)/dashboard/blog/page.tsx"
   ],
+  "اقفل الإعدادات وشوف المتجر": [
+   "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx"
+  ],
   "اقفل التجديد التلقائي في أي وقت. الاشتراك هيفضل شغال لآخر يوم إنت دافعه، ورصيدك بيفضل محفوظ.": [
    "app/(merchant)/dashboard/change-plan/page.tsx"
   ],
@@ -5462,7 +5488,6 @@
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
   ],
   "اقفل المعاينة": [
-   "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
   ],
   "اقفل كل الجلسات": [
@@ -5824,6 +5849,9 @@
   ],
   "الأسوأ أداءً": [
    "app/admin/analytics/pages/page.tsx"
+  ],
+  "الأصلي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "الأعضاء النشطين في كل فرع": [
    "app/(merchant)/dashboard/team/page.tsx"
@@ -10785,8 +10813,14 @@
   "بديل أوفر (Downsell)": [
    "app/(merchant)/dashboard/offers/_components/offer-meta.ts"
   ],
+  "برتقالي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "برقم الزائر (أول جزء في cookie اسمها _ca، أو _cs_… في المتاجر).": [
    "app/admin/analytics/settings/settings-form.tsx"
+  ],
+  "برقوقي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "برنامج بيختار مشاريع واعدة من تجار كاشو ويساعدها تكبر بالأدوات والخبرة والشركاء المتاحين. مش برنامج تمويل.": [
    "app/(merchant)/dashboard/sharks/page.tsx"
@@ -11079,8 +11113,12 @@
   "بنفحص دلوقتي…": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
   ],
+  "بنفسج": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "بنفسجي": [
-   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
+   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "بنقارن الزيارات اللي أول صفحة فيها ظهرت بسرعة (LCP كويس) باللي كانت أبطأ. الفرق مش بيثبت سبب، بس بيوريك لو البطء مرتبط بخسارة زوار.": [
    "app/admin/analytics/performance/page.tsx"
@@ -11390,6 +11428,9 @@
   ],
   "بين المتاجر اللي عليها ٢٠ زيارة أو أكتر": [
    "app/admin/analytics/stores/page.tsx"
+  ],
+  "بينك": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "بيودّي على": [
    "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
@@ -11855,6 +11896,7 @@
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx",
    "app/admin/plans/[planId]/_components/PlanFeatureMatrix.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/SocialProofPanel.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/ThemePanel.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx",
@@ -11901,6 +11943,9 @@
   ],
   "ترقية لمنتج أغلى بدل اللي اختاره": [
    "lib/offers/offer-pricing.ts"
+  ],
+  "تركواز": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "تسجّل إنك استلمت فلوس {0} شحنة؟": [
    "app/(merchant)/dashboard/shipping/shipments/_components/cod-buttons.tsx"
@@ -13251,6 +13296,9 @@
   "جديد، عروض...": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
+  "جرافيت": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "جرّب": [
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
@@ -13348,6 +13396,9 @@
   ],
   "جملتين واضحين: إيه الجديد وإيه المطلوب من التاجر.": [
    "app/admin/notifications/_components/broadcast-form.tsx"
+  ],
+  "جملي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "جميع الحقوق محفوظة. © 2026 Casho": [
    "app/(merchant)/_components/shared/footer/index.tsx"
@@ -14504,6 +14555,9 @@
   "دهب، فضة، إكسسوارات، ساعات، وهدايا": [
    "constants/store-themes.ts"
   ],
+  "دهبي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "دوّر": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
   ],
@@ -15007,6 +15061,9 @@
   "رسوم فرع إضافي": [
    "app/(merchant)/dashboard/balance/history/export/route.ts"
   ],
+  "رصاصي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "رصيد إضافي": [
    "app/(merchant)/dashboard/balance/history/export/route.ts"
   ],
@@ -15269,6 +15326,9 @@
   "رمضان": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
   ],
+  "رملي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "روابط التواصل": [
    "app/(merchant)/dashboard/settings/page.tsx",
    "app/(merchant)/dashboard/settings/_components/StoreSettingsForm.tsx"
@@ -15293,6 +15353,9 @@
   ],
   "روح للطلبات": [
    "app/(merchant)/dashboard/shipping/shipments/page.tsx"
+  ],
+  "روز جولد": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "زائر": [
    "app/(merchant)/dashboard/abandoned-carts/_components/carts-table.tsx"
@@ -15342,6 +15405,9 @@
   ],
   "زراير": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx"
+  ],
+  "زمرد": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "زوار": [
    "app/admin/analytics/acquisition/page.tsx",
@@ -15462,7 +15528,8 @@
    "lib/leads/constants.ts"
   ],
   "زيتوني": [
-   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
+   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "سؤال فريق المراجعة": [
    "app/(merchant)/dashboard/sharks/page.tsx"
@@ -15508,6 +15575,9 @@
   ],
   "سبتمبر": [
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
+  ],
+  "ستايلات جاهزة": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "ستصلك إشعارات بالطلبات المكتشفة وتقدر تراجعها وتعتمدها": [
    "app/(merchant)/dashboard/instagram/page.tsx"
@@ -15770,6 +15840,9 @@
   ],
   "سماح، متأخر، أو غير مفعل": [
    "app/admin/notifications/_components/broadcast-form.tsx"
+  ],
+  "سماوي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "سمسا إكسبريس": [
    "lib/shipping/carriers.ts"
@@ -16216,9 +16289,6 @@
   "شوف السكشن": [
    "app/admin/showcase/page.tsx"
   ],
-  "شوف المتجر": [
-   "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx"
-  ],
   "شوف المميزات": [
    "app/(merchant)/(builder)/builder/_components/panels/ThemePanel.tsx"
   ],
@@ -16405,6 +16475,9 @@
    "app/(merchant)/dashboard/crm/_components/CustomerHealthBadge.tsx",
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
   ],
+  "صدأ": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "صدّر النتيجة:": [
    "app/admin/leads/list/page.tsx"
   ],
@@ -16416,6 +16489,9 @@
   ],
   "صعب يتقري": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
+  ],
+  "صغّر الإعدادات": [
+   "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx"
   ],
   "صغّر صور منتجاتك لـ 1 ميجا أو أقل من غير ما الجودة تبان — المتجر يفتح أسرع.": [
    "app/(merchant)/dashboard/image-compressor/page.tsx"
@@ -16863,6 +16939,9 @@
   "طبق حديد": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
+  "طحلبي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "طرق": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
@@ -17129,6 +17208,9 @@
   "طي القائمة": [
    "app/admin/_components/admin-sidebar.tsx",
    "app/(merchant)/_components/main/DashboardSidebar.tsx"
+  ],
+  "طين محروق": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "ظاهر": [
    "app/admin/showcase/_components/showcase-row.tsx",
@@ -17727,6 +17809,9 @@
   "عن المتجر": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
+  "عنابي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "عناوين IP المسموحة": [
    "app/(merchant)/dashboard/api-keys/_components/create-key-form.tsx"
   ],
@@ -17847,12 +17932,18 @@
   "عيد الفطر": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
   ],
+  "غابة": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "غالبًا قاعدة البيانات اتأخرت في الرد. الأرقام مش هتظهر غلط — جرّب تاني بعد لحظة.": [
    "app/admin/analytics/error.tsx"
   ],
   "غامق": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
+  "غروب": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "غضب": [
    "app/admin/analytics/heatmaps/page.tsx"
@@ -18076,6 +18167,9 @@
   "فحص الدومينات المربوطة": [
    "lib/cron/jobs.ts"
   ],
+  "فحمي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "فرع": [
    "app/(merchant)/dashboard/team/page.tsx",
    "app/(merchant)/dashboard/team/[memberId]/page.tsx"
@@ -18117,6 +18211,9 @@
   ],
   "فريمات": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
+  "فسفوري": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "فشل": [
    "lib/leads/constants.ts"
@@ -18548,6 +18645,9 @@
   "قرار إداري": [
    "components/sales/customer-detail.tsx"
   ],
+  "قرمزي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "قريباً": [
    "app/(merchant)/dashboard/apps/page.tsx",
    "app/(merchant)/dashboard/instagram/page.tsx",
@@ -18821,6 +18921,9 @@
   "كاشير (أونلاين)": [
    "app/(merchant)/dashboard/orders/_components/order-meta.ts"
   ],
+  "كافيه": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "كام مرة": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -18829,6 +18932,9 @@
   ],
   "كامل الشاشة": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
+  ],
+  "كبّر الإعدادات": [
+   "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx"
   ],
   "كبسولة": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
@@ -18849,7 +18955,8 @@
    "app/(merchant)/dashboard/reviews/_components/reviews-table.tsx"
   ],
   "كحلي": [
-   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
+   "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "كده العميل هيشوفها بعد ما يطلب": [
    "app/(merchant)/dashboard/payment-methods/_components/manual-sheet.tsx"
@@ -18871,6 +18978,9 @@
   ],
   "كذا صورة مرة واحدة": [
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx"
+  ],
+  "كرز": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "كروت الهدايا (Gift cards)": [
    "app/(merchant)/dashboard/integrations/_import/provider-ui.tsx"
@@ -19597,6 +19707,9 @@
   "لازم يكون عندك متجر قبل ما تربط انستجرام.": [
    "app/(merchant)/dashboard/instagram/page.tsx"
   ],
+  "لافندر": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "لايف": [
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
@@ -20218,6 +20331,9 @@
   "ليدز موجودة خدت خانات فاضية": [
    "app/admin/leads/imports/[importId]/page.tsx"
   ],
+  "ليموني": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "لينك": [
    "app/(merchant)/dashboard/products/_components/product-form/digital-input.tsx"
   ],
@@ -20320,6 +20436,9 @@
   ],
   "مارس": [
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
+  ],
+  "ماروني": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "ماسي": [
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx"
@@ -21100,6 +21219,9 @@
   "محمد أحمد": [
    "app/(merchant)/dashboard/crm/_components/CreateCustomerDialog.tsx"
   ],
+  "محيط": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "مخازن وتجهيز طلبات وتوصيل — سيب المخزون عندهم وهم يشحنوا.": [
    "lib/shipping/carriers.ts"
   ],
@@ -21299,6 +21421,9 @@
   ],
   "مرتجعة": [
    "app/(merchant)/dashboard/shipping/shipments/_components/shipment-filters.ts"
+  ],
+  "مرجان": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "مرجع العربون": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
@@ -22867,6 +22992,9 @@
    "lib/analytics/constants.ts",
    "app/admin/analytics/performance/page.tsx"
   ],
+  "ملكي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "ممتاز": [
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx"
   ],
@@ -23453,6 +23581,9 @@
   "موقوفين": [
    "app/(merchant)/dashboard/team/page.tsx"
   ],
+  "موكا": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "ميتة": [
    "app/admin/analytics/heatmaps/page.tsx"
   ],
@@ -23570,6 +23701,9 @@
   ],
   "نبّهني لما توصل لـ": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
+  ],
+  "نبيتي": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "نتايج حقيقية ومتوافق عليها بس. لو مفيش أرقام موثّقة، احكي الرحلة من غير أرقام.": [
    "app/admin/sharks/_components/story-controls.tsx"
@@ -23969,6 +24103,9 @@
   "نهاية فترة السماح": [
    "app/(merchant)/dashboard/balance/_components/RenewSubscriptionModal.tsx"
   ],
+  "نوار": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
+  ],
   "نوافذك": [
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
   ],
@@ -24037,7 +24174,8 @@
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
   ],
   "نيلي": [
-   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
+   "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx",
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "هادي": [
    "app/admin/analytics/realtime/realtime-view.tsx"
@@ -24366,6 +24504,9 @@
   ],
   "وحدة في المخزون": [
    "app/(merchant)/dashboard/inventory/page.tsx"
+  ],
+  "ورد": [
+   "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
   "وردي ناعم": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
@@ -25326,6 +25467,9 @@
   ],
   "اتضافت الملاحظة": [
    "lib/leads/service.ts"
+  ],
+  "اتطبق الستايل": [
+   "actions/settings/theme.actions.ts"
   ],
   "اتطوّر اختيارك": [
    "actions/store/offers.actions.ts"
@@ -26421,6 +26565,9 @@
   ],
   "السبب مطلوب": [
    "actions/admin/sales.actions.ts"
+  ],
+  "الستايل ده مش موجود في الثيم ده": [
+   "actions/settings/theme.actions.ts"
   ],
   "السعر الأصلي": [
    "actions/products/import-products.actions.ts"
@@ -28225,6 +28372,9 @@
    "actions/settings/theme.actions.ts"
   ],
   "حصل خطأ أثناء حفظ الترتيب": [
+   "actions/settings/theme.actions.ts"
+  ],
+  "حصل خطأ أثناء حفظ الستايل": [
    "actions/settings/theme.actions.ts"
   ],
   "حصل خطأ أثناء حفظ المحتوى": [

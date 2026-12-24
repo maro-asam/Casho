@@ -3,11 +3,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronRight, Eye, Hand, MousePointerClick, Search, X } from "lucide-react";
-import { appleButton } from "@/components/saas-page";
+import { ChevronRight, Hand, MousePointerClick, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useBuilder, type PreviewDevice } from "./BuilderContext";
-import BuilderTopBar, { PublishControl, SaveStatus } from "./BuilderTopBar";
+import BuilderTopBar, { PublishControl } from "./BuilderTopBar";
 import BuilderPreviewFrame from "./BuilderPreviewFrame";
 import StudioNavigator from "./StudioNavigator";
 import { StudioSearch } from "./StudioSearch";
@@ -46,7 +45,16 @@ function useShortcuts() {
 }
 
 /** The four places, as a vertical rail (desktop) or a tab bar (phones). */
-function StudioTabs({ orientation, onSearch }: { orientation: "rail" | "bar"; onSearch?: () => void }) {
+function StudioTabs({
+  orientation,
+  onSearch,
+  onPick,
+}: {
+  orientation: "rail" | "bar";
+  onSearch?: () => void;
+  /** Phones: `true` when the tapped tab was already the current one. */
+  onPick?: (sameTab: boolean) => void;
+}) {
   const { panel, navigate } = useBuilder();
   const current = tabOf(panel);
   const rail = orientation === "rail";
@@ -72,7 +80,11 @@ function StudioTabs({ orientation, onSearch }: { orientation: "rail" | "bar"; on
           <button
             key={t.id}
             type="button"
-            onClick={() => navigate(t.root)}
+            onClick={() => {
+              onPick?.(active);
+              // The rail always goes to the tab's own screen; on phones a tap on the open tab only closes it.
+              if (!active || !onPick) navigate(t.root);
+            }}
             aria-current={active ? "page" : undefined}
             title={t.hint}
             className={cn(
@@ -112,30 +124,60 @@ function useIsDesktop() {
   );
 }
 
-/** Phone & small tablets: settings full screen; the store opens in a sheet. */
-function CompactStudio({ setSearchOpen }: { setSearchOpen: (v: boolean) => void }) {
-  const { panel, editMode, setEditMode } = useBuilder();
-  const [previewOpen, setPreviewOpen] = useState(false);
+type SheetSize = "closed" | "half" | "full";
 
-  // Picking a section inside the preview opens its settings — close the sheet to show them.
-  const [lastPanel, setLastPanel] = useState(panel);
-  if (panel !== lastPanel) {
-    setLastPanel(panel);
-    if (previewOpen) setPreviewOpen(false);
+/**
+ * Phone & small tablets: the store is the screen. The four places sit in a tab
+ * bar; a tab (or tapping a section in the store) slides its settings up over
+ * the lower part, so the change shows above it as you make it. The handle
+ * switches between half and full height.
+ */
+function CompactStudio({ setSearchOpen }: { setSearchOpen: (v: boolean) => void }) {
+  const { panel, section, editMode, setEditMode } = useBuilder();
+  const [size, setSize] = useState<SheetSize>("closed");
+
+  // Opening a section from the store (or any navigation) shows its settings.
+  const [lastScreen, setLastScreen] = useState(`${panel}:${section ?? ""}`);
+  const screen = `${panel}:${section ?? ""}`;
+  if (screen !== lastScreen) {
+    setLastScreen(screen);
+    if (size === "closed") setSize("half");
   }
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="flex items-center justify-between gap-2 px-3 pt-[max(env(safe-area-inset-top),12px)] pb-1">
+      <header className="flex items-center justify-between gap-2 px-3 pt-[max(env(safe-area-inset-top),10px)] pb-2">
         <Link
           href="/dashboard"
-          className="apple-press inline-flex h-9 items-center gap-0.5 rounded-full pe-3 ps-1.5 text-[15px] text-primary hover:bg-primary/8"
+          aria-label={tr("لوحة التحكم")}
+          className="apple-press grid size-9 place-items-center rounded-full text-primary hover:bg-primary/8"
         >
           <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-          {tr("لوحة التحكم")}
         </Link>
+        <div className="flex rounded-full bg-(--sys-gray)/14 p-[3px]" role="radiogroup" aria-label={tr("وضع المعاينة")}>
+          {(
+            [
+              [true, MousePointerClick, tr("تعديل")],
+              [false, Hand, tr("تصفّح")],
+            ] as const
+          ).map(([on, Icon, label]) => (
+            <button
+              key={String(on)}
+              type="button"
+              role="radio"
+              aria-checked={editMode === on}
+              onClick={() => setEditMode(on)}
+              className={cn(
+                "flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px]",
+                editMode === on ? "bg-card font-semibold shadow-[0_3px_8px_rgba(0,0,0,0.12)]" : "text-foreground/60",
+              )}
+            >
+              <Icon className="size-4" />
+              {label}
+            </button>
+          ))}
+        </div>
         <div className="flex items-center gap-1">
-          <SaveStatus compact />
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -144,74 +186,58 @@ function CompactStudio({ setSearchOpen }: { setSearchOpen: (v: boolean) => void 
           >
             <Search className="size-[18px]" />
           </button>
+          <PublishControl className="h-9" />
         </div>
       </header>
 
-      <StudioNavigator bottomInset />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <BuilderPreviewFrame fill />
 
-      {/* Floating toolbar (Liquid Glass) over the tab bar */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),8px)+58px)] flex justify-center px-4">
-        <div className="apple-glass pointer-events-auto flex items-center gap-1.5 rounded-full p-1.5">
-          <button type="button" className={cn(appleButton.tinted, "h-10 bg-transparent text-primary")} onClick={() => setPreviewOpen(true)}>
-            <Eye className="size-4" />
-            {tr("شوف المتجر")}
-          </button>
-          <PublishControl className="h-10" />
-        </div>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 border-t-[0.5px] border-border bg-background/95 px-2 pt-1 pb-[max(env(safe-area-inset-bottom),8px)] backdrop-blur-xl">
-        <StudioTabs orientation="bar" />
-      </div>
-
-      <AnimatePresence>
-        {previewOpen && (
-          <motion.div
-            key="preview"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", stiffness: 380, damping: 40 }}
-            className="fixed inset-0 z-40 flex flex-col bg-background"
-            dir={tdir()}
-          >
-            <div className="flex items-center justify-between gap-2 px-3 pt-[max(env(safe-area-inset-top),10px)] pb-2">
-              <div className="flex rounded-full bg-(--sys-gray)/14 p-[3px]" role="radiogroup" aria-label={tr("وضع المعاينة")}>
-                {(
-                  [
-                    [true, MousePointerClick, tr("تعديل")],
-                    [false, Hand, tr("تصفّح")],
-                  ] as const
-                ).map(([on, Icon, label]) => (
-                  <button
-                    key={String(on)}
-                    type="button"
-                    role="radio"
-                    aria-checked={editMode === on}
-                    onClick={() => setEditMode(on)}
-                    className={cn(
-                      "flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px]",
-                      editMode === on ? "bg-card font-semibold shadow-[0_3px_8px_rgba(0,0,0,0.12)]" : "text-foreground/60",
-                    )}
-                  >
-                    <Icon className="size-4" />
-                    {label}
-                  </button>
-                ))}
+        <AnimatePresence>
+          {size !== "closed" && (
+            <motion.div
+              key="sheet"
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 380, damping: 40 }}
+              className={cn(
+                "absolute inset-x-0 bottom-0 z-30 flex flex-col overflow-hidden rounded-t-[22px] bg-background shadow-[0_-12px_40px_rgba(0,0,0,0.18)] transition-[height] duration-300 ease-(--ease-apple)",
+                size === "full" ? "h-full" : "h-[58%]",
+              )}
+              dir={tdir()}
+            >
+              <div className="flex items-center justify-between gap-2 px-3 pt-1.5">
+                <span className="size-8" />
+                <button
+                  type="button"
+                  onClick={() => setSize(size === "full" ? "half" : "full")}
+                  aria-label={size === "full" ? tr("صغّر الإعدادات") : tr("كبّر الإعدادات")}
+                  className="grid h-6 w-16 place-items-center"
+                >
+                  <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={tr("اقفل الإعدادات وشوف المتجر")}
+                  onClick={() => setSize("closed")}
+                  className="apple-press grid size-8 place-items-center rounded-full bg-(--sys-gray)/14"
+                >
+                  <X className="size-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label={tr("اقفل المعاينة")}
-                onClick={() => setPreviewOpen(false)}
-                className="apple-press grid size-9 place-items-center rounded-full bg-(--sys-gray)/14"
-              >
-                <X className="size-[18px]" />
-              </button>
-            </div>
-            <BuilderPreviewFrame fill />
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <StudioNavigator />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className="relative z-40 border-t-[0.5px] border-border bg-background/95 px-2 pt-1 pb-[max(env(safe-area-inset-bottom),8px)] backdrop-blur-xl">
+        <StudioTabs
+          orientation="bar"
+          onPick={(alreadyOpen) => setSize(alreadyOpen && size !== "closed" ? "closed" : size === "closed" ? "half" : size)}
+        />
+      </div>
     </div>
   );
 }

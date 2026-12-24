@@ -11,6 +11,7 @@ import { isDesignGroup, type DesignGroup } from "../studio-tabs";
 import ColorsPanel from "./ColorsPanel";
 import FontsPanel from "./FontsPanel";
 import LayoutPanel from "./LayoutPanel";
+import { StylePicker } from "./StylePicker";
 import { tr } from "@/lib/i18n/dashboard";
 
 const GROUPS: { id: DesignGroup; icon: LucideIcon; tint: string; readonly label: string; readonly hint: string; Body: React.ComponentType }[] = [
@@ -57,6 +58,10 @@ export default function DesignPanel() {
           <span className="mt-1 inline-flex h-7 items-center rounded-full bg-primary/10 px-3 text-[12px] font-medium text-primary">{tr("غيّر الثيم")}</span>
         </span>
       </button>
+
+      <div className="py-2">
+        <StylePicker />
+      </div>
 
       {GROUPS.map((g) => {
         const isOpen = open === g.id;
