@@ -202,3 +202,66 @@ export function switchValue(sw: ThemeSwitch, layout: ThemeLayout) {
   const v = layout[sw.key];
   return v === undefined ? sw.defaultOn : v === true;
 }
+
+// ─── The theme's own names for the shared layout choices ─────────────────────
+
+/**
+ * «كامل الشاشة» means the open notebook in Waraq and the showroom in Beit:
+ * each theme names the layout choices it draws its own way, so the merchant
+ * knows what they'll get. Unnamed values keep the generic label.
+ */
+export type LookKind = "heroStyle" | "productCardStyle" | "categoryCardStyle";
+type LookNames = { [K in LookKind]?: Partial<Record<ThemeLayout[K], string>> };
+
+const LOOK_NAMES: Partial<Record<ThemePresetId, () => LookNames>> = {
+  waraq: () => ({
+    heroStyle: { fullscreen: tr("الكشكول المفتوح"), minimal: tr("كشكول الترحيب") },
+    categoryCardStyle: { square: tr("ورق ملاحظات") },
+    productCardStyle: { default: tr("كارت مسطّر") },
+  }),
+  beit: () => ({ heroStyle: { fullscreen: tr("المعرض") }, categoryCardStyle: { square: tr("أوض المعرض") } }),
+  bunn: () => ({
+    heroStyle: { split: tr("الفنجان"), fullscreen: tr("اللوحة"), compact: tr("المنيو"), minimal: tr("الرف") },
+    categoryCardStyle: { circle: tr("فناجين"), pill: tr("منيو الكافيه") },
+    productCardStyle: { default: tr("ملصق البن") },
+  }),
+  farha: () => ({
+    heroStyle: { split: tr("علبة الهدية"), fullscreen: tr("الشريطة") },
+    categoryCardStyle: { square: tr("هدايا متغلفة") },
+    productCardStyle: { default: tr("تيكت السعر") },
+  }),
+  qirat: () => ({
+    heroStyle: { fullscreen: tr("الفاترينة"), split: tr("الأتيليه"), minimal: tr("الصينية") },
+    categoryCardStyle: { circle: tr("ميداليات") },
+    productCardStyle: { elegant: tr("على طبق"), bold: tr("قطيفة") },
+  }),
+  marsam: () => ({
+    heroStyle: { split: tr("الكانفاس"), compact: tr("شريط الفيلم") },
+    categoryCardStyle: { square: tr("فريمات"), pill: tr("لوحة الطبقات") },
+    productCardStyle: { default: tr("فريم بسعره") },
+  }),
+  hendam: () => ({
+    heroStyle: { fullscreen: tr("الحملة"), compact: tr("اللوك بوك"), minimal: tr("الراك") },
+    categoryCardStyle: { square: tr("لوكات طويلة") },
+  }),
+  riwaq: () => ({ heroStyle: { split: tr("جنب القوس") }, categoryCardStyle: { square: tr("أقواس") }, productCardStyle: { elegant: tr("بطاقة الكتالوج") } }),
+  nesma: () => ({ heroStyle: { fullscreen: tr("البوستر") }, categoryCardStyle: { square: tr("صورك كاملة") } }),
+  mawj: () => ({ heroStyle: { fullscreen: tr("الشط") }, categoryCardStyle: { square: tr("كروت بوستال") }, productCardStyle: { default: tr("صدفة بيضا") } }),
+  market: () => ({ categoryCardStyle: { square: tr("أيقونات تطبيقات") }, productCardStyle: { default: tr("بعداد الكمية") } }),
+  gym: () => ({ categoryCardStyle: { circle: tr("أطباق حديد") }, productCardStyle: { bold: tr("طبق حديد") } }),
+  arena: () => ({ categoryCardStyle: { square: tr("أيقونات الألعاب") }, productCardStyle: { default: tr("كارت زجاج") } }),
+  medical: () => ({ heroStyle: { split: tr("سلايدر وعمود الروشتة") } }),
+  stage: () => ({ heroStyle: { minimal: tr("المنصة") } }),
+};
+
+/** This theme's name for a layout value, if it draws it its own way. */
+export function lookName<K extends LookKind>(id: ThemePresetId, kind: K, value: ThemeLayout[K]): string | undefined {
+  return (LOOK_NAMES[id]?.()[kind] as Partial<Record<string, string>> | undefined)?.[value as string];
+}
+
+/** The theme's own looks for its default layout, in reading order (hero, categories, cards). */
+export function signatureLooks(id: ThemePresetId, layout: Pick<ThemeLayout, LookKind>): string[] {
+  return (["heroStyle", "categoryCardStyle", "productCardStyle"] as const)
+    .map((kind) => lookName(id, kind, layout[kind]))
+    .filter((n): n is string => Boolean(n));
+}

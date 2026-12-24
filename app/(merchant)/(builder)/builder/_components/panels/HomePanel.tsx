@@ -176,14 +176,14 @@ export default function HomePanel() {
     <PanelBody>
       <StoreCard />
 
-      <Group title={tr("المظهر")}>
+      <Group title={tr("أولاً: شكل متجرك")} footer={tr("اختار الثيم وألوانك وخطك، وبعدين شكل البانر والكروت.")}>
         <NavRow icon={Palette} tint="bg-(--sys-indigo)" label={tr("الثيم")} value={theme.presetName} onClick={() => navigate("theme")} />
         <NavRow icon={Droplets} tint="bg-primary" label={tr("الألوان والمظهر")} onClick={() => navigate("colors")} />
         <NavRow icon={Type} tint="bg-(--sys-orange)" label={tr("الخط واللغة")} value={theme.fontName} onClick={() => navigate("fonts")} />
         <NavRow icon={LayoutGrid} tint="bg-(--sys-teal)" label={tr("شكل العرض")} onClick={() => navigate("layout")} />
       </Group>
 
-      <Group title={tr("المحتوى")}>
+      <Group title={tr("ثانياً: المحتوى")} footer={tr("رتّب أقسام الصفحة الرئيسية وعدّل كلامها، وحط لوجوك.")}>
         <NavRow
           icon={Layers}
           tint="bg-(--sys-green)"
@@ -194,7 +194,7 @@ export default function HomePanel() {
         <NavRow icon={UserSquare} tint="bg-(--sys-gray)" label={tr("الهوية واللوجو")} onClick={() => navigate("identity")} />
       </Group>
 
-      <Group title={tr("زوّد مبيعاتك")} footer={tr("أدوات البيع بتشتغل على متجرك فورًا — مش بتستنى النشر.")}>
+      <Group title={tr("ثالثاً: زوّد مبيعاتك")} footer={tr("أدوات البيع بتشتغل على متجرك فورًا — مش بتستنى النشر.")}>
         <NavRow
           icon={Sparkles}
           tint="bg-(--sys-red)"

@@ -8,7 +8,8 @@ import type { ThemeLayout } from "@/types/store-theme.types";
 import { cn } from "@/lib/utils";
 import { useBuilder } from "../BuilderContext";
 import { ChoiceTiles, Group, NavRow, PanelBody, Row } from "../studio-ui";
-import { hasThemeFeatures } from "../theme-features";
+import { hasThemeFeatures, lookName, type LookKind } from "../theme-features";
+import { getThemePreset } from "@/constants/store-themes";
 import { tr } from "@/lib/i18n/dashboard";
 
 // ─── Schematic previews ──────────────────────────────────────────────────────
@@ -156,6 +157,15 @@ export default function LayoutPanel() {
     });
   }
 
+  const presetLayout = getThemePreset(theme.presetId).layout;
+  /** Label = the theme's own name for that look when it has one; the generic name and «شكل الثيم» go under it. */
+  function named<K extends LookKind>(kind: K, value: ThemeLayout[K], generic: string) {
+    const own = lookName(theme.presetId, kind, value);
+    const native = presetLayout[kind] === value;
+    const note = [own ? generic : null, native ? tr("شكل الثيم") : null].filter(Boolean).join(" · ");
+    return { label: own ?? generic, description: note || undefined };
+  }
+
   return (
     <PanelBody>
       {hasThemeFeatures(theme.presetId) && (
@@ -194,10 +204,10 @@ export default function LayoutPanel() {
           value={layout.heroStyle}
           onChange={(v) => set("heroStyle", v)}
           options={[
-            { value: "fullscreen", label: tr("كامل الشاشة"), preview: <HeroPreview style="fullscreen" /> },
-            { value: "split", label: tr("صورة وكلام"), preview: <HeroPreview style="split" /> },
-            { value: "compact", label: tr("مضغوط"), preview: <HeroPreview style="compact" /> },
-            { value: "minimal", label: tr("كلام بس"), preview: <HeroPreview style="minimal" /> },
+            { value: "fullscreen", ...named("heroStyle", "fullscreen", tr("كامل الشاشة")), preview: <HeroPreview style="fullscreen" /> },
+            { value: "split", ...named("heroStyle", "split", tr("صورة وكلام")), preview: <HeroPreview style="split" /> },
+            { value: "compact", ...named("heroStyle", "compact", tr("مضغوط")), preview: <HeroPreview style="compact" /> },
+            { value: "minimal", ...named("heroStyle", "minimal", tr("كلام بس")), preview: <HeroPreview style="minimal" /> },
           ]}
         />
       </Group>
@@ -208,10 +218,10 @@ export default function LayoutPanel() {
           value={layout.productCardStyle}
           onChange={(v) => set("productCardStyle", v)}
           options={[
-            { value: "default", label: tr("افتراضي"), preview: <CardPreview style="default" /> },
-            { value: "minimal", label: tr("بسيط"), preview: <CardPreview style="minimal" /> },
-            { value: "bold", label: tr("بارز"), preview: <CardPreview style="bold" /> },
-            { value: "elegant", label: tr("أنيق"), preview: <CardPreview style="elegant" /> },
+            { value: "default", ...named("productCardStyle", "default", tr("افتراضي")), preview: <CardPreview style="default" /> },
+            { value: "minimal", ...named("productCardStyle", "minimal", tr("بسيط")), preview: <CardPreview style="minimal" /> },
+            { value: "bold", ...named("productCardStyle", "bold", tr("بارز")), preview: <CardPreview style="bold" /> },
+            { value: "elegant", ...named("productCardStyle", "elegant", tr("أنيق")), preview: <CardPreview style="elegant" /> },
           ]}
         />
       </Group>
@@ -251,9 +261,9 @@ export default function LayoutPanel() {
           value={layout.categoryCardStyle}
           onChange={(v) => set("categoryCardStyle", v)}
           options={[
-            { value: "square", label: tr("مربع"), preview: <CategoryPreview style="square" /> },
-            { value: "circle", label: tr("دائري"), preview: <CategoryPreview style="circle" /> },
-            { value: "pill", label: tr("كبسولة"), preview: <CategoryPreview style="pill" /> },
+            { value: "square", ...named("categoryCardStyle", "square", tr("مربع")), preview: <CategoryPreview style="square" /> },
+            { value: "circle", ...named("categoryCardStyle", "circle", tr("دائري")), preview: <CategoryPreview style="circle" /> },
+            { value: "pill", ...named("categoryCardStyle", "pill", tr("كبسولة")), preview: <CategoryPreview style="pill" /> },
           ]}
         />
       </Group>

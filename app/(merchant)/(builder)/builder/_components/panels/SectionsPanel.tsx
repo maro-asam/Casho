@@ -12,7 +12,7 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ArrowDown, ArrowUp, Eye, EyeOff, GalleryHorizontalEnd, GripVertical, Image as ImageIcon, Loader2, Plus, ScanEye, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, GalleryHorizontalEnd, GripVertical, Image as ImageIcon, Loader2, Plus, ScanEye, Sparkles, Trash2 } from "lucide-react";
 import {
   AddHomeBlockAction,
   DeleteHomeBlockAction,
@@ -125,6 +125,20 @@ export function useSections() {
   return { order, enabled, hidden, visible, blocks, reorder, setShown, add, addBlock, removeBlock };
 }
 
+/** Marks a section only the current theme (or a few) offers. */
+function ThemeOnlyBadge() {
+  const { theme } = useBuilder();
+  return (
+    <span
+      title={tr("قسم خاص بثيم {0}", theme.presetName)}
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-(--sys-indigo)/10 px-1.5 py-px text-[10px] font-medium text-(--sys-indigo)"
+    >
+      <Sparkles className="size-2.5" />
+      {tr("خاص بالثيم")}
+    </span>
+  );
+}
+
 // ─── Block labels ─────────────────────────────────────────────────────────────
 
 function blockLabel(block: HomeBlock | undefined) {
@@ -215,7 +229,10 @@ function SortableRow({
         <button type="button" onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg py-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {meta ? <IconTile icon={meta.icon} tint={meta.tint} /> : <BlockTile block={block} />}
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[15px] leading-5">{label}</span>
+            <span className="flex items-center gap-1.5">
+              <span className="truncate text-[15px] leading-5">{label}</span>
+              {meta?.themes && <ThemeOnlyBadge />}
+            </span>
             <span className="block truncate text-[12px] leading-4 text-muted-foreground">{meta ? meta.description : blockDescription(block)}</span>
           </span>
         </button>
@@ -375,7 +392,10 @@ function SectionLibrary() {
                   <SectionThumb id={key} className="bg-(--fill-3)/60" />
                   <span className="px-1 pb-0.5">
                     <span className="flex items-center justify-between gap-1">
-                      <span className="truncate text-[13px] leading-[18px] font-medium">{meta.label}</span>
+                      <span className="flex min-w-0 items-center gap-1">
+                        <span className="truncate text-[13px] leading-[18px] font-medium">{meta.label}</span>
+                        {meta.themes && <ThemeOnlyBadge />}
+                      </span>
                       <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110">
                         <Plus className="size-3" strokeWidth={3} />
                       </span>

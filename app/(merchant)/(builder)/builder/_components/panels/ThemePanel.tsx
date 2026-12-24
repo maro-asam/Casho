@@ -12,6 +12,7 @@ import { Group, PanelBody } from "../studio-ui";
 import { THEME_PREVIEWS } from "../theme-previews";
 import { lazyIntl, tr } from "@/lib/i18n/dashboard";
 import { themeFeatureCount } from "../theme-features";
+import { ThemeFeaturesDialog } from "./ThemeFeaturesDialog";
 
 const nf = lazyIntl.number();
 
@@ -19,6 +20,7 @@ export default function ThemePanel() {
   const { storeId, storeSlug, theme, save, undo } = useBuilder();
   const [category, setCategory] = useState<ThemeCategoryFilterValue>("all");
   const [applying, setApplying] = useState<StoreThemeId | null>(null);
+  const [peek, setPeek] = useState<StoreThemeId | null>(null);
   const active = theme.presetId as StoreThemeId;
   // A theme made for particular stores is listed only for them.
   const all = themesOpenTo(storeSlug, active);
@@ -30,6 +32,7 @@ export default function ThemePanel() {
     setApplying(id);
     const ok = await save(() => UpdateThemeAction({ storeId, themeId: id, target: "draft" }));
     setApplying(null);
+    if (ok) setPeek(null);
     if (ok) {
       toast.success(tr("اتطبق ثيم {0} على المسودة", STORE_THEMES[id].name), {
         action: { label: tr("تراجع"), onClick: () => void undo() },
@@ -70,35 +73,44 @@ export default function ThemePanel() {
           {themes.map((t) => {
             const isActive = t.id === active;
             const Preview = THEME_PREVIEWS[t.id];
+            const extras = themeFeatureCount(t.id);
             return (
-              <button
+              <div
                 key={t.id}
-                type="button"
-                role="radio"
-                aria-checked={isActive}
-                disabled={applying !== null}
-                onClick={() => apply(t.id)}
                 className={cn(
-                  "apple-press group relative overflow-hidden rounded-[18px] bg-card p-2.5 text-start transition-shadow duration-200 ease-(--ease-apple) focus-visible:outline-none disabled:opacity-70",
-                  isActive ? "ring-2 ring-primary" : "ring-1 ring-transparent hover:ring-foreground/10 focus-visible:ring-primary/50",
+                  "relative overflow-hidden rounded-[18px] bg-card transition-shadow duration-200 ease-(--ease-apple)",
+                  isActive ? "ring-2 ring-primary" : "ring-1 ring-transparent hover:ring-foreground/10",
                 )}
               >
-                <div className="pointer-events-none overflow-hidden rounded-[12px] [&>div]:rounded-[12px] [&>div]:border-0">
-                  <Preview />
-                </div>
-                <div className="flex items-start justify-between gap-2 px-1.5 pt-2.5 pb-0.5">
-                  <div className="min-w-0">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={isActive}
+                  disabled={applying !== null}
+                  onClick={() => apply(t.id)}
+                  className="apple-press block w-full p-2.5 pb-1 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-70"
+                >
+                  <div className="pointer-events-none overflow-hidden rounded-[12px] [&>div]:rounded-[12px] [&>div]:border-0">
+                    <Preview />
+                  </div>
+                  <div className="px-1.5 pt-2.5">
                     <p className="text-[15px] leading-5 font-semibold">{t.name}</p>
                     <p className="text-[12px] leading-[17px] text-muted-foreground">{t.description}</p>
-                    {themeFeatureCount(t.id) > 0 && (
-                      <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-(--sys-indigo)/10 px-2 py-0.5 text-[11px] font-medium text-(--sys-indigo)">
-                        <Sparkles className="size-3" />
-                        {themeFeatureCount(t.id) === 1
-                          ? tr("إضافة مش في أي ثيم تاني")
-                          : tr("{0} إضافات مش في أي ثيم تاني", nf.format(themeFeatureCount(t.id)))}
-                      </p>
-                    )}
                   </div>
+                </button>
+                <div className="flex items-center justify-between gap-2 px-4 pt-1.5 pb-3">
+                  <button
+                    type="button"
+                    onClick={() => setPeek(t.id)}
+                    className="apple-press inline-flex items-center gap-1 rounded-full bg-(--sys-indigo)/10 px-2.5 py-1 text-[12px] font-medium text-(--sys-indigo) hover:bg-(--sys-indigo)/15"
+                  >
+                    <Sparkles className="size-3" />
+                    {extras === 0
+                      ? tr("شوف المميزات")
+                      : extras === 1
+                        ? tr("إضافة مش في أي ثيم تاني")
+                        : tr("{0} إضافات مش في أي ثيم تاني", nf.format(extras))}
+                  </button>
                   {isActive ? (
                     <span className="flex shrink-0 items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[12px] font-medium text-primary">
                       <Check className="size-3" strokeWidth={3} />
@@ -107,16 +119,29 @@ export default function ThemePanel() {
                   ) : applying === t.id ? (
                     <span className="shrink-0 text-[12px] text-muted-foreground">{tr("بيتطبّق…")}</span>
                   ) : (
-                    <span className="shrink-0 rounded-full bg-(--fill-3) px-2.5 py-0.5 text-[12px] text-primary opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <button
+                      type="button"
+                      disabled={applying !== null}
+                      onClick={() => apply(t.id)}
+                      className="apple-press shrink-0 rounded-full bg-(--fill-3) px-2.5 py-0.5 text-[12px] text-primary hover:bg-primary/10"
+                    >
                       {tr("جرّبه")}
-                    </span>
+                    </button>
                   )}
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
       </Group>
+
+      <ThemeFeaturesDialog
+        themeId={peek}
+        active={peek === active}
+        applying={applying !== null && applying === peek}
+        onApply={() => peek && void apply(peek)}
+        onClose={() => setPeek(null)}
+      />
     </PanelBody>
   );
 }
