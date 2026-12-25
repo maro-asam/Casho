@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit", "waraq"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit", "waraq", "clothes"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -119,6 +119,13 @@ export type ThemeLayout = {
    *  on its card, the author under its name — and its page gets a card with
    *  the book's facts. Off = every product is a plain product. Missing = on. */
   books?: boolean;
+  /** Casho Clothes only: on a phone or once the buy button scrolls away, a bar
+   *  stays at the bottom of the product page with the price and «أضف للحقيبة».
+   *  Off = no bar (`data-sticky-buy="off"` on the store root). Missing = on. */
+  stickyBuy?: boolean;
+  /** Casho Clothes only: «فاضل ٣ بس» on cards and the page when the real stock
+   *  is 5 or fewer. Off = `data-stock-count="off"` on the store root. Missing = on. */
+  stockCount?: boolean;
 };
 
 // ─── Section Content Types ────────────────────────────────────────────────────
@@ -345,7 +352,9 @@ export type SectionKey =
   | "showPackages"
   | "showSizeFinder"
   | "showOccasions"
-  | "showSupplyList";
+  | "showSupplyList"
+  | "showShopTheLook"
+  | "showCategoryTabs";
 
 /**
  * Recommended default section order for new stores.
@@ -378,6 +387,8 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showSizeFinder",
   "showOccasions",
   "showSupplyList",
+  "showShopTheLook",
+  "showCategoryTabs",
 ];
 
 export type HomePageSections = {
@@ -411,6 +422,8 @@ export type HomePageSections = {
   showSizeFinder: boolean;
   showOccasions: boolean;
   showSupplyList: boolean;
+  showShopTheLook: boolean;
+  showCategoryTabs: boolean;
   /** Render order (sections and `block:<id>` slots) — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: HomeSlot[];
 };

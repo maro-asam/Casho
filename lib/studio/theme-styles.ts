@@ -148,6 +148,12 @@ const ROWS: Record<ThemePresetId, Row[]> = {
     ["black", "#1b1b1b", "#efeae0", "#2f6fdb", "alexandria"],
     ["teal", "#0f5e6b", "#e4f0ee", "#f2a516", "readex-pro"],
   ],
+  clothes: [
+    ["navy", "#14213d", "#eef0f5", "#fca311", "cairo"],
+    ["olive", "#3d4430", "#eceae2", "#d4a017", "tajawal"],
+    ["purple", "#2d1b4e", "#f0ebf7", "#ff3e8a", "readex-pro"],
+    ["noir", "#111111", "#f3f3f1", "#c8f031", "ibm-plex-sans-arabic"],
+  ],
 };
 
 export function themeStyles(id: ThemePresetId): ThemeStyle[] {

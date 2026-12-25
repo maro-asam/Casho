@@ -187,6 +187,15 @@ import {
   WaraqPageSkeleton,
   WaraqProductSkeleton,
 } from "./waraq/states";
+import {
+  ClothesCategoriesSkeleton,
+  ClothesGridPageSkeleton,
+  ClothesHomeSkeleton,
+  ClothesListingSkeleton,
+  ClothesNotFound,
+  ClothesPageSkeleton,
+  ClothesProductSkeleton,
+} from "./clothes/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -371,6 +380,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: WaraqCategoriesSkeleton,
     grid: WaraqGridPageSkeleton,
     "not-found": WaraqNotFound,
+  },
+  clothes: {
+    home: ClothesHomeSkeleton,
+    listing: ClothesListingSkeleton,
+    product: ClothesProductSkeleton,
+    page: ClothesPageSkeleton,
+    categories: ClothesCategoriesSkeleton,
+    grid: ClothesGridPageSkeleton,
+    "not-found": ClothesNotFound,
   },
 };
 

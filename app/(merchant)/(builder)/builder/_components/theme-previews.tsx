@@ -698,6 +698,63 @@ function WaraqThemePreview() {
   );
 }
 
+// ─── 21. Casho Clothes ────────────────────────────────────────────
+function ClothesThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-white">
+      <div className="flex h-2 items-center gap-2 overflow-hidden bg-[#111] px-2">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-0.5 w-6 shrink-0 rounded-full bg-white/70" />
+        ))}
+      </div>
+      <div className="flex items-center justify-between px-2.5 py-1.5">
+        <div className="h-1.5 w-7 rounded-full bg-[#111]" />
+        <div className="flex gap-1">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-1 w-4 rounded-full bg-[#111]/30" />
+          ))}
+        </div>
+        <div className="flex gap-1">
+          <div className="size-1.5 rounded-full bg-[#111]/40" />
+          <div className="size-1.5 rounded-full bg-[#111]/40" />
+        </div>
+      </div>
+      <div className="relative mx-2.5 h-12 overflow-hidden rounded-[6px] bg-gradient-to-t from-[#2b2b2b] to-[#8a8a86]">
+        <div className="absolute start-2 bottom-2 flex flex-col gap-1">
+          <div className="h-2 w-14 rounded-full bg-white" />
+          <div className="h-2 w-8 rounded-full bg-[#ff4d2e]" />
+        </div>
+        <div className="absolute end-2 bottom-2 flex gap-0.5">
+          <div className="h-0.5 w-3 rounded-full bg-white" />
+          <div className="h-0.5 w-3 rounded-full bg-white/40" />
+          <div className="h-0.5 w-3 rounded-full bg-white/40" />
+        </div>
+      </div>
+      <div className="flex justify-center gap-1.5 px-2.5 pt-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className="size-4 rounded-full bg-[#f3f3f1] ring-1 ring-[#ff4d2e] ring-offset-1" />
+        ))}
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 px-2.5 pt-2 pb-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i}>
+            <div className="relative aspect-[3/4] rounded-[4px] bg-[#f3f3f1]">
+              {i < 2 && <div className="absolute start-0.5 top-0.5 h-1 w-2.5 rounded-full bg-[#ff4d2e]" />}
+              <div className="absolute inset-x-0.5 bottom-0.5 flex justify-center gap-0.5">
+                {[0, 1, 2].map((j) => (
+                  <div key={j} className="h-1 w-1.5 rounded-[1px] bg-white" />
+                ))}
+              </div>
+            </div>
+            <div className="mt-0.5 h-0.5 w-2/3 rounded-full bg-[#111]/40" />
+            <div className="mt-0.5 h-0.5 w-1/3 rounded-full bg-[#111]" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -721,4 +778,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   mawj: MawjThemePreview,
   beit: BeitThemePreview,
   waraq: WaraqThemePreview,
+  clothes: ClothesThemePreview,
 };

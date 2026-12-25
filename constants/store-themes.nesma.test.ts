@@ -19,7 +19,7 @@ describe("Casho Nesma preset", () => {
 
   it("has no theme-only sections, so every switch is a standard one", () => {
     const { home } = getThemePreset("nesma").sections;
-    for (const key of ["showCalculator", "showShoppingList", "showSpotlight", "showGiftFinder", "showBrewGuide", "showOrigins", "showProcess", "showPackages", "showSizeFinder", "showOccasions", "showSupplyList"] as const) {
+    for (const key of ["showCalculator", "showShoppingList", "showSpotlight", "showGiftFinder", "showBrewGuide", "showOrigins", "showProcess", "showPackages", "showSizeFinder", "showOccasions", "showSupplyList", "showShopTheLook", "showCategoryTabs"] as const) {
       expect(home[key]).toBe(false);
       expect(home.sectionOrder).not.toContain(key);
     }

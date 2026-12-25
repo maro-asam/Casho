@@ -27,6 +27,7 @@ const THEME_TOKENS: Record<string, { bg: string; fg: string; primary: string; ac
   nesma: { bg: "#fbf8f3", fg: "#1c3550", primary: "#1f4568", accent: "#d29a3a" },
   beit: { bg: "#f5efe6", fg: "#2a1f17", primary: "#2a1f17", accent: "#a0683a" },
   waraq: { bg: "#fbf8f1", fg: "#1b2540", primary: "#23367a", accent: "#d9412b" },
+  clothes: { bg: "#ffffff", fg: "#111111", primary: "#111111", accent: "#ff4d2e" },
 };
 
 export default function ThemesRail() {

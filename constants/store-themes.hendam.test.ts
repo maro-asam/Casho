@@ -17,11 +17,11 @@ describe("Casho Hendam preset", () => {
     expect(layout).toMatchObject({ navbar: "centered", heroStyle: "fullscreen", productCardStyle: "minimal", categoryCardStyle: "square", buttonStyle: "pill", imageAspectRatio: "portrait" });
   });
 
-  it("turns on the size finder, in order, and no other theme does", () => {
+  it("turns on the size finder, in order, and only Clothes shares it", () => {
     const { home } = getThemePreset("hendam").sections;
     expect(home.showSizeFinder).toBe(true);
     expect(home.sectionOrder).toContain("showSizeFinder");
-    for (const id of THEME_PRESET_IDS) if (id !== "hendam") expect(getThemePreset(id).sections.home.showSizeFinder).toBe(false);
+    for (const id of THEME_PRESET_IDS) if (id !== "hendam" && id !== "clothes") expect(getThemePreset(id).sections.home.showSizeFinder).toBe(false);
   });
 
   it("is listed under fashion", () => {

@@ -15,6 +15,8 @@ import {
   Gift,
   Image as ImageIcon,
   LayoutGrid,
+  LayoutList,
+  Shirt,
   Mail,
   Megaphone,
   MessageSquare,
@@ -227,7 +229,7 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get label() { return tr("اعرف مقاسك"); },
     get description() { return tr("العميل يكتب طوله ووزنه ويعرف مقاسه التقريبي، ويدخل على القطع المتاحة بمقاسه. بيقرا المقاسات من منتجاتك."); },
     group: "sales",
-    themes: ["hendam"],
+    themes: ["hendam", "clothes"],
   },
   showOccasions: {
     icon: CalendarHeart,
@@ -244,6 +246,22 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("قايمة فيها حاجة من كل قسم، والعميل يعلّم على اللي محتاجه ويضيفه كله للسلة بضغطة. بتتملى لوحدها من منتجاتك."); },
     group: "sales",
     themes: ["waraq"],
+  },
+  showShopTheLook: {
+    icon: Shirt,
+    tint: "bg-(--sys-red)",
+    get label() { return tr("اشتري اللوك"); },
+    get description() { return tr("صورة من بانراتك كبيرة وجنبها قطع متاحة من أقسام مختلفة تلبس معاها، كل قطعة تتضاف بمقاسها من مكانها، وسعر اللوك كامل."); },
+    group: "sales",
+    themes: ["clothes"],
+  },
+  showCategoryTabs: {
+    icon: LayoutList,
+    tint: "bg-(--sys-indigo)",
+    get label() { return tr("الأقسام في تابات"); },
+    get description() { return tr("أكبر أقسامك تابات فوق شبكة منتجات، العميل يقلّب بينهم من غير ما يسيب الصفحة. بتتملى لوحدها من منتجاتك."); },
+    group: "core",
+    themes: ["clothes"],
   },
 };
 
@@ -561,6 +579,37 @@ function thumb(id: SectionKey) {
           <div className="flex w-1/3 flex-col justify-end gap-1">
             <div className="h-0.5 w-2/3 rounded-full bg-[#1b2540]/40" />
             <div className="h-2 rounded-[3px] bg-[#23367a]" />
+          </div>
+        </div>
+      );
+    case "showShopTheLook":
+      return (
+        <div className="flex h-full gap-1.5 rounded-[6px] bg-[#f3f3f1] p-1.5">
+          <div className="w-1/2 rounded-[4px] bg-[#111]/70" />
+          <div className="flex flex-1 flex-col justify-center gap-1">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className="flex items-center gap-1">
+                <div className="text-[5px] font-bold text-[#111]">0{i + 1}</div>
+                <div className="size-2.5 rounded-[2px] bg-[#111]/20" />
+                <div className="h-0.5 flex-1 rounded-full bg-[#111]/35" />
+              </div>
+            ))}
+            <div className="mt-0.5 h-1.5 rounded-full bg-[#ff4d2e]" />
+          </div>
+        </div>
+      );
+    case "showCategoryTabs":
+      return (
+        <div className="flex h-full flex-col gap-1 rounded-[6px] bg-white p-1.5 ring-1 ring-[#111]/10">
+          <div className="flex gap-1">
+            {[0, 1, 2].map((i) => (
+              <div key={i} className={cn("h-1.5 w-5 rounded-full", i === 0 ? "bg-[#111]" : "bg-[#111]/15")} />
+            ))}
+          </div>
+          <div className="grid flex-1 grid-cols-4 gap-1">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="rounded-[3px] bg-[#f3f3f1]" />
+            ))}
           </div>
         </div>
       );

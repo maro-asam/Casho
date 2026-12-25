@@ -305,6 +305,9 @@
   "«دفعوا» و«الإيراد» = متاجر الحسابات دي اللي اتخصم منها اشتراك فعلًا (لحد النهارده)، وصافي الاشتراكات منهم.": [
    "app/admin/analytics/acquisition/page.tsx"
   ],
+  "«فاضل ٣ بس» على الكارت وفي صفحة المنتج لما المخزون الحقيقي يبقى ٥ أو أقل.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "«فلان اشترى …» من طلباتك الحقيقية": [
    "app/(merchant)/(builder)/builder/_components/panels/SalesPanel.tsx"
   ],
@@ -2136,6 +2139,9 @@
   "أكبر ٨ مدن": [
    "app/admin/leads/page.tsx"
   ],
+  "أكبر أقسامك تابات فوق شبكة منتجات، العميل يقلّب بينهم من غير ما يسيب الصفحة. بتتملى لوحدها من منتجاتك.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "أكبر تحدي": [
    "app/admin/sharks/[id]/page.tsx"
   ],
@@ -2524,6 +2530,9 @@
   ],
   "أول ما العميل يضيف المنتج، نعرض عليه نسخة أحسن بدله — ولو وافق بنبدّلها في السلة.": [
    "app/(merchant)/dashboard/offers/_components/offer-meta.ts"
+  ],
+  "أول ما العميل يقف على الكارت، الصورة التانية بتظهر. ارفع صورتين على الأقل لكل منتج.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "أول ما الليدز تتضاف أو تتحوّل هتظهر هنا.": [
    "app/admin/leads/_components/lead-trend.tsx"
@@ -5140,6 +5149,9 @@
   "اشتري الدومين من هنا بالجنيه من رصيدك ويتربط لوحده، أو اربط دومين اشتريته قبل كده من أي شركة (و ‎.com.eg من الجهات المصرية المعتمدة).": [
    "app/(merchant)/dashboard/domain/page.tsx"
   ],
+  "اشتري اللوك": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "اشتري دومين": [
    "app/(merchant)/dashboard/domain/_components/domain-setup-tabs.tsx"
   ],
@@ -5870,6 +5882,9 @@
   ],
   "الأقسام اللي تحت ٢٥٪ محدش تقريبًا بيشوفها.": [
    "app/admin/analytics/heatmaps/heatmap-viewer.tsx"
+  ],
+  "الأقسام في تابات": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "الأقسام: وصلها كام واحد": [
    "app/admin/analytics/heatmaps/heatmap-viewer.tsx"
@@ -7536,6 +7551,9 @@
   "الرقم لازم يكون ١١ رقم ويبدأ بـ 01": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "الرقم من مخزونك الحقيقي. اقفله لو مش بتحدّث المخزون أول بأول.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "الرقم ناقص — اكتبه كامل بكود البلد أو 01…": [
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
   ],
@@ -8790,6 +8808,9 @@
   "القطع المباعة": [
    "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
+  "القطعة اللي ليها مقاسات ولون واحد، العميل يختار مقاسها ويضيفها من الكارت على طول. ضيف المقاسات في المنتج.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "القناة": [
    "app/admin/orders/page.tsx",
    "app/(merchant)/dashboard/orders/page.tsx",
@@ -9632,6 +9653,9 @@
   ],
   "المقاسات": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
+  ],
+  "المقاسات بتتضاف من الكارت": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "المقاسات والألوان": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
@@ -10591,6 +10615,9 @@
   "بالكيلو، بيتحسب بيه الشحن لو شركة الشحن بتطلبه.": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
   ],
+  "بالمقاسات على الكارت": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "باليتات جاهزة": [
    "app/(merchant)/(builder)/builder/_components/panels/ColorsPanel.tsx"
   ],
@@ -11337,6 +11364,9 @@
   ],
   "بيدير الفرع: الطلبات والمنتجات والمخزون والكاشير والتقارير. مش بيدير الفريق ولا الإعدادات.": [
    "app/(merchant)/dashboard/team/_components/access-editor.tsx"
+  ],
+  "بيزوّد الإضافة للسلة على الموبايل. اقفله لو عايز الصفحة أهدى.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
@@ -13062,6 +13092,9 @@
   "ثيم للمكتبات ومحلات الأدوات المكتبية، وينفع لأي مجال: الواجهة كشكول مفتوح بسلك وبانرك متلزّق على صفحته، الأقسام ورق ملاحظات ملوّن، الكروت كروت مسطّرة، والعناوين عليها خط هايلايتر. واختياري: الكتب تظهر بغلاف وكارت بياناتها، وقايمة «جهّز طلبك» تضيف من كل قسم حاجة بضغطة. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
+  "ثيم لمحلات الملابس فيه كل أدوات البيع: شريط إعلانات بيتحرك، سلايدشو كامل الشاشة بعدّاد، الأقسام دواير زي الستوري، الكارت بيوري الصورة التانية ونسبة الخصم و«فاضل كام قطعة» والعميل يختار مقاسه ويضيف من الكارت، تابات للأقسام، «اشتري اللوك»، دليل مقاسات، زرار شراء ثابت تحت وميعاد وصول الطلب. فاتح وغامق.": [
+   "constants/store-themes.ts"
+  ],
   "ثيم لمحلات الهدايا: ورق تغليف وشريطة ستان بلون براندك بتربط الصفحة، الواجهة علبة هدية متغلفة بفيونكة، السعر على تيكيت هدية، المناسبات الجاية بمواعيدها الحقيقية، مساعد يختار الهدية بالميزانية والنوع، كارت إهداء برسالة مع كل هدية، وقايمة أمنيات تتبعت لحد يهاديك. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
@@ -14558,6 +14591,9 @@
   "دهبي": [
    "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
   ],
+  "دواير ستوري": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "دوّر": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
   ],
@@ -15397,6 +15433,9 @@
   "زرار الأدمن": [
    "app/admin/_components/cron-status.tsx"
   ],
+  "زرار الشراء ثابت تحت": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "زرار عايم يكلّمك منه العميل": [
    "app/(merchant)/(builder)/builder/_components/panels/SalesPanel.tsx"
   ],
@@ -15829,6 +15868,9 @@
   "سلايدر وعمود الروشتة": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
+  "سلايدشو بالعدّاد": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "سلة": [
    "app/(merchant)/dashboard/abandoned-carts/page.tsx"
   ],
@@ -16096,6 +16138,9 @@
   "شريط الإعلان": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/IdentityPanel.tsx"
+  ],
+  "شريط الإعلانات بيتحرك": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "شريط العروض": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
@@ -16682,6 +16727,9 @@
   "صورة تانية": [
    "app/(merchant)/(builder)/builder/_components/panels/IdentityPanel.tsx"
   ],
+  "صورة تانية لكل قطعة": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "صورة عرضية": [
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
@@ -16714,6 +16762,9 @@
   ],
   "صورة مربعة بخلفية شفافة أحسن. لو مفيش، هنستخدم أول حرف من الاسم.": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
+  ],
+  "صورة من بانراتك كبيرة وجنبها قطع متاحة من أقسام مختلفة تلبس معاها، كل قطعة تتضاف بمقاسها من مكانها، وسعر اللوك كامل.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "صورة منتج حلوة بتبيع أكتر من ألف كلمة.": [
    "app/(merchant)/dashboard/_components/overview/daily-quote.ts"
@@ -17316,6 +17367,9 @@
   ],
   "عجز: −{0} ج": [
    "app/(merchant)/pos/_components/ShiftModal.tsx"
+  ],
+  "عدّاد «فاضل كام قطعة»": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "عدّاد تنازلي": [
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
@@ -18894,6 +18948,9 @@
   "كاشو قيراط": [
    "constants/store-themes.ts"
   ],
+  "كاشو كلوز": [
+   "constants/store-themes.ts"
+  ],
   "كاشو ماركت": [
    "constants/store-themes.ts"
   ],
@@ -20062,6 +20119,9 @@
   ],
   "لما العميل يضيف": [
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
+  ],
+  "لما العميل ينزل في صفحة المنتج، شريط بالسعر و«أضف للحقيبة» بيفضل ظاهر تحت الشاشة.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "لما تاجر يبعت طلب من صفحة الدعم هيظهر هنا.": [
    "app/admin/support-requests/page.tsx"
@@ -23034,6 +23094,9 @@
    "app/(merchant)/dashboard/reports/_components/range-picker.tsx",
    "app/(merchant)/dashboard/inventory/transfers/[transferId]/page.tsx"
   ],
+  "من «الصفحة» ← الهيدر والفوتر اكتب أكتر من رسالة في شريط الإعلانات وافصل بينهم بـ | وهيلفّوا ورا بعض.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "من {0}": [
    "app/(merchant)/dashboard/balance/page.tsx",
    "app/(merchant)/dashboard/coupons/_components/coupons-table.tsx"
@@ -25476,6 +25539,9 @@
   ],
   "اتعمل الحساب. ابعت للشخص الإيميل وكلمة السر عشان يدخل.": [
    "actions/team/team.actions.ts"
+  ],
+  "اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة، أو كلّمنا لو محتاج مساعدة.": [
+   "actions/auth/register.actions.ts"
   ],
   "اتعمل رابط جديد — حدّثه في لوحة Confirm It": [
    "actions/apps/confirm-it.actions.ts"
@@ -28394,6 +28460,9 @@
   ],
   "حصلت مشكلة، جرّب تاني.": [
    "actions/store/popups.actions.ts"
+  ],
+  "حصلت مشكلة، حاول تاني": [
+   "actions/auth/register.actions.ts"
   ],
   "حط رقم الكروت أو المحافظ (أو الاتنين)": [
    "actions/payment-methods/payment-methods.actions.ts"
