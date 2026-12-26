@@ -4,9 +4,11 @@ import { STAFF_LOCKED_MESSAGE, staffAccountLocked } from "@/lib/team/account-acc
 import { getEntryPlan } from "@/lib/billing/renewal";
 import { SubscriptionStatus } from "@prisma/client";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
 import { createUserSession } from "@/lib/auth/session";
+import { TrackStoreRegistrationAction } from "@/actions/tracking/tracking.actions";
 import { recordLogin, recordSignup } from "@/lib/analytics/server-events";
 import {
   PENDING_GOOGLE_COOKIE,
@@ -27,7 +29,7 @@ import { isSignupPhoneTaken } from "@/lib/auth/signup-phone";
 import { egyptianPhoneSchema } from "@/validations/auth.schema";
 
 const completeGoogleSchema = z.object({
-  storeName: z.string().min(2, "اسم المتجر قصير جداً"),
+  storeName: z.string().trim().min(2, "اسم المتجر قصير جداً").max(60, "اسم المتجر طويل جداً"),
   country: z.string().min(1, "اختر البلد"),
   businessType: z.string().min(1, "اختر نوع النشاط"),
   // Google gives no phone: asked here, required like the email signup.
@@ -63,14 +65,9 @@ export async function RegisterGoogleAction(
   const cookieStore = await cookies();
   const pendingToken = cookieStore.get(PENDING_GOOGLE_COOKIE)?.value;
 
-  if (!pendingToken) {
-    return { error: "انتهت صلاحية جلسة Google، ابدأ من جديد" };
-  }
-
-  const googleData = verifyPendingGoogleAuth(pendingToken);
-  if (!googleData) {
-    return { error: "بيانات Google غير صالحة، ابدأ من جديد" };
-  }
+  const googleData = pendingToken ? verifyPendingGoogleAuth(pendingToken) : null;
+  // Nothing on this form can fix it — back to the Google button, with the reason.
+  if (!googleData) redirect("/login?error=google_expired");
 
   const rawData = {
     storeName: formData.get("storeName")?.toString() ?? "",
@@ -100,6 +97,7 @@ export async function RegisterGoogleAction(
         return { error: "الإيميل ده عليه حساب بالفعل. سجّل دخول بجوجل من صفحة تسجيل الدخول." };
       }
       if (await staffAccountLocked(existingUser.id)) return { error: STAFF_LOCKED_MESSAGE };
+      cookieStore.delete(pendingGoogleCookieDelete());
       await createUserSession(existingUser.id);
       await recordLogin({ userId: existingUser.id, method: "google" });
       return { success: true, message: "تم تسجيل الدخول" };
@@ -160,7 +158,7 @@ export async function RegisterGoogleAction(
             },
           },
         },
-        select: { id: true, stores: { select: { id: true }, take: 1 } },
+        select: { id: true, stores: { select: { id: true, slug: true, name: true }, take: 1 } },
       });
       await createSignupAttribution(tx, { customerUserId: user.id, referral, signedUpAt: now });
       return user;
@@ -170,7 +168,20 @@ export async function RegisterGoogleAction(
     cookieStore.delete(signupRefCookieDelete());
     if (referral?.salesRepId) queueSignupNotice(created.id);
     await createUserSession(created.id);
-    await recordSignup({ userId: created.id, storeId: created.stores[0]?.id ?? null, method: "google" });
+    const createdStore = created.stores[0];
+    await recordSignup({ userId: created.id, storeId: createdStore?.id ?? null, method: "google" });
+
+    // Meta's CompleteRegistration / Lead, same as the email signup.
+    if (createdStore) {
+      await TrackStoreRegistrationAction({
+        storeId: createdStore.id,
+        storeSlug: createdStore.slug,
+        storeName: createdStore.name,
+        userEmail: googleData.email,
+        userPhone: phoneNumber,
+        userName: createdStore.name,
+      });
+    }
 
     return { success: true, message: "تم إنشاء الحساب بنجاح" };
   } catch (err: unknown) {

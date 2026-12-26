@@ -72,6 +72,8 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
     RegisterGoogleAction,
     null,
   );
+  // Controlled: React clears uncontrolled fields after every action, errors included.
+  const [storeName, setStoreName] = useState("");
   const [country, setCountry] = useState("");
   const [businessType, setBusinessType] = useState("");
   // Google gives no phone — asked here, required like the email signup.
@@ -85,9 +87,10 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
   useEffect(() => {
     if (state?.error) toast.error(state.error);
     if (state?.success) {
-      toast.success("تم إنشاء الحساب بنجاح 🎉");
+      toast.success(state.message ?? "تم إنشاء الحساب بنجاح 🎉");
       // Full page load: the action just set the session cookie (see login-form).
-      window.location.replace("/onboarding");
+      // The dashboard sends a store that hasn't been set up on to onboarding.
+      window.location.replace("/dashboard");
     }
   }, [state]);
   const busy = isPending || !!state?.success;
@@ -109,6 +112,9 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
         <Input
           id="storeName"
           name="storeName"
+          value={storeName}
+          onChange={(e) => setStoreName(e.target.value)}
+          maxLength={60}
           placeholder="مثال: Maro Store"
           className={FIELD_CLASS}
           required

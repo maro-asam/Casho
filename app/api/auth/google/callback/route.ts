@@ -54,6 +54,7 @@ async function handleCallback(request: NextRequest) {
   const error = searchParams.get("error");
 
   const merchantUrl = getMerchantAppUrl();
+  const ipAddress = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || null;
 
   if (error || !code) {
     return NextResponse.redirect(`${merchantUrl}/login?error=google_cancelled`);
@@ -77,12 +78,19 @@ async function handleCallback(request: NextRequest) {
       return NextResponse.redirect(`${merchantUrl}/login?error=google_unverified`);
     }
 
-    const existingUser = await prisma.user.findFirst({
-      where: {
-        OR: [{ googleId: googleUser.sub }, { email: googleUser.email }],
-      },
-      select: { id: true, googleId: true, emailVerified: true, password: true },
-    });
+    // The Google id decides; the email only finds an account not linked yet. One
+    // OR query could return either of two accounts when they disagree.
+    const select = { id: true, googleId: true, emailVerified: true, password: true } as const;
+    const existingUser =
+      (await prisma.user.findUnique({ where: { googleId: googleUser.sub }, select })) ??
+      (await prisma.user.findUnique({ where: { email: googleUser.email }, select }));
+
+    // Same address, different Google identity (e.g. a recycled Workspace inbox):
+    // not proof that it's the same person, so never sign in or relink here.
+    if (existingUser?.googleId && existingUser.googleId !== googleUser.sub) {
+      logSecurityEvent({ event: "LOGIN_FAILURE", userId: existingUser.id, ipAddress, metadata: { reason: "google_id_mismatch", method: "google" } });
+      return NextResponse.redirect(`${merchantUrl}/login?error=google_mismatch`);
+    }
 
     if (existingUser) {
       if (!existingUser.googleId) {
@@ -112,10 +120,11 @@ async function handleCallback(request: NextRequest) {
         }
       }
       if (await staffAccountLocked(existingUser.id)) {
-        logSecurityEvent({ event: "LOGIN_FAILURE", userId: existingUser.id, metadata: { reason: "staff_account_locked", method: "google" } });
+        logSecurityEvent({ event: "LOGIN_FAILURE", userId: existingUser.id, ipAddress, metadata: { reason: "staff_account_locked", method: "google" } });
         return NextResponse.redirect(`${merchantUrl}/login?error=locked`);
       }
       await createUserSession(existingUser.id);
+      logSecurityEvent({ event: "LOGIN_SUCCESS", userId: existingUser.id, ipAddress, metadata: { method: "google" } });
       await recordLogin({ userId: existingUser.id, method: "google" });
       return NextResponse.redirect(`${merchantUrl}/dashboard`);
     }
