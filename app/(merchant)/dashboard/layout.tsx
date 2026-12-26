@@ -99,7 +99,9 @@ export default async function DashboardLayout({
     // Sales reps have their own workspace; media buyers have the Analytics Center.
     if (account?.role === "SALES") redirect("/sales");
     if (account && isMediaBuyer(account.role)) redirect(MEDIA_BUYER_HOME);
-    redirect("/");
+    if (account?.role === "ADMIN" || account?.role === "SUPER_ADMIN") redirect("/admin");
+    // Not "/": on the app host that is this dashboard again — an endless redirect.
+    redirect("/login?error=no_store");
   }
 
   const headersList = await headers();

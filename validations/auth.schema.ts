@@ -62,8 +62,10 @@ export const registerSchema = z
 export const forgotPasswordSchema = z.object({
   email: z
     .string()
+    .trim()
     .min(1, "البريد الإلكتروني مطلوب")
-    .email("البريد الإلكتروني غير صحيح"),
+    .email("البريد الإلكتروني غير صحيح")
+    .transform((value) => value.toLowerCase()),
 });
 
 export const resetPasswordSchema = z

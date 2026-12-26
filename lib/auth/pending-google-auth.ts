@@ -6,6 +6,8 @@ export type PendingGoogleAuth = {
   name: string;
 };
 
+const PENDING_GOOGLE_MAX_AGE = 60 * 30; // 30 minutes
+
 /** Signed Google identity of a new user, carried from the OAuth callback to /register/complete-google. */
 export const PENDING_GOOGLE_COOKIE = "pendingGoogleAuth";
 
@@ -24,7 +26,7 @@ export function pendingGoogleCookieOptions() {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax" as const,
-    maxAge: 60 * 10, // 10 minutes
+    maxAge: PENDING_GOOGLE_MAX_AGE,
   };
 }
 
@@ -40,7 +42,9 @@ function getSecret() {
 }
 
 export function signPendingGoogleAuth(data: PendingGoogleAuth): string {
-  const payload = Buffer.from(JSON.stringify(data)).toString("base64url");
+  // The expiry is signed too: a cookie's maxAge only binds the browser.
+  const exp = Date.now() + PENDING_GOOGLE_MAX_AGE * 1000;
+  const payload = Buffer.from(JSON.stringify({ ...data, exp })).toString("base64url");
   const sig = createHmac("sha256", getSecret()).update(payload).digest("base64url");
   return `${payload}.${sig}`;
 }
@@ -53,7 +57,9 @@ export function verifyPendingGoogleAuth(token: string): PendingGoogleAuth | null
     const sig = token.slice(dotIndex + 1);
     const expectedSig = createHmac("sha256", getSecret()).update(payload).digest("base64url");
     if (sig !== expectedSig) return null;
-    return JSON.parse(Buffer.from(payload, "base64url").toString("utf-8"));
+    const { exp, ...data } = JSON.parse(Buffer.from(payload, "base64url").toString("utf-8"));
+    if (typeof exp !== "number" || exp < Date.now()) return null;
+    return data;
   } catch {
     return null;
   }

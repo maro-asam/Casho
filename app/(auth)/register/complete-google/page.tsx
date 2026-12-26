@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
+import { getCurrentSession } from "@/lib/auth/session";
 import { PENDING_GOOGLE_COOKIE, verifyPendingGoogleAuth } from "@/lib/auth/pending-google-auth";
 import { SIGNUP_REF_COOKIE, resolveFirstReferral } from "@/lib/sales/attribution";
 import { CompleteGoogleForm } from "../../_components/forms/complete-google-form";
@@ -11,10 +12,15 @@ export default async function CompleteGooglePage({ searchParams }: { searchParam
   const cookieStore = await cookies();
   const token = cookieStore.get(PENDING_GOOGLE_COOKIE)?.value;
 
-  if (!token) redirect("/register");
-
-  const googleData = verifyPendingGoogleAuth(token);
-  if (!googleData) redirect("/register");
+  const googleData = token ? verifyPendingGoogleAuth(token) : null;
+  if (!googleData) {
+    // A finished signup clears the cookie, and Next re-renders this page in the
+    // same response — so "no cookie" with a session means it worked. Sending
+    // that to /register made every successful Google signup look failed. The
+    // dashboard passes a new store on to onboarding.
+    if (await getCurrentSession()) redirect("/dashboard");
+    redirect("/login?error=google_expired");
+  }
 
   // Carried across the Google round trip in the remembered referral cookie.
   const referral = await resolveFirstReferral((await searchParams).ref, cookieStore.get(SIGNUP_REF_COOKIE)?.value);
