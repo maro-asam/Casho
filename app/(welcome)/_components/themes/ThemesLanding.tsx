@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Code2, Globe2, Languages, Repeat2, Search, ShoppingBag, Smartphone, X } from "lucide-react";
+import { Code2, Globe2, Languages, Repeat2, Search, ShoppingBag, Smartphone, X } from "lucide-react";
 import { useLang } from "../../_i18n/LanguageContext";
 import { THEME_CATALOG, THEME_FIELDS, catalogTheme, matchesQuery, newestThemes, usedFields, type CatalogTheme, type ThemeFieldId } from "@/lib/themes-catalog/catalog";
-import ThemeArt from "./ThemeArt";
 import ThemeCard from "./ThemeCard";
+import ThemesHero from "./ThemesHero";
 import { fill, useThemesCopy } from "./copy";
 
 const WHY_ICONS = [Code2, Repeat2, Smartphone, Globe2, Languages, ShoppingBag];
@@ -24,55 +23,6 @@ export default function ThemesLanding({ trending, liveDemos }: { trending: strin
       <Why />
       <Faq />
     </>
-  );
-}
-
-function ThemesHero() {
-  const c = useThemesCopy().hero;
-  const { lang } = useLang();
-  const Chevron = lang === "ar" ? ChevronLeft : ChevronRight;
-  const [left, center, right] = ["beit", "clothes", "qirat"].map((id) => catalogTheme(id)!);
-
-  return (
-    <section aria-labelledby="themes-hero-title" className="al-section th-hero overflow-hidden">
-      <div className="al-container-wide text-center">
-        <p className="al-eyebrow th-fade">{c.eyebrow}</p>
-        <h1 id="themes-hero-title" className="al-hero-title mx-auto mt-4 text-balance">
-          <span className="th-rise block">{c.title}</span>
-          <span className="th-rise al-gradient-text block pb-[0.06em]" style={{ animationDelay: "90ms" }}>
-            {c.accent}
-          </span>
-        </h1>
-        <p className="al-subhead th-fade mx-auto mt-6 max-w-[680px] text-balance" style={{ animationDelay: "160ms" }}>
-          {c.subtitle}
-        </p>
-        <div className="th-fade mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "220ms" }}>
-          <Link href="/register" className="al-btn al-btn-filled">
-            {c.primary}
-          </Link>
-          <a href="#all-themes" className="al-link">
-            {c.secondary} <Chevron className="size-4" />
-          </a>
-        </div>
-        <ul className="th-facts th-fade" style={{ animationDelay: "260ms" }}>
-          {c.facts.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="th-stage" aria-hidden={false}>
-        <Link href={`/themes/${left.id}`} className="th-stage-side th-stage-start" tabIndex={-1}>
-          <ThemeArt theme={left} alt={left.name[lang]} sizes="40vw" />
-        </Link>
-        <Link href={`/themes/${center.id}`} className="th-stage-main">
-          <ThemeArt theme={center} alt={center.name[lang]} sizes="(min-width: 1024px) 60vw, 92vw" priority />
-        </Link>
-        <Link href={`/themes/${right.id}`} className="th-stage-phone" tabIndex={-1}>
-          <ThemeArt theme={right} view="phone" alt={right.name[lang]} />
-        </Link>
-      </div>
-    </section>
   );
 }
 
