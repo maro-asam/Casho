@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SIGNUP_REF_COOKIE, signupRefCookieOptions } from "@/lib/sales/ref-cookie";
+import { SIGNUP_THEME_COOKIE, normalizeSignupTheme, signupThemeCookieOptions } from "@/lib/onboarding/theme-cookie";
 import { normalizeReferralCode } from "@/lib/sales/rules";
 
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN || "casho.store";
@@ -141,11 +142,14 @@ function withPathname(res: NextResponse, pathname: string): NextResponse {
 function rememberReferral(req: NextRequest, res: NextResponse): NextResponse {
   if (req.method !== "GET") return res;
   const code = normalizeReferralCode(req.nextUrl.searchParams.get("ref"));
-  if (!code) return res;
+  const theme = normalizeSignupTheme(req.nextUrl.searchParams.get("theme"));
+  if (!code && !theme) return res;
   const host = getHost(req);
   const subdomain = getSubdomain(host);
   if (isCustomDomain(host) || (subdomain !== null && subdomain !== "app")) return res;
-  res.cookies.set(SIGNUP_REF_COOKIE, code, signupRefCookieOptions());
+  if (code) res.cookies.set(SIGNUP_REF_COOKIE, code, signupRefCookieOptions());
+  // «ابدأ بالثيم ده» on casho.store/themes: onboarding opens on that theme.
+  if (theme) res.cookies.set(SIGNUP_THEME_COOKIE, theme, signupThemeCookieOptions());
   return res;
 }
 

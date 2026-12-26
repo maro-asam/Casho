@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLang } from "../../_i18n/LanguageContext";
@@ -55,21 +56,28 @@ export default function ThemesRail() {
           const t = THEME_TOKENS[item.id];
           return (
             <article key={item.id} className="w-[78vw] max-w-[340px] sm:w-[340px]">
-              <ThemePreview tokens={t} name={item.name} />
-              <h3 className="al-item-title mt-5">{item.name}</h3>
-              <p className="al-item-note">{item.note}</p>
+              <Link href={`/themes/${item.id}`} className="group block">
+                <ThemePreview tokens={t} name={item.name} />
+                <h3 className="al-item-title mt-5 group-hover:underline">{item.name}</h3>
+                <p className="al-item-note">{item.note}</p>
+              </Link>
             </article>
           );
         })}
       </div>
 
-      <div className="al-container mt-4 flex justify-end gap-3">
+      <div className="al-container mt-4 flex items-center justify-between gap-3">
+        <Link href="/themes" className="al-link">
+          {lang === "ar" ? "شوف كل الثيمات" : "See all themes"}
+        </Link>
+        <div className="flex gap-3">
         <button type="button" onClick={() => scrollBy(-1)} aria-label={c.prev} className="al-icon-btn">
           <Prev className="size-5" strokeWidth={2} />
         </button>
         <button type="button" onClick={() => scrollBy(1)} aria-label={c.next} className="al-icon-btn">
           <Next className="size-5" strokeWidth={2} />
         </button>
+        </div>
       </div>
     </section>
   );

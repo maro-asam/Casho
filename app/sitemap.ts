@@ -5,6 +5,7 @@ import { policyPath, readStoredPolicies, visiblePolicyTypes } from "@/lib/store-
 import { absoluteUrl, isPlaceholderImage, storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
 import { REAL_CATEGORIES, REAL_PRODUCTS } from "@/lib/demo-data/where";
 import { storeIndexBlock } from "@/lib/seo/indexing";
+import { THEME_CATALOG } from "@/lib/themes-catalog/catalog";
 
 const BASE_URL = process.env.APP_URL || "https://casho.store";
 
@@ -113,6 +114,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${BASE_URL}/themes`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...THEME_CATALOG.map((t) => ({
+      url: `${BASE_URL}/themes/${t.id}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: `${BASE_URL}/register`,
       lastModified: new Date(),

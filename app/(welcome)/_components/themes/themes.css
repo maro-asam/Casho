@@ -1,0 +1,258 @@
+/* Casho Themes (casho.store/themes and /themes/<id>). Builds on apple.css
+   (.al tokens, sections, buttons, chips); everything here is prefixed th-. */
+
+/* ---------- Entrances (CSS, so they run before hydration) ---------- */
+.th-rise { animation: th-rise 0.9s var(--al-ease) both; }
+.th-fade { animation: th-fade 0.9s var(--al-ease) both; }
+@keyframes th-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes th-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .th-rise, .th-fade { animation: none; }
+}
+
+/* ---------- Hero ---------- */
+.th-hero { padding-bottom: 0; }
+.th-facts {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  font-size: 14px;
+  color: var(--al-muted);
+}
+.th-facts li { display: inline-flex; align-items: center; gap: 8px; }
+.th-facts li::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--al-tint); }
+
+.th-stage {
+  position: relative;
+  max-width: 1200px;
+  margin: clamp(48px, 7vw, 84px) auto 0;
+  padding: 0 22px 32px;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.th-stage-main {
+  position: relative;
+  z-index: 2;
+  width: min(880px, 100%);
+  display: block;
+  transform-origin: bottom center;
+  animation: th-rise 1.1s 0.2s var(--al-ease) both;
+}
+.th-stage-side,
+.th-stage-phone { display: none; }
+@media (min-width: 1024px) {
+  .th-stage-side {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    bottom: 60px;
+    inset-inline-start: 0;
+    width: 420px;
+    opacity: 0.9;
+    transform: rotate(var(--tilt, -4deg));
+    animation: th-fade 1.2s 0.4s var(--al-ease) both;
+  }
+  [dir="rtl"] .th-stage-side { --tilt: 4deg; }
+  .th-stage-phone {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    inset-inline-end: 40px;
+    width: 220px;
+    animation: th-rise 1.2s 0.45s var(--al-ease) both;
+  }
+}
+
+/* ---------- Frames ---------- */
+.th-browser {
+  overflow: hidden;
+  border-radius: var(--al-r-md);
+  background: var(--th-bg, #fff);
+  box-shadow: 0 0 0 0.5px var(--al-hair), 0 24px 60px -30px rgb(0 0 0 / 0.35);
+}
+.th-browser-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding-inline: 12px;
+  background: color-mix(in srgb, var(--al-surface) 80%, var(--al-card));
+  border-bottom: 0.5px solid var(--al-hair);
+}
+.th-browser-bar span { width: 9px; height: 9px; border-radius: 99px; background: color-mix(in srgb, var(--al-text) 18%, transparent); }
+.th-browser-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--th-bg, #fff); }
+
+.th-phone {
+  position: relative;
+  padding: 9px;
+  border-radius: 38px;
+  background: #1d1d1f;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset, 0 30px 60px -28px rgb(0 0 0 / 0.55);
+}
+.th-phone-screen {
+  position: relative;
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--th-bg, #fff);
+}
+
+/* The Studio's drawn preview, centered on the theme's own colors. */
+.th-drawn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8% 14%;
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--th-accent) 45%, transparent), transparent 70%),
+    var(--th-bg);
+}
+.th-drawn > * { width: 100%; box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45); }
+.th-drawn-phone { padding: 14% 8%; }
+
+/* ---------- Cards ---------- */
+.th-grid {
+  display: grid;
+  gap: 28px 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+@media (min-width: 1024px) {
+  .th-grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+/* Trending / new: a sideways row on phones instead of a long column. */
+@media (max-width: 767px) {
+  .th-grid.th-swipe {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -22px;
+    padding-inline: 22px;
+    scroll-padding-inline: 22px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .th-grid.th-swipe::-webkit-scrollbar { display: none; }
+  .th-grid.th-swipe > * { scroll-snap-align: start; }
+  .th-showcase-phone.th-drawn-only { display: none; }
+}
+.th-card-link { display: block; border-radius: var(--al-r-lg); }
+.th-card-link:focus-visible { outline: 2px solid var(--al-tint); outline-offset: 4px; }
+.th-card-art { position: relative; transition: transform 0.5s var(--al-ease); }
+.th-card:hover .th-card-art { transform: translateY(-4px); }
+.th-card-body { padding: 16px 4px 0; }
+.th-card-title { font-size: 19px; font-weight: 700; color: var(--al-text); }
+.th-card-tagline { margin-top: 4px; font-size: 15px; line-height: 1.55; color: var(--al-muted); }
+.th-card-fields { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.th-card-fields > * {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--al-tile, var(--al-surface));
+  color: var(--al-muted);
+}
+.th-dot { width: 12px; height: 12px; border-radius: 99px; box-shadow: 0 0 0 0.5px var(--al-hair); flex-shrink: 0; }
+
+.th-badges { position: absolute; top: 40px; inset-inline-start: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.th-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #1d1d1f;
+  box-shadow: 0 2px 10px -4px rgb(0 0 0 / 0.3);
+  backdrop-filter: blur(8px);
+}
+.th-badge-rank { background: #1d1d1f; color: #fff; }
+.th-badge-new { background: var(--al-new); color: #fff; }
+.th-badge-live i { width: 7px; height: 7px; border-radius: 99px; background: #16a34a; box-shadow: 0 0 0 3px rgb(22 163 74 / 0.2); }
+.th-detail-head .th-badge { box-shadow: none; }
+
+/* ---------- Explorer ---------- */
+.th-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 340px);
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--al-surface);
+  box-shadow: inset 0 0 0 0.5px var(--al-hair);
+}
+.th-search input { flex: 1; min-width: 0; background: transparent; outline: none; font-size: 15px; color: var(--al-text); }
+.th-search input::-webkit-search-cancel-button { display: none; }
+.th-search:focus-within { box-shadow: inset 0 0 0 1.5px var(--al-tint); }
+.th-chips { margin-top: 28px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.th-chips::-webkit-scrollbar { display: none; }
+.th-chips .al-chip { background: var(--al-surface); }
+.th-chips .al-chip[aria-pressed="true"] { background: var(--al-text); color: var(--al-bg); }
+.th-count { margin-top: 18px; font-size: 14px; color: var(--al-muted); }
+.th-empty { margin-top: 40px; padding: 40px; text-align: center; border-radius: var(--al-r-lg); background: var(--al-surface); color: var(--al-muted); }
+
+/* ---------- Why + FAQ ---------- */
+.th-why { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.th-why-tile { padding: 28px; }
+.th-why-title { margin-top: 18px; font-size: 21px; font-weight: 700; }
+.th-why-text { margin-top: 8px; font-size: 16px; line-height: 1.65; color: var(--al-muted); }
+
+.th-faq { border-top: 0.5px solid var(--al-hair); }
+.th-faq-item { border-bottom: 0.5px solid var(--al-hair); }
+.th-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  font-size: clamp(17px, 1.8vw, 21px);
+  font-weight: 600;
+}
+.th-faq-item summary::-webkit-details-marker { display: none; }
+.th-faq-item summary::after { content: "+"; font-size: 26px; font-weight: 300; color: var(--al-muted); transition: transform 0.3s var(--al-ease); }
+.th-faq-item[open] summary::after { transform: rotate(45deg); }
+.th-faq-item p { padding-bottom: 22px; font-size: 17px; line-height: 1.7; color: var(--al-muted); max-width: 760px; }
+
+/* ---------- Theme page ---------- */
+.th-detail-hero { padding-top: clamp(92px, 9vw, 120px); padding-bottom: 0; }
+.th-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--al-muted); }
+.th-crumbs a:hover { color: var(--al-text); text-decoration: underline; text-underline-offset: 3px; }
+.th-crumbs [aria-current] { color: var(--al-text); }
+.th-detail-head { margin-top: 28px; display: grid; gap: 40px; align-items: end; }
+@media (min-width: 1024px) {
+  .th-detail-head { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+.th-detail-tagline { margin-top: 10px; font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; line-height: 1.4; }
+.th-soon { font-size: 15px; color: var(--al-muted); }
+.th-facts-card { padding: 24px; display: grid; gap: 22px; }
+.th-facts-card dt { font-size: 13px; font-weight: 600; color: var(--al-muted); }
+.th-facts-card dd { margin-top: 10px; }
+.th-swatch { width: 36px; height: 36px; border-radius: 12px; box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.15); }
+
+.th-showcase {
+  position: relative;
+  max-width: 1200px;
+  margin: clamp(48px, 7vw, 80px) auto 0;
+  padding: 0 22px clamp(56px, 8vw, 96px);
+}
+.th-showcase-desktop { width: min(960px, 100%); margin-inline: auto; }
+.th-showcase-phone { width: 200px; margin: -120px auto 0; position: relative; z-index: 2; }
+@media (min-width: 1024px) {
+  .th-showcase-phone { position: absolute; width: 240px; margin: 0; bottom: clamp(40px, 6vw, 80px); inset-inline-end: 40px; }
+}
+.th-showcase-note { margin-top: 22px; text-align: center; font-size: 13px; color: var(--al-muted); }
+
+.th-highlights { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.th-highlights li { display: flex; align-items: center; gap: 14px; padding: 22px 24px; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.th-check { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 99px; flex-shrink: 0; }

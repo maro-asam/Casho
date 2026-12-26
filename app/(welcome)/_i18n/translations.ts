@@ -412,6 +412,7 @@ export const translations = {
           { name: "المميزات", href: "/#features" },
           { name: "الأسعار", href: "/#pricing" },
           { name: "الأسئلة الشائعة", href: "/#faq" },
+          { name: "ثيمات كاشو", href: "/themes" },
           { name: "كاشو ولا شوبيفاي؟", href: "/compare/shopify" },
         ],
         company: [
@@ -844,6 +845,7 @@ export const translations = {
           { name: "Features", href: "/#features" },
           { name: "Pricing", href: "/#pricing" },
           { name: "FAQ", href: "/#faq" },
+          { name: "Casho Themes", href: "/themes" },
           { name: "Casho vs Shopify", href: "/compare/shopify" },
         ],
         company: [

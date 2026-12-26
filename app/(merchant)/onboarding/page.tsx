@@ -5,7 +5,9 @@ import OnboardingWizard from "./_components/OnboardingWizard";
 import { tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 import { DEMO_CUSTOMERS, demoKitFor, demoThumb } from "@/lib/demo-data/kits";
-import { isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
+import { cookies } from "next/headers";
+import { isPresetOpenTo, isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
+import { SIGNUP_THEME_COOKIE, normalizeSignupTheme } from "@/lib/onboarding/theme-cookie";
 import { DEMO_ORDER_COUNT } from "@/lib/demo-data/seed";
 import { storeFamilyOf } from "@/lib/store-family/rules";
 import { loadStoreFamily } from "@/lib/store-family/server";
@@ -55,7 +57,9 @@ export default async function OnboardingPage() {
 
   const businessType = store?.user.businessType ?? "";
   const kit = demoKitFor(businessType);
-  const suggested = SUGGESTED_THEME[kit.id] ?? "default";
+  // A theme picked on casho.store/themes wins over the field's suggestion.
+  const picked = normalizeSignupTheme((await cookies()).get(SIGNUP_THEME_COOKIE)?.value);
+  const suggested = picked && isPresetOpenTo(picked) ? picked : (SUGGESTED_THEME[kit.id] ?? "default");
   const trialDaysLeft = store?.trialEndDate ? daysUntil(store.trialEndDate) : null;
   const familyInbox = storeFamilyOf(user.email);
   const storeFamily = familyInbox ? await loadStoreFamily(familyInbox, user.id) : null;
