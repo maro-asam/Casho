@@ -6,11 +6,10 @@ const ctx = { live: new Set(["clothes", "qirat"]), popular: ["default", "riwaq",
 const ids = (over: Partial<typeof NO_FILTERS>) => filterThemes({ ...NO_FILTERS, ...over }, ctx).map((t) => t.id);
 
 describe("theme gallery filters", () => {
-  it("shows every theme with no filters, real screenshots first", () => {
+  it("shows every theme with no filters, the most used first", () => {
     const all = filterThemes(NO_FILTERS, ctx);
     expect(all).toHaveLength(THEME_CATALOG.length);
-    const firstDrawn = all.findIndex((t) => !t.shot);
-    expect(all.slice(firstDrawn).every((t) => !t.shot)).toBe(true);
+    expect(all.slice(0, 3).map((t) => t.id)).toEqual(ctx.popular);
   });
 
   it("puts themes made for the picked field first", () => {

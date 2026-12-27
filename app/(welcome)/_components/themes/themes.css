@@ -161,7 +161,6 @@
 }
 .th-card-desktop, .th-card-phone { position: absolute; overflow: hidden; background: var(--th-bg); transition: transform 0.45s var(--al-ease); }
 .th-card-desktop { top: 9%; left: 15%; right: 7%; aspect-ratio: 16 / 10; border-radius: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 20px 40px -22px rgb(0 0 0 / 0.5); }
-.th-card-art[data-drawn] .th-card-desktop { top: 14%; left: 10%; right: 10%; }
 .th-card-phone { bottom: -9%; left: 7%; width: 23%; aspect-ratio: 1 / 2; border-radius: 14px; border: 3px solid #111; box-shadow: 0 16px 32px -14px rgb(0 0 0 / 0.55); }
 @media (hover: hover) {
   .th-card-link:hover .th-card-phone { transform: translateY(-14%); }
@@ -171,13 +170,10 @@
 .th-card-title { font-size: 19px; font-weight: 700; line-height: 1.5; }
 .th-card-for { flex-basis: 100%; font-size: 15px; line-height: 1.6; color: var(--al-muted); }
 .th-new { padding: 1px 9px; border-radius: 7px; background: color-mix(in srgb, var(--al-tint) 12%, var(--al-bg)); color: var(--al-link); font-size: 13px; font-weight: 700; line-height: 1.7; }
-.th-live { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--al-muted); }
-.th-live i { width: 7px; height: 7px; border-radius: 99px; background: #16a34a; }
-
-/* The Studio's drawn preview, scaled to its frame. */
-.th-drawn { position: absolute; inset: 0; overflow: hidden; background: var(--th-bg); }
-.th-drawn > div { transform-origin: top right; transition: opacity 0.2s; }
-.th-drawn > div > * { border: 0; border-radius: 0; }
+.th-card-demo { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-inline-start: 2px; font-size: 15px; font-weight: 600; color: var(--al-link); }
+.th-card-demo span { font-size: 13px; font-weight: 400; color: var(--al-muted); }
+.th-card-demo:hover { text-decoration: underline; text-underline-offset: 4px; }
+.th-card-demo:focus-visible { outline: 2px solid var(--al-tint); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- Filter sheet (phones) ---------- */
 .th-sheet {

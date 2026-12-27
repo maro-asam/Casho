@@ -71,10 +71,11 @@ export type CatalogTheme = {
   fields: ThemeFieldId[];
   style: ThemeStyleId;
   colors: ThemeColors;
-  /** Slug of the Casho demo store that shows it (`<slug>.casho.store`). */
-  demo?: string;
-  /** Real screenshots in public/themes/<id>-desktop.webp and -mobile.webp. */
-  shot?: boolean;
+  /**
+   * Slug of the Casho demo store that shows it (`<slug>.casho.store`). Its real
+   * screenshots are public/themes/<id>-desktop.webp, -mobile.webp and -og.jpg.
+   */
+  demo: string;
 };
 
 export const THEME_CATALOG: CatalogTheme[] = [
@@ -94,6 +95,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["general", "electronics", "food", "home"],
     style: "clean",
     colors: { bg: "#ffffff", fg: "#0a0d1a", primary: "#2563eb", accent: "#eff6ff" },
+    demo: "rokn",
   },
   {
     id: "riwaq",
@@ -111,6 +113,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["fashion", "beauty", "home", "general"],
     style: "elegant",
     colors: { bg: "#f2ece1", fg: "#1d1a16", primary: "#a8432a", accent: "#efd9cb", serif: true, arch: true },
+    demo: "nadaa",
   },
   {
     id: "mada",
@@ -128,6 +131,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["fashion", "beauty", "electronics", "home", "general"],
     style: "bold",
     colors: { bg: "#f7f7f4", fg: "#121714", primary: "#123b30", accent: "#d5ee6a" },
+    demo: "share3",
   },
   {
     id: "dune",
@@ -145,6 +149,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["general", "fashion", "beauty", "home", "electronics", "food"],
     style: "elegant",
     colors: { bg: "#f7f7f7", fg: "#2a2a28", primary: "#2a2a28", accent: "#c7b8a1", serif: true },
+    demo: "dabgha",
   },
   {
     id: "maximize",
@@ -162,6 +167,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["electronics", "general", "home", "beauty", "fashion"],
     style: "clean",
     colors: { bg: "#ffffff", fg: "#100f0f", primary: "#0b7f6f", accent: "#e3f4f1" },
+    demo: "watt",
   },
   {
     id: "cello",
@@ -179,6 +185,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["electronics", "general", "home", "fashion"],
     style: "bold",
     colors: { bg: "#f8f8f8", fg: "#202020", primary: "#1447e6", accent: "#ffd23f" },
+    demo: "ranna",
   },
   {
     id: "medical",
@@ -196,6 +203,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["health", "beauty", "general"],
     style: "clean",
     colors: { bg: "#f4f8f8", fg: "#0f2a2e", primary: "#0a6c74", accent: "#e3f3f1" },
+    demo: "nabda",
   },
   {
     id: "gym",
@@ -213,6 +221,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["sports", "health", "general"],
     style: "bold",
     colors: { bg: "#0b0b0d", fg: "#f5f3ef", primary: "#e10600", accent: "#efece6", dark: true },
+    demo: "hadeed",
   },
   {
     id: "market",
@@ -230,6 +239,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["grocery", "food"],
     style: "clean",
     colors: { bg: "#ffffff", fg: "#1d1d1f", primary: "#f26a00", accent: "#f5f5f7" },
+    demo: "baqala",
   },
   {
     id: "stage",
@@ -248,7 +258,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "clean",
     colors: { bg: "#f5f5f7", fg: "#1d1d1f", primary: "#0071e3", accent: "#000000" },
     demo: "fawh",
-    shot: true,
   },
   {
     id: "qirat",
@@ -267,7 +276,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "elegant",
     colors: { bg: "#fbf9f5", fg: "#1f1a14", primary: "#1f1a14", accent: "#b08d57", serif: true },
     demo: "qirat",
-    shot: true,
   },
   {
     id: "arena",
@@ -285,6 +293,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["digital", "electronics", "general"],
     style: "bold",
     colors: { bg: "#080512", fg: "#f6f1ff", primary: "#a855f7", accent: "#e879f9", dark: true },
+    demo: "shahna",
   },
   {
     id: "bunn",
@@ -303,7 +312,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "playful",
     colors: { bg: "#f6f1e8", fg: "#22160f", primary: "#2b1a12", accent: "#c4813e" },
     demo: "qahwa",
-    shot: true,
   },
   {
     id: "marsam",
@@ -322,7 +330,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "playful",
     colors: { bg: "#f2f1ed", fg: "#111113", primary: "#111113", accent: "#2f5bff" },
     demo: "lawha",
-    shot: true,
   },
   {
     id: "hendam",
@@ -341,7 +348,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "elegant",
     colors: { bg: "#ffffff", fg: "#26313b", primary: "#26313b", accent: "#b4553a" },
     demo: "naseej",
-    shot: true,
   },
   {
     id: "farha",
@@ -360,7 +366,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "playful",
     colors: { bg: "#fffaf6", fg: "#2e1520", primary: "#3b1426", accent: "#b81f43" },
     demo: "fiyonka",
-    shot: true,
   },
   {
     id: "nesma",
@@ -378,6 +383,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     fields: ["general", "jewelry", "gifts", "fashion", "beauty", "home"],
     style: "elegant",
     colors: { bg: "#fbf8f3", fg: "#1c3550", primary: "#1f4568", accent: "#d29a3a" },
+    demo: "shamaa",
   },
   {
     id: "beit",
@@ -396,7 +402,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "elegant",
     colors: { bg: "#f5efe6", fg: "#2a1f17", primary: "#2a1f17", accent: "#a0683a" },
     demo: "beit",
-    shot: true,
   },
   {
     id: "waraq",
@@ -415,7 +420,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "playful",
     colors: { bg: "#fbf8f1", fg: "#1b2540", primary: "#23367a", accent: "#d9412b" },
     demo: "waraq",
-    shot: true,
   },
   {
     id: "clothes",
@@ -434,7 +438,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "bold",
     colors: { bg: "#ffffff", fg: "#111111", primary: "#111111", accent: "#ff4d2e" },
     demo: "clothes",
-    shot: true,
   },
   {
     id: "warsha",
@@ -453,7 +456,6 @@ export const THEME_CATALOG: CatalogTheme[] = [
     style: "bold",
     colors: { bg: "#f4f5f3", fg: "#171b1f", primary: "#171b1f", accent: "#ffb000" },
     demo: "warsha",
-    shot: true,
   },
 ];
 

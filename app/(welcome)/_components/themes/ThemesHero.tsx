@@ -9,8 +9,8 @@ import { catalogTheme, type CatalogTheme } from "@/lib/themes-catalog/catalog";
 import ThemeArt, { themeVars } from "./ThemeArt";
 import { useThemesCopy } from "./copy";
 
-// The stores on the wall: all have real screenshots.
-const SHOW = ["warsha", "bunn", "hendam", "marsam", "beit", "farha", "clothes", "waraq", "qirat"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t?.shot);
+// The stores on the wall.
+const SHOW = ["warsha", "bunn", "hendam", "marsam", "beit", "farha", "clothes", "waraq", "qirat"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t);
 const N = SHOW.length;
 const HALF = Math.floor(N / 2);
 const EVERY = 3800;

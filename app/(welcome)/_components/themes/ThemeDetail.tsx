@@ -100,19 +100,17 @@ export default function ThemeDetail({ id, demoUrl, liveDemos }: { id: string; de
           <div className="min-w-0">
             <figure className="th-viewer" data-view={view}>
               <div className="th-viewer-bar">
-                {theme.shot && (
-                  <div className="th-switch" role="group" aria-label={d.device}>
-                    <button type="button" aria-pressed={view === "desktop"} onClick={() => setView("desktop")}>
-                      <Monitor className="size-4" aria-hidden />
-                      {d.desktop}
-                    </button>
-                    <button type="button" aria-pressed={view === "phone"} onClick={() => setView("phone")}>
-                      <Smartphone className="size-4" aria-hidden />
-                      {d.phone}
-                    </button>
-                  </div>
-                )}
-                <figcaption>{theme.shot ? d.demoNote : d.previewNote}</figcaption>
+                <div className="th-switch" role="group" aria-label={d.device}>
+                  <button type="button" aria-pressed={view === "desktop"} onClick={() => setView("desktop")}>
+                    <Monitor className="size-4" aria-hidden />
+                    {d.desktop}
+                  </button>
+                  <button type="button" aria-pressed={view === "phone"} onClick={() => setView("phone")}>
+                    <Smartphone className="size-4" aria-hidden />
+                    {d.phone}
+                  </button>
+                </div>
+                <figcaption>{d.demoNote}</figcaption>
               </div>
               <div className="th-viewer-stage">
                 <div className="th-viewer-screen">

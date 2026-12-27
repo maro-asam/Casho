@@ -41,7 +41,7 @@ export default async function ThemePage({ params }: { params: Promise<{ id: stri
   if (!theme) notFound();
 
   const liveDemos = await loadLiveDemos();
-  const demoUrl = theme.demo && liveDemos.includes(theme.demo) ? demoStoreUrl(theme.demo) : null;
+  const demoUrl = liveDemos.includes(theme.demo) ? demoStoreUrl(theme.demo) : null;
   const url = `${BASE_URL}/themes/${theme.id}`;
 
   const structured = [
@@ -53,7 +53,7 @@ export default async function ThemePage({ params }: { params: Promise<{ id: stri
       inLanguage: "ar",
       description: theme.about.ar,
       isPartOf: { "@type": "CollectionPage", name: "ثيمات كاشو", url: `${BASE_URL}/themes` },
-      primaryImageOfPage: theme.shot ? `${BASE_URL}/themes/${theme.id}-desktop.webp` : undefined,
+      primaryImageOfPage: `${BASE_URL}/themes/${theme.id}-desktop.webp`,
       about: {
         "@type": "CreativeWork",
         name: theme.name.ar,

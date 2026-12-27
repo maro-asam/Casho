@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { THEME_PRESET_IDS, getThemePreset, isPresetOpenTo } from "@/constants/store-themes";
 import { THEME_CATALOG, THEME_FIELDS, catalogTheme, isNewTheme, matchesQuery, newestThemes, relatedThemes, trendingThemes, usedFields } from "./catalog";
@@ -23,6 +24,11 @@ describe("Casho Themes catalog", () => {
       expect(t.highlights.ar.length).toBeGreaterThanOrEqual(4);
       expect(t.highlights.en.length).toBe(t.highlights.ar.length);
     }
+  });
+
+  it("shows every theme with its own demo store and real screenshots, never a drawing", () => {
+    expect(new Set(THEME_CATALOG.map((t) => t.demo)).size).toBe(THEME_CATALOG.length);
+    for (const t of THEME_CATALOG) for (const file of ["desktop.webp", "mobile.webp", "og.jpg"]) expect(existsSync(`public/themes/${t.id}-${file}`), `${t.id}-${file}`).toBe(true);
   });
 
   it("names a label for every field a theme uses", () => {
