@@ -10,12 +10,13 @@ import ThemeArt, { themeVars } from "./ThemeArt";
 import { useThemesCopy } from "./copy";
 
 // The stores on the wall: all have real screenshots.
-const SHOW = ["bunn", "hendam", "marsam", "beit", "farha", "clothes", "waraq", "qirat"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t?.shot);
+const SHOW = ["warsha", "bunn", "hendam", "marsam", "beit", "farha", "clothes", "waraq", "qirat"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t?.shot);
 const N = SHOW.length;
+const HALF = Math.floor(N / 2);
 const EVERY = 3800;
 
 /** Places from the middle, the short way round: 0, ±1, ±2 are on the wall. */
-const offset = (i: number, active: number) => ((i - active + N + N / 2) % N) - N / 2;
+const offset = (i: number, active: number) => ((i - active + N + HALF) % N) - HALF;
 
 /**
  * The gallery's opening, on Casho blue like the home page: a curved wall of

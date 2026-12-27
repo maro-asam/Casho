@@ -507,5 +507,22 @@
   "سلايدشو بالعدّاد": "Slideshow with a counter",
   "دواير ستوري": "Story circles",
   "بالمقاسات على الكارت": "With sizes on the card",
-  "اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة، أو كلّمنا لو محتاج مساعدة.": "Too many accounts were created from this network. Try again in an hour, or contact us if you need help."
+  "اتعمل حسابات كتير من نفس الشبكة. حاول تاني بعد ساعة، أو كلّمنا لو محتاج مساعدة.": "Too many accounts were created from this network. Try again in an hour, or contact us if you need help.",
+  "دوّر بالموديل": "Find by model",
+  "العميل يختار الماركة والموديل والسنة ويشوف المنتجات اللي بتناسبه بس. بيتملى من «يناسب» في خصائص منتجاتك.": "Shoppers pick a make, model and year and see only what fits. Filled from the \"يناسب\" (Fits) detail on your products.",
+  "الماركات اللي عندنا": "Brands we carry",
+  "كل براند عندك وعدد منتجاته، وبيودّي على منتجاته على طول. بيتملى لوحده من براندات منتجاتك.": "Every brand you carry with its product count, linking to its products. Filled from your products' brands.",
+  "يناسب الموديل بتاعي؟": "Does it fit mine?",
+  "المتجر يفتكر موديل العميل، ويكتب «يناسبك» على الكارت ويجاوبه في صفحة المنتج.": "The store remembers the shopper's model, marks \"Fits yours\" on cards and answers on the product page.",
+  "بيشتغل على المنتجات اللي في خصائصها «يناسب» بس، وباقي المنتجات بتفضل زي ما هي.": "Works only on products with a \"يناسب\" (Fits) detail; the rest stay as they are.",
+  "لما العميل ينزل في صفحة المنتج، شريط بالسعر و«أضف للسلة» بيفضل ظاهر تحت الشاشة.": "When the shopper scrolls down a product page, a bar with the price and \"Add to cart\" stays at the bottom.",
+  "اكتب المنتج يناسب إيه": "Say what each product fits",
+  "في {0} ضيف خاصية اسمها «يناسب» وقيمتها زي: تويوتا كورولا 2014-2019، هيونداي النترا 2016-2020. القسم والفلتر هيتملوا لوحدهم.": "In {0}, add a detail named \"يناسب\" (or \"Fits\") with a value like: Toyota Corolla 2014-2019, Hyundai Elantra 2016-2020. The section and the filter fill themselves.",
+  "رقم القطعة في خانة الـ SKU": "Put the part number in SKU",
+  "العميل يقدر يدوّر بيه في البحث، وبيظهر في صفحة المنتج بضغطة نسخ.": "Shoppers can search by it, and it shows on the product page with one-tap copy.",
+  "مش بتبيع قطع غيار؟": "Not selling parts?",
+  "الثيم مش بيذكر أي مجال. المنتجات اللي ملهاش «يناسب» بتظهر عادي، ومن غيرها القسم بيختفي لوحده.": "The theme names no field. Products with no \"يناسب\" detail show normally, and without any the section hides itself.",
+  "سلايدشو فوق لوحة الموديل": "Slideshow over the model plate",
+  "أدراج القطع": "Parts drawers",
+  "ورقة كتالوج": "Catalogue sheet"
 }

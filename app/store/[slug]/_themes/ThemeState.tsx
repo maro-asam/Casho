@@ -196,6 +196,15 @@ import {
   ClothesPageSkeleton,
   ClothesProductSkeleton,
 } from "./clothes/states";
+import {
+  WarshaCategoriesSkeleton,
+  WarshaGridPageSkeleton,
+  WarshaHomeSkeleton,
+  WarshaListingSkeleton,
+  WarshaNotFound,
+  WarshaPageSkeleton,
+  WarshaProductSkeleton,
+} from "./warsha/states";
 
 type StateKind = "home" | "listing" | "product" | "page" | "categories" | "grid" | "not-found";
 
@@ -389,6 +398,15 @@ const STATES: Record<ThemePresetId, Record<StateKind, React.ComponentType>> = {
     categories: ClothesCategoriesSkeleton,
     grid: ClothesGridPageSkeleton,
     "not-found": ClothesNotFound,
+  },
+  warsha: {
+    home: WarshaHomeSkeleton,
+    listing: WarshaListingSkeleton,
+    product: WarshaProductSkeleton,
+    page: WarshaPageSkeleton,
+    categories: WarshaCategoriesSkeleton,
+    grid: WarshaGridPageSkeleton,
+    "not-found": WarshaNotFound,
   },
 };
 

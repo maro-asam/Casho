@@ -755,6 +755,46 @@ function ClothesThemePreview() {
   );
 }
 
+// ─── 22. Casho Warsha ─────────────────────────────────────────────
+function WarshaThemePreview() {
+  return (
+    <div className="relative overflow-hidden rounded-xl border bg-[#f4f5f3]">
+      <div className="flex items-center gap-2 bg-[#171b1f] px-2.5 py-1.5">
+        <div className="h-1.5 w-7 rounded-[1px] bg-white" />
+        <div className="flex h-2.5 flex-1 items-center justify-end overflow-hidden rounded-[2px] bg-white">
+          <div className="h-full w-3 bg-[#ffb000]" />
+        </div>
+        <div className="size-1.5 rounded-[1px] bg-white/60" />
+      </div>
+      <div className="relative h-14 bg-gradient-to-t from-[#101315] to-[#5d656b]">
+        <div className="absolute start-2.5 top-3 h-2 w-16 rounded-[1px] bg-white" />
+        <div className="absolute start-2.5 top-6.5 h-1 w-10 rounded-[1px] bg-white/60" />
+      </div>
+      <div className="relative mx-2.5 -mt-4 flex items-center gap-1 rounded-[3px] bg-[#171b1f] p-1.5 ring-1 ring-white/20 ring-inset">
+        {[1, 2, 3].map((i) => (
+          <div key={i} className="h-3 flex-1 rounded-[2px] bg-white/90" />
+        ))}
+        <div className="h-3 w-5 rounded-[2px] bg-[#ffb000]" />
+      </div>
+      <div className="grid grid-cols-4 gap-1.5 p-2.5">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="rounded-[3px] border border-[#d9dcd8] bg-white p-1">
+            <div className="relative aspect-square rounded-[2px] bg-[#e9ebe8]">
+              {i < 2 && <div className="absolute start-0.5 bottom-0.5 h-1 w-2.5 rounded-[1px] bg-[#2f8a4f]" />}
+            </div>
+            <div className="mt-1 h-0.5 w-3/4 bg-[#171b1f]/60" />
+            <div className="mt-0.5 h-px w-full bg-[#171b1f]/15" />
+            <div className="mt-1 flex items-center justify-between">
+              <div className="h-1 w-1/3 bg-[#171b1f]" />
+              <div className="size-1.5 rounded-[1px] bg-[#ffb000]" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────
 /** Schematic thumbnail of each theme (no images, so it renders instantly). */
 export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
@@ -779,4 +819,5 @@ export const THEME_PREVIEWS: Record<StoreThemeId, React.FC> = {
   beit: BeitThemePreview,
   waraq: WaraqThemePreview,
   clothes: ClothesThemePreview,
+  warsha: WarshaThemePreview,
 };

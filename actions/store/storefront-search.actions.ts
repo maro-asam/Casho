@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { productSearchWhere } from "@/lib/products/search";
 
 export type SearchSuggestion = {
   id: string;
@@ -23,7 +24,7 @@ export async function SearchStoreProductsAction(
     where: {
       store: { slug: storeSlug },
       isActive: true,
-      name: { contains: term, mode: "insensitive" },
+      OR: productSearchWhere(term),
     },
     orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
     take: 6,

@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardPlus, Coffee, Flame, Gamepad2, Gift, PanelBottom, PenLine, type LucideIcon } from "lucide-react";
+import { BookOpen, ClipboardPlus, Coffee, Flame, Gamepad2, Gift, PanelBottom, PenLine, ScanSearch, type LucideIcon } from "lucide-react";
 import type { SectionKey, ThemeLayout, ThemePresetId } from "@/types/store-theme.types";
 import { tr } from "@/lib/i18n/dashboard";
 import { SECTION_META } from "./section-meta";
@@ -214,6 +214,55 @@ const FEATURES: Partial<Record<ThemePresetId, Entry>> = {
       },
     ],
   },
+  warsha: {
+    switches: () => [
+      {
+        key: "fitCheck",
+        icon: ScanSearch,
+        tint: "bg-(--sys-green)",
+        label: tr("يناسب الموديل بتاعي؟"),
+        description: tr("المتجر يفتكر موديل العميل، ويكتب «يناسبك» على الكارت ويجاوبه في صفحة المنتج."),
+        footer: tr("بيشتغل على المنتجات اللي في خصائصها «يناسب» بس، وباقي المنتجات بتفضل زي ما هي."),
+        defaultOn: true,
+      },
+      {
+        key: "stickyBuy",
+        icon: PanelBottom,
+        tint: "bg-(--sys-indigo)",
+        label: tr("زرار الشراء ثابت تحت"),
+        description: tr("لما العميل ينزل في صفحة المنتج، شريط بالسعر و«أضف للسلة» بيفضل ظاهر تحت الشاشة."),
+        footer: tr("بيزوّد الإضافة للسلة على الموبايل. اقفله لو عايز الصفحة أهدى."),
+        defaultOn: true,
+      },
+      {
+        key: "stockCount",
+        icon: Flame,
+        tint: "bg-(--sys-orange)",
+        label: tr("عدّاد «فاضل كام قطعة»"),
+        description: tr("«فاضل ٣ بس» على الكارت وفي صفحة المنتج لما المخزون الحقيقي يبقى ٥ أو أقل."),
+        footer: tr("الرقم من مخزونك الحقيقي. اقفله لو مش بتحدّث المخزون أول بأول."),
+        defaultOn: true,
+      },
+    ],
+    tips: () => [
+      {
+        title: tr("اكتب المنتج يناسب إيه"),
+        body: tr("في {0} ضيف خاصية اسمها «يناسب» وقيمتها زي: تويوتا كورولا 2014-2019، هيونداي النترا 2016-2020. القسم والفلتر هيتملوا لوحدهم.", PRODUCT_DETAILS()),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+      {
+        title: tr("رقم القطعة في خانة الـ SKU"),
+        body: tr("العميل يقدر يدوّر بيه في البحث، وبيظهر في صفحة المنتج بضغطة نسخ."),
+        href: "/products",
+        hrefLabel: tr("المنتجات"),
+      },
+      {
+        title: tr("مش بتبيع قطع غيار؟"),
+        body: tr("الثيم مش بيذكر أي مجال. المنتجات اللي ملهاش «يناسب» بتظهر عادي، ومن غيرها القسم بيختفي لوحده."),
+      },
+    ],
+  },
 };
 
 export function themeSwitches(id: ThemePresetId): ThemeSwitch[] {
@@ -288,6 +337,11 @@ const LOOK_NAMES: Partial<Record<ThemePresetId, () => LookNames>> = {
     heroStyle: { fullscreen: tr("سلايدشو بالعدّاد"), compact: tr("اللوك بوك"), minimal: tr("الراك") },
     categoryCardStyle: { circle: tr("دواير ستوري") },
     productCardStyle: { default: tr("بالمقاسات على الكارت") },
+  }),
+  warsha: () => ({
+    heroStyle: { fullscreen: tr("سلايدشو فوق لوحة الموديل") },
+    categoryCardStyle: { square: tr("أدراج القطع") },
+    productCardStyle: { default: tr("ورقة كتالوج") },
   }),
   riwaq: () => ({ heroStyle: { split: tr("جنب القوس") }, categoryCardStyle: { square: tr("أقواس") }, productCardStyle: { elegant: tr("بطاقة الكتالوج") } }),
   nesma: () => ({ heroStyle: { fullscreen: tr("البوستر") }, categoryCardStyle: { square: tr("صورك كاملة") } }),

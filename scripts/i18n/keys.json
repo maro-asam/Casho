@@ -1801,6 +1801,9 @@
   "أدخل مبلغاً صحيحاً": [
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
   ],
+  "أدراج القطع": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "أدمن": [
    "components/sales/customer-detail.tsx",
    "app/admin/_lib/format.ts"
@@ -5553,6 +5556,9 @@
   "اكتب المقال واحفظه كمسودة أو انشره على مدونة كاشو.": [
    "app/admin/blog/create/page.tsx"
   ],
+  "اكتب المنتج يناسب إيه": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "اكتب النتيجة باختصار — وتقدر تحدد اللي بعدها على طول.": [
    "components/leads/lead-work-actions.tsx"
   ],
@@ -6797,6 +6803,9 @@
   ],
   "الثيم ده مفيهوش إضافات خاصة بيه: كل إعداداته في «شكل العرض» و«أقسام الرئيسية» زي باقي الثيمات.": [
    "app/(merchant)/(builder)/builder/_components/panels/FeaturesPanel.tsx"
+  ],
+  "الثيم مش بيذكر أي مجال. المنتجات اللي ملهاش «يناسب» بتظهر عادي، ومن غيرها القسم بيختفي لوحده.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "الثيم هيتطبق على متجرك فوراً، وألوان وترتيب الثيم الحالي هيرجعوا لشكل الثيم الجديد. اللوجو والمنتجات والكلام اللي كتبته مش بيتغيّروا.": [
    "app/(merchant)/dashboard/apps/themes/_components/ThemesAppClient.tsx"
@@ -8474,6 +8483,9 @@
   "العميل يحوّل على محفظتك": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "العميل يختار الماركة والموديل والسنة ويشوف المنتجات اللي بتناسبه بس. بيتملى من «يناسب» في خصائص منتجاتك.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "العميل يختار الميزانية ونوع القطعة ويوصل للهدية المناسبة، أو يسألك على واتساب.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
@@ -8506,6 +8518,9 @@
   ],
   "العميل يقدر يبدّل بنفسه، واختياره بيتحفظ على جهازه.": [
    "app/(merchant)/(builder)/builder/_components/panels/AppearanceGroup.tsx"
+  ],
+  "العميل يقدر يدوّر بيه في البحث، وبيظهر في صفحة المنتج بضغطة نسخ.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "العميل يكتب طلباته زي الورقة ويبعتها للمتجر على واتساب.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
@@ -9171,6 +9186,9 @@
   "المؤشرات الرئيسية": [
    "app/(merchant)/dashboard/_components/overview/KpiGrid.tsx"
   ],
+  "الماركات اللي عندنا": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "المالك": [
    "app/admin/stores/page.tsx",
    "app/admin/stores/[storeSlug]/page.tsx"
@@ -9332,6 +9350,9 @@
   ],
   "المتجر واقف مؤقتًا": [
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
+  ],
+  "المتجر يفتكر موديل العميل، ويكتب «يناسبك» على الكارت ويجاوبه في صفحة المنتج.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "المتصفح": [
    "app/admin/analytics/events/page.tsx"
@@ -11371,6 +11392,9 @@
   "بيشتغل على المنتجات اللي في خصائصها «المؤلف» أو «دار النشر» أو «ISBN» بس، وباقي المنتجات بتفضل زي ما هي.": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
+  "بيشتغل على المنتجات اللي في خصائصها «يناسب» بس، وباقي المنتجات بتفضل زي ما هي.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "بيشتغل في الخلفية": [
    "app/(merchant)/dashboard/integrations/_import/import-ui.tsx"
   ],
@@ -13083,6 +13107,9 @@
   "ثيم لبراندات الملابس: صور كبيرة بروح الحملات، هيدر شفاف فوق صورة الموسم وجنبها قطعه، مجموعات بصور طولية، حملتين جنب بعض، تاج الخصم والجديد من بياناتك الحقيقية، ألوان القطعة دواير من أسماء ألوانها، الصورة التانية بتظهر مع الماوس، دليل مقاسات ومساعد «اعرف مقاسك» بالطول والوزن. فاتح وغامق.": [
    "constants/store-themes.ts"
   ],
+  "ثيم لقطع الغيار وأي حاجة بتتشترى حسب الموديل: العميل يختار الماركة والموديل والسنة ويشوف اللي يناسبه بس، والمتجر يفتكر موديله ويقوله «يناسبك» على الكارت وفي صفحة المنتج. بحث برقم القطعة، حيطة ماركات، وكارت مواصفات زي الكتالوج. والمنتجات اللي ملهاش موديل بتظهر عادي، فينفع لأي متجر. فاتح وغامق.": [
+   "constants/store-themes.ts"
+  ],
   "ثيم للمتاجر الكبيرة: بحث بالتصنيف، قائمة تصنيفات كبيرة، شبكة عروض، منتجات كثيفة بفلاتر، نظرة سريعة، وسلة جانبية.": [
    "constants/store-themes.ts"
   ],
@@ -14597,6 +14624,9 @@
   "دوّر": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
   ],
+  "دوّر بالموديل": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
   "دوّر على دومين لمتجرك": [
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx"
   ],
@@ -15282,6 +15312,9 @@
   "رقم الفاتورة (زي A1B2C3) أو امسح باركود الإيصال": [
    "app/(merchant)/pos/returns/_components/ReturnsClient.tsx"
   ],
+  "رقم القطعة في خانة الـ SKU": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "رقم المحفظة واسم صاحبها — العميل بيطمّن لما يشوف الاسم.": [
    "app/(merchant)/dashboard/payment-methods/_components/method-meta.ts"
   ],
@@ -15869,6 +15902,9 @@
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "سلايدشو بالعدّاد": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
+  "سلايدشو فوق لوحة الموديل": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "سلة": [
@@ -18435,6 +18471,9 @@
   "فونت": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx"
   ],
+  "في {0} ضيف خاصية اسمها «يناسب» وقيمتها زي: تويوتا كورولا 2014-2019، هيونداي النترا 2016-2020. القسم والفلتر هيتملوا لوحدهم.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "في {0} طلب": [
    "app/(merchant)/dashboard/offers/page.tsx"
   ],
@@ -18972,6 +19011,9 @@
   "كاشو هيعمل البوليصة على حسابك في {0} ويجيب حالة الشحنة منهم لوحده.": [
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
   ],
+  "كاشو ورشة": [
+   "constants/store-themes.ts"
+  ],
   "كاشو ورق": [
    "constants/store-themes.ts"
   ],
@@ -19282,6 +19324,9 @@
   "كل الوقت": [
    "app/admin/orders/page.tsx",
    "app/admin/transactions/page.tsx"
+  ],
+  "كل براند عندك وعدد منتجاته، وبيودّي على منتجاته على طول. بيتملى لوحده من براندات منتجاتك.": [
+   "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
   "كل تعديل بيتسجل في تاريخ الليد (قبل وبعد). المندوب مبيقدرش يعدّل البيانات دي.": [
    "app/admin/leads/[leadId]/edit/page.tsx"
@@ -20121,6 +20166,9 @@
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "لما العميل ينزل في صفحة المنتج، شريط بالسعر و«أضف للحقيبة» بيفضل ظاهر تحت الشاشة.": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
+  "لما العميل ينزل في صفحة المنتج، شريط بالسعر و«أضف للسلة» بيفضل ظاهر تحت الشاشة.": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "لما تاجر يبعت طلب من صفحة الدعم هيظهر هنا.": [
@@ -21728,6 +21776,9 @@
   ],
   "مسودة · {0} تعديل مش منشور · اتحفظت {1}": [
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx"
+  ],
+  "مش بتبيع قطع غيار؟": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "مش بيظهر للعميل. بنستخدمه نحسب ربحك في التقارير والكاشير.": [
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
@@ -24595,6 +24646,9 @@
   "ورق ملاحظات": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
+  "ورقة كتالوج": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
+  ],
   "وريني مكانه": [
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
@@ -24908,6 +24962,9 @@
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/SocialProofPanel.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
+  ],
+  "يناسب الموديل بتاعي؟": [
+   "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "يناير": [
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
@@ -25815,6 +25872,9 @@
   ],
   "اسم الفرع طويل أوي": [
    "actions/inventory/branches.actions.ts"
+  ],
+  "اسم المتجر طويل جداً": [
+   "actions/auth/register-google.actions.ts"
   ],
   "اسم المتجر طويل جدًا": [
    "validations/auth.schema.ts",
@@ -27573,9 +27633,6 @@
   "انتهت صلاحية الربط مع Shopify — أعد ربط المتجر ثم استكمل الاستيراد": [
    "lib/integrations/import/errors.ts"
   ],
-  "انتهت صلاحية جلسة Google، ابدأ من جديد": [
-   "actions/auth/register-google.actions.ts"
-  ],
   "انضم عضو جديد": [
    "actions/store/members.actions.ts"
   ],
@@ -27658,9 +27715,6 @@
   ],
   "بونص عرض الإطلاق": [
    "lib/sales/campaign.ts"
-  ],
-  "بيانات Google غير صالحة، ابدأ من جديد": [
-   "actions/auth/register-google.actions.ts"
   ],
   "بيانات التحويل يغيّرها صاحب المتجر بس": [
    "actions/payment-methods/payment-methods.actions.ts"
@@ -28842,7 +28896,8 @@
    "lib/integrations/woocommerce/mappers.ts"
   ],
   "سيارات وقطع غيار": [
-   "lib/leads/constants.ts"
+   "lib/leads/constants.ts",
+   "lib/showcase/catalog.ts"
   ],
   "شحن رصيد من خلال طلب شحن تمت مراجعته من الأدمن": [
    "actions/admin/admin-topup.actions.ts"

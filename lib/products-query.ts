@@ -9,6 +9,8 @@ export type ProductsQuery = {
   brand: string;
   size: string;
   color: string;
+  /** What the shopper has, "make~model~year" (lib/products/fitment). */
+  fit: string;
   sort:
     | "newest"
     | "oldest"
@@ -29,6 +31,7 @@ type RawSearchParams = {
   brand?: string;
   size?: string;
   color?: string;
+  fit?: string;
   sort?: string;
   page?: string;
 };
@@ -63,6 +66,7 @@ export function normalizeProductsQueryParams(
     brand: params?.brand?.trim() || "",
     size: params?.size?.trim() || "",
     color: params?.color?.trim() || "",
+    fit: params?.fit?.trim().slice(0, 200) || "",
     sort,
     page,
   };
@@ -85,6 +89,7 @@ export function productsQueryString(params: Partial<ProductsQuery>) {
   if (params.brand) query.set("brand", params.brand);
   if (params.size) query.set("size", params.size);
   if (params.color) query.set("color", params.color);
+  if (params.fit) query.set("fit", params.fit);
   if (params.sort && params.sort !== "newest") query.set("sort", params.sort);
   if (params.page && params.page > 1) query.set("page", String(params.page));
 

@@ -272,6 +272,7 @@ const ar = {
     prev: "السابق",
     next: "التالي",
     items: [
+      { id: "warsha", name: "كاشو ورشة", note: "دوّر بالماركة والموديل. قطع الغيار وأي مجال." },
       { id: "default", name: "كلاسيك", note: "نضيف وواضح. لكل حاجة." },
       { id: "riwaq", name: "رواق", note: "ورق وحبر وأقواس." },
       { id: "mada", name: "مدى", note: "أخضر جريء. موديولار." },
@@ -619,6 +620,7 @@ const en: LandingCopy = {
     prev: "Previous",
     next: "Next",
     items: [
+      { id: "warsha", name: "Casho Warsha", note: "Search by make and model. Auto parts and any field." },
       { id: "default", name: "Classic", note: "Clean and clear. For anything." },
       { id: "riwaq", name: "Riwaq", note: "Paper, ink and arches." },
       { id: "mada", name: "Mada", note: "Bold green. Modular." },

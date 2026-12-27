@@ -11,6 +11,7 @@ export const SHOWCASE_CATEGORIES = {
   grocery: { ar: "سوبر ماركت", en: "Grocery" },
   pharmacy: { ar: "صيدلية وصحة", en: "Pharmacy" },
   sports: { ar: "رياضة ومكملات", en: "Sports" },
+  automotive: { ar: "سيارات وقطع غيار", en: "Cars & parts" },
   kids: { ar: "أطفال ولعب", en: "Kids & toys" },
   books: { ar: "كتب ومكتبة", en: "Books" },
   digital: { ar: "منتجات رقمية", en: "Digital" },

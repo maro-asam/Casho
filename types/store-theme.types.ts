@@ -5,7 +5,7 @@
 
 // ─── Preset IDs ──────────────────────────────────────────────────────────────
 
-export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit", "waraq", "clothes"] as const;
+export const THEME_PRESET_IDS = ["default", "riwaq", "mada", "dune", "maximize", "cello", "medical", "gym", "market", "stage", "qirat", "arena", "bunn", "marsam", "hendam", "farha", "nesma", "mawj", "beit", "waraq", "clothes", "warsha"] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 
@@ -126,6 +126,11 @@ export type ThemeLayout = {
   /** Casho Clothes only: «فاضل ٣ بس» on cards and the page when the real stock
    *  is 5 or fewer. Off = `data-stock-count="off"` on the store root. Missing = on. */
   stockCount?: boolean;
+  /** Casho Warsha only: the shopper's saved model («الموديل بتاعي») in the
+   *  header, «يناسبك» on cards and the fit check on the product page, for
+   *  products whose details say what they fit (lib/products/fitment). Off =
+   *  `data-fit="off"` on the store root. Missing = on. */
+  fitCheck?: boolean;
 };
 
 // ─── Section Content Types ────────────────────────────────────────────────────
@@ -354,7 +359,9 @@ export type SectionKey =
   | "showOccasions"
   | "showSupplyList"
   | "showShopTheLook"
-  | "showCategoryTabs";
+  | "showCategoryTabs"
+  | "showFitFinder"
+  | "showBrands";
 
 /**
  * Recommended default section order for new stores.
@@ -389,6 +396,8 @@ export const DEFAULT_SECTION_ORDER: SectionKey[] = [
   "showSupplyList",
   "showShopTheLook",
   "showCategoryTabs",
+  "showFitFinder",
+  "showBrands",
 ];
 
 export type HomePageSections = {
@@ -424,6 +433,8 @@ export type HomePageSections = {
   showSupplyList: boolean;
   showShopTheLook: boolean;
   showCategoryTabs: boolean;
+  showFitFinder: boolean;
+  showBrands: boolean;
   /** Render order (sections and `block:<id>` slots) — falls back to DEFAULT_SECTION_ORDER */
   sectionOrder?: HomeSlot[];
 };

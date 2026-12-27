@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { catalogTheme } from "@/lib/themes-catalog/catalog";
 import { useLang } from "../../_i18n/LanguageContext";
 import { useLandingCopy } from "./copy";
 import SectionHead from "./SectionHead";
@@ -29,6 +31,7 @@ const THEME_TOKENS: Record<string, { bg: string; fg: string; primary: string; ac
   beit: { bg: "#f5efe6", fg: "#2a1f17", primary: "#2a1f17", accent: "#a0683a" },
   waraq: { bg: "#fbf8f1", fg: "#1b2540", primary: "#23367a", accent: "#d9412b" },
   clothes: { bg: "#ffffff", fg: "#111111", primary: "#111111", accent: "#ff4d2e" },
+  warsha: { bg: "#f4f5f3", fg: "#171b1f", primary: "#171b1f", accent: "#ffb000" },
 };
 
 export default function ThemesRail() {
@@ -57,7 +60,7 @@ export default function ThemesRail() {
           return (
             <article key={item.id} className="w-[78vw] max-w-[340px] sm:w-[340px]">
               <Link href={`/themes/${item.id}`} className="group block">
-                <ThemePreview tokens={t} name={item.name} />
+                {catalogTheme(item.id)?.shot ? <ThemeShot id={item.id} /> : <ThemePreview tokens={t} name={item.name} />}
                 <h3 className="al-item-title mt-5 group-hover:underline">{item.name}</h3>
                 <p className="al-item-note">{item.note}</p>
               </Link>
@@ -80,6 +83,15 @@ export default function ThemesRail() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** The theme on its demo store: the real home page, cropped to the card. */
+function ThemeShot({ id }: { id: string }) {
+  return (
+    <div className="relative aspect-[4/5] overflow-hidden rounded-(--al-r-lg) shadow-[inset_0_0_0_0.5px_var(--al-hair)]">
+      <Image src={`/themes/${id}-mobile.webp`} alt="" fill sizes="340px" className="object-cover object-top" />
+    </div>
   );
 }
 

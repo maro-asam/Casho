@@ -5,7 +5,7 @@
 // Only active products of the given store are ever returned.
 
 import { prisma } from "@/lib/prisma";
-import { PRODUCT_CARD_SELECT, toProductCards } from "@/app/store/[slug]/_lib/storefront";
+import { PRODUCT_CARD_SELECT, getStoreFinder, toProductCards } from "@/app/store/[slug]/_lib/storefront";
 import { readProductAttributes } from "@/lib/products/attributes";
 import { stockOf } from "@/lib/products/digital";
 import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
@@ -90,3 +90,10 @@ export async function GetQuickViewProductAction(storeSlug: string, productSlug: 
 }
 
 export type QuickViewProduct = NonNullable<Awaited<ReturnType<typeof GetQuickViewProductAction>>>;
+
+/** The model finder's lists, for opening it from any page. */
+export async function GetStoreFinderAction(storeSlug: string) {
+  if (!storeSlug) return [];
+  const store = await prisma.store.findUnique({ where: { slug: storeSlug }, select: { id: true } });
+  return store ? (await getStoreFinder(store.id)).facets : [];
+}

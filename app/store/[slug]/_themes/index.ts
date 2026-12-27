@@ -26,6 +26,7 @@ import { mawjTheme } from "./mawj";
 import { beitTheme } from "./beit";
 import { waraqTheme } from "./waraq";
 import { clothesTheme } from "./clothes";
+import { warshaTheme } from "./warsha";
 import { riwaqTheme } from "./riwaq";
 import type { StorefrontTheme } from "./types";
 
@@ -51,6 +52,7 @@ const THEMES: Record<ThemePresetId, StorefrontTheme> = {
   beit: beitTheme,
   waraq: waraqTheme,
   clothes: clothesTheme,
+  warsha: warshaTheme,
 };
 
 export function getStorefrontTheme(themeId?: string | null): StorefrontTheme {
