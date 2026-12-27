@@ -9,7 +9,7 @@ import "../../_components/themes/themes.css";
 
 const BASE_URL = "https://casho.store";
 
-export const revalidate = 3600;
+export const revalidate = 600;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
