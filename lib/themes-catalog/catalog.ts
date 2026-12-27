@@ -43,6 +43,18 @@ export const THEME_FIELDS: Record<ThemeFieldId, Bi> = {
 /** Order of the field filter on the themes page. */
 export const THEME_FIELD_ORDER: ThemeFieldId[] = ["fashion", "electronics", "beauty", "jewelry", "home", "food", "grocery", "health", "sports", "gifts", "books", "digital", "general"];
 
+/** The look of a theme, for the style filter on the themes page. */
+export type ThemeStyleId = "clean" | "elegant" | "bold" | "playful";
+
+export const THEME_STYLES: Record<ThemeStyleId, Bi> = {
+  clean: { ar: "بسيط ونضيف", en: "Clean" },
+  elegant: { ar: "هادي وفخم", en: "Elegant" },
+  bold: { ar: "جريء وقوي", en: "Bold" },
+  playful: { ar: "بشخصية وروح", en: "Full of character" },
+};
+
+export const THEME_STYLE_ORDER: ThemeStyleId[] = ["clean", "elegant", "bold", "playful"];
+
 export type ThemeColors = { bg: string; fg: string; primary: string; accent: string; serif?: boolean; arch?: boolean; dark?: boolean };
 
 export type CatalogTheme = {
@@ -57,6 +69,7 @@ export type CatalogTheme = {
   /** Who it suits, as a short phrase ("محلات الملابس"). */
   bestFor: Bi;
   fields: ThemeFieldId[];
+  style: ThemeStyleId;
   colors: ThemeColors;
   /** Slug of the Casho demo store that shows it (`<slug>.casho.store`). */
   demo?: string;
@@ -79,6 +92,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "أي متجر بيبدأ", en: "Any store getting started" },
     fields: ["general", "electronics", "food", "home"],
+    style: "clean",
     colors: { bg: "#ffffff", fg: "#0a0d1a", primary: "#2563eb", accent: "#eff6ff" },
   },
   {
@@ -95,6 +109,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "براندات التجميل والأزياء", en: "Beauty and fashion brands" },
     fields: ["fashion", "beauty", "home", "general"],
+    style: "elegant",
     colors: { bg: "#f2ece1", fg: "#1d1a16", primary: "#a8432a", accent: "#efd9cb", serif: true, arch: true },
   },
   {
@@ -111,6 +126,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "البراندات الشابة", en: "Young brands" },
     fields: ["fashion", "beauty", "electronics", "home", "general"],
+    style: "bold",
     colors: { bg: "#f7f7f4", fg: "#121714", primary: "#123b30", accent: "#d5ee6a" },
   },
   {
@@ -127,6 +143,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "أي براند عايز شكل فخم", en: "Any brand going premium" },
     fields: ["general", "fashion", "beauty", "home", "electronics", "food"],
+    style: "elegant",
     colors: { bg: "#f7f7f7", fg: "#2a2a28", primary: "#2a2a28", accent: "#c7b8a1", serif: true },
   },
   {
@@ -143,6 +160,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "الكتالوجات الكبيرة والإلكترونيات", en: "Large catalogs and electronics" },
     fields: ["electronics", "general", "home", "beauty", "fashion"],
+    style: "clean",
     colors: { bg: "#ffffff", fg: "#100f0f", primary: "#0b7f6f", accent: "#e3f4f1" },
   },
   {
@@ -159,6 +177,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "محلات الموبايلات والأجهزة", en: "Phone and gadget shops" },
     fields: ["electronics", "general", "home", "fashion"],
+    style: "bold",
     colors: { bg: "#f8f8f8", fg: "#202020", primary: "#1447e6", accent: "#ffd23f" },
   },
   {
@@ -175,6 +194,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "الصيدليات ومنتجات العناية", en: "Pharmacies and care products" },
     fields: ["health", "beauty", "general"],
+    style: "clean",
     colors: { bg: "#f4f8f8", fg: "#0f2a2e", primary: "#0a6c74", accent: "#e3f3f1" },
   },
   {
@@ -191,6 +211,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "المكملات وأدوات الجيم", en: "Supplements and gym gear" },
     fields: ["sports", "health", "general"],
+    style: "bold",
     colors: { bg: "#0b0b0d", fg: "#f5f3ef", primary: "#e10600", accent: "#efece6", dark: true },
   },
   {
@@ -207,6 +228,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "السوبر ماركت والأكشاك", en: "Supermarkets and kiosks" },
     fields: ["grocery", "food"],
+    style: "clean",
     colors: { bg: "#ffffff", fg: "#1d1d1f", primary: "#f26a00", accent: "#f5f5f7" },
   },
   {
@@ -223,7 +245,10 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "البراندات اللي عندها منتج بطل", en: "Brands with a hero product" },
     fields: ["general", "fashion", "electronics", "beauty", "home"],
+    style: "clean",
     colors: { bg: "#f5f5f7", fg: "#1d1d1f", primary: "#0071e3", accent: "#000000" },
+    demo: "fawh",
+    shot: true,
   },
   {
     id: "qirat",
@@ -239,6 +264,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "محلات المجوهرات والإكسسوار", en: "Jewelers and accessory shops" },
     fields: ["jewelry", "fashion", "beauty"],
+    style: "elegant",
     colors: { bg: "#fbf9f5", fg: "#1f1a14", primary: "#1f1a14", accent: "#b08d57", serif: true },
     demo: "qirat",
     shot: true,
@@ -257,6 +283,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "شحن الألعاب والكروت", en: "Game top-ups and cards" },
     fields: ["digital", "electronics", "general"],
+    style: "bold",
     colors: { bg: "#080512", fg: "#f6f1ff", primary: "#a855f7", accent: "#e879f9", dark: true },
   },
   {
@@ -273,7 +300,10 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "المحامص والكافيهات", en: "Roasters and cafés" },
     fields: ["food", "home"],
+    style: "playful",
     colors: { bg: "#f6f1e8", fg: "#22160f", primary: "#2b1a12", accent: "#c4813e" },
+    demo: "qahwa",
+    shot: true,
   },
   {
     id: "marsam",
@@ -289,7 +319,10 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "المصممين والاستوديوهات", en: "Designers and studios" },
     fields: ["digital", "general"],
+    style: "playful",
     colors: { bg: "#f2f1ed", fg: "#111113", primary: "#111113", accent: "#2f5bff" },
+    demo: "lawha",
+    shot: true,
   },
   {
     id: "hendam",
@@ -305,7 +338,10 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "براندات الملابس", en: "Clothing brands" },
     fields: ["fashion", "sports", "general"],
+    style: "elegant",
     colors: { bg: "#ffffff", fg: "#26313b", primary: "#26313b", accent: "#b4553a" },
+    demo: "naseej",
+    shot: true,
   },
   {
     id: "farha",
@@ -321,7 +357,10 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "محلات الهدايا والورد", en: "Gift and flower shops" },
     fields: ["gifts", "beauty", "food", "home", "general"],
+    style: "playful",
     colors: { bg: "#fffaf6", fg: "#2e1520", primary: "#3b1426", accent: "#b81f43" },
+    demo: "fiyonka",
+    shot: true,
   },
   {
     id: "nesma",
@@ -337,6 +376,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "اللي بيصمم بانراته بنفسه", en: "Merchants who design their own banners" },
     fields: ["general", "jewelry", "gifts", "fashion", "beauty", "home"],
+    style: "elegant",
     colors: { bg: "#fbf8f3", fg: "#1c3550", primary: "#1f4568", accent: "#d29a3a" },
   },
   {
@@ -353,6 +393,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "محلات ومعارض الأثاث", en: "Furniture stores and showrooms" },
     fields: ["home", "general"],
+    style: "elegant",
     colors: { bg: "#f5efe6", fg: "#2a1f17", primary: "#2a1f17", accent: "#a0683a" },
     demo: "beit",
     shot: true,
@@ -371,6 +412,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "المكتبات ومحلات الأدوات المكتبية", en: "Bookshops and stationers" },
     fields: ["books", "general", "digital"],
+    style: "playful",
     colors: { bg: "#fbf8f1", fg: "#1b2540", primary: "#23367a", accent: "#d9412b" },
     demo: "waraq",
     shot: true,
@@ -389,6 +431,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "محلات الملابس والشوزات", en: "Clothing and shoe stores" },
     fields: ["fashion", "sports", "general"],
+    style: "bold",
     colors: { bg: "#ffffff", fg: "#111111", primary: "#111111", accent: "#ff4d2e" },
     demo: "clothes",
     shot: true,
@@ -407,6 +450,7 @@ export const THEME_CATALOG: CatalogTheme[] = [
     },
     bestFor: { ar: "قطع غيار السيارات والإكسسوارات", en: "Auto parts and accessories" },
     fields: ["electronics", "home", "general"],
+    style: "bold",
     colors: { bg: "#f4f5f3", fg: "#171b1f", primary: "#171b1f", accent: "#ffb000" },
     demo: "warsha",
     shot: true,
