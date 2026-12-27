@@ -179,7 +179,7 @@ export default function CartDrawer({ storeSlug, dir }: { storeSlug: string; dir:
 
             {cart && suggest.length > 0 && (
               <section className="border-t border-(--ws-line) bg-(--ws-alt) px-6 py-6">
-                <h3 className="ws-kicker mb-4">{items.length ? st("تكمّل الطلّة") : st("مختارات ليك")}</h3>
+                <h3 className="ws-kicker mb-4">{items.length ? st("ممكن تعجبك كمان") : st("مختارات ليك")}</h3>
                 <ul className="grid grid-cols-2 gap-4">
                   {suggest.slice(0, items.length ? 2 : 4).map((p) => (
                     <li key={p.id}>
