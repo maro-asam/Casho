@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { THEME_CATALOG } from "./catalog";
 
-const DEMO_SLUGS = THEME_CATALOG.flatMap((t) => (t.demo ? [t.demo] : []));
+const DEMO_SLUGS = THEME_CATALOG.map((t) => t.demo);
 
 /**
  * How many open stores run each theme (the store's published preset, else
@@ -36,7 +36,8 @@ export const loadLiveDemos = unstable_cache(
   async (): Promise<string[]> => {
     try {
       const stores = await prisma.store.findMany({
-        where: { slug: { in: DEMO_SLUGS }, subscriptionStatus: { in: ["ACTIVE", "GRACE_PERIOD"] } },
+        // Demo stores live on their own accounts: a merchant who took the slug first isn't our example.
+        where: { slug: { in: DEMO_SLUGS }, user: { email: { endsWith: "-demo@casho.store" } }, subscriptionStatus: { in: ["ACTIVE", "GRACE_PERIOD"] } },
         select: { slug: true },
       });
       return stores.map((s) => s.slug);

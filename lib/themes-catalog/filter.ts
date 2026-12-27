@@ -45,7 +45,7 @@ function fit(t: CatalogTheme, fields: ThemeFieldId[]): number {
 
 /**
  * The themes to show, in order. "featured" puts the themes made for the picked
- * field first, then those with real screenshots, then the most used.
+ * field first, then the most used.
  */
 export function filterThemes(f: ThemeFilters, ctx: FilterContext): CatalogTheme[] {
   const rank = (t: CatalogTheme) => {
@@ -56,7 +56,7 @@ export function filterThemes(f: ThemeFilters, ctx: FilterContext): CatalogTheme[
   const list = THEME_CATALOG.filter((t) => matches(t, f, ctx));
   if (f.sort === "newest") return list.sort((a, b) => shipped(b) - shipped(a));
   if (f.sort === "popular") return list.sort((a, b) => rank(a) - rank(b));
-  return list.sort((a, b) => fit(a, f.fields) - fit(b, f.fields) || Number(!!b.shot) - Number(!!a.shot) || rank(a) - rank(b));
+  return list.sort((a, b) => fit(a, f.fields) - fit(b, f.fields) || rank(a) - rank(b));
 }
 
 /** How many themes each option would show, given the other groups' choices. */

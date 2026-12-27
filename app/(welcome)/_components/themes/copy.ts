@@ -35,7 +35,7 @@ const copy = {
       emptyHint: "شيل فلتر أو اتنين وهتلاقي أكتر.",
       count: { one: "ثيم واحد", two: "ثيمين", few: "{0} ثيمات", many: "{0} ثيم" },
     },
-    card: { new: "جديد", live: "مثال حي", view: "شوف الثيم" },
+    card: { new: "جديد", demo: "افتح المثال", view: "شوف الثيم" },
     why: {
       title: "موجود في كل ثيم",
       items: [
@@ -72,7 +72,6 @@ const copy = {
       colorsNote: "بتتغيّر من الاستوديو بلون البراند بتاعك.",
       about: "عن الثيم",
       highlights: "المميزات",
-      previewNote: "رسم توضيحي لتقسيمة الثيم.",
       demoNote: "صورة من متجر كاشو التجريبي على الثيم ده.",
       related: "ثيمات قريبة منه",
       allThemes: "كل الثيمات",
@@ -109,7 +108,7 @@ const copy = {
       emptyHint: "Remove one or two to see more.",
       count: { one: "1 theme", two: "2 themes", few: "{0} themes", many: "{0} themes" },
     },
-    card: { new: "New", live: "Live example", view: "View theme" },
+    card: { new: "New", demo: "Open the example", view: "View theme" },
     why: {
       title: "In every theme",
       items: [
@@ -146,7 +145,6 @@ const copy = {
       colorsNote: "Change them to your brand color in the Studio.",
       about: "About this theme",
       highlights: "Features",
-      previewNote: "A drawing of the theme's layout.",
       demoNote: "From Casho's demo store on this theme.",
       related: "Similar themes",
       allThemes: "All themes",

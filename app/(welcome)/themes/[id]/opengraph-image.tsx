@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { THEME_CATALOG, catalogTheme } from "@/lib/themes-catalog/catalog";
 
 // The share picture of a theme page: its colors, its English name (the image
-// renderer can't join Arabic letters) and its real screenshot when it has one.
+// renderer can't join Arabic letters) and its real screenshot.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "Casho Themes";
@@ -18,16 +18,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const theme = catalogTheme(id) ?? THEME_CATALOG[0];
   const c = theme.colors;
 
-  let shot: string | null = null;
-  if (theme.shot) {
-    try {
-      // next/og can't read WebP, so the share picture uses the JPEG twin.
-      const file = await readFile(path.join(process.cwd(), "public", "themes", `${theme.id}-og.jpg`));
-      shot = `data:image/jpeg;base64,${file.toString("base64")}`;
-    } catch {
-      shot = null;
-    }
-  }
+  // next/og can't read WebP, so the share picture uses the JPEG twin.
+  const file = await readFile(path.join(process.cwd(), "public", "themes", `${theme.id}-og.jpg`));
+  const shot = `data:image/jpeg;base64,${file.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -46,17 +39,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
             </div>
           </div>
         </div>
-        {shot ? (
-          <img src={shot} width={560} height={350} style={{ borderRadius: 18, objectFit: "cover", objectPosition: "top", boxShadow: "0 30px 60px -20px rgba(0,0,0,0.4)" }} alt="" />
-        ) : (
-          <div style={{ width: 460, height: 400, display: "flex", flexDirection: "column", gap: 14, padding: 24, borderRadius: 24, background: c.accent }}>
-            <div style={{ height: 150, borderRadius: 16, background: c.primary }} />
-            <div style={{ display: "flex", gap: 14 }}>
-              <div style={{ flex: 1, height: 170, borderRadius: 14, background: c.bg }} />
-              <div style={{ flex: 1, height: 170, borderRadius: 14, background: c.bg }} />
-            </div>
-          </div>
-        )}
+        <img src={shot} width={560} height={350} style={{ borderRadius: 18, objectFit: "cover", objectPosition: "top", boxShadow: "0 30px 60px -20px rgba(0,0,0,0.4)" }} alt="" />
       </div>
     ),
     size,
