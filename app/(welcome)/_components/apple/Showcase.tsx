@@ -51,8 +51,8 @@ export default function Showcase({ sites }: { sites: ShowcaseCard[] }) {
         </div>
       )}
 
-      {/* Flex, not grid, so a short last row (or a single example) sits centred. */}
-      <ul className={cn("al-container-wide flex flex-wrap justify-center gap-x-6 gap-y-12", categories.length > 1 ? "mt-10" : "al-body")}>
+      {/* Flex, not grid, so a short last row (or a single example) sits centred; a swipe row on phones. */}
+      <ul className={cn("sc-list al-container-wide flex flex-wrap justify-center gap-x-6 gap-y-12", categories.length > 1 ? "mt-10" : "al-body")}>
         {shown.map((site, i) => (
           <Reveal key={site.id} as="li" delay={(i % 3) * 80} className="w-full sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)]">
             <a href={site.url} target="_blank" rel="noopener" className="sc-card group block rounded-(--al-r-md) focus-visible:outline-none">

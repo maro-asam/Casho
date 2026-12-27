@@ -162,6 +162,8 @@ const ar = {
   // phone, selling the same product from the same stock.
   pos: {
     eyebrow: "كاشير + متجر أونلاين",
+    planNote: "الكاشير متاح في باقة {plan}.",
+    planLink: "قارن الباقات",
     title: "كاشير لمحلك. متجر لعملائك.",
     accent: "والاتنين سيستم واحد.",
     figure:
@@ -297,9 +299,9 @@ const ar = {
   },
   showcase: {
     eyebrow: "أمثلة كاشو",
-    title1: "متاجر حقيقية.",
-    title2: "مبنية على كاشو.",
-    subtitle: "تجار بيبيعوا عليها دلوقتي. افتح أي متجر واتفرّج عليه بنفسك.",
+    title1: "متاجر شغالة.",
+    title2: "جرّبها بنفسك.",
+    subtitle: "متاجر تجريبية كاملة على ثيمات كاشو، بمنتجات وسلة ودفع. افتح أي واحد واتفرّج كأنك عميل.",
     filterLabel: "المجال",
     all: "الكل",
     visit: "زور المتجر",
@@ -314,15 +316,10 @@ const ar = {
     // Claim-free on purpose: which features a plan has always comes from the DB.
     taglines: { SILVER: "عشان تبدأ.", GOLD: "عشان تكبر.", PLATINUM: "عشان تبقى براند." } as Record<string, string>,
     // Not a plan yet (no DB row): a frosted card, no promised features.
-    enterprise: {
-      name: "Enterprise",
-      soon: "قريبًا",
-      tagline: "للبراندات والسلاسل الكبيرة.",
-      price: "سعر خاص",
-      priceNote: "على قد احتياجك",
-      cta: "كلّمنا لو مهتم",
-      body: "لو بيزنسك محتاج أكتر من Scale، قولنا محتاج إيه وهنجهزهالك.",
-    },
+    chains: "عندك سلسلة محلات أو براند كبير؟",
+    chainsCta: "كلّمنا ونجهّزلك باقة على قدك",
+    shopify: "بتقارن بشوبيفاي؟",
+    shopifyCta: "شوف كاشو ولا شوبيفاي",
     upTo: "لحد {n}",
     monthly: "شهري",
     yearly: "سنوي",
@@ -354,7 +351,7 @@ const ar = {
   cta: {
     title1: "متجرك الجاي",
     title2: "يبدأ النهارده.",
-    subtitle: "سجّل في دقيقة، وابعت أول لينك لعملائك قبل ما تخلص قهوتك.",
+    subtitle: "سجّل وابعت أول لينك لعملائك في ٣ دقايق، قبل ما تخلص قهوتك.",
     primary: "ابدأ مجانًا",
     secondary: "كلّمنا",
   },
@@ -513,6 +510,8 @@ const en: LandingCopy = {
   },
   pos: {
     eyebrow: "POS + online store",
+    planNote: "The POS comes with the {plan} plan.",
+    planLink: "Compare plans",
     title: "A till for your shop. A store for your customers.",
     accent: "One system for both.",
     figure:
@@ -645,9 +644,9 @@ const en: LandingCopy = {
   },
   showcase: {
     eyebrow: "Casho examples",
-    title1: "Real stores.",
-    title2: "Built on Casho.",
-    subtitle: "Merchants are selling on them right now. Open any store and look around.",
+    title1: "Working stores.",
+    title2: "Try them yourself.",
+    subtitle: "Complete demo stores on Casho themes, with products, a cart and checkout. Open any one and shop around.",
     filterLabel: "Field",
     all: "All",
     visit: "Visit store",
@@ -660,15 +659,10 @@ const en: LandingCopy = {
     accent: "Grow whenever you like.",
     subtitle: "Every plan starts with a 3-day free trial. Upgrade or cancel anytime.",
     taglines: { SILVER: "To get started.", GOLD: "To grow.", PLATINUM: "To become a brand." } as Record<string, string>,
-    enterprise: {
-      name: "Enterprise",
-      soon: "Soon",
-      tagline: "For big brands and chains.",
-      price: "Custom",
-      priceNote: "Sized to your business",
-      cta: "Tell us you're interested",
-      body: "If your business needs more than Scale, tell us what you need and we'll set it up.",
-    },
+    chains: "Running a chain or a big brand?",
+    chainsCta: "Talk to us about a plan that fits",
+    shopify: "Comparing with Shopify?",
+    shopifyCta: "See Casho vs Shopify",
     upTo: "Up to {n}",
     monthly: "Monthly",
     yearly: "Yearly",
@@ -700,7 +694,7 @@ const en: LandingCopy = {
   cta: {
     title1: "Your next store",
     title2: "starts today.",
-    subtitle: "Sign up in a minute and send your first link before your coffee gets cold.",
+    subtitle: "Sign up and send your first link in 3 minutes, before your coffee gets cold.",
     primary: "Start free",
     secondary: "Talk to us",
   },

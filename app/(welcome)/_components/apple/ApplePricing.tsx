@@ -127,8 +127,7 @@ export default function ApplePricing({ plans }: { plans: WelcomePlan[] }) {
       </SectionHead>
 
       <div className="al-container-wide al-body">
-        {/* The plans side by side (roomy: 3 across from 1080px), Enterprise
-            as a wide card under them. */}
+        {/* The plans side by side (3 across from 1080px); a swipe row on phones. */}
         <div className="plans" style={{ "--plans-n": Math.min(plans.length, 4) } as CSSProperties}>
           {plans.map((plan, i) => (
             <Reveal key={plan.id} delay={i * 70} className="h-full">
@@ -140,14 +139,26 @@ export default function ApplePricing({ plans }: { plans: WelcomePlan[] }) {
               />
             </Reveal>
           ))}
-          <Reveal delay={plans.length * 70} className="plans-wide">
-            <EnterpriseCard />
-          </Reveal>
         </div>
 
         <Compare plans={plans} rows={rows} cycle={cycle} />
 
-        <p className="mt-12 text-center text-[13px] text-(--al-faint)">{c.footnote}</p>
+        <div className="mt-12 flex flex-col items-center gap-3 text-center text-[15px] text-(--al-muted)">
+          <p>
+            {c.chains}{" "}
+            <Link href="/contact-us" className="al-link">
+              {c.chainsCta}
+            </Link>
+          </p>
+          <p>
+            {c.shopify}{" "}
+            <Link href="/compare/shopify" className="al-link">
+              {c.shopifyCta}
+            </Link>
+          </p>
+        </div>
+
+        <p className="mt-8 text-center text-[13px] text-(--al-faint)">{c.footnote}</p>
       </div>
     </section>
   );
@@ -259,47 +270,6 @@ function PlanCard({
   );
 }
 
-/**
- * Enterprise isn't a plan yet (no DB row, nothing to buy): a frosted-glass card
- * with its name, a "soon" badge and one action — telling us you're
- * interested. No promised features.
- */
-function EnterpriseCard() {
-  const e = useLandingCopy().pricing.enterprise;
-  return (
-    <article className="plan-soon" aria-labelledby="plan-enterprise">
-      <div className="plan-frost" aria-hidden>
-        <i />
-        <i />
-        <i />
-      </div>
-
-      <div className="soon-id">
-        <TierGlyph tier="ENTERPRISE" className="size-[52px] rounded-[14px] [&_svg]:size-[26px]" />
-        <div>
-          <div className="soon-name">
-            <h3 id="plan-enterprise" className="plan-name">
-              {e.name}
-            </h3>
-            <span className="soon-badge">{e.soon}</span>
-          </div>
-          <p className="plan-tagline">{e.tagline}</p>
-        </div>
-      </div>
-
-      <p className="soon-body">{e.body}</p>
-
-      <div className="soon-action">
-        <p className="soon-price">
-          {e.price} <span>· {e.priceNote}</span>
-        </p>
-        <Link href="/contact-us" className="al-btn al-btn-glass">
-          {e.cta}
-        </Link>
-      </div>
-    </article>
-  );
-}
 
 /** Apple's "Compare all models": every feature, every plan, one table. */
 function Compare({ plans, rows, cycle }: { plans: WelcomePlan[]; rows: WelcomePlanFeature[]; cycle: Cycle }) {

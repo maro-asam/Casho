@@ -123,10 +123,11 @@ a 48-piece shelf) after the split dark/light panel with one number was rejected.
 
 Plans are **Starter / Growth / Scale** (English in both languages; the DB keys
 stay SILVER / GOLD / PLATINUM — internal, wired into the trial, sales
-commissions and checkout) plus **Enterprise (soon)**, which has no DB row.
+commissions and checkout). Under them, two plain lines: chains / big brands →
+/contact-us, and "بتقارن بشوبيفاي؟" → /compare/shopify.
 
 - The plans as separate, roomy tiles (`.plans` / `.plan`): one column (max
-  560px) below 1080px, side by side from 1080px (3 plans ≈ 370px each — 4 in
+  560px) from 768px to 1080px, side by side from 1080px (3 plans ≈ 370px each — 4 in
   a row was too narrow). Each: a centred head (the plan's tier icon from
   `components/plans/tier-glyph.tsx` — the same icon as the dashboard — name,
   tagline, price, one full-width button) over a list of app-icon feature rows
@@ -138,10 +139,8 @@ commissions and checkout) plus **Enterprise (soon)**, which has no DB row.
   then only what's new against the previous plan ("كل اللي في Starter، وكمان"),
   falling back to the full list if a plan doesn't include everything before it.
   All from the DB; BOOLEAN features never show a limit.
-- Enterprise: a wide frosted-glass card under the plans (`.plan-soon`, stacked
-  on phones; `.plan-frost`: blurred brand-light blobs under a white glass
-  layer) with sharp text — name, "قريبًا", one sentence, "سعر خاص", one button
-  to /contact-us. No promised features.
+- Phones (< 768px): the plans are a swipe row (`.plans` flex + scroll-snap),
+  the popular plan first, so the section is one card tall.
 - "قارن الباقات بالتفصيل" opens Apple's compare table (real plans only).
 - Taglines (`pricing.taglines` by plan key) must stay claim-free.
 - Rejected (2026-11-12, "سئ جدا ومش احترافي"): one board with plan columns and

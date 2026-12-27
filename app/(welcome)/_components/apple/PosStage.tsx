@@ -60,7 +60,8 @@ const SPEC_ICONS: LucideIcon[] = [ScanBarcode, Clock, RefreshCw, Undo2];
 const fill = (s: string, n: number | string) => s.replace("{n}", String(n));
 const num = (n: number) => n.toLocaleString("en-US");
 
-export default function PosStage() {
+/** `posPlan`: the name of the cheapest plan that includes the POS, from the live plans (null = don't say). */
+export default function PosStage({ posPlan = null }: { posPlan?: string | null }) {
   const c = useLandingCopy().pos;
   const reduce = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
@@ -165,6 +166,15 @@ export default function PosStage() {
             );
           })}
         </ul>
+
+        {posPlan ? (
+          <p className="ps-plan">
+            {c.planNote.replace("{plan}", posPlan)}{" "}
+            <a href="#pricing" className="al-link">
+              {c.planLink}
+            </a>
+          </p>
+        ) : null}
       </div>
     </section>
   );

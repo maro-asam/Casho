@@ -568,3 +568,11 @@
   .ps .ps-sync-text,
   .ps .is-tick { animation: none; }
 }
+
+/* Which plan the POS comes with (from the live plans). */
+.ps-plan {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--al-muted);
+}

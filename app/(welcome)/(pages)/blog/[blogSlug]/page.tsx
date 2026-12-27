@@ -57,7 +57,7 @@ export async function generateMetadata({
   const postUrl = `${appUrl}/blog/${blogSlug}`;
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt || "";
-  const image = post.coverImage || `${appUrl}/og-image.png`;
+  const image = post.coverImage || `${appUrl}/og-home.jpg`;
 
   return {
     title,
@@ -124,7 +124,7 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
     "@type": "Article",
     headline: post.title,
     description: post.seoDescription || post.excerpt || "",
-    image: post.coverImage || `${appUrl}/og-image.png`,
+    image: post.coverImage || `${appUrl}/og-home.jpg`,
     datePublished: (post.publishedAt || post.createdAt).toISOString(),
     dateModified: post.updatedAt.toISOString(),
     author: {

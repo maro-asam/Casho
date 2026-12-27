@@ -958,8 +958,8 @@
 /* ---------- Pricing cards (ApplePricing.tsx): Apple One style ----------
    The plans as roomy tiles (3 across from 1080px): a centred head (tier icon,
    name, price, one button) over a list of app-icon feature rows. The most
-   popular plan is the brand-blue tile; Enterprise (soon) is a wide frosted
-   glass card under them. */
+   popular plan is the brand-blue tile. On phones they're a swipe row with the
+   popular plan first, so the section is one card tall instead of four screens. */
 
 .plans { display: grid; gap: 20px; max-width: 560px; margin-inline: auto; }
 @media (min-width: 1080px) {
@@ -968,7 +968,38 @@
     grid-template-columns: repeat(var(--plans-n, 3), minmax(0, 1fr));
     gap: 24px;
   }
-  .plans-wide { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .plans {
+    display: flex;
+    align-items: stretch;
+    max-width: none;
+    gap: 14px;
+    margin-inline: -22px;
+    padding: 6px 22px 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px;
+    scrollbar-width: none;
+  }
+  .plans::-webkit-scrollbar { display: none; }
+  .plans > * { flex: 0 0 min(86vw, 380px); scroll-snap-align: start; }
+  .plans > :has(.plan[data-highlight]) { order: -1; }
+}
+
+/* Examples (Showcase.tsx): a swipe row on phones instead of a long column. */
+@media (max-width: 639px) {
+  .sc-list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .sc-list::-webkit-scrollbar { display: none; }
+  .sc-list > li { flex: 0 0 82vw; scroll-snap-align: start; }
 }
 
 .plan {
@@ -1056,80 +1087,3 @@
 }
 .feat-icon svg { width: 18px; height: 18px; }
 
-/* Enterprise (soon): frosted glass over soft brand light. Stacked and centred
-   on phones; one wide row under the plans from 1080px. */
-.plan-soon {
-  --soon-muted: color-mix(in srgb, var(--al-text) 68%, transparent);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  overflow: hidden;
-  padding: 36px 26px 30px;
-  border-radius: var(--al-r-lg);
-  background: var(--al-tile);
-  color: var(--al-text);
-  text-align: center;
-}
-.soon-id { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.soon-name { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.soon-name .plan-name { margin-top: 0; }
-.plan-soon .plan-tagline { color: var(--soon-muted); }
-.soon-badge {
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--al-text) 8%, rgba(255, 255, 255, 0.6));
-  color: var(--al-text);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-}
-.dark .soon-badge { background: rgba(255, 255, 255, 0.12); }
-.soon-body { max-width: 440px; font-size: 15px; line-height: 1.7; color: var(--soon-muted); }
-.soon-action { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
-.soon-action .al-btn { width: 100%; }
-.soon-price { font-size: 17px; font-weight: 700; }
-.soon-price span { font-weight: 400; color: var(--soon-muted); }
-
-.plan-frost { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; }
-.plan-frost i { position: absolute; aspect-ratio: 1; border-radius: 999px; filter: blur(30px); opacity: 0.9; }
-.plan-frost i:nth-child(1) { width: 85%; top: -10%; inset-inline-start: -25%; background: #5c8aff; }
-.plan-frost i:nth-child(2) { width: 80%; top: 32%; inset-inline-end: -30%; background: #a29bff; }
-.plan-frost i:nth-child(3) { width: 75%; bottom: -12%; inset-inline-start: -5%; background: #6fd0ff; }
-.plan-frost::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
-}
-.dark .plan-frost i { opacity: 0.5; }
-.dark .plan-frost::after {
-  background: rgba(28, 28, 30, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
-}
-
-@media (min-width: 1080px) {
-  .plan-soon { flex-direction: row; gap: 40px; padding: 30px 36px; text-align: start; }
-  .soon-id { flex-direction: row; gap: 18px; flex-shrink: 0; }
-  .soon-name { justify-content: flex-start; }
-  .soon-body { flex: 1; max-width: none; }
-  .soon-action { width: auto; flex-direction: row; gap: 22px; flex-shrink: 0; }
-  .soon-action .al-btn { width: auto; min-width: 200px; }
-  /* Wide card: smaller lights spread along it. */
-  .plan-frost i:nth-child(1) { width: 38%; top: -150%; inset-inline-start: -6%; }
-  .plan-frost i:nth-child(2) { width: 32%; top: -40%; inset-inline-end: 22%; }
-  .plan-frost i:nth-child(3) { width: 30%; top: -90%; bottom: auto; inset-inline-start: auto; inset-inline-end: -8%; }
-}
-
-.al-btn-glass { background: rgba(255, 255, 255, 0.72); color: var(--al-link); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06); }
-.al-btn-glass:hover { background: rgba(255, 255, 255, 0.9); }
-.dark .al .al-btn-glass { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
-.dark .al .al-btn-glass:hover { background: rgba(255, 255, 255, 0.18); }

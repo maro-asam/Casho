@@ -30,7 +30,7 @@ export const translations = {
         "بيعة في المحل أو طلب من الموبايل، الاتنين بيتخصموا من نفس المخزون وبيظهروا في نفس التقرير لحظتها. كاشو بيديك كاشير بالباركود ومتجر أونلاين باسمك، متوصّلين ببعض من أول يوم.",
       ctaPrimary: "ابدأ مجانًا",
       ctaSecondary: "شوف إزاي بيشتغل",
-      note: "من غير بطاقة ائتمان · متجرك جاهز في دقايق",
+      note: "من غير بطاقة ائتمان · متجرك جاهز في ٣ دقايق",
       proof: [
         { title: "مخزون واحد", text: "كل قطعة بتتباع بتنقص من المحل والأونلاين" },
         { title: "كاشير بالباركود", text: "إيصالات وورديات وحساب الدرج" },
@@ -398,9 +398,9 @@ export const translations = {
       ],
     },
     footer: {
-      tagline: "بيع أونلاين بشكل أبسط",
+      tagline: "متجرك وكاشيرك في سيستم واحد",
       description:
-        "كاشو بيساعدك تعمل متجرك أونلاين، تعرض منتجاتك، وتستقبل طلباتك بشكل سهل ومنظم من غير تعقيد.",
+        "كاشو بيديك متجر أونلاين باسمك وكاشير لمحلك على نفس المخزون، من أول طلب لحد الفرع التاني.",
       sections: {
         product: "المنتج",
         company: "الشركة",
@@ -463,7 +463,7 @@ export const translations = {
         "A sale at the counter or an order from a phone — both come out of the same stock and show up in the same report instantly. Casho gives you a barcode POS and an online store on your own link, connected from day one.",
       ctaPrimary: "Start free",
       ctaSecondary: "See how it works",
-      note: "No credit card · your store is ready in minutes",
+      note: "No credit card · your store is ready in 3 minutes",
       proof: [
         { title: "One inventory", text: "Every sale updates the shop and the store" },
         { title: "Barcode POS", text: "Receipts, shifts and cash drawer" },
@@ -831,9 +831,9 @@ export const translations = {
       ],
     },
     footer: {
-      tagline: "Sell online, simplified",
+      tagline: "Your store and your till, one system",
       description:
-        "Casho helps you create your online store, display your products, and receive orders easily and organized — no complexity.",
+        "Casho gives you an online store in your name and a till for your shop on the same stock, from your first order to your next branch.",
       sections: {
         product: "Product",
         company: "Company",
