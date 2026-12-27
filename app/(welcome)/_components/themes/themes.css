@@ -19,51 +19,59 @@
 .th-btn-soft:hover { background: color-mix(in srgb, var(--al-surface) 90%, var(--al-text)); }
 .dark .al .th-btn-soft { background: #242426; }
 
-/* ---------- Hero: the band wears the picked theme ---------- */
+/* ---------- Hero: a curved wall of real stores on Casho blue ----------
+   Same blue as the home page's hero; .al-blue turns the navbar white. */
 .th-hero {
-  background: var(--th-bg); color: var(--th-fg);
-  padding-block: clamp(104px, 11vw, 136px) clamp(40px, 5vw, 72px);
-  transition: background-color 0.5s var(--al-ease), color 0.5s var(--al-ease);
-  overflow: hidden;
+  --th-blue: #1447e6;
+  position: relative; overflow: hidden; background: var(--th-blue); color: #fff;
+  padding-block: clamp(100px, 13svh, 136px) 32px;
 }
-.th-hero-grid { display: grid; gap: 40px; align-items: center; }
-.th-hero-text h1 { font-size: clamp(40px, 5vw, 68px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
-.th-hero-text > p { margin-top: 16px; max-width: 34em; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.75; opacity: 0.78; text-wrap: pretty; }
-.th-hero-cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
-.th-btn-theme { background: var(--th-primary); color: var(--th-bg); }
-.th-btn-theme:hover { background: color-mix(in srgb, var(--th-primary) 86%, var(--th-bg)); }
-.th-btn-line { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--th-fg) 24%, transparent); }
-.th-btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--th-fg); }
+.dark .th-hero { --th-blue: #1240d6; }
+.th-hero-text { padding-inline: 20px; text-align: center; }
+.th-hero-text h1 { font-size: clamp(42px, 6.4vw, 92px); font-weight: 800; line-height: 1.3; text-wrap: balance; }
+[dir="ltr"] .th-hero-text h1 { line-height: 1.08; letter-spacing: -0.025em; }
+.th-hero-text > p { margin: 8px auto 0; max-width: 36em; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.7; color: #dbe3ff; text-wrap: balance; }
+.th-hero-cta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.th-btn-white { background: #fff; color: #1447e6; }
+.th-btn-white:hover { background: #e9eeff; }
+.th-btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+.th-btn-line:hover { background: rgb(255 255 255 / 0.12); }
+.th-hero :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.th-picker { margin-top: 36px; display: grid; grid-template-columns: repeat(3, max-content); gap: 6px 10px; }
-.th-picker button {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px 14px;
-  border-radius: 12px; font-size: 15px; font-weight: 500;
+.th-wall {
+  --w: min(820px, 58vw, calc((100svh - 510px) * 1.6)); --h: calc(var(--w) / 1.6);
+  position: relative; height: var(--h); margin-top: clamp(28px, 4.6svh, 48px);
+  perspective: 1800px; touch-action: pan-y;
 }
-.th-hero .th-picker button { color: inherit; }
-.th-picker button span {
-  width: 28px; height: 28px; border-radius: 8px;
-  background: linear-gradient(135deg, var(--th-primary) 50%, var(--th-accent) 50%);
-  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(0 0 0 / 0.12);
+.th-wall-item {
+  position: absolute; top: 0; left: 50%; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2);
+  overflow: hidden; border-radius: 18px; background: var(--th-bg);
+  transform: translateX(calc(var(--d) * (92% - var(--far) * 9%))) rotateY(calc(var(--d) * -22deg)) scale(calc(1 - var(--far) * 0.13));
+  box-shadow: 0 40px 70px -34px rgb(4 16 70 / 0.75);
+  transition: transform 0.8s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.5s;
 }
-.th-picker button:hover { background: rgb(0 0 0 / 0.05); }
-.th-picker button[aria-pressed="true"] { background: rgb(0 0 0 / 0.08); font-weight: 700; }
-.th-picker button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* The ones behind sink into the blue instead of competing with the middle one. */
+.th-wall-item::after { content: ""; position: absolute; inset: 0; background: var(--th-blue); opacity: calc(var(--far) * 0.26); transition: opacity 0.8s; pointer-events: none; }
+.th-wall-item[data-gone] { opacity: 0; pointer-events: none; }
+.th-wall-wide, .th-wall-tall { position: absolute; inset: 0; }
+.th-wall-tall { display: none; }
 
-.th-hero-stage { position: relative; min-width: 0; padding-left: 6%; }
-.th-hero-desktop, .th-hero-phone { position: relative; overflow: hidden; background: var(--th-bg); }
-.th-hero-desktop { aspect-ratio: 16 / 10; border-radius: 16px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 40px 80px -40px rgb(0 0 0 / 0.45); }
-.th-hero-phone {
-  position: absolute; bottom: 14px; left: 0; width: 21%; aspect-ratio: 1 / 2;
-  border-radius: clamp(12px, 1.7vw, 24px); border: clamp(3px, 0.4vw, 6px) solid #111;
-  box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.55);
-}
-.th-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s var(--al-ease); }
-.th-layer[data-on] { opacity: 1; }
-.th-hero-open { margin-top: 18px; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 16px; font-weight: 600; }
-.th-hero-open:hover { text-decoration: underline; text-underline-offset: 5px; }
-@media (min-width: 1024px) {
-  .th-hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; }
+.th-wall-foot { position: relative; margin-top: 26px; padding-inline: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.th-wall-name { min-width: min(300px, 52vw); text-align: center; line-height: 1.5; }
+.th-wall-name b { display: block; font-size: 20px; font-weight: 700; }
+.th-wall-name span { display: block; font-size: 15px; color: #dbe3ff; }
+.th-wall-name:hover b { text-decoration: underline; text-underline-offset: 5px; }
+.th-round { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 99px; background: rgb(255 255 255 / 0.14); color: #fff; }
+.th-round:hover { background: rgb(255 255 255 / 0.26); }
+.th-round-quiet { position: absolute; inset-inline-end: clamp(18px, 3.2vw, 40px); background: transparent; }
+@media (max-width: 767px) {
+  .th-wall { --w: clamp(170px, min(54vw, (100svh - 470px) / 2), 250px); --h: calc(var(--w) * 2); }
+  .th-wall-item { border-radius: 26px; border: 5px solid #0b1020; }
+  .th-wall-wide { display: none; }
+  .th-wall-tall { display: block; }
+  .th-hero-cta .th-btn { padding-inline: 20px; }
+  .th-wall-name { min-width: 0; flex: 1; }
+  .th-round-quiet { display: none; }
 }
 
 /* ---------- Gallery ---------- */
@@ -270,6 +278,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .th-hero, .th-layer, .th-card-phone { transition: none; }
+  .th-wall-item, .th-wall-item::after, .th-card-phone { transition: none; }
   .th-sheet[open] { animation: none; }
 }

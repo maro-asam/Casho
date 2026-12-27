@@ -7,12 +7,15 @@ const copy = {
   ar: {
     crumbs: { home: "الرئيسية", themes: "ثيمات كاشو" },
     hero: {
-      title: "اختار شكل متجرك.",
-      subtitle: `${COUNT} ثيم متصممين للسوق العربي، وكلهم ضمن اشتراكك. تقدر تغيّر الثيم في أي وقت ومنتجاتك وطلباتك تفضل زي ما هي.`,
+      title: "اختار شكل متجرك",
+      subtitle: `${COUNT} ثيم متصممين للسوق العربي، كلهم ضمن اشتراكك، وتغيّر بينهم وقت ما تحب.`,
       primary: "ابدأ مجانًا",
       secondary: "شوف كل الثيمات",
-      pick: "شوف الثيم على الشاشة",
-      open: "تفاصيل {0}",
+      wall: "متاجر على ثيمات كاشو",
+      prev: "الثيم اللي قبله",
+      next: "الثيم اللي بعده",
+      pause: "وقّف الحركة",
+      play: "شغّل الحركة",
     },
     gallery: {
       title: "كل الثيمات",
@@ -78,12 +81,15 @@ const copy = {
   en: {
     crumbs: { home: "Home", themes: "Casho Themes" },
     hero: {
-      title: "Pick your store's look.",
-      subtitle: `${COUNT} themes designed for Arabic shoppers, all included in your plan. Switch any time; your products and orders stay as they are.`,
+      title: "Pick your store's look",
+      subtitle: `${COUNT} themes designed for Arabic shoppers, all included in your plan. Switch whenever you like.`,
       primary: "Start free",
       secondary: "See all themes",
-      pick: "Show this theme on the screen",
-      open: "{0} details",
+      wall: "Stores on Casho themes",
+      prev: "Previous theme",
+      next: "Next theme",
+      pause: "Pause",
+      play: "Play",
     },
     gallery: {
       title: "All themes",
