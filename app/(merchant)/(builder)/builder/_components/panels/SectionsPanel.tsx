@@ -160,7 +160,7 @@ function BlockTile({ block, className }: { block: HomeBlock | undefined; classNa
       <img src={block.image} alt="" className={cn("size-[29px] shrink-0 rounded-[7px] object-cover ring-1 ring-foreground/10", className)} />
     );
   }
-  return <IconTile icon={block?.kind === "banner" ? GalleryHorizontalEnd : ImageIcon} tint="bg-pink-500" className={className} />;
+  return <IconTile icon={block?.kind === "banner" ? GalleryHorizontalEnd : ImageIcon} tint="bg-(--sys-indigo)" className={className} />;
 }
 
 /** "+" menu: add an image or a banner right under a row. */
@@ -297,7 +297,7 @@ function BlockKindThumb({ kind }: { kind: HomeBlockKind }) {
       <div className="flex h-full flex-col justify-center gap-1.5">
         <div className="h-1 w-full rounded-full bg-foreground/10" />
         {kind === "image" ? (
-          <div className="grid h-1/2 place-items-center rounded-[5px] bg-linear-to-br from-pink-500/30 to-(--sys-orange)/40">
+          <div className="grid h-1/2 place-items-center rounded-[5px] bg-linear-to-br from-(--sys-indigo)/30 to-(--sys-orange)/40">
             <ImageIcon className="size-3.5 text-foreground/50" />
           </div>
         ) : (

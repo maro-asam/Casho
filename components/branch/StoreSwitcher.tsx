@@ -38,7 +38,7 @@ export function StoreSwitcher({
 
   return (
     <Select value={value} onValueChange={onChange} disabled={pending}>
-      <SelectTrigger aria-label={tr("المتجر")} className={cn("h-9 w-auto min-w-36 gap-1.5 text-xs font-medium", className)}>
+      <SelectTrigger aria-label={tr("المتجر")} className={cn("h-9 w-auto min-w-36 gap-1.5 text-[13px] font-medium", className)}>
         <Building2 className="size-3.5 shrink-0 text-muted-foreground" />
         <SelectValue />
       </SelectTrigger>

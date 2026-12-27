@@ -80,7 +80,7 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
       <div className="grid gap-6 xl:grid-cols-3">
         <Panel title={tr("شهر بشهر")} description={tr("الشهر الحالي لسه مكملش.")} className="xl:col-span-2" flush>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-[15px]">
               <thead>
                 <tr className={theadRow}>
                   <th className={cn(th, "ps-4")}>{tr("الشهر")}</th>
@@ -97,13 +97,13 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
                   <tr key={m.key} className={cn(i === 0 && "bg-muted/20")}>
                     <td className="py-3 ps-4 font-medium">
                       {m.longLabel}
-                      {i === 0 && <span className="ms-1.5 text-xs font-normal text-muted-foreground">{tr("(لحد النهارده)")}</span>}
+                      {i === 0 && <span className="ms-1.5 text-[13px] font-normal text-muted-foreground">{tr("(لحد النهارده)")}</span>}
                     </td>
                     <td className="hidden py-3 text-end tabular-nums md:table-cell">{fmtMoney(m.charges)}</td>
                     <td className="hidden py-3 text-end tabular-nums text-muted-foreground md:table-cell">{m.refunds ? `−${fmtMoney(m.refunds)}` : "—"}</td>
                     <td className="py-3 text-end tabular-nums">{fmtMoney(m.revenue)}</td>
                     <td className="py-3 text-end tabular-nums text-muted-foreground">{m.commissions ? `−${fmtMoney(m.commissions)}` : "—"}</td>
-                    <td className={cn("py-3 text-end font-semibold tabular-nums", m.profit < 0 && "text-rose-700 dark:text-rose-400")}>{fmtMoney(m.profit)}</td>
+                    <td className={cn("py-3 text-end font-semibold tabular-nums", m.profit < 0 && "text-(--sys-red)")}>{fmtMoney(m.profit)}</td>
                     <td className="hidden py-3 pe-4 text-end text-muted-foreground tabular-nums sm:table-cell">{fmtPct(margin(m.profit, m.revenue))}</td>
                   </tr>
                 ))}
@@ -115,7 +115,7 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
                   <td className="hidden py-3 text-end tabular-nums md:table-cell">{window.refunds ? `−${fmtMoney(window.refunds)}` : "—"}</td>
                   <td className="py-3 text-end tabular-nums">{fmtMoney(window.revenue)}</td>
                   <td className="py-3 text-end tabular-nums">{window.commissions ? `−${fmtMoney(window.commissions)}` : "—"}</td>
-                  <td className={cn("py-3 text-end tabular-nums", window.profit < 0 && "text-rose-700 dark:text-rose-400")}>{fmtMoney(window.profit)}</td>
+                  <td className={cn("py-3 text-end tabular-nums", window.profit < 0 && "text-(--sys-red)")}>{fmtMoney(window.profit)}</td>
                   <td className="hidden py-3 pe-4 text-end tabular-nums sm:table-cell">{fmtPct(margin(window.profit, window.revenue))}</td>
                 </tr>
               </tfoot>
@@ -129,7 +129,7 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
           flush
           className="h-fit"
           actions={
-            <Link href="/admin/sales" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+            <Link href="/admin/sales" className="inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
               {tr("فريق المبيعات")} <ArrowUpRight className="size-3" />
             </Link>
           }
@@ -142,14 +142,14 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
                 const amount = r._sum.amount ?? 0;
                 const share = window.commissions > 0 ? amount / window.commissions : 0;
                 return (
-                  <li key={r.salesRepId} className="space-y-1.5 px-4 py-3 text-sm">
+                  <li key={r.salesRepId} className="space-y-1.5 px-4 py-3 text-[15px]">
                     <div className="flex items-center justify-between gap-3">
                       <Link href={`/admin/sales/reps/${r.salesRepId}`} className="min-w-0 truncate font-medium hover:underline">
                         {repName.get(r.salesRepId) ?? tr("مندوب")}
                       </Link>
                       <span className="shrink-0 font-semibold tabular-nums">{fmtMoney(amount)}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       {tr("{0} عمولة على {1} اشتراكات", fmtNum(r._count._all), fmtMoney(r._sum.basisAmount ?? 0))}
                     </p>
                     <div className="h-1 overflow-hidden rounded-full bg-muted" role="img" aria-label={tr("{0} من العمولات", fmtPct(share))}>
@@ -160,7 +160,7 @@ export default async function AdminProfitPage({ searchParams }: { searchParams?:
               })}
             </ul>
           )}
-          <p className="border-t border-border px-4 py-3 text-xs leading-5 text-muted-foreground">
+          <p className="border-t border-border px-4 py-3 text-[13px] leading-5 text-muted-foreground">
             {tr("الأرقام قبل التعديلات اليدوية والاسترجاعات؛ الإجمالي في الجدول شاملها.")}
           </p>
         </Panel>

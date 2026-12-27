@@ -116,7 +116,7 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
               icon={SearchX}
               title={tr("مفيش أحداث بالفلاتر دي")}
               action={
-                <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                   {tr("مسح الفلاتر")}
                 </Link>
               }
@@ -126,7 +126,7 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
           )
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-[15px]">
               <thead>
                 <tr className={theadRow}>
                   <th className={cn(th, "ps-4")}>{tr("الحدث")}</th>
@@ -153,11 +153,11 @@ export default async function AdminSecurityPage({ searchParams }: { searchParams
                           <span className="text-muted-foreground">—</span>
                         )}
                       </td>
-                      <td className="hidden py-3 font-mono text-xs md:table-cell" dir="ltr">
+                      <td className="hidden py-3 font-mono text-[13px] md:table-cell" dir="ltr">
                         <span className="block text-start">{log.ipAddress ?? "—"}</span>
                       </td>
-                      <td className="hidden py-3 text-xs text-muted-foreground lg:table-cell">{deviceLabel(log.userAgent)}</td>
-                      <td className="py-3 pe-4 text-end text-xs text-muted-foreground">{fmtDateTime(log.createdAt)}</td>
+                      <td className="hidden py-3 text-[13px] text-muted-foreground lg:table-cell">{deviceLabel(log.userAgent)}</td>
+                      <td className="py-3 pe-4 text-end text-[13px] text-muted-foreground">{fmtDateTime(log.createdAt)}</td>
                     </tr>
                   );
                 })}

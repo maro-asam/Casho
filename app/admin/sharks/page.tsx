@@ -107,7 +107,7 @@ export default async function AdminSharksApplicationsPage({ searchParams }: { se
               icon={SearchX}
               title={tr("مفيش طلبات بالفلاتر دي")}
               action={
-                <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                   {tr("مسح الفلاتر")}
                 </Link>
               }
@@ -125,15 +125,15 @@ export default async function AdminSharksApplicationsPage({ searchParams }: { se
                     <Link href={`${BASE_PATH}/${r.id}`} className="font-semibold after:absolute after:inset-0 hover:underline">
                       {r.businessName}
                     </Link>
-                    <p className="truncate text-sm text-muted-foreground">
+                    <p className="truncate text-[15px] text-muted-foreground">
                       {r.industry} · {r.store.name}
                     </p>
                   </div>
-                  <p className="text-sm text-muted-foreground" dir="ltr">
+                  <p className="text-[15px] text-muted-foreground" dir="ltr">
                     {r.requestedTracks.map((t) => TRACKS[t].name.en).join(" · ")}
-                    {r.investmentInterest && <span className="ms-1 text-xs">(+ investment interest)</span>}
+                    {r.investmentInterest && <span className="ms-1 text-[13px]">(+ investment interest)</span>}
                   </p>
-                  <div className="text-sm tabular-nums">
+                  <div className="text-[15px] tabular-nums">
                     {avg !== null ? (
                       <span title={tr("{0} تقييم", r.evaluations.length)}>{avg} / 100</span>
                     ) : (
@@ -141,7 +141,7 @@ export default async function AdminSharksApplicationsPage({ searchParams }: { se
                     )}
                   </div>
                   <div className="flex items-center gap-3 md:justify-end">
-                    <span className="text-xs text-muted-foreground" title={fmtDateTime(r.createdAt)}>
+                    <span className="text-[13px] text-muted-foreground" title={fmtDateTime(r.createdAt)}>
                       {fmtRelative(r.createdAt, now)}
                     </span>
                     <StatusText tone={APPLICATION_STATUS[r.status].tone}>{bilingual(APPLICATION_STATUS[r.status])}</StatusText>

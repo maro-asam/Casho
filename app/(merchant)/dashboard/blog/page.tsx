@@ -1,16 +1,9 @@
+import { Store, BookOpen } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { Unavailable } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
-import {
-  ArrowLeft,
-  BookOpen,
-  Clock3,
-  TrendingUp,
-  Search,
-  ImageIcon,
-} from "lucide-react";
 import DashboardSectionHeader from "../../_components/main/DashboardSectionHeader";
-import { Card, CardContent } from "@/components/ui/card";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -26,19 +19,9 @@ const MerchantBlogRoute = async () => {
 
   if (!store) {
     return (
-      <div className="p-6" dir={tdir()}>
-        <Card className="rounded-xl border-dashed">
-          <CardContent className="flex min-h-55 flex-col items-center justify-center text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-muted">
-              <ImageIcon className="size-6 text-muted-foreground" />
-            </div>
-            <h2 className="text-xl font-semibold">{tr("لم يتم العثور على متجر")}</h2>
-            <p className="mt-2 max-w-md text-sm text-muted-foreground">
-              {tr("يجب إنشاء متجر أولًا حتى تتمكن من إدارة البانرز وعرض العروض والإعلانات داخل متجرك.")}
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+      <section className="apple-card" dir={tdir()}>
+        <Unavailable icon={Store} title={tr("لم يتم العثور على متجر")} />
+      </section>
     );
   }
 
@@ -54,115 +37,43 @@ const MerchantBlogRoute = async () => {
     },
   });
 
-  const categories = await prisma.blogCategory.findMany({
-    orderBy: {
-      name: "asc",
-    },
-  });
-
   return (
-    <div className="">
-      <DashboardSectionHeader
-        icon={BookOpen}
-        title={tr("المقالات والنصائح")}
-        description={<>{tr("مقالات تساعدك تنجح في البيع وتكبر متجرك بثقة")}</>}
-      />
-      <div className="">
-        {/* Hero */}
+    <div className="space-y-6" dir={tdir()}>
+      <DashboardSectionHeader title={tr("المقالات والنصائح")} description={tr("مقالات تساعدك تنجح في البيع وتكبر متجرك بثقة")} />
 
-        {/* Search */}
-
-        <div className="mx-auto mt-10 max-w-xl">
-          <div className="relative">
-            <Search className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-
-            <input
-              type="text"
-              placeholder={tr("ابحث عن مقال...")}
-              className="h-12 w-full rounded-xl border bg-background ps-11 pe-4 text-sm outline-none transition focus:border-primary"
-            />
-          </div>
-        </div>
-
-        {/* Categories */}
-
-        {categories.length > 0 && (
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <span className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
-              {tr("الكل")}
-            </span>
-
-            {categories.map((category) => (
-              <span
-                key={category.id}
-                className="rounded-xl border px-4 py-2 text-sm text-muted-foreground transition hover:border-primary hover:text-primary"
-              >
-                {category.name}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Posts */}
-
-        {posts.length === 0 ? (
-          <div className="mt-14 rounded-xl border border-dashed p-10 text-center text-muted-foreground">
-            {tr("لا توجد مقالات منشورة حالياً")}
-          </div>
-        ) : (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {posts.map((post) => (
-              <article
-                key={post.id}
-                className="group overflow-hidden rounded-2xl border bg-card transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <Link href={`https://${process.env.ROOT_DOMAIN || "casho.store"}/blog/${post.slug}`} target="_blank">
-                  <div className="relative h-56 overflow-hidden">
-                    <Image
-                      src={post.coverImage || "/login.jpg"}
-                      alt={post.title}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                    />
-
-                    <div className="absolute start-4 top-4 rounded-xl bg-background/90 px-3 py-1 text-xs font-medium text-primary backdrop-blur">
-                      {post.category?.name || tr("عام")}
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="mb-3 flex items-center gap-4 text-xs text-muted-foreground">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock3 className="size-3.5" />
-                        {tr("{0} دقائق", post.readTime || 5)}
-                      </span>
-
-                      <span className="inline-flex items-center gap-1">
-                        <TrendingUp className="size-3.5" />
-                        {tr("{0} مشاهدة", post.views)}
-                      </span>
-                    </div>
-
-                    <h2 className="text-lg font-semibold leading-8 text-foreground transition group-hover:text-primary">
-                      {post.title}
-                    </h2>
-
-                    <p className="mt-3 line-clamp-3 text-sm leading-7 text-muted-foreground">
-                      {post.excerpt ||
-                        tr("اقرأ المقال لمعرفة تفاصيل أكثر تساعدك في تطوير متجرك.")}
-                    </p>
-
-                    <div className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary">
-                      {tr("اقرأ المقال")}
-                      <ArrowLeft className="size-4 ltr:-scale-x-100" />
-                    </div>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
+      {posts.length === 0 ? (
+        <section className="apple-card">
+          <Unavailable icon={BookOpen} title={tr("لا توجد مقالات منشورة حالياً")} />
+        </section>
+      ) : (
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {posts.map((post) => (
+            <li key={post.id} className="apple-card group relative flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                <Image src={post.coverImage || "/login.jpg"} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="flex flex-1 flex-col gap-1.5 p-5">
+                <p className="text-[13px] font-semibold text-primary">{post.category?.name || tr("عام")}</p>
+                <h2 className="text-[17px] leading-6 font-semibold">
+                  <Link
+                    href={`https://${process.env.ROOT_DOMAIN || "casho.store"}/blog/${post.slug}`}
+                    target="_blank"
+                    className="after:absolute after:inset-0 after:content-[''] group-hover:text-primary focus-visible:outline-none"
+                  >
+                    {post.title}
+                  </Link>
+                </h2>
+                <p className="line-clamp-3 text-[15px] leading-[22px] text-muted-foreground">
+                  {post.excerpt || tr("اقرأ المقال لمعرفة تفاصيل أكثر تساعدك في تطوير متجرك.")}
+                </p>
+                <p className="mt-auto pt-2 text-[13px] text-muted-foreground tabular-nums">
+                  {tr("{0} دقائق", post.readTime || 5)} · {tr("{0} مشاهدة", post.views)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };

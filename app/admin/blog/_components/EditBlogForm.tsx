@@ -165,7 +165,7 @@ const EditBlogForm = ({
     <div className="space-y-6">
       {/* Basic Info */}
 
-      <Card className="rounded-xl">
+      <Card>
         <CardHeader>
           <CardTitle>
             {tr("البيانات الأساسية")}
@@ -229,7 +229,7 @@ const EditBlogForm = ({
 
           {/* Cover image upload */}
           <div className="space-y-3 rounded-[12px] bg-(--fill-3) p-4">
-            <p className="flex items-center gap-2 text-sm font-medium">
+            <p className="flex items-center gap-2 text-[15px] font-medium">
               <ImagePlus className="size-4" />
               {tr("صورة المقال")}
             </p>
@@ -260,7 +260,7 @@ const EditBlogForm = ({
                 ) : (
                   <Upload className="size-6 text-muted-foreground" />
                 )}
-                <span className="text-sm text-muted-foreground">
+                <span className="text-[15px] text-muted-foreground">
                   {isUploadingImage ? tr("جاري الرفع...") : tr("اضغط لاختيار صورة")}
                 </span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isUploadingImage} />
@@ -313,7 +313,7 @@ const EditBlogForm = ({
 
       {/* Settings */}
 
-      <Card className="rounded-xl">
+      <Card>
         <CardHeader>
           <CardTitle>
             {tr("الإعدادات")}
@@ -414,7 +414,7 @@ const EditBlogForm = ({
               }
             />
 
-            <span className="text-sm">
+            <span className="text-[15px]">
               {tr("مقال مميز")}
             </span>
           </div>
@@ -423,7 +423,7 @@ const EditBlogForm = ({
 
       {/* SEO */}
 
-      <Card className="rounded-xl">
+      <Card>
         <CardHeader>
           <CardTitle>
             {tr("إعدادات SEO")}

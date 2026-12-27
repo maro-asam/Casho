@@ -44,7 +44,7 @@ export function LeadsAdminNav({ overdue = 0, matches = 0 }: { overdue?: number; 
                 {tab.label}
                 {count > 0 && (
                   <>
-                    <span aria-hidden className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-(--sys-orange) px-1.5 text-[11px] font-semibold text-white tabular-nums">
+                    <span aria-hidden className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-(--sys-orange) px-1.5 text-[12px] font-semibold text-white tabular-nums">
                       {nf.format(count)}
                     </span>
                     <span className="sr-only">{tr("، {0} محتاجة نظرة", nf.format(count))}</span>

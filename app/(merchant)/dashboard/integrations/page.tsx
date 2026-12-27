@@ -1,19 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import {
-  Camera,
-  MessageSquare,
-  Phone,
-  Music2,
-  ArrowLeft,
-  CheckCircle2,
-  Sparkles,
-  ShoppingBag,
-  ShoppingBasket,
-} from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Camera, MessageSquare, Phone, Music2, Sparkles, ShoppingBag, ShoppingBasket } from "lucide-react";
+import { appleButton, StatusText } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
 import { GetInstagramStatsAction } from "@/actions/instagram/instagram.actions";
@@ -37,8 +25,7 @@ const PLATFORMS = [
     href: "/instagram",
     available: INSTAGRAM_ORDERS_ENABLED,
     get badge() { return INSTAGRAM_ORDERS_ENABLED ? tr("متاح") : tr("قريباً"); },
-    badgeClass: INSTAGRAM_ORDERS_ENABLED ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
-    gradient: "from-purple-500/10 to-pink-500/10 text-pink-500",
+    tint: "bg-(--sys-indigo)/12 text-(--sys-indigo)",
   },
   {
     id: "shopify",
@@ -48,8 +35,7 @@ const PLATFORMS = [
     href: "/integrations/shopify",
     available: true,
     get badge() { return tr("متاح"); },
-    badgeClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-    gradient: "from-emerald-500/10 to-lime-500/10 text-emerald-600",
+    tint: "bg-(--sys-green)/12 text-(--sys-green)",
   },
   {
     id: "woocommerce",
@@ -59,8 +45,7 @@ const PLATFORMS = [
     href: "/integrations/woocommerce",
     available: true,
     get badge() { return tr("متاح"); },
-    badgeClass: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-    gradient: "from-violet-500/10 to-purple-500/10 text-violet-600",
+    tint: "bg-(--sys-indigo)/12 text-(--sys-indigo)",
   },
   {
     id: "facebook",
@@ -70,8 +55,7 @@ const PLATFORMS = [
     href: "/integrations/facebook",
     available: false,
     get badge() { return tr("قريباً"); },
-    badgeClass: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
-    gradient: "from-blue-500/10 to-sky-500/10 text-blue-500",
+    tint: "bg-primary/10 text-primary",
   },
   {
     id: "whatsapp",
@@ -81,8 +65,7 @@ const PLATFORMS = [
     href: "/integrations/whatsapp",
     available: false,
     get badge() { return tr("قريباً"); },
-    badgeClass: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
-    gradient: "from-green-500/10 to-emerald-500/10 text-green-500",
+    tint: "bg-(--sys-green)/12 text-(--sys-green)",
   },
   {
     id: "tiktok",
@@ -92,8 +75,7 @@ const PLATFORMS = [
     href: "/integrations/tiktok",
     available: false,
     get badge() { return tr("قريباً"); },
-    badgeClass: "bg-zinc-500/10 text-zinc-600 dark:text-zinc-400",
-    gradient: "from-zinc-500/10 to-slate-500/10 text-zinc-600",
+    tint: "bg-muted text-muted-foreground",
   },
 ];
 
@@ -106,119 +88,55 @@ export default async function IntegrationsPage() {
   return (
     <div className="space-y-6" dir={tdir()}>
       <DashboardSectionHeader
-        icon={Sparkles}
         title={tr("التكاملات")}
         description={tr("ربط قنوات التواصل الاجتماعي لاكتشاف الطلبات تلقائياً بالذكاء الاصطناعي")}
       />
 
-      {/* Pending suggestion alert */}
       {INSTAGRAM_ORDERS_ENABLED && igConnected && pendingCount > 0 && (
-        <Card className="border-amber-500/30 bg-amber-500/5">
-          <CardContent className="flex items-center justify-between p-4">
-            <div className="flex items-center gap-3">
-              <Sparkles className="size-5 text-amber-600" />
-              <div>
-                <p className="text-sm font-semibold">
-                  {tr("{0} طلب مقترح من انستجرام يحتاج مراجعة", pendingCount)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {tr("اكتشفها الذكاء الاصطناعي تلقائياً")}
-                </p>
-              </div>
-            </div>
-            <Button asChild variant="outline" size="sm" className="rounded-xl">
-              <Link href="/instagram?status=PENDING">
-                {tr("مراجعة")}
-                <ArrowLeft className="ms-1.5 size-4 ltr:-scale-x-100" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+        <section className="apple-card flex flex-wrap items-center gap-3 p-4 sm:px-5">
+          <Sparkles className="size-5 shrink-0 text-(--sys-orange)" />
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px] font-semibold">{tr("{0} طلب مقترح من انستجرام يحتاج مراجعة", pendingCount)}</p>
+            <p className="text-[13px] text-muted-foreground">{tr("اكتشفها الذكاء الاصطناعي تلقائياً")}</p>
+          </div>
+          <Link href="/instagram?status=PENDING" className={appleButton.tinted}>
+            {tr("مراجعة")}
+          </Link>
+        </section>
       )}
 
-      {/* Platform cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {PLATFORMS.map((platform) => {
           const Icon = platform.icon;
-          const isInstagram = platform.id === "instagram";
-          const isConnected = isInstagram && igConnected;
-
+          const isConnected = platform.id === "instagram" && igConnected;
           return (
-            <Card
-              key={platform.id}
-              className={cn(
-                "border-border shadow-sm transition-shadow",
-                platform.available ? "hover:shadow-md" : "opacity-70",
-              )}
-            >
-              <CardContent className="p-5">
-                <div className="mb-4 flex items-start justify-between">
-                  <div
-                    className={cn(
-                      "grid size-11 place-items-center rounded-xl bg-linear-to-br",
-                      platform.gradient,
-                    )}
-                  >
-                    <Icon className="size-5" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {isConnected && (
-                      <CheckCircle2 className="size-4 text-emerald-600" />
-                    )}
-                    <Badge
-                      variant="secondary"
-                      className={cn(
-                        "rounded-full border-0 text-xs",
-                        platform.badgeClass,
-                      )}
-                    >
-                      {platform.badge}
-                    </Badge>
-                  </div>
+            <li key={platform.id} className="apple-card flex flex-col gap-4 p-5">
+              <div className="flex items-start gap-3">
+                <span className={cn("grid size-11 shrink-0 place-items-center rounded-[12px]", platform.tint)}>
+                  <Icon className="size-[22px]" strokeWidth={1.8} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-[17px] leading-[22px] font-semibold">{platform.name}</h2>
+                  <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">{platform.description}</p>
                 </div>
-
-                <h3 className="font-semibold">{platform.name}</h3>
-                <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                  {platform.description}
-                </p>
-
-                <div className="mt-4">
-                  {platform.available ? (
-                    <Button
-                      asChild
-                      variant={isConnected ? "outline" : "default"}
-                      size="sm"
-                      className="w-full rounded-xl"
-                    >
-                      <Link href={platform.href}>
-                        {isConnected ? tr("الإعدادات") : tr("ابدأ الآن")}
-                        <ArrowLeft className="ms-1.5 size-3.5 ltr:-scale-x-100" />
-                      </Link>
-                    </Button>
-                  ) : (
-                    <Button
-                      disabled
-                      variant="outline"
-                      size="sm"
-                      className="w-full rounded-xl"
-                    >
-                      {tr("قريباً")}
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+              </div>
+              <div className="mt-auto flex min-h-9 items-center justify-between gap-3">
+                <StatusText tone={isConnected || platform.available ? "success" : "neutral"}>{platform.badge}</StatusText>
+                {platform.available && (
+                  <Link href={platform.href} className={isConnected ? appleButton.tinted : cn(appleButton.filled, "h-9 px-4")}>
+                    {isConnected ? tr("الإعدادات") : tr("ابدأ الآن")}
+                  </Link>
+                )}
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      {/* Vision note */}
-      <div className="rounded-xl border border-border/50 bg-muted/30 p-4 text-sm text-muted-foreground">
-        <p>
-          <strong className="text-foreground">{tr("الرؤية:")}{" "}</strong>
-          {tr("Casho يتطور ليصبح نظام تشغيل للتجارة الاجتماعية عبر جميع منصات التواصل الاجتماعي — انستجرام، Facebook، واتساب، وتيك توك — كلها في مكان واحد بالذكاء الاصطناعي.")}
-        </p>
-      </div>
+      <p className="px-1 text-[13px] leading-[18px] text-muted-foreground">
+        <strong className="font-semibold text-foreground">{tr("الرؤية:")}</strong>{" "}
+        {tr("Casho يتطور ليصبح نظام تشغيل للتجارة الاجتماعية عبر جميع منصات التواصل الاجتماعي — انستجرام، Facebook، واتساب، وتيك توك — كلها في مكان واحد بالذكاء الاصطناعي.")}
+      </p>
     </div>
   );
 }

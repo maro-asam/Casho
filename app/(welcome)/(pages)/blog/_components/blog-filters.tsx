@@ -50,13 +50,13 @@ export function BlogFilters({
     <>
       <div className="mx-auto mt-10 max-w-xl">
         <div className="relative">
-          <Search className="absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-(--al-muted)" />
           <input
             type="text"
             defaultValue={searchQuery}
             onChange={(e) => handleSearch(e.target.value)}
             placeholder="ابحث عن مقال..."
-            className="h-12 w-full rounded-xl border bg-background pr-11 pl-4 text-sm outline-none transition focus:border-primary"
+            className="al-field ps-11!"
           />
         </div>
       </div>
@@ -67,11 +67,9 @@ export function BlogFilters({
             onClick={() =>
               updateParams({ category: undefined, q: searchQuery || undefined })
             }
-            className={`rounded-xl px-4 py-2 text-sm font-medium transition cursor-pointer ${
-              !activeCategory
-                ? "bg-primary text-primary-foreground"
-                : "border text-muted-foreground hover:border-primary hover:text-primary"
-            }`}
+            type="button"
+              aria-pressed={!activeCategory}
+              className="al-chip"
           >
             الكل
           </button>
@@ -85,11 +83,9 @@ export function BlogFilters({
                   q: searchQuery || undefined,
                 })
               }
-              className={`rounded-xl px-4 py-2 text-sm font-medium transition cursor-pointer ${
-                activeCategory === category.slug
-                  ? "bg-primary text-primary-foreground"
-                  : "border text-muted-foreground hover:border-primary hover:text-primary"
-              }`}
+              type="button"
+              aria-pressed={activeCategory === category.slug}
+              className="al-chip"
             >
               {category.name}
             </button>

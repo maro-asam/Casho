@@ -125,7 +125,7 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
                 icon={SearchX}
                 title={tr("مفيش حركات بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -136,7 +136,7 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
           ) : (
             <>
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
@@ -163,22 +163,22 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
                             {tx.note ?? "—"}
                           </p>
                           {tx.reference && (
-                            <p className="truncate font-mono text-xs text-muted-foreground" dir="ltr">
+                            <p className="truncate font-mono text-[13px] text-muted-foreground" dir="ltr">
                               <span className="block text-start">{tx.reference}</span>
                             </p>
                           )}
                         </td>
-                        <td className={cn("py-3 text-end font-medium tabular-nums", tx.amount > 0 && "text-emerald-700 dark:text-emerald-400")}>
+                        <td className={cn("py-3 text-end font-medium tabular-nums", tx.amount > 0 && "text-(--sys-green)")}>
                           {/* The sign stays before the number in both languages; the cell itself aligns with the page. */}
                           <span dir="ltr">
                             {tx.amount > 0 ? "+" : ""}
                             {fmtMoney(tx.amount)}
                           </span>
                         </td>
-                        <td className="hidden py-3 text-end text-xs tabular-nums text-muted-foreground xl:table-cell">
+                        <td className="hidden py-3 text-end text-[13px] tabular-nums text-muted-foreground xl:table-cell">
                           {fmtMoney(tx.balanceBefore)} {isRtl() ? "←" : "→"} {fmtMoney(tx.balanceAfter)}
                         </td>
-                        <td className="py-3 pe-4 text-end text-xs text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
+                        <td className="py-3 pe-4 text-end text-[13px] text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -192,12 +192,12 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
                       <Link href={`/admin/stores/${tx.store.slug}`} className="min-w-0 truncate font-medium">
                         {tx.store.name}
                       </Link>
-                      <span className={cn("shrink-0 font-medium tabular-nums", tx.amount > 0 && "text-emerald-700 dark:text-emerald-400")} dir="ltr">
+                      <span className={cn("shrink-0 font-medium tabular-nums", tx.amount > 0 && "text-(--sys-green)")} dir="ltr">
                         {tx.amount > 0 ? "+" : ""}
                         {fmtMoney(tx.amount)}
                       </span>
                     </div>
-                    <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="mt-1 flex items-center gap-2 text-[13px] text-muted-foreground">
                       <StatusText tone={TX_TYPE_META[tx.type].tone}>{TX_TYPE_META[tx.type].label}</StatusText>
                       {fmtDateTime(tx.createdAt)}
                     </div>

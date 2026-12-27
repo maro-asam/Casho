@@ -4,11 +4,11 @@ import { useEffect, useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, ExternalLink, ImageIcon, Loader2, Minus, Plus, Search, Trash2 } from "lucide-react";
+import { ExternalLink, ImageIcon, Loader2, Minus, Plus, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { SaveOfferAction, SearchOfferProductsAction, type OfferProductOption } from "@/actions/offers/offers.actions";
-import { Card, LargeTitle, SegmentedButtons, appleButton } from "@/components/saas-page";
+import { appleButton, BackLink, Card, LargeTitle, SegmentedButtons } from "@/components/saas-page";
 import { Switch } from "@/components/ui/switch";
 import { acceptRate, defaultHeadline, offerUnitPrice, type OfferDiscountType, type OfferType } from "@/lib/offers/offer-pricing";
 import { cn } from "@/lib/utils";
@@ -104,13 +104,7 @@ export function OfferForm({ offer, initialType, storefrontUrl }: Props) {
     <form onSubmit={submit} className="apple-form min-w-0 space-y-6">
       <LargeTitle
         eyebrow={
-          <Link
-            href={BASE_PATH}
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("Upsell و Cross-sell")}
-          </Link>
+          <BackLink href={BASE_PATH}>{tr("Upsell و Cross-sell")}</BackLink>
         }
         title={<span className="line-clamp-2 break-words">{name.trim() || (offer ? tr("تعديل العرض") : tr("عرض جديد"))}</span>}
         subtitle={tr("بيظهر للعميل في اللحظة اللي بيضيف فيها للسلة — والسعر بيتحسب لوحده في السلة والطلب.")}

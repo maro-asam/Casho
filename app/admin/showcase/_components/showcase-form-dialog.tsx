@@ -140,10 +140,10 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
             {form.store ? (
               <div className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium" dir="ltr">
+                  <p className="truncate text-[15px] font-medium" dir="ltr">
                     <span className="block text-start">{displayHost(form.store.url)}</span>
                   </p>
-                  <p className={cn("text-xs", form.store.open ? "text-muted-foreground" : "text-(--sys-orange)")}>
+                  <p className={cn("text-[13px]", form.store.open ? "text-muted-foreground" : "text-(--sys-orange)")}>
                     {form.store.open ? tr("المتجر مفتوح · الرابط بيتحدّث لوحده لو غيّر الدومين") : tr("المتجر مقفول دلوقتي — المثال مش هيظهر لحد ما يتفتح")}
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                   </Button>
                 </div>
                 <FieldError message={errors.storeSlug} />
-                <p className="text-xs text-muted-foreground">{tr("لو مربوط بمتجر، الرابط بيمشي ورا دومين المتجر، والمثال بيستخبى لوحده لو المتجر اتقفل.")}</p>
+                <p className="text-[13px] text-muted-foreground">{tr("لو مربوط بمتجر، الرابط بيمشي ورا دومين المتجر، والمثال بيستخبى لوحده لو المتجر اتقفل.")}</p>
               </>
             )}
           </div>
@@ -219,7 +219,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <Label>{tr("سكرين شوت الموقع")}</Label>
-              <div className="flex rounded-lg bg-muted p-0.5 text-xs">
+              <div className="flex rounded-lg bg-muted p-0.5 text-[13px]">
                 {(["upload", "link"] as const).map((mode) => (
                   <button
                     key={mode}
@@ -247,7 +247,7 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
                 onClick={() => fileRef.current?.click()}
                 disabled={uploading}
                 className={cn(
-                  "flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-muted/40 text-sm text-muted-foreground transition-colors hover:bg-muted",
+                  "flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[12px] bg-muted/40 text-[15px] text-muted-foreground transition-colors hover:bg-muted",
                   errors.imageUrl && "border-(--sys-red)",
                 )}
               >
@@ -259,15 +259,15 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
             )}
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
             <FieldError message={errors.imageUrl} />
-            <p className="text-xs leading-5 text-muted-foreground">
+            <p className="text-[13px] leading-5 text-muted-foreground">
               {tr("صوّر الصفحة الرئيسية بعرض ديسكتوب (١٤٤٠ مثلًا). لو الصورة طويلة (Full page) هتنزل لوحدها لتحت لما الزائر يقف على الكارت.")}
             </p>
           </div>
 
-          <label className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5 text-sm">
+          <label className="flex items-center justify-between gap-3 rounded-xl bg-muted px-3 py-2.5 text-[15px]">
             <span>
               <span className="block font-medium">{tr("ظاهر في الصفحة الرئيسية")}</span>
-              <span className="text-xs text-muted-foreground">{tr("اقفله لو عايز تجهّزه وتنشره بعدين.")}</span>
+              <span className="text-[13px] text-muted-foreground">{tr("اقفله لو عايز تجهّزه وتنشره بعدين.")}</span>
             </span>
             <Switch checked={form.published} onCheckedChange={(v) => set("published", v)} />
           </label>
@@ -289,5 +289,5 @@ export function ShowcaseFormDialog({ id, initial, trigger }: { id?: string; init
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="text-xs text-(--sys-red)">{trv(message)}</p>;
+  return <p className="text-[13px] text-(--sys-red)">{trv(message)}</p>;
 }

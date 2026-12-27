@@ -116,7 +116,7 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                 icon={SearchX}
                 title={tr("مفيش طلبات بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -134,11 +134,11 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                     <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="font-semibold">{r.serviceTitle}</p>
-                        <span className="text-xs text-muted-foreground" title={fmtDateTime(r.createdAt)}>
+                        <span className="text-[13px] text-muted-foreground" title={fmtDateTime(r.createdAt)}>
                           {fmtRelative(r.createdAt, now)}
                         </span>
                       </div>
-                      <p className="text-sm">
+                      <p className="text-[15px]">
                         {r.fullName}
                         {r.store && (
                           <>
@@ -149,24 +149,24 @@ export default async function AdminServiceRequestsPage({ searchParams }: { searc
                           </>
                         )}
                       </p>
-                      {r.notes && <p className="whitespace-pre-wrap wrap-break-word text-sm leading-6 text-muted-foreground">{r.notes}</p>}
-                      {r.adminNote && <p className="text-xs text-muted-foreground">{tr("ملاحظة الأدمن: {0}", r.adminNote)}</p>}
+                      {r.notes && <p className="whitespace-pre-wrap wrap-break-word text-[15px] leading-6 text-muted-foreground">{r.notes}</p>}
+                      {r.adminNote && <p className="text-[13px] text-muted-foreground">{tr("ملاحظة الأدمن: {0}", r.adminNote)}</p>}
                     </div>
 
                     {/* Contact */}
                     <div className="flex flex-wrap items-start gap-1.5">
-                      <a href={`tel:${r.phone}`} className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs hover:bg-muted" dir="ltr">
+                      <a href={`tel:${r.phone}`} className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[13px] hover:bg-muted" dir="ltr">
                         <Phone className="size-3" />
                         {r.phone}
                       </a>
                       {r.whatsapp && (
-                        <a href={waLink(r.whatsapp)} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs hover:bg-muted">
+                        <a href={waLink(r.whatsapp)} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[13px] hover:bg-muted">
                           <MessageCircle className="size-3" />
                           {tr("واتساب")}
                         </a>
                       )}
                       {r.storeLink && (
-                        <a href={r.storeLink} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-xs hover:bg-muted">
+                        <a href={r.storeLink} target="_blank" rel="noreferrer" className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[13px] hover:bg-muted">
                           <ExternalLink className="size-3" />
                           {tr("رابط المتجر")}
                         </a>

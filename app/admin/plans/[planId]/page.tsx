@@ -54,7 +54,7 @@ export default async function AdminPlanEditorPage({ params }: { params: Promise<
           <StatusText tone={plan.isActive ? "success" : "neutral"}>{plan.isActive ? tr("ظاهرة") : tr("مخفية")}</StatusText>
           {!plan.pricingConfigured && <StatusText tone="warning">{tr("السعر مش مؤكد")}</StatusText>}
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-[15px] text-muted-foreground">
           <span className="font-mono" dir="ltr">
             {plan.key}
           </span>{" "}
@@ -71,11 +71,11 @@ export default async function AdminPlanEditorPage({ params }: { params: Promise<
           {audit.length === 0 ? (
             <PanelEmpty>{tr("مفيش تغييرات مسجلة.")}</PanelEmpty>
           ) : (
-            <ol className="divide-y divide-border text-sm">
+            <ol className="divide-y divide-border text-[15px]">
               {audit.map((a) => (
                 <li key={a.id} className="px-4 py-2.5">
                   <p className="font-medium">{AUDIT_LABELS[a.action] ?? a.action}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     {a.store?.name ?? (a.actor ? (a.actor.name ?? a.actor.email) : tr("النظام"))} · {fmtRelative(a.createdAt)}
                   </p>
                 </li>

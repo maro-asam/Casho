@@ -120,7 +120,7 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
                 icon={SearchX}
                 title={tr("مفيش مقالات بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -141,7 +141,7 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
               />
             )
           ) : (
-            <table className="w-full text-sm">
+            <table className="w-full text-[15px]">
               <thead>
                 <tr className={theadRow}>
                   <th className={cn(th, "ps-4")}>{tr("المقال")}</th>
@@ -157,10 +157,10 @@ export default async function AdminBlogPage({ searchParams }: { searchParams?: P
                   <tr key={post.id} className="relative transition-colors hover:bg-muted/40">
                     <td className="max-w-md py-3 ps-4">
                       <Link href={`${BASE_PATH}/${post.slug}/edit`} className="flex items-center gap-1.5 font-medium after:absolute after:inset-0">
-                        {post.featured && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" aria-label={tr("مميز")} />}
+                        {post.featured && <Star className="size-3.5 shrink-0 fill-(--sys-orange) text-(--sys-orange)" aria-label={tr("مميز")} />}
                         <span className="line-clamp-1">{post.title}</span>
                       </Link>
-                      <p className="truncate font-mono text-xs text-muted-foreground" dir="ltr">
+                      <p className="truncate font-mono text-[13px] text-muted-foreground" dir="ltr">
                         <span className="block text-start">/blog/{post.slug}</span>
                       </p>
                     </td>

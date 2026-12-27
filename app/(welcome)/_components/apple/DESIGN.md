@@ -83,6 +83,10 @@ own header, card or spacing style.
 - **Captions under a picture**: `.al-item-title` / `.al-item-note`.
 - **Controls**: `.al-btn-filled` (one per view), `.al-btn-gray`, `.al-link`,
   `.al-icon-btn`, `.al-chip`.
+- **FAQ**: `FaqList` (the home page's and Casho Themes').
+- **Inner pages** (about, contact, legal, blog, in `(pages)/`): `.al .al-page` from
+  their layout, `.al-page-title` / `.al-page-h2`, the same tiles, buttons and chips,
+  `.al-field` for search.
 - **Promo colour**: `--al-new` (orange) for "most popular", "save x%" — no green.
 
 ## Section 2 — the POS stage (PosStage.tsx, `pos-stage.css`)

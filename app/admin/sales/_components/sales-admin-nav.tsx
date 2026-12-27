@@ -45,7 +45,7 @@ export function SalesAdminNav({ toReview = 0, toPay = 0 }: { toReview?: number; 
                   <>
                     <span
                       aria-hidden
-                      className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-(--sys-orange) px-1.5 text-[11px] font-semibold text-white tabular-nums"
+                      className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-(--sys-orange) px-1.5 text-[12px] font-semibold text-white tabular-nums"
                     >
                       {nf.format(count)}
                     </span>

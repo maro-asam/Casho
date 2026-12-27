@@ -56,8 +56,8 @@ export function ShowcaseRow({ site, first, last }: { site: ShowcaseAdminRow; fir
 
       <div className="min-w-0 space-y-0.5">
         <p className="truncate font-semibold">{site.name}</p>
-        <p className="text-sm text-muted-foreground">{bilingual(SHOWCASE_CATEGORIES[showcaseCategory(site.category)])}</p>
-        <a href={site.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 text-sm text-primary hover:underline" dir="ltr">
+        <p className="text-[15px] text-muted-foreground">{bilingual(SHOWCASE_CATEGORIES[showcaseCategory(site.category)])}</p>
+        <a href={site.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-full items-center gap-1 text-[15px] text-primary hover:underline" dir="ltr">
           <span className="truncate">{displayHost(site.url)}</span>
           <ExternalLink className="size-3.5 shrink-0" />
         </a>

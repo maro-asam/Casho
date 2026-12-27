@@ -1,19 +1,17 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { BackLink, LargeTitle, Tag, type PillTone } from "@/components/saas-page";
 import { GetPurchaseOrderDetailAction } from "@/actions/inventory/purchase-orders.actions";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { PurchaseOrderStatus } from "@prisma/client";
 import { POActions } from "./_components/POActions";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
-const STATUS_CONFIG: Record<PurchaseOrderStatus, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
-  DRAFT: { get label() { return tr("مسودة"); }, variant: "secondary" },
-  SENT: { get label() { return tr("مُرسل للمورد"); }, variant: "outline" },
-  PARTIAL: { get label() { return tr("استلام جزئي"); }, variant: "default" },
-  RECEIVED: { get label() { return tr("مُستلم بالكامل"); }, variant: "default" },
-  CANCELLED: { get label() { return tr("ملغي"); }, variant: "destructive" },
+const STATUS_CONFIG: Record<PurchaseOrderStatus, { label: string; tone: PillTone }> = {
+  DRAFT: { get label() { return tr("مسودة"); }, tone: "neutral" },
+  SENT: { get label() { return tr("مُرسل للمورد"); }, tone: "info" },
+  PARTIAL: { get label() { return tr("استلام جزئي"); }, tone: "warning" },
+  RECEIVED: { get label() { return tr("مُستلم بالكامل"); }, tone: "success" },
+  CANCELLED: { get label() { return tr("ملغي"); }, tone: "danger" },
 };
 
 export default async function PODetailPage({ params }: { params: Promise<{ poId: string }> }) {
@@ -26,26 +24,25 @@ export default async function PODetailPage({ params }: { params: Promise<{ poId:
   const pendingTotal = po.totalAmount - receivedTotal;
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard/inventory/purchase-orders">
-            <Button variant="ghost" size="sm" className="gap-1">
-              <ArrowRight className="size-4 ltr:-scale-x-100" />
-              {tr("طلبات الشراء")}
-            </Button>
-          </Link>
-          <h1 className="text-xl font-bold">{po.orderNumber}</h1>
-          <Badge variant={cfg.variant}>{cfg.label}</Badge>
-        </div>
-        <POActions po={po} />
-      </div>
+    <div className="space-y-6">
+      <LargeTitle
+        eyebrow={<BackLink href="/inventory/purchase-orders">{tr("طلبات الشراء")}</BackLink>}
+        title={
+          <span className="flex flex-wrap items-center gap-3">
+            {po.orderNumber}
+            <Tag tone={cfg.tone}>{cfg.label}</Tag>
+          </span>
+        }
+        actions={
+          <POActions po={po} />
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Info */}
-        <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+        <div className="apple-card min-w-0 p-5">
           <h2 className="mb-4 font-semibold">{tr("تفاصيل الطلب")}</h2>
-          <dl className="space-y-3 text-sm">
+          <dl className="space-y-3 text-[15px]">
             {po.supplier && (
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">{tr("المورد")}</dt>
@@ -88,7 +85,7 @@ export default async function PODetailPage({ params }: { params: Promise<{ poId:
             </div>
           </dl>
 
-          <div className="mt-4 space-y-2 rounded-lg bg-muted/50 p-3 text-sm">
+          <div className="mt-4 space-y-2 rounded-lg bg-muted/50 p-3 text-[15px]">
             <div className="flex justify-between">
               <span className="text-muted-foreground">{tr("الإجمالي الكلي")}</span>
               <span className="font-semibold">
@@ -97,74 +94,75 @@ export default async function PODetailPage({ params }: { params: Promise<{ poId:
             </div>
             <div className="flex justify-between">
               <span className="text-muted-foreground">{tr("تم استلامه")}</span>
-              <span className="font-semibold text-emerald-600">
+              <span className="font-semibold text-(--sys-green)">
                 {new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "EGP" }).format(receivedTotal / 100)}
               </span>
             </div>
             {pendingTotal > 0 && (
               <div className="flex justify-between">
                 <span className="text-muted-foreground">{tr("متبقي")}</span>
-                <span className="font-semibold text-amber-600">
+                <span className="font-semibold text-(--sys-orange)">
                   {new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "EGP" }).format(pendingTotal / 100)}
                 </span>
               </div>
             )}
           </div>
           {po.notes && (
-            <div className="mt-3 rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">
+            <div className="mt-3 rounded-lg bg-muted/50 p-3 text-[15px] text-muted-foreground">
               {po.notes}
             </div>
           )}
         </div>
 
         {/* Items */}
-        <div className="rounded-xl border border-border bg-card shadow-sm lg:col-span-2">
-          <h2 className="border-b border-border px-5 py-4 font-semibold">
+        <div className="apple-card min-w-0 overflow-hidden lg:col-span-2">
+          <h2 className="px-5 font-semibold pt-5 pb-3">
             {tr("المنتجات ({0})", po.items.length)}
           </h2>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto">
+          <table className="apple-table">
             <thead>
-              <tr className="border-b border-border bg-muted/50 text-start text-xs font-semibold uppercase text-muted-foreground">
-                <th className="px-4 py-3">{tr("المنتج")}</th>
-                <th className="px-4 py-3 text-center">{tr("الكمية المطلوبة")}</th>
-                <th className="px-4 py-3 text-center">{tr("المُستلم")}</th>
-                <th className="px-4 py-3 text-center">{tr("المتبقي")}</th>
-                <th className="px-4 py-3 text-center">{tr("سعر الوحدة")}</th>
-                <th className="px-4 py-3 text-center">{tr("الإجمالي")}</th>
+              <tr>
+                <th>{tr("المنتج")}</th>
+                <th className="text-center">{tr("الكمية المطلوبة")}</th>
+                <th className="text-center">{tr("المُستلم")}</th>
+                <th className="text-center">{tr("المتبقي")}</th>
+                <th className="text-center">{tr("سعر الوحدة")}</th>
+                <th className="text-center">{tr("الإجمالي")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {po.items.map((item) => {
                 const remaining = item.quantity - item.receivedQuantity;
                 const pct = Math.round((item.receivedQuantity / item.quantity) * 100);
                 return (
-                  <tr key={item.id} className="hover:bg-muted/30">
-                    <td className="px-4 py-3">
+                  <tr key={item.id}>
+                    <td>
                       <div className="flex items-center gap-2.5">
                         <img src={item.product.image} alt={item.product.name} className="size-9 rounded-md object-cover" />
                         <div>
                           <p className="font-medium">{item.product.name}</p>
-                          {item.variant && <p className="text-xs text-muted-foreground">{item.variant.name}</p>}
-                          {item.product.sku && <p className="font-mono text-xs text-muted-foreground">{item.product.sku}</p>}
+                          {item.variant && <p className="text-[13px] text-muted-foreground">{item.variant.name}</p>}
+                          {item.product.sku && <p className="font-mono text-[13px] text-muted-foreground">{item.product.sku}</p>}
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-center tabular-nums">{item.quantity}</td>
-                    <td className="px-4 py-3 text-center">
-                      <span className={item.receivedQuantity === item.quantity ? "font-semibold text-emerald-600" : "tabular-nums"}>
+                    <td className="text-center tabular-nums">{item.quantity}</td>
+                    <td className="text-center">
+                      <span className={item.receivedQuantity === item.quantity ? "font-semibold text-(--sys-green)" : "tabular-nums"}>
                         {item.receivedQuantity}
                       </span>
                       {pct > 0 && pct < 100 && (
-                        <span className="me-1 text-xs text-muted-foreground">({pct}%)</span>
+                        <span className="me-1 text-[13px] text-muted-foreground">({pct}%)</span>
                       )}
                     </td>
-                    <td className={`px-4 py-3 text-center tabular-nums ${remaining > 0 ? "font-semibold text-amber-600" : "text-muted-foreground"}`}>
+                    <td className={`px-4 py-3 text-center tabular-nums ${remaining > 0 ? "font-semibold text-(--sys-orange)" : "text-muted-foreground"}`}>
                       {remaining}
                     </td>
-                    <td className="px-4 py-3 text-center tabular-nums text-muted-foreground">
+                    <td className="text-center tabular-nums text-muted-foreground">
                       {new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "EGP" }).format(item.unitCost / 100)}
                     </td>
-                    <td className="px-4 py-3 text-center font-semibold tabular-nums">
+                    <td className="text-center font-semibold tabular-nums">
                       {new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "EGP" }).format(item.totalCost / 100)}
                     </td>
                   </tr>
@@ -172,6 +170,7 @@ export default async function PODetailPage({ params }: { params: Promise<{ poId:
               })}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { BackLink, LargeTitle } from "@/components/saas-page";
 import { GetSuppliersAction } from "@/actions/inventory/suppliers.actions";
 import { GetBranchesAction } from "@/actions/inventory/branches.actions";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
@@ -31,16 +30,11 @@ export default async function NewPOPage() {
   ]);
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center gap-3">
-        <Link href="/dashboard/inventory/purchase-orders">
-          <Button variant="ghost" size="sm" className="gap-1">
-            <ArrowRight className="size-4 ltr:-scale-x-100" />
-            {tr("طلبات الشراء")}
-          </Button>
-        </Link>
-        <h1 className="text-xl font-bold">{tr("طلب شراء جديد")}</h1>
-      </div>
+    <div className="space-y-6">
+      <LargeTitle
+        eyebrow={<BackLink href="/inventory/purchase-orders">{tr("طلبات الشراء")}</BackLink>}
+        title={tr("طلب شراء جديد")}
+        />
       <NewPOForm
         suppliers={suppliersData.items}
         branches={branches}

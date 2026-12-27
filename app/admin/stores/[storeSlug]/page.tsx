@@ -131,7 +131,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             <StatusText tone={meta.tone}>{meta.label}</StatusText>
             {store.plan && <StatusText tone="neutral">{store.plan.name} · {cycleWord}</StatusText>}
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             <a href={storeUrl} target="_blank" rel="noreferrer" className="font-mono hover:text-foreground hover:underline" dir="ltr">
               {storeUrl.replace(/^https?:\/\//, "")}
             </a>
@@ -248,7 +248,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
               )}
             </div>
             {!enoughForRenewal && (
-              <p className="mt-3 text-xs text-muted-foreground">{tr("التجديد من الرصيد مقفول لأن الرصيد أقل من سعر التجديد. اشحن الأول أو استخدم المد المجاني.")}</p>
+              <p className="mt-3 text-[13px] text-muted-foreground">{tr("التجديد من الرصيد مقفول لأن الرصيد أقل من سعر التجديد. اشحن الأول أو استخدم المد المجاني.")}</p>
             )}
           </Panel>
 
@@ -260,7 +260,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             title={tr("الحركات المالية")}
             flush
             actions={
-              <Link href={`/admin/transactions?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+              <Link href={`/admin/transactions?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
                 {tr("كل الحركات")} <ArrowUpRight className="size-3" />
               </Link>
             }
@@ -269,7 +269,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
               <PanelEmpty>{tr("مفيش حركات على الرصيد لسه.")}</PanelEmpty>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("النوع")}</th>
@@ -288,7 +288,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                         <td className="hidden max-w-64 truncate py-3 text-muted-foreground sm:table-cell" title={tx.note ?? undefined}>
                           {tx.note ?? "—"}
                         </td>
-                        <td className={cn("py-3 text-end font-medium tabular-nums", tx.amount > 0 && "text-emerald-700 dark:text-emerald-400")}>
+                        <td className={cn("py-3 text-end font-medium tabular-nums", tx.amount > 0 && "text-(--sys-green)")}>
                           {/* The sign stays before the number in both languages; the cell itself aligns with the page. */}
                           <span dir="ltr">
                             {tx.amount > 0 ? "+" : ""}
@@ -296,7 +296,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
                           </span>
                         </td>
                         <td className="hidden py-3 text-end tabular-nums text-muted-foreground md:table-cell">{fmtMoney(tx.balanceAfter)}</td>
-                        <td className="py-3 pe-4 text-end text-xs text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
+                        <td className="py-3 pe-4 text-end text-[13px] text-muted-foreground">{fmtDateTime(tx.createdAt)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -309,7 +309,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             title={tr("طلبات الشحن")}
             flush
             actions={
-              <Link href={`/admin/topup-requests?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+              <Link href={`/admin/topup-requests?q=${encodeURIComponent(store.slug)}`} className="inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
                 {tr("كل الطلبات")} <ArrowUpRight className="size-3" />
               </Link>
             }
@@ -319,14 +319,14 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             ) : (
               <ul className="divide-y divide-border">
                 {store.topupRequests.map((r) => (
-                  <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                  <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3 text-[15px]">
                     <div className="flex items-center gap-2">
                       <StatusText tone={TOPUP_STATUS_META[r.status].tone}>{TOPUP_STATUS_META[r.status].label}</StatusText>
                       <span className="text-muted-foreground">{TOPUP_METHOD_LABELS[r.method]}</span>
                     </div>
                     <div className="text-end">
                       <p className="font-medium tabular-nums">{fmtMoney(r.amount)}</p>
-                      <p className="text-xs text-muted-foreground">{fmtRelative(r.createdAt, now)}</p>
+                      <p className="text-[13px] text-muted-foreground">{fmtRelative(r.createdAt, now)}</p>
                     </div>
                   </li>
                 ))}
@@ -340,7 +340,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
           <Panel
             title={tr("المالك")}
             actions={
-              <Link href={`/admin/users/${store.user.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+              <Link href={`/admin/users/${store.user.id}`} className="inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
                 {tr("صفحة المستخدم")} <ArrowUpRight className="size-3" />
               </Link>
             }
@@ -371,8 +371,8 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             />
             <div className="mt-4 flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
               <div>
-                <p className="text-sm font-medium">{tr("علامة Powered by Casho")}</p>
-                <p className="text-xs text-muted-foreground">{store.poweredByRemovalEnabled ? tr("مسموح للتاجر يخفيها") : tr("ظاهرة في فوتر المتجر")}</p>
+                <p className="text-[15px] font-medium">{tr("علامة Powered by Casho")}</p>
+                <p className="text-[13px] text-muted-foreground">{store.poweredByRemovalEnabled ? tr("مسموح للتاجر يخفيها") : tr("ظاهرة في فوتر المتجر")}</p>
               </div>
               <ActionButton
                 action={adminSetPoweredByRemovalAction.bind(null, store.id, !store.poweredByRemovalEnabled)}
@@ -392,7 +392,7 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             {store.serviceRequests.length + store.supportRequests.length === 0 ? (
               <PanelEmpty>{tr("مفيش طلبات من المتجر ده.")}</PanelEmpty>
             ) : (
-              <ul className="divide-y divide-border text-sm">
+              <ul className="divide-y divide-border text-[15px]">
                 {store.serviceRequests.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
                     <Link href={`/admin/service-requests?q=${encodeURIComponent(store.slug)}`} className="min-w-0 truncate hover:underline">
@@ -417,14 +417,14 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
             {audit.length === 0 ? (
               <PanelEmpty>{tr("مفيش تغييرات مسجلة.")}</PanelEmpty>
             ) : (
-              <ol className="divide-y divide-border text-sm">
+              <ol className="divide-y divide-border text-[15px]">
                 {audit.map((a) => (
                   <li key={a.id} className="px-4 py-2.5">
                     <p className="font-medium">{AUDIT_LABELS[a.action] ?? a.action}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       {a.actor ? (a.actor.name ?? a.actor.email) : tr("النظام")} · {fmtRelative(a.createdAt, now)}
                     </p>
-                    {a.note && <p className="mt-0.5 text-xs">{a.note}</p>}
+                    {a.note && <p className="mt-0.5 text-[13px]">{a.note}</p>}
                   </li>
                 ))}
               </ol>

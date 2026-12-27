@@ -70,7 +70,7 @@ export function MonthBars({ trend }: { trend: MonthlyTrend }) {
         {trend.map((t, i) => (
           <span
             key={t.month}
-            className={cn("flex-1 truncate text-center text-[11px]", i === lastIndex ? "font-semibold text-foreground" : "text-muted-foreground")}
+            className={cn("flex-1 truncate text-center text-[12px]", i === lastIndex ? "font-semibold text-foreground" : "text-muted-foreground")}
           >
             {fmtMonthName(t.month)}
           </span>

@@ -75,7 +75,7 @@ export function CronStatusCard({ status, now }: { status: CronStatus; now: Date 
                   {otherSource && tr(" · آخر تشغيلة كانت من {0} {1}", SOURCE_LABEL[hb.lastSource!] ?? hb.lastSource, fmtRelative(hb.lastFinishedAt, now))}
                 </p>
                 {failed.length > 0 && (
-                  <ul className="space-y-0.5 text-[13px] leading-[18px] text-rose-700 dark:text-rose-400">
+                  <ul className="space-y-0.5 text-[13px] leading-[18px] text-(--sys-red)">
                     {failed.map((step) => (
                       <li key={step.key}>
                         {tr("وقعت:")} {stepLabel(step.key)}

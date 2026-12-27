@@ -77,18 +77,18 @@ export function BalanceForm({ storeId, balance }: { storeId: string; balance: nu
     <form onSubmit={onSubmit} className="space-y-4">
       <Tabs value={mode} onValueChange={(v) => setMode(v as typeof mode)} dir={tdir()}>
         <TabsList className="w-full">
-          <TabsTrigger value="topup" className="flex-1 text-xs">
+          <TabsTrigger value="topup" className="flex-1 text-[13px]">
             {tr("شحن رصيد")}
           </TabsTrigger>
-          <TabsTrigger value="add" className="flex-1 text-xs">
+          <TabsTrigger value="add" className="flex-1 text-[13px]">
             {tr("إضافة تعويض")}
           </TabsTrigger>
-          <TabsTrigger value="deduct" className="flex-1 text-xs">
+          <TabsTrigger value="deduct" className="flex-1 text-[13px]">
             {bilingual({ ar: "خصم", en: "Deduct" })}
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      <p className="text-xs leading-5 text-muted-foreground">
+      <p className="text-[13px] leading-5 text-muted-foreground">
         {mode === "topup"
           ? tr("بيتسجّل كـ«شحن» وبيحاول يجدد الاشتراك لو منتهي. استخدمه للتحويلات اللي اتأكدت خارج النظام.")
           : mode === "add"
@@ -114,7 +114,7 @@ export function BalanceForm({ storeId, balance }: { storeId: string; balance: nu
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           {amount !== "" && !valid
             ? mode === "deduct" && Number.isFinite(piasters) && piasters > balance
               ? tr("المبلغ أكبر من الرصيد الحالي.")

@@ -155,7 +155,7 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                 icon={SearchX}
                 title={tr("مفيش متاجر بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -166,7 +166,7 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
           ) : (
             <>
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
@@ -185,29 +185,29 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                           <Link href={`${BASE_PATH}/${store.slug}`} className="font-medium after:absolute after:inset-0">
                             {store.name}
                           </Link>
-                          <p className="font-mono text-xs text-muted-foreground" dir="ltr">
+                          <p className="font-mono text-[13px] text-muted-foreground" dir="ltr">
                             {store.slug}
                           </p>
                         </td>
                         <td className="hidden max-w-56 py-3 lg:table-cell">
                           <p className="truncate">{store.user.name ?? "—"}</p>
-                          <p className="truncate text-xs text-muted-foreground" dir="ltr">
+                          <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
                             {store.user.email}
                           </p>
                         </td>
                         <td className="py-3">
                           <p>{store.plan?.name ?? "—"}</p>
-                          <p className="text-xs text-muted-foreground">{store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري")}</p>
+                          <p className="text-[13px] text-muted-foreground">{store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري")}</p>
                         </td>
                         <td className="py-3">
                           <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
                           {store.subscriptionEndsAt && (
-                            <p className="mt-1 text-xs text-muted-foreground">
+                            <p className="mt-1 text-[13px] text-muted-foreground">
                               {store.subscriptionEndsAt > now ? tr("ينتهي") : tr("انتهى")} {fmtRelative(store.subscriptionEndsAt, now)}
                             </p>
                           )}
                         </td>
-                        <td className="hidden py-3 text-xs text-muted-foreground xl:table-cell">
+                        <td className="hidden py-3 text-[13px] text-muted-foreground xl:table-cell">
                           {tr("{0} منتج · {1} طلب", store._count.products, store._count.orders)}
                         </td>
                         <td className="py-3 text-end font-medium tabular-nums">{fmtMoney(store.balance)}</td>
@@ -227,10 +227,10 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
                       </Link>
                       <span className="shrink-0 font-medium tabular-nums">{fmtMoney(store.balance)}</span>
                     </div>
-                    <p className="truncate text-xs text-muted-foreground" dir="ltr">
+                    <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
                       {store.user.email}
                     </p>
-                    <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="mt-2 flex items-center gap-2 text-[13px] text-muted-foreground">
                       <StatusText tone={SUBSCRIPTION_META[store.subscriptionStatus].tone}>{SUBSCRIPTION_META[store.subscriptionStatus].label}</StatusText>
                       <span>{store.plan?.name ?? tr("بدون باقة")}</span>
                     </div>

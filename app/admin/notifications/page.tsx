@@ -54,9 +54,9 @@ export default async function AdminNotificationsPage() {
                 const pct = sent ? Math.round((reads[i] / sent) * 100) : 0;
                 return (
                   <li key={`${h.title}-${h.createdAt.toISOString()}`} className="space-y-1.5 px-4 py-3">
-                    <p className="text-sm font-medium">{h.title}</p>
-                    <p className="line-clamp-2 text-xs leading-5 text-muted-foreground">{h.message}</p>
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                    <p className="text-[15px] font-medium">{h.title}</p>
+                    <p className="line-clamp-2 text-[13px] leading-5 text-muted-foreground">{h.message}</p>
+                    <div className="flex items-center gap-3 text-[13px] text-muted-foreground">
                       <span>{fmtDateTime(h.createdAt)}</span>
                       <span>·</span>
                       <span>

@@ -20,7 +20,7 @@ export function UsageBar({
   if (isUnlimited || limit === null) {
     return (
       <div className="flex items-center justify-between gap-3 py-2">
-        <span className="text-sm font-medium">{label}</span>
+        <span className="text-[15px] font-medium">{label}</span>
         <Badge variant="secondary">{tr("غير محدود")}</Badge>
       </div>
     );
@@ -33,24 +33,24 @@ export function UsageBar({
   return (
     <div className="flex flex-col gap-1.5 py-2">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium">{label}</span>
-        <span className={cn("text-sm text-muted-foreground", reached && "font-medium text-destructive")}>
+        <span className="text-[15px] font-medium">{label}</span>
+        <span className={cn("text-[15px] text-muted-foreground", reached && "font-medium text-destructive")}>
           {used} / {limit} {unit}
         </span>
       </div>
       <Progress
         value={percent}
-        className={cn(reached && "[&>div]:bg-destructive", warning && !reached && "[&>div]:bg-amber-500")}
+        className={cn(reached && "[&>div]:bg-destructive", warning && !reached && "[&>div]:bg-(--sys-orange)")}
       />
       {reached ? (
-        <p className="text-xs text-destructive">
+        <p className="text-[13px] text-destructive">
           {tr("وصلت للحد الأقصى.")}{" "}
           <Link href="/change-plan" className="underline underline-offset-2">
             {tr("قم بالترقية")}
           </Link>{" "}{tr("لإضافة المزيد.")}
         </p>
       ) : warning ? (
-        <p className="text-xs text-amber-600 dark:text-amber-500">{tr("أنت تستخدم {0}% من الحد المتاح.", percent)}</p>
+        <p className="text-[13px] text-(--sys-orange)">{tr("أنت تستخدم {0}% من الحد المتاح.", percent)}</p>
       ) : null}
     </div>
   );

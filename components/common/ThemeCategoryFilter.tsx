@@ -56,7 +56,7 @@ export default function ThemeCategoryFilter({
             onClick={() => onChange(option.id)}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border font-medium transition-colors",
-              compact ? "px-2.5 py-1 text-[11px]" : "px-3 py-1.5 text-xs",
+              compact ? "px-2.5 py-1 text-[12px]" : "px-3 py-1.5 text-[13px]",
               isActive
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:text-foreground",

@@ -48,12 +48,12 @@ export function FeatureRow({ feature, planCount }: { feature: Feature; planCount
   }
 
   return (
-    <tr className={cn("align-top", dirty && "bg-amber-500/5")}>
+    <tr className={cn("align-top", dirty && "bg-(--sys-orange)/5")}>
       <td className="py-3 ps-4">
-        <p className="font-mono text-xs" dir="ltr">
+        <p className="font-mono text-[13px]" dir="ltr">
           <span className="block text-start">{feature.key}</span>
         </p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="mt-1 text-[13px] text-muted-foreground">
           {tr("{0} · في {1} باقة", FEATURE_TYPE_LABELS[feature.type], planCount)}
         </p>
       </td>

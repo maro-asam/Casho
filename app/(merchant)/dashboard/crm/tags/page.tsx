@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { Tag } from "lucide-react";
 
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
 import { GetTagsAction } from "@/actions/crm/customer-tags.actions";
@@ -19,7 +18,6 @@ export default async function TagsPage() {
   return (
     <div className="space-y-6" dir={tdir()}>
       <DashboardSectionHeader
-        icon={Tag}
         title={tr("علامات العملاء")}
         description={tr("أنشئ علامات مخصصة لتصنيف عملائك بسهولة")}
         badge={tags.length}

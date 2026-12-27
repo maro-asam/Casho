@@ -6,8 +6,11 @@ import { useActionState, useEffect } from "react";
 
 import { ResetPasswordAction } from "@/actions/auth/forgot-password.actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AuthSplit } from "@/app/(auth)/_components/auth-split";
+import { LoginAside } from "@/app/(auth)/_components/login-aside";
+import { PasswordInput } from "@/app/(auth)/_components/auth-controls";
+import { PRIMARY_BUTTON_CLASS } from "@/app/(auth)/_components/forms/form-field";
 
 const initialState = null;
 
@@ -32,18 +35,17 @@ export default function ResetPasswordClient() {
   }, [state, router]);
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto flex min-h-screen max-w-md items-center px-4">
-        <div className="w-full rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-          <div className="mb-6 text-center">
-            <h1 className="text-2xl font-semibold">تغيير كلمة المرور</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
+    <AuthSplit aside={<LoginAside />} switchLabel="تسجيل الدخول" switchHref="/login">
+      
+          <div className="mb-8 text-center">
+            <h1 className="text-[28px] leading-[34px] font-bold">تغيير كلمة المرور</h1>
+            <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
               اكتب كلمة المرور الجديدة لحسابك.
             </p>
           </div>
 
           {!token ? (
-            <div className="space-y-4 rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+            <div className="space-y-4 rounded-[12px] bg-(--sys-red)/10 p-4 text-[15px] text-(--sys-red)">
               <p>الرابط غير صالح.</p>
               <Link
                 href="/forgot-password"
@@ -58,18 +60,17 @@ export default function ResetPasswordClient() {
 
               <div className="space-y-2">
                 <Label htmlFor="password">كلمة المرور الجديدة</Label>
-                <Input
+                <PasswordInput
                   id="password"
                   name="password"
-                  type="password"
                   placeholder="••••••••"
                   required
                 />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   8 أحرف على الأقل، وتحتوي على رقم واحد على الأقل
                 </p>
                 {state?.fieldErrors?.password ? (
-                  <p className="text-sm text-destructive">
+                  <p className="text-[15px] text-(--sys-red)">
                     {state.fieldErrors.password}
                   </p>
                 ) : null}
@@ -77,43 +78,40 @@ export default function ResetPasswordClient() {
 
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">تأكيد كلمة المرور</Label>
-                <Input
+                <PasswordInput
                   id="confirmPassword"
                   name="confirmPassword"
-                  type="password"
                   placeholder="••••••••"
                   required
                 />
                 {state?.fieldErrors?.confirmPassword ? (
-                  <p className="text-sm text-destructive">
+                  <p className="text-[15px] text-(--sys-red)">
                     {state.fieldErrors.confirmPassword}
                   </p>
                 ) : null}
               </div>
 
               {state?.error ? (
-                <div className="rounded-xl border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                <div className="rounded-[12px] bg-(--sys-red)/10 px-3 py-2 text-[15px] text-(--sys-red)">
                   {state.error}
                 </div>
               ) : null}
 
               {state?.success ? (
-                <div className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-foreground">
+                <div className="rounded-[12px] bg-primary/8 px-3 py-2 text-[15px] text-foreground">
                   {state.message}
                 </div>
               ) : null}
 
               <Button
                 type="submit"
-                className="h-11 w-full rounded-xl"
+                className={`${PRIMARY_BUTTON_CLASS} w-full`}
                 disabled={isPending}
               >
                 {isPending ? "جاري الحفظ..." : "حفظ كلمة المرور الجديدة"}
               </Button>
             </form>
           )}
-        </div>
-      </div>
-    </main>
+        </AuthSplit>
   );
 }

@@ -594,7 +594,7 @@
 }
 .apple-form [data-slot="input"],
 .apple-form [data-slot="select-trigger"] { height: 44px; }
-.apple-form [data-slot="select-trigger"] { width: 100%; }
+.apple-form [data-slot="select-trigger"]:not(.apple-filter) { width: 100%; }
 .apple-form [data-slot="input"]:focus-visible,
 .apple-form [data-slot="textarea"]:focus-visible,
 .apple-form [data-slot="select-trigger"]:focus-visible,
@@ -628,7 +628,8 @@
 /* ── Dashboard auto-styling ────────────────────────────────────────────────
    Every page under the dashboard <main> (and its dialogs) gets the Apple look
    on the plain shadcn primitives, so pages not hand-built with apple-kit still
-   read as one system. Unlayered: wins over the primitives' own utilities. */
+   read as one system. Unlayered: wins over the primitives' own utilities.
+   A Button inside <DialogTrigger asChild> carries the trigger's data-slot, so both count. */
 .apple-auto h1:not([class*="text-5xl"]) {
   font-size: clamp(28px, 3.2vw, 34px);
   line-height: 1.2;
@@ -649,23 +650,23 @@
   font-size: 13px;
   color: var(--muted-foreground);
 }
-:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) [data-slot="button"] {
+:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant]) {
   border-radius: 999px;
   box-shadow: none;
   transition: opacity 0.2s var(--ease-apple), transform 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
 }
-:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) [data-slot="button"]:active:not(:disabled) {
+:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):active:not(:disabled) {
   transform: scale(0.97);
   opacity: 0.8;
 }
-:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) [data-slot="button"][data-variant="outline"] {
+:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] {
   border-color: transparent;
   background-color: var(--fill-3);
 }
-:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) [data-slot="button"][data-variant="outline"]:hover {
+:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:hover {
   background-color: color-mix(in oklch, var(--fill-3), var(--foreground) 6%);
 }
-:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) [data-slot="button"][data-variant="destructive"] {
+:is(.apple-auto, body:has(.apple-auto) [data-slot$="-content"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="destructive"] {
   background-color: color-mix(in oklch, var(--sys-red), transparent 88%);
   color: var(--sys-red);
 }
@@ -735,6 +736,26 @@ body:has(.apple-auto) :is([data-slot="select-content"], [data-slot="dropdown-men
   border: 0;
   border-radius: 14px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.14), 0 0 0 0.5px var(--border);
+}
+
+/* A plain <table> inside an .apple-card: quiet header, 20px text inset, hairlines.
+   Wrap it in overflow-x-auto. Layered, so a cell's own utilities still win. */
+@layer components {
+  .apple-table { width: 100%; font-size: 15px; }
+  .apple-table th {
+    height: 36px;
+    padding-inline: 12px;
+    text-align: start;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+  }
+  .apple-table td { padding: 12px; white-space: nowrap; }
+  .apple-table :is(th, td):first-child { padding-inline-start: 20px; }
+  .apple-table :is(th, td):last-child { padding-inline-end: 20px; }
+  .apple-table tbody tr { border-top: 0.5px solid var(--border); }
+  .apple-table tbody tr:hover { background-color: color-mix(in oklch, var(--fill-3), transparent 40%); }
 }
 
 /* Admin panel: hand-written <table>s and divided lists inside cards. Edge cells

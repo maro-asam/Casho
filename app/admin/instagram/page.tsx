@@ -108,10 +108,10 @@ export default async function AdminInstagramPage() {
 
       {expiringConnections > 0 && (
         <div className="flex items-start gap-3 rounded-[22px] bg-(--sys-orange)/12 px-5 py-4">
-          <Clock className="mt-0.5 size-4 shrink-0 text-amber-600" />
-          <p className="text-sm leading-6 text-amber-800 dark:text-amber-300">
+          <Clock className="mt-0.5 size-4 shrink-0 text-(--sys-orange)" />
+          <p className="text-[15px] leading-6 text-(--sys-orange)">
             <span className="font-semibold">{tr("{0} اتصال", fmtNum(expiringConnections))}</span> {tr("التوكن بتاعه بينتهي خلال ١٤ يوم. التحديث بيشتغل من")}{" "}
-            <code className="rounded bg-amber-500/10 px-1 py-0.5 font-mono text-xs" dir="ltr">
+            <code className="rounded bg-(--sys-orange)/10 px-1 py-0.5 font-mono text-[13px]" dir="ltr">
               GET /api/instagram/token-refresh/run
             </code>{" "}
             {tr("بالـ Authorization header.")}
@@ -136,14 +136,14 @@ export default async function AdminInstagramPage() {
           actions={failedJobs24h > 0 ? <StatusText tone="danger">{tr("{0} آخر ٢٤ ساعة", fmtNum(failedJobs24h))}</StatusText> : undefined}
         >
           {recentFailedJobs.length === 0 ? (
-            <div className="flex items-center gap-2 px-4 py-8 text-sm text-muted-foreground">
-              <CheckCircle2 className="size-4 text-emerald-600" />
+            <div className="flex items-center gap-2 px-4 py-8 text-[15px] text-muted-foreground">
+              <CheckCircle2 className="size-4 text-(--sys-green)" />
               {tr("مفيش وظائف فاشلة.")}
             </div>
           ) : (
             <ul className="divide-y divide-border">
               {recentFailedJobs.map((job) => (
-                <li key={job.id} className="space-y-1 px-4 py-3 text-sm">
+                <li key={job.id} className="space-y-1 px-4 py-3 text-[15px]">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       {job.store.slug !== "—" ? (
@@ -153,17 +153,17 @@ export default async function AdminInstagramPage() {
                       ) : (
                         <span className="font-medium">{job.store.name}</span>
                       )}
-                      <p className="font-mono text-xs text-muted-foreground" dir="ltr">
+                      <p className="font-mono text-[13px] text-muted-foreground" dir="ltr">
                         <span className="block text-start">{job.id.slice(0, 12)}…</span>
                       </p>
                     </div>
-                    <div className="shrink-0 text-end text-xs text-muted-foreground">
+                    <div className="shrink-0 text-end text-[13px] text-muted-foreground">
                       <p>{tr("{0} محاولة", fmtNum(job.attempts))}</p>
                       <p>{fmtDateTime(job.updatedAt)}</p>
                     </div>
                   </div>
                   {job.errorMessage && (
-                    <p className="flex items-start gap-1.5 rounded-md bg-rose-500/5 px-2 py-1.5 font-mono text-xs text-rose-700 dark:text-rose-400" dir="ltr">
+                    <p className="flex items-start gap-1.5 rounded-md bg-(--sys-red)/5 px-2 py-1.5 font-mono text-[13px] text-(--sys-red)" dir="ltr">
                       <AlertTriangle className="mt-0.5 size-3 shrink-0" />
                       <span className="break-all">{job.errorMessage}</span>
                     </p>
@@ -182,17 +182,17 @@ export default async function AdminInstagramPage() {
               {topAiUsageToday.map((log) => {
                 const pct = Math.min(100, (log.jobCount / DAILY_AI_LIMIT) * 100);
                 return (
-                  <li key={log.storeId} className="space-y-1.5 px-4 py-3 text-sm">
+                  <li key={log.storeId} className="space-y-1.5 px-4 py-3 text-[15px]">
                     <div className="flex items-center justify-between gap-3">
                       <Link href={`/admin/stores/${log.store.slug}`} className="min-w-0 truncate font-medium hover:underline">
                         {log.store.name}
                       </Link>
-                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                      <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">
                         {fmtNum(log.jobCount)} / {fmtNum(DAILY_AI_LIMIT)}
                       </span>
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={tr("{0}٪ من الحد", Math.round(pct))}>
-                      <div className={cn("h-full rounded-full", pct >= 80 ? "bg-rose-500" : pct >= 50 ? "bg-amber-500" : "bg-primary")} style={{ width: `${pct}%` }} />
+                      <div className={cn("h-full rounded-full", pct >= 80 ? "bg-(--sys-red)" : pct >= 50 ? "bg-(--sys-orange)" : "bg-primary")} style={{ width: `${pct}%` }} />
                     </div>
                   </li>
                 );

@@ -370,9 +370,6 @@
   "). الليدز المكررة مش هتتضاف تاني في كل الأحوال.": [
    "components/leads/import-wizard.tsx"
   ],
-  "{0} - {1} من {2}": [
-   "app/(merchant)/dashboard/inventory/movements/page.tsx"
-  ],
   "{0} — {1} ضغطة": [
    "app/admin/analytics/heatmaps/heatmap-viewer.tsx"
   ],
@@ -558,9 +555,6 @@
   ],
   "{0} تسجيل · {1} دفعوا": [
    "components/sales/month-bars.tsx"
-  ],
-  "{0} تسوية": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx"
   ],
   "{0} تصنيف من غير صورة.": [
    "app/(merchant)/dashboard/seo/page.tsx"
@@ -749,7 +743,6 @@
   "{0} طلب": [
    "app/admin/analytics/stores/page.tsx",
    "app/(merchant)/dashboard/_components/overview/ChannelBreakdown.tsx",
-   "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/offers/_components/offers-table.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/method-performance.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-sales.tsx"
@@ -1099,9 +1092,6 @@
   "{0} مهتمين · {1} ديمو": [
    "app/admin/leads/page.tsx"
   ],
-  "{0} مورد": [
-   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
-  ],
   "{0} موقوف": [
    "app/(merchant)/dashboard/team/page.tsx"
   ],
@@ -1273,9 +1263,6 @@
   ],
   "🏷️ الخصم: {0} ج\n": [
    "app/(merchant)/pos/_components/ReceiptDialog.tsx"
-  ],
-  "💡 نصيحة": [
-   "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx"
   ],
   "💰 الإجمالي: {0} ج\n": [
    "app/(merchant)/pos/_components/ReceiptDialog.tsx"
@@ -3641,9 +3628,6 @@
   "ابحث عن محافظة": [
    "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx"
   ],
-  "ابحث عن مقال...": [
-   "app/(merchant)/dashboard/blog/page.tsx"
-  ],
   "ابحث عن منتج للإضافة...": [
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
@@ -5484,9 +5468,6 @@
   "اقترح كلمة سر": [
    "app/(merchant)/dashboard/team/new/new-member-form.tsx"
   ],
-  "اقرأ المقال": [
-   "app/(merchant)/dashboard/blog/page.tsx"
-  ],
   "اقرأ المقال لمعرفة تفاصيل أكثر تساعدك في تطوير متجرك.": [
    "app/(merchant)/dashboard/blog/page.tsx"
   ],
@@ -6478,11 +6459,6 @@
    "components/saas-page/apple-kit.tsx",
    "components/saas-page/pagination.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
-   "app/(merchant)/dashboard/crm/customers/page.tsx",
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
-   "app/(merchant)/dashboard/inventory/movements/page.tsx",
-   "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
-   "app/(merchant)/dashboard/inventory/suppliers/page.tsx",
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
   ],
@@ -6746,6 +6722,7 @@
   "التكاملات": [
    "app/(merchant)/_components/main/dashboard-nav.ts",
    "app/(merchant)/dashboard/integrations/page.tsx",
+   "app/(merchant)/dashboard/integrations/_components/ComingSoonIntegration.tsx",
    "app/(merchant)/dashboard/integrations/_import/ImportPage.tsx"
   ],
   "التكبير": [
@@ -7665,12 +7642,7 @@
   ],
   "السابق": [
    "components/saas-page/apple-kit.tsx",
-   "components/saas-page/pagination.tsx",
-   "app/(merchant)/dashboard/crm/customers/page.tsx",
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
-   "app/(merchant)/dashboard/inventory/movements/page.tsx",
-   "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
-   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
+   "components/saas-page/pagination.tsx"
   ],
   "السبب": [
    "app/admin/sales/_components/sales-dialogs.tsx",
@@ -8265,6 +8237,9 @@
   "العلامات": [
    "app/(merchant)/_components/main/dashboard-nav.ts",
    "app/(merchant)/dashboard/crm/page.tsx"
+  ],
+  "العلامة": [
+   "app/(merchant)/dashboard/crm/customers/page.tsx"
   ],
   "العلامة هتختفي من فوتر المتجر فورًا.": [
    "app/admin/stores/[storeSlug]/page.tsx"
@@ -8920,7 +8895,6 @@
    "app/admin/users/page.tsx",
    "app/(merchant)/dashboard/abandoned-carts/page.tsx",
    "app/(merchant)/dashboard/banners/page.tsx",
-   "app/(merchant)/dashboard/blog/page.tsx",
    "app/(merchant)/dashboard/categories/page.tsx",
    "app/(merchant)/dashboard/coupons/page.tsx",
    "app/(merchant)/dashboard/instagram/page.tsx",
@@ -12099,6 +12073,7 @@
   ],
   "تسوية": [
    "app/(merchant)/dashboard/inventory/_components/StockMovementBadge.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx"
   ],
   "تسوية (+/−)": [
@@ -13564,6 +13539,7 @@
    "app/admin/topup-requests/page.tsx",
    "app/(merchant)/dashboard/instagram/page.tsx",
    "app/(merchant)/dashboard/orders/page.tsx",
+   "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx"
   ],
   "حالة الطلب: {0}. تغيير الحالة": [
@@ -13580,6 +13556,9 @@
   ],
   "حالة العمولة": [
    "app/admin/sales/commissions/page.tsx"
+  ],
+  "حالة العميل": [
+   "app/(merchant)/dashboard/crm/customers/page.tsx"
   ],
   "حالة الكود": [
    "app/(merchant)/dashboard/coupons/page.tsx"
@@ -13698,6 +13677,7 @@
    "components/leads/lead-work-actions.tsx"
   ],
   "حذف": [
+   "app/(merchant)/dashboard/notifications/NotificationsPageClient.tsx",
    "app/(merchant)/pos/_components/HeldOrdersDialog.tsx",
    "app/admin/blog/_components/BlogActions.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
@@ -13809,6 +13789,7 @@
    "app/admin/transactions/page.tsx",
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx",
    "app/(merchant)/dashboard/balance/history/page.tsx",
+   "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/dashboard/team/activity/page.tsx"
   ],
   "حروف إنجليزي وأرقام — سهل يتكتب ويتفتكر.": [
@@ -14490,9 +14471,6 @@
   "دعم القوائم والأزرار التفاعلية": [
    "app/(merchant)/dashboard/integrations/whatsapp/page.tsx"
   ],
-  "دعم فني": [
-   "app/(merchant)/dashboard/support/_components/support-form.tsx"
-  ],
   "دعم متواصل": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
@@ -14852,9 +14830,6 @@
   "ربط": [
    "app/(merchant)/dashboard/settings/page.tsx"
   ],
-  "ربط {0}": [
-   "app/(merchant)/dashboard/integrations/facebook/page.tsx"
-  ],
   "ربط Google Search Console": [
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx"
   ],
@@ -14866,9 +14841,6 @@
   ],
   "ربط الليد بحساب تاجر": [
    "components/leads/admin-lead-actions.tsx"
-  ],
-  "ربط تيك توك": [
-   "app/(merchant)/dashboard/integrations/tiktok/page.tsx"
   ],
   "ربط تيليجرام": [
    "app/(merchant)/_components/main/dashboard-nav.ts",
@@ -14905,9 +14877,6 @@
   ],
   "ربط ليد بحساب تاجر": [
    "app/admin/_lib/format.ts"
-  ],
-  "ربط واتساب": [
-   "app/(merchant)/dashboard/integrations/whatsapp/page.tsx"
   ],
   "ربطت الدومين بمتجرك": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
@@ -17154,7 +17123,8 @@
    "lib/analytics/funnels.ts"
   ],
   "طلب شراء": [
-   "app/(merchant)/dashboard/inventory/page.tsx"
+   "app/(merchant)/dashboard/inventory/page.tsx",
+   "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx"
   ],
   "طلب شراء جديد": [
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
@@ -17506,9 +17476,6 @@
   "عرض {0}": [
    "app/(merchant)/(builder)/builder/page.tsx"
   ],
-  "عرض {0}–{1} من {2}": [
-   "app/(merchant)/dashboard/crm/customers/page.tsx"
-  ],
   "عرض {0}–{1} من {2} {3}": [
    "components/saas-page/apple-kit.tsx",
    "components/saas-page/pagination.tsx"
@@ -17856,6 +17823,7 @@
    "app/admin/sales/customers/page.tsx",
    "app/(merchant)/dashboard/abandoned-carts/_components/carts-table.tsx",
    "app/(merchant)/dashboard/abandoned-carts/_components/recover-dialog.tsx",
+   "app/(merchant)/dashboard/crm/customers/page.tsx",
    "app/(merchant)/dashboard/integrations/_import/import-meta.ts",
    "app/(merchant)/dashboard/integrations/_import/PreviewPanel.tsx",
    "app/(merchant)/dashboard/reports/_lib/reports-data.ts",
@@ -18745,9 +18713,7 @@
    "app/(merchant)/dashboard/apps/page.tsx",
    "app/(merchant)/dashboard/instagram/page.tsx",
    "app/(merchant)/dashboard/integrations/page.tsx",
-   "app/(merchant)/dashboard/integrations/facebook/page.tsx",
-   "app/(merchant)/dashboard/integrations/tiktok/page.tsx",
-   "app/(merchant)/dashboard/integrations/whatsapp/page.tsx"
+   "app/(merchant)/dashboard/integrations/_components/ComingSoonIntegration.tsx"
   ],
   "قريبًا": [
    "app/(merchant)/dashboard/change-plan/_components/enterprise-soon.tsx"
@@ -23648,6 +23614,9 @@
   "موجودين قبل كده": [
    "app/admin/leads/imports/[importId]/page.tsx"
   ],
+  "مورد": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
+  ],
   "مورد جديد": [
    "app/(merchant)/dashboard/inventory/suppliers/page.tsx",
    "app/(merchant)/dashboard/inventory/suppliers/new/page.tsx"
@@ -23917,6 +23886,7 @@
    "app/(merchant)/dashboard/products/_components/MarketingAssistantModal.tsx",
    "app/(merchant)/dashboard/referral/_components/ReferralPageClient.tsx",
    "app/(merchant)/dashboard/team/new/new-member-form.tsx",
+   "app/(merchant)/dashboard/telegram/_components/TelegramConnect.tsx",
    "app/(merchant)/dashboard/apps/confirm-it/_components/ConfirmItClient.tsx"
   ],
   "نسخ {0}": [
@@ -24234,7 +24204,8 @@
   ],
   "نوع الحركة": [
    "app/admin/transactions/page.tsx",
-   "app/(merchant)/dashboard/balance/history/page.tsx"
+   "app/(merchant)/dashboard/balance/history/page.tsx",
+   "app/(merchant)/dashboard/inventory/movements/page.tsx"
   ],
   "نوع الحساب": [
    "app/(merchant)/dashboard/team/[memberId]/page.tsx"
@@ -24874,9 +24845,6 @@
   "يجب إضافة منتج واحد على الأقل": [
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
-  ],
-  "يجب إنشاء متجر أولًا حتى تتمكن من إدارة البانرز وعرض العروض والإعلانات داخل متجرك.": [
-   "app/(merchant)/dashboard/blog/page.tsx"
   ],
   "يجب إنشاء متجر أولًا حتى تتمكن من الوصول إلى مركز المساعدة وإرسال طلبات الدعم الفني.": [
    "app/(merchant)/dashboard/support/page.tsx"

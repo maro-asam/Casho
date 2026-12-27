@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { Sparkles } from "lucide-react";
 
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
 import { GetCRMAnalyticsAction, GetCRMDashboardStatsAction } from "@/actions/crm/crm-analytics.actions";
@@ -35,7 +34,7 @@ export default async function CRMAnalyticsPage({
     if (isEntitlementError(error)) {
       return (
         <div className="space-y-6" dir={tdir()}>
-          <DashboardSectionHeader icon={Sparkles} title={tr("تحليلات العملاء")} description={tr("فهم عمق سلوك عملائك واتجاهات نموهم")} />
+          <DashboardSectionHeader title={tr("تحليلات العملاء")} description={tr("فهم عمق سلوك عملائك واتجاهات نموهم")} />
           <UpgradeRequiredCard
             title={tr("تحليلات متقدمة")}
             description={tr("التحليلات المتقدمة غير متاحة في باقتك الحالية.")}
@@ -50,7 +49,6 @@ export default async function CRMAnalyticsPage({
   return (
     <div className="space-y-6" dir={tdir()}>
       <DashboardSectionHeader
-        icon={Sparkles}
         title={tr("تحليلات العملاء")}
         description={tr("فهم عمق سلوك عملائك واتجاهات نموهم")}
       />

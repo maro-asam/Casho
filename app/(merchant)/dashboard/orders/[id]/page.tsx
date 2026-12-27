@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ChevronRight, MessageCircle, Package, Phone } from "lucide-react";
+import { MessageCircle, Package, Phone } from "lucide-react";
 
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { getDashboardStoreFor, orderBranchWhere } from "@/lib/store/store-guard";
@@ -10,7 +10,7 @@ import { can } from "@/lib/store/permissions";
 import { prisma } from "@/lib/prisma";
 import ExportInvoiceButton from "../_components/export-invoice-button";
 import { ORDER_CHANNELS, ORDER_RISK_META, ORDER_STATUS_META, paymentMethodLabel } from "../_components/order-meta";
-import { Card, LargeTitle, Row, Rows, StatusText, Tag, appleButton, initialOf } from "@/components/saas-page";
+import { appleButton, BackLink, Card, initialOf, LargeTitle, Row, Rows, StatusText, Tag } from "@/components/saas-page";
 import { assessPhoneRisk } from "@/lib/fraud/reputation";
 import { canonicalPhone } from "@/lib/fraud/phone";
 import { BlockPhoneButton } from "./_components/block-phone-button";
@@ -194,13 +194,7 @@ export default async function OrderDetailsPage({ params }: { params: Promise<{ i
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/orders"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("الطلبات")}
-          </Link>
+          <BackLink href="/orders">{tr("الطلبات")}</BackLink>
         }
         title={
           <>

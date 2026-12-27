@@ -7,6 +7,7 @@ import { useLang } from "../../_i18n/LanguageContext";
 import { THEME_FIELDS, THEME_STYLES, catalogTheme, isNewTheme, relatedThemes } from "@/lib/themes-catalog/catalog";
 import { isLive } from "@/lib/themes-catalog/filter";
 import ThemeArt, { themeVars } from "./ThemeArt";
+import SectionHead from "../apple/SectionHead";
 import ThemeCard from "./ThemeCard";
 import { useThemesCopy } from "./copy";
 
@@ -25,11 +26,11 @@ export default function ThemeDetail({ id, demoUrl, liveDemos }: { id: string; de
 
   const actions = (
     <>
-      <Link href={`/register?theme=${theme.id}`} className="th-btn th-btn-main">
+      <Link href={`/register?theme=${theme.id}`} className="al-btn al-btn-filled">
         {d.start}
       </Link>
       {demoUrl && (
-        <a href={demoUrl} target="_blank" rel="noopener" className="th-btn th-btn-soft">
+        <a href={demoUrl} target="_blank" rel="noopener" className="al-btn al-btn-gray">
           {d.demo}
           <Out className="size-4" aria-hidden />
         </a>
@@ -141,16 +142,13 @@ export default function ThemeDetail({ id, demoUrl, liveDemos }: { id: string; de
         </div>
       </div>
 
-      <section aria-labelledby="theme-related" className="th-band th-band-gray">
-        <div className="th-wrap">
-          <div className="th-related-head">
-            <h2 id="theme-related" className="th-h2">
-              {d.related}
-            </h2>
-            <Link href="/themes#all-themes" className="al-link">
-              {d.allThemes} <Chevron className="size-4" aria-hidden />
-            </Link>
-          </div>
+      <section aria-labelledby="theme-related" className="al-section al-section-surface">
+        <SectionHead id="theme-related" title={d.related}>
+          <Link href="/themes#all-themes" className="al-link mt-5">
+            {d.allThemes} <Chevron className="size-4" aria-hidden />
+          </Link>
+        </SectionHead>
+        <div className="th-wrap al-body">
           <div className="th-grid th-grid-3">
             {relatedThemes(theme.id).map((t) => (
               <ThemeCard key={t.id} theme={t} live={isLive(t, live)} />

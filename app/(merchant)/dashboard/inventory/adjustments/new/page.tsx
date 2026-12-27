@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { BackLink, LargeTitle } from "@/components/saas-page";
 import { GetBranchesAction } from "@/actions/inventory/branches.actions";
 import { prisma } from "@/lib/prisma";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
@@ -36,16 +35,11 @@ export default async function NewAdjustmentPage() {
   ]);
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center gap-3">
-        <Link href="/dashboard/inventory/adjustments">
-          <Button variant="ghost" size="sm" className="gap-1">
-            <ArrowRight className="size-4 ltr:-scale-x-100" />
-            {tr("التسويات")}
-          </Button>
-        </Link>
-        <h1 className="text-xl font-bold">{tr("تسوية مخزون جديدة")}</h1>
-      </div>
+    <div className="space-y-6">
+      <LargeTitle
+        eyebrow={<BackLink href="/inventory/adjustments">{tr("التسويات")}</BackLink>}
+        title={tr("تسوية مخزون جديدة")}
+        />
       <NewAdjustmentForm branches={branches.filter((b) => b.isActive)} products={products} branchStock={branchStock} />
     </div>
   );

@@ -52,8 +52,8 @@ export default function ContactUsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16" dir="rtl">
       <header className="max-w-2xl">
-        <h1 className="text-3xl font-bold">تواصل معانا</h1>
-        <p className="mt-3 leading-7 text-muted-foreground">
+        <h1 className="al-page-title">تواصل معانا</h1>
+        <p className="mt-3 leading-7 text-(--al-muted)">
           عندك سؤال عن كاشو، مشكلة في متجرك، أو استفسار عن الاشتراك والرصيد؟ كلّمنا من أي طريقة تحت وهنرد عليك في أسرع وقت.
         </p>
       </header>
@@ -65,32 +65,32 @@ export default function ContactUsPage() {
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noreferrer" : undefined}
-            className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 hover:bg-primary/5"
+            className="group al-tile p-5"
           >
-            <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <span className="grid size-10 place-items-center rounded-(--al-r-sm) bg-(--al-well) text-(--al-link)">
               <Icon className="size-5" />
             </span>
-            <p className="mt-4 text-sm text-muted-foreground">{label}</p>
-            <p className="mt-1 break-all font-semibold text-foreground" dir={ltr ? "ltr" : undefined}>
+            <p className="mt-4 text-[15px] text-(--al-muted)">{label}</p>
+            <p className="mt-1 break-all font-semibold text-(--al-text)" dir={ltr ? "ltr" : undefined}>
               {value}
             </p>
-            <p className="mt-2 text-xs text-muted-foreground">{hint}</p>
+            <p className="mt-2 text-[13px] text-(--al-muted)">{hint}</p>
           </a>
         ))}
       </section>
 
-      <section aria-labelledby="address-title" className="mt-4 rounded-2xl border border-border bg-card p-5">
+      <section aria-labelledby="address-title" className="mt-4 al-tile p-5">
         <div className="flex items-start gap-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="grid size-10 shrink-0 place-items-center rounded-(--al-r-sm) bg-(--al-well) text-(--al-link)">
             <MapPin className="size-5" />
           </span>
           <div>
-            <h2 id="address-title" className="text-sm text-muted-foreground">
+            <h2 id="address-title" className="text-[15px] text-(--al-muted)">
               عنوان الشركة
             </h2>
             <address className="mt-1 not-italic">
-              <p className="font-semibold text-foreground">{ADDRESS_AR}</p>
-              <p className="mt-1 text-sm text-muted-foreground" dir="ltr">
+              <p className="font-semibold text-(--al-text)">{ADDRESS_AR}</p>
+              <p className="mt-1 text-[15px] text-(--al-muted)" dir="ltr">
                 {ADDRESS_EN}
               </p>
             </address>
@@ -99,7 +99,7 @@ export default function ContactUsPage() {
       </section>
 
       <section aria-labelledby="pages-title" className="mt-12">
-        <h2 id="pages-title" className="text-lg font-semibold">
+        <h2 id="pages-title" className="al-page-h2">
           صفحات تهمّك
         </h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -107,21 +107,21 @@ export default function ContactUsPage() {
             <li key={page.href}>
               <Link
                 href={page.href}
-                className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-sm transition-colors hover:border-primary/40 hover:bg-primary/5"
+                className="flex items-center justify-between rounded-[12px] bg-(--al-tile) px-5 py-3.5 text-[15px]"
               >
                 <span>{page.label}</span>
-                <ArrowLeft className="size-4 text-muted-foreground" />
+                <ArrowLeft className="size-4 text-(--al-muted)" />
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-12 rounded-2xl bg-muted/50 p-5 text-sm leading-7 text-muted-foreground">
+      <section className="mt-12 al-tile p-5 text-[15px] leading-7 text-(--al-muted)">
         <p>
-          <strong className="text-foreground">بتشتري من متجر على كاشو؟</strong> كل متجر مسؤول عن طلباته وشحنه واسترجاعه — تواصل مع صاحب
+          <strong className="text-(--al-text)">بتشتري من متجر على كاشو؟</strong> كل متجر مسؤول عن طلباته وشحنه واسترجاعه — تواصل مع صاحب
           المتجر مباشرة من بيانات التواصل الموجودة في متجره. ولو المتجر مش بيرد، ابعتلنا على{" "}
-          <a href={`mailto:${EMAIL}`} className="text-primary underline underline-offset-4" dir="ltr">
+          <a href={`mailto:${EMAIL}`} className="text-(--al-link) underline underline-offset-4" dir="ltr">
             {EMAIL}
           </a>{" "}
           ومعاك رقم الطلب.

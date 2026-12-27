@@ -33,11 +33,12 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="text-sm text-muted-foreground">شارك المقال:</span>
+      <span className="text-[15px] text-(--al-muted)">شارك المقال:</span>
 
       <button
         onClick={shareOnWhatsApp}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm text-muted-foreground transition hover:border-green-500 hover:text-green-500"
+        type="button"
+        className="al-chip inline-flex items-center gap-2"
       >
         <MessageCircle className="size-4" />
         واتساب
@@ -45,17 +46,19 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
 
       <button
         onClick={shareOnTwitter}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm text-muted-foreground transition hover:border-foreground hover:text-foreground"
+        type="button"
+        className="al-chip inline-flex items-center gap-2"
       >
         <X className="size-4" />X
       </button>
 
       <button
         onClick={copyLink}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm text-muted-foreground transition hover:border-primary hover:text-primary"
+        type="button"
+        className="al-chip inline-flex items-center gap-2"
       >
         {copied ? (
-          <Check className="size-4 text-green-500" />
+          <Check className="size-4 text-(--sys-green)" />
         ) : (
           <Link2 className="size-4" />
         )}

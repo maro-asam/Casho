@@ -48,7 +48,7 @@ export function BranchSwitcher({ branches, value, allowAll = false, lockedReason
     return (
       <div
         title={lockedReason}
-        className={cn("flex h-9 items-center gap-1.5 rounded-lg border border-border px-2.5 text-xs font-medium", className)}
+        className={cn("flex h-9 items-center gap-1.5 rounded-lg border border-border px-2.5 text-[13px] font-medium", className)}
       >
         <Lock className="size-3.5 text-muted-foreground" />
         <span className="truncate">{current?.name ?? "—"}</span>
@@ -81,7 +81,7 @@ export function BranchSwitcher({ branches, value, allowAll = false, lockedReason
     <Select value={allowAll || value !== ALL ? value : branches[0].id} onValueChange={onChange} disabled={pending}>
       <SelectTrigger
         aria-label={tr("الفرع")}
-        className={cn("h-9 w-auto min-w-36 gap-1.5 text-xs font-medium", pending && "opacity-60", className)}
+        className={cn("h-9 w-auto min-w-36 gap-1.5 text-[13px] font-medium", pending && "opacity-60", className)}
       >
         <Store className="size-3.5 shrink-0 text-muted-foreground" />
         <SelectValue />

@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 export default function RefundPolicyPage() {
   return (
     <div className="max-w-3xl mx-auto py-16 px-4" dir="rtl">
-      <h1 className="text-3xl font-bold mb-2">سياسة الاسترداد</h1>
-      <p className="text-muted-foreground mb-10">آخر تحديث: يونيو 2026</p>
+      <h1 className="al-page-title">سياسة الاسترداد</h1>
+      <p className="text-(--al-muted) mb-10">آخر تحديث: يونيو 2026</p>
 
-      <section className="space-y-8 text-sm leading-relaxed text-foreground/80">
+      <section className="space-y-8 text-[17px] leading-8 text-(--al-text)">
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">١. مقدمة</h2>
+          <h2 className="text-[21px] font-bold mb-2">١. مقدمة</h2>
           <p>
             تصف هذه السياسة الشروط التي يمكن بموجبها استرداد المبالغ المدفوعة على منصة
             كاشو (<strong>casho.store</strong>). نحرص على الشفافية الكاملة مع تجارنا وعملائهم
@@ -24,7 +24,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٢. رسوم الاشتراك وشحن الرصيد</h2>
+          <h2 className="text-[21px] font-bold mb-2">٢. رسوم الاشتراك وشحن الرصيد</h2>
           <p className="mb-2">
             تعمل منصة كاشو بنظام الرصيد المدفوع مسبقًا، حيث يقوم التجار بشحن رصيدهم
             لتجديد اشتراكاتهم. فيما يخص هذه المدفوعات:
@@ -37,7 +37,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٣. حالات الاسترداد المضمونة</h2>
+          <h2 className="text-[21px] font-bold mb-2">٣. حالات الاسترداد المضمونة</h2>
           <ul className="list-disc list-inside space-y-1">
             <li>تم الخصم من حسابك البنكي ولم يُضف الرصيد للمنصة.</li>
             <li>تم تكرار الدفع لنفس العملية أكثر من مرة.</li>
@@ -47,7 +47,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٤. الحالات غير المشمولة بالاسترداد</h2>
+          <h2 className="text-[21px] font-bold mb-2">٤. الحالات غير المشمولة بالاسترداد</h2>
           <ul className="list-disc list-inside space-y-1">
             <li>رسوم الاشتراك بعد تفعيل الخدمة والاستخدام الفعلي.</li>
             <li>الرصيد الذي مضى على شحنه أكثر من 14 يومًا.</li>
@@ -56,7 +56,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٥. سياسة استرداد المتاجر</h2>
+          <h2 className="text-[21px] font-bold mb-2">٥. سياسة استرداد المتاجر</h2>
           <p>
             كاشو منصة تمكّن التجار من إنشاء متاجرهم الإلكترونية. كل متجر مسؤول عن
             تحديد سياسة الاسترداد الخاصة به لمنتجاته وطلباته. إذا اشتريت منتجًا من
@@ -66,12 +66,12 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٦. كيفية طلب الاسترداد</h2>
+          <h2 className="text-[21px] font-bold mb-2">٦. كيفية طلب الاسترداد</h2>
           <p className="mb-2">لتقديم طلب استرداد، يُرجى التواصل معنا خلال 14 يومًا من تاريخ الدفع:</p>
           <ul className="list-disc list-inside space-y-1">
             <li>
               البريد الإلكتروني:{" "}
-              <a href="mailto:cashostore0@gmail.com" className="text-primary underline">
+              <a href="mailto:cashostore0@gmail.com" className="text-(--al-link) underline">
                 cashostore0@gmail.com
               </a>
             </li>
@@ -89,7 +89,7 @@ export default function RefundPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٧. تعديل السياسة</h2>
+          <h2 className="text-[21px] font-bold mb-2">٧. تعديل السياسة</h2>
           <p>
             نحتفظ بالحق في تعديل هذه السياسة في أي وقت. سيتم إخطارك بأي تغييرات
             جوهرية عبر البريد الإلكتروني المسجّل لحسابك.

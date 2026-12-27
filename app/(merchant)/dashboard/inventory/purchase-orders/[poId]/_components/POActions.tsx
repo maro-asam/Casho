@@ -127,7 +127,7 @@ export function POActions({ po }: { po: PO }) {
             <DialogTitle>{tr("استلام بضاعة")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-[15px] text-muted-foreground">
               {tr("أدخل الكميات المُستلمة لكل منتج")}
             </p>
             <div className="max-h-80 space-y-3 overflow-y-auto">
@@ -135,11 +135,11 @@ export function POActions({ po }: { po: PO }) {
                 const remaining = item.quantity - item.receivedQuantity;
                 return (
                   <div key={item.id} className="flex items-center gap-3">
-                    <img src={item.product.image} alt={item.product.name} className="size-9 shrink-0 rounded-md object-cover" />
+                    <img src={item.product.image} alt={item.product.name} className="size-9 shrink-0 rounded-[8px] object-cover" />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{item.product.name}</p>
-                      {item.variant && <p className="text-xs text-muted-foreground">{item.variant.name}</p>}
-                      <p className="text-xs text-muted-foreground">{tr("متبقي: {0}", remaining)}</p>
+                      <p className="truncate text-[15px] font-medium">{item.product.name}</p>
+                      {item.variant && <p className="text-[13px] text-muted-foreground">{item.variant.name}</p>}
+                      <p className="text-[13px] text-muted-foreground">{tr("متبقي: {0}", remaining)}</p>
                     </div>
                     <div className="w-20">
                       <Input

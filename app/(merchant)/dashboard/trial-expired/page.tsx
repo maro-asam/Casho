@@ -48,28 +48,28 @@ export default async function TrialExpiredPage() {
   return (
     <div dir={tdir()} className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md text-center">
-        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-(--sys-orange)/10 text-(--sys-orange)">
           <Icon className="size-8" />
         </div>
 
         <h1 className="text-2xl font-bold">{neverPaid ? tr("التجربة المجانية خلصت") : tr("اشتراكك متوقف")}</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
           {neverPaid
             ? tr("كل حاجة عملتها في متجرك محفوظة زي ما هي. فعّل اشتراكك وكمّل من مكان ما وقفت.")
             : tr("متجرك مش بيستقبل طلبات دلوقتي، بس كل بياناتك محفوظة. اشحن وهيرجع يشتغل فورًا.")}
         </p>
 
-        <div className="mt-6 rounded-xl border border-border bg-card p-4 text-start">
+        <div className="mt-6 apple-card p-4 text-start">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs text-muted-foreground">{tr("باقتك")}</p>
+              <p className="text-[13px] text-muted-foreground">{tr("باقتك")}</p>
               <p className="font-semibold">{store?.plan?.name ?? "—"}</p>
             </div>
             <p className="text-lg font-bold tabular-nums">
-              {formatMoney(price)} <span className="text-sm font-normal text-muted-foreground">/ {cycleWord}</span>
+              {formatMoney(price)} <span className="text-[15px] font-normal text-muted-foreground">/ {cycleWord}</span>
             </p>
           </div>
-          <dl className="mt-3 space-y-1.5 border-t border-border pt-3 text-sm">
+          <dl className="mt-3 space-y-1.5 border-t border-border pt-3 text-[15px]">
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">{tr("رصيدك")}</dt>
               <dd className="font-medium tabular-nums">{formatMoney(balance)}</dd>
@@ -77,12 +77,12 @@ export default async function TrialExpiredPage() {
             {shortfall > 0 && (
               <div className="flex justify-between gap-3">
                 <dt className="text-muted-foreground">{tr("ناقصك")}</dt>
-                <dd className="font-medium tabular-nums text-amber-700 dark:text-amber-400">{formatMoney(shortfall)}</dd>
+                <dd className="font-medium tabular-nums text-(--sys-orange)">{formatMoney(shortfall)}</dd>
               </div>
             )}
           </dl>
           {shortfall > 0 && store?.autoRenew && (
-            <p className="mt-3 text-xs text-muted-foreground">{tr("أول ما الرصيد يوصل، الاشتراك بيتفعّل لوحده.")}</p>
+            <p className="mt-3 text-[13px] text-muted-foreground">{tr("أول ما الرصيد يوصل، الاشتراك بيتفعّل لوحده.")}</p>
           )}
         </div>
 
@@ -98,7 +98,7 @@ export default async function TrialExpiredPage() {
           </Button>
         </div>
 
-        <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-[13px] text-muted-foreground">
           <MessageCircle className="size-3.5" />
           {tr("محتاج مساعدة؟")}
           <Link href="/support" className="font-medium text-primary underline-offset-2 hover:underline">
@@ -116,11 +116,11 @@ async function MemberNotice({ storeId }: { storeId: string }) {
   return (
     <div dir={tdir()} className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-4 py-12">
       <div className="w-full max-w-md text-center">
-        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-(--sys-orange)/10 text-(--sys-orange)">
           <PauseCircle className="size-8" />
         </div>
         <h1 className="text-2xl font-bold">{tr("اشتراك المتجر متوقف")}</h1>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+        <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
           {tr("متجر {0} مش بيستقبل طلبات دلوقتي، وبياناته كلها محفوظة. صاحب المتجر لازم يجدد الاشتراك عشان ترجعوا تشتغلوا عليه.", store?.name ?? "")}
         </p>
       </div>

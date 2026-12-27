@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight, Package } from "lucide-react";
+import { ArrowLeft, Package } from "lucide-react";
 
 import { GetTransferDetailAction } from "@/actions/inventory/transfers.actions";
-import { Card, LargeTitle, Row, Rows, Tag } from "@/components/saas-page";
+import { BackLink, Card, LargeTitle, Row, Rows, Tag } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
 import { lazyIntl, tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -55,13 +55,7 @@ export default async function TransferDetailPage({ params }: { params: Promise<{
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/inventory/transfers"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("التحويلات")}
-          </Link>
+          <BackLink href="/inventory/transfers">{tr("التحويلات")}</BackLink>
         }
         title={
           <>

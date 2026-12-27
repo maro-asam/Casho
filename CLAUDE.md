@@ -237,5 +237,10 @@ Required vars (see [lib/secrets.ts](lib/secrets.ts) and [lib/paymob.ts](lib/paym
 
 - **Money**: always stored and passed as integer piasters. Convert to display using `formatMoneyFromPiasters()` from [lib/subscriptions.ts](lib/subscriptions.ts).
 - **Slugs**: store slugs are globally unique; product slugs are globally unique too (not scoped to store).
+- **One look for every Casho page** (merchant dashboard, admin, sales, auth, POS, public site): build from the shared kit and never give a page its own buttons, cards, headers, radii or colors.
+  - Signed-in pages: [components/saas-page](components/saas-page/) — `LargeTitle` with `BackLink`, `Segmented` / `SegmentedButtons`, `ListCard` + `SearchInput` / `SelectFilter` / `Pager`, `Card`, `Rows` / `Row`, `Metric`, `Tag` / `StatusText`, `Unavailable`, `appleButton`; a hand-written table is `.apple-table` inside an `.apple-card`. Recipe: the `saas-page` skill.
+  - Public pages: `.al` tokens and parts in [apple.css](app/(welcome)/_components/apple/apple.css) — `SectionHead`, `FaqList`, `.al-section`, `.al-tile`, `.al-btn-*`, `.al-chip`, `.al-field`, `.al-page-title`; see [DESIGN.md](app/(welcome)/_components/apple/DESIGN.md). A page's own CSS file holds only what those don't have (Casho Themes' `th-` = its wall, filters and device viewer).
+  - Colors are tokens (`--sys-*`, `primary`, `muted`, `--al-*`), never Tailwind's palette: `components/saas-page/one-system.test.ts` fails a page that uses `bg-emerald-500` and the like. A missing part is added to the kit, not to the page.
+  - Storefront themes (`app/store/[slug]/_themes`) are the exception: each is its own design on purpose.
 - **UI components**: Radix UI primitives + shadcn/ui pattern, located in [components/ui/](components/ui/). Utility: `cn()` from [lib/utils.ts](lib/utils.ts).
 - **Validation**: Zod schemas for form inputs, helpers in [lib/zod.ts](lib/zod.ts) and [validations/](validations/).
