@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Usage and demo stores are cached for an hour; the page follows.
-export const revalidate = 3600;
+// A demo store that opens or closes shows here within 10 minutes.
+export const revalidate = 600;
 
 export default async function ThemesPage() {
   const [usage, liveDemos] = await Promise.all([loadThemeUsage(), loadLiveDemos()]);

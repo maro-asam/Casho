@@ -30,24 +30,22 @@ export const loadThemeUsage = unstable_cache(
 
 /**
  * The demo stores that are live right now (exist and their storefront is
- * open), so a theme page only links to an example that opens. Never throws.
+ * open), so a theme page only links to an example that opens. Not cached here:
+ * the theme pages are (10 min), and a second cache under them would hand the
+ * rebuilt page the old list. Never throws.
  */
-export const loadLiveDemos = unstable_cache(
-  async (): Promise<string[]> => {
-    try {
-      const stores = await prisma.store.findMany({
-        // Demo stores live on their own accounts: a merchant who took the slug first isn't our example.
-        where: { slug: { in: DEMO_SLUGS }, user: { email: { endsWith: "-demo@casho.store" } }, subscriptionStatus: { in: ["ACTIVE", "GRACE_PERIOD"] } },
-        select: { slug: true },
-      });
-      return stores.map((s) => s.slug);
-    } catch {
-      return [];
-    }
-  },
-  ["themes-catalog", "demos"],
-  { revalidate: 600 },
-);
+export async function loadLiveDemos(): Promise<string[]> {
+  try {
+    const stores = await prisma.store.findMany({
+      // Demo stores live on their own accounts: a merchant who took the slug first isn't our example.
+      where: { slug: { in: DEMO_SLUGS }, user: { email: { endsWith: "-demo@casho.store" } }, subscriptionStatus: { in: ["ACTIVE", "GRACE_PERIOD"] } },
+      select: { slug: true },
+    });
+    return stores.map((s) => s.slug);
+  } catch {
+    return [];
+  }
+}
 
 /** `https://<slug>.casho.store` for a demo store. */
 export function demoStoreUrl(slug: string): string {
