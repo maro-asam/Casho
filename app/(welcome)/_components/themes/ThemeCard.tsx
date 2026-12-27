@@ -2,41 +2,38 @@
 
 import Link from "next/link";
 import { useLang } from "../../_i18n/LanguageContext";
-import { THEME_FIELDS, isNewTheme, type CatalogTheme } from "@/lib/themes-catalog/catalog";
-import ThemeArt from "./ThemeArt";
+import { isNewTheme, type CatalogTheme } from "@/lib/themes-catalog/catalog";
+import ThemeArt, { themeVars } from "./ThemeArt";
 import { useThemesCopy } from "./copy";
 
-/** One theme in a grid or rail: its picture, badges, name, tagline, fields. */
-export default function ThemeCard({ theme, live, rank, priority }: { theme: CatalogTheme; live: boolean; rank?: number; priority?: boolean }) {
+/** One theme in the gallery: its screens on its own color, then its name and who it's for. */
+export default function ThemeCard({ theme, live, priority }: { theme: CatalogTheme; live: boolean; priority?: boolean }) {
   const { lang } = useLang();
   const c = useThemesCopy();
-  const fields = theme.fields.filter((f) => f !== "general").slice(0, 3);
 
   return (
-    <article className="th-card group">
-      <Link href={`/themes/${theme.id}`} className="th-card-link" aria-label={`${theme.name[lang]} — ${c.card.view}`}>
-        <div className="th-card-art">
-          <ThemeArt theme={theme} alt={theme.name[lang]} priority={priority} />
-          <div className="th-badges">
-            {rank !== undefined && <span className="th-badge th-badge-rank">#{rank}</span>}
-            {isNewTheme(theme.id) && <span className="th-badge th-badge-new">{c.card.new}</span>}
-            {live && <span className="th-badge th-badge-live"><i aria-hidden />{c.card.live}</span>}
+    <article className="th-card" style={themeVars(theme)}>
+      <Link href={`/themes/${theme.id}`} className="th-card-link">
+        <div className="th-card-art" data-drawn={theme.shot ? undefined : ""}>
+          <div className="th-card-desktop">
+            <ThemeArt theme={theme} alt="" priority={priority} sizes="(min-width: 1280px) 420px, (min-width: 640px) 45vw, 92vw" />
           </div>
+          {theme.shot && (
+            <div className="th-card-phone">
+              <ThemeArt theme={theme} view="phone" alt="" sizes="110px" />
+            </div>
+          )}
         </div>
         <div className="th-card-body">
-          <div className="flex items-center gap-2">
-            <span className="th-dot" style={{ background: theme.colors.primary }} aria-hidden />
-            <span className="th-dot" style={{ background: theme.colors.accent }} aria-hidden />
-            <h3 className="th-card-title">{theme.name[lang]}</h3>
-          </div>
-          <p className="th-card-tagline">{theme.tagline[lang]}</p>
-          {fields.length > 0 && (
-            <ul className="th-card-fields">
-              {fields.map((f) => (
-                <li key={f}>{THEME_FIELDS[f][lang]}</li>
-              ))}
-            </ul>
+          <h3 className="th-card-title">{theme.name[lang]}</h3>
+          {isNewTheme(theme.id) && <span className="th-new">{c.card.new}</span>}
+          {live && (
+            <span className="th-live">
+              <i aria-hidden />
+              {c.card.live}
+            </span>
           )}
+          <p className="th-card-for">{theme.bestFor[lang]}</p>
         </div>
       </Link>
     </article>
