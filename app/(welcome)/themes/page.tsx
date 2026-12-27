@@ -28,7 +28,7 @@ export const revalidate = 3600;
 
 export default async function ThemesPage() {
   const [usage, liveDemos] = await Promise.all([loadThemeUsage(), loadLiveDemos()]);
-  const trending = trendingThemes(usage, 6).map((t) => t.id);
+  const popular = trendingThemes(usage, COUNT).map((t) => t.id);
 
   const structured = [
     {
@@ -68,7 +68,7 @@ export default async function ThemesPage() {
   return (
     <div className="al">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
-      <ThemesLanding trending={trending} liveDemos={liveDemos} />
+      <ThemesLanding popular={popular} liveDemos={liveDemos} />
       <FinalCTA />
       {/* Plain links to every theme and field for crawlers that skip scripts. */}
       <nav aria-label="كل ثيمات كاشو" className="sr-only">
