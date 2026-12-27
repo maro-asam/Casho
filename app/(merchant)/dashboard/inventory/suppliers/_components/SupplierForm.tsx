@@ -42,7 +42,7 @@ export function SupplierForm({ supplier }: { supplier?: Supplier }) {
           await CreateSupplierAction({ name, phone, email, address, taxNumber, notes });
           toast.success(tr("تم إضافة المورد بنجاح"));
         }
-        router.push("/dashboard/inventory/suppliers");
+        router.push(supplier?.id ? `/inventory/suppliers/${supplier.id}` : "/inventory/suppliers");
         router.refresh();
       } catch (err) {
         toast.error(err instanceof Error ? err.message : tr("حدث خطأ"));

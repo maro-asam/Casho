@@ -1751,7 +1751,7 @@
    "app/(merchant)/dashboard/banners/_components/banner-move-buttons.tsx"
   ],
   "أخرى": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "أخضر": [
@@ -6457,7 +6457,6 @@
   ],
   "التالي": [
    "components/saas-page/apple-kit.tsx",
-   "components/saas-page/pagination.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
@@ -6665,6 +6664,9 @@
    "app/(merchant)/_components/main/dashboard-nav.ts",
    "app/(merchant)/dashboard/apps/page.tsx",
    "app/(merchant)/dashboard/domain/page.tsx"
+  ],
+  "التغيير": [
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "التغيير بيتسجل باسمك في سجل الإجراءات.": [
    "app/admin/sales/_components/sales-dialogs.tsx"
@@ -7641,8 +7643,7 @@
    "app/admin/sharks/[id]/page.tsx"
   ],
   "السابق": [
-   "components/saas-page/apple-kit.tsx",
-   "components/saas-page/pagination.tsx"
+   "components/saas-page/apple-kit.tsx"
   ],
   "السبب": [
    "app/admin/sales/_components/sales-dialogs.tsx",
@@ -7920,7 +7921,6 @@
   ],
   "الصفحات": [
    "components/saas-page/apple-kit.tsx",
-   "components/saas-page/pagination.tsx",
    "app/admin/analytics/_components/analytics-nav.tsx",
    "app/admin/analytics/pages/detail/page.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
@@ -8607,6 +8607,7 @@
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/inventory/transfers/page.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-pos.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx",
    "app/(merchant)/dashboard/inventory/branches/billing/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/page.tsx",
@@ -9488,7 +9489,8 @@
    "app/(merchant)/pos/returns/page.tsx"
   ],
   "المرجع": [
-   "app/(merchant)/dashboard/orders/[id]/page.tsx"
+   "app/(merchant)/dashboard/orders/[id]/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "المرحلة": [
    "app/admin/leads/list/page.tsx"
@@ -9757,6 +9759,7 @@
    "app/(merchant)/dashboard/products/_components/products-table.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-products.tsx",
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/page.tsx",
    "app/(merchant)/print/orders/[id]/invoice/page.tsx",
@@ -9829,6 +9832,7 @@
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "المنتجات ({0})": [
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/page.tsx"
   ],
   "المنتجات ← تعديل المنتج ← «خصائص مخصصة»": [
@@ -10383,7 +10387,7 @@
    "components/sales/sales-summary.tsx"
   ],
   "انتهاء صلاحية": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "انتهت": [
@@ -10911,7 +10915,8 @@
   "بعد": [
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
-   "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
+   "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "بعد {0}": [
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx"
@@ -11186,7 +11191,8 @@
    "app/(merchant)/dashboard/payment-methods/_components/payments-studio.tsx"
   ],
   "بواسطة": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx"
+   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "بوب اب": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx"
@@ -11218,6 +11224,7 @@
    "app/admin/plans/[planId]/_components/PlanMetadataForm.tsx"
   ],
   "بيانات التسوية": [
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "بيانات التواصل": [
@@ -12069,7 +12076,8 @@
    "components/sales/sales-summary.tsx"
   ],
   "تسويات المخزون": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx"
+   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "تسوية": [
    "app/(merchant)/dashboard/inventory/_components/StockMovementBadge.tsx",
@@ -12142,7 +12150,7 @@
    "constants/store-themes.ts"
   ],
   "تصحيح جرد": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "تصدير": [
@@ -12336,6 +12344,9 @@
   "تعديل المنتجات": [
    "lib/store/permissions.ts"
   ],
+  "تعديل المورد": [
+   "app/(merchant)/dashboard/inventory/suppliers/[supplierId]/edit/page.tsx"
+  ],
   "تعديل النافذة": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -12484,6 +12495,9 @@
   "تفاصيل إضافية": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
+  ],
+  "تفاصيل التسوية": [
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "تفاصيل الطلب": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx",
@@ -12674,8 +12688,8 @@
   ],
   "تلف": [
    "app/(merchant)/dashboard/inventory/_components/StockMovementBadge.tsx",
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "تلقائي": [
@@ -13189,7 +13203,6 @@
    "app/admin/loading.tsx",
    "components/saas-page/apple-kit.tsx",
    "components/saas-page/form-skeleton.tsx",
-   "components/saas-page/table-skeleton.tsx",
    "app/admin/analytics/loading.tsx",
    "app/admin/sales/loading.tsx",
    "app/(merchant)/dashboard/api-keys/loading.tsx",
@@ -15791,7 +15804,7 @@
    "app/admin/analytics/settings/settings-form.tsx"
   ],
   "سرقة": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "سطر بيظهر تحت اسم الباقة في صفحة الأسعار": [
@@ -16864,7 +16877,7 @@
    "app/admin/sales/_components/sales-dialogs.tsx"
   ],
   "ضياع": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "ضيف": [
@@ -17359,7 +17372,7 @@
    "app/(merchant)/dashboard/sharks/page.tsx"
   ],
   "عثر عليه": [
-   "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/_components/adjustment-meta.ts",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx"
   ],
   "عجز {0} ج": [
@@ -17477,8 +17490,7 @@
    "app/(merchant)/(builder)/builder/page.tsx"
   ],
   "عرض {0}–{1} من {2} {3}": [
-   "components/saas-page/apple-kit.tsx",
-   "components/saas-page/pagination.tsx"
+   "components/saas-page/apple-kit.tsx"
   ],
   "عرض {0}px · {1}": [
    "app/admin/analytics/heatmaps/heatmap-viewer.tsx"
@@ -18651,7 +18663,8 @@
   ],
   "قبل": [
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx",
-   "app/(merchant)/dashboard/inventory/movements/page.tsx"
+   "app/(merchant)/dashboard/inventory/movements/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "قبل التسويات ({0})": [
    "components/sales/sales-summary.tsx"
@@ -22947,7 +22960,8 @@
    "app/admin/stores/[storeSlug]/page.tsx",
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
-   "app/(merchant)/dashboard/inventory/movements/page.tsx"
+   "app/(merchant)/dashboard/inventory/movements/page.tsx",
+   "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "ملاحظة (اختياري)": [
    "app/admin/sales/_components/sales-dialogs.tsx"

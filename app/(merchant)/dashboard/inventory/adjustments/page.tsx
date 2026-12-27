@@ -1,31 +1,10 @@
 import Link from "next/link";
 import { Plus, ClipboardList } from "lucide-react";
-import { appleButton, BackLink, LargeTitle, Pager, readPage, Tag, Unavailable, type PillTone, type SearchParamsRecord } from "@/components/saas-page";
+import { appleButton, BackLink, LargeTitle, Pager, readPage, Tag, Unavailable, type SearchParamsRecord } from "@/components/saas-page";
 import { GetAdjustmentsAction } from "@/actions/inventory/adjustments.actions";
-import { Button } from "@/components/ui/button";
-import { AdjustmentReason } from "@prisma/client";
+import { REASON_LABELS, REASON_TONES } from "./_components/adjustment-meta";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
-
-const REASON_LABELS: Record<AdjustmentReason, string> = {
-  get DAMAGE() { return tr("تلف"); },
-  get THEFT() { return tr("سرقة"); },
-  get EXPIRY() { return tr("انتهاء صلاحية"); },
-  get COUNT_CORRECTION() { return tr("تصحيح جرد"); },
-  get LOSS() { return tr("ضياع"); },
-  get FOUND() { return tr("عثر عليه"); },
-  get OTHER() { return tr("أخرى"); },
-};
-
-const REASON_TONES: Record<AdjustmentReason, PillTone> = {
-  DAMAGE: "danger",
-  THEFT: "danger",
-  EXPIRY: "danger",
-  COUNT_CORRECTION: "neutral",
-  LOSS: "danger",
-  FOUND: "neutral",
-  OTHER: "neutral",
-};
 
 export default async function AdjustmentsPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await loadDashboardLocale();
@@ -94,9 +73,7 @@ export default async function AdjustmentsPage({ searchParams }: { searchParams?:
                     }).format(new Date(a.createdAt))}
                   </td>
                   <td>
-                    <Link href={`/dashboard/inventory/adjustments/${a.id}`}>
-                      <Button variant="ghost" size="sm">{tr("تفاصيل")}</Button>
-                    </Link>
+                    <Link href={`/inventory/adjustments/${a.id}`} className={appleButton.plain}>{tr("تفاصيل")}</Link>
                   </td>
                 </tr>
               ))}
