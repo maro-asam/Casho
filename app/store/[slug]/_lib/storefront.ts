@@ -7,9 +7,10 @@ import { activePause, type StorePause } from "@/lib/store/pause";
 import { isStorefrontOpen } from "@/lib/subscriptions";
 import { BANNER_DEFAULT_CTA, BANNER_LINK_SELECT, liveBannerWhere, resolveBannerLink } from "@/lib/banners/banner-link";
 import type { ThemeCustomization } from "@/types/store-theme.types";
-import type { BannerData, ProductCardData } from "../_themes/types";
+import type { BannerData, FinderData, ProductCardData } from "../_themes/types";
 import { stockOf } from "@/lib/products/digital";
 import { readProductAttributes } from "@/lib/products/attributes";
+import { fitFacets, fitsRide, readFitment, type Ride } from "@/lib/products/fitment";
 import { PUBLISHED_REVIEW } from "@/lib/reviews/rules";
 import { manualTransferDetail, needsPaymentProof, proofRules, type ProofRules } from "@/lib/payments/manual-proof";
 import { st, storeIntlLocale } from "@/lib/i18n/storefront";
@@ -223,4 +224,31 @@ export async function getStoreFacets(storeId: string) {
   }
   const sort = (set: Set<string>) => [...set].sort((a, b) => a.localeCompare(b, storeIntlLocale()));
   return { brands: sort(brands), sizes: [...sizes], colors: sort(colors) };
+}
+
+/** Each active product's brand and what it fits, read once per request. */
+const getFitmentRows = cache(async (storeId: string) => {
+  const rows = await prisma.product.findMany({
+    where: { storeId, isActive: true },
+    select: { id: true, brand: true, attributes: true },
+    take: 5000,
+  });
+  return rows.map((r) => ({ id: r.id, brand: r.brand?.trim() || null, fitment: readFitment(readProductAttributes(r.attributes)) }));
+});
+
+/** The model finder's lists and the store's brands with their product counts
+ *  (themes that set `usesFitment`). */
+export async function getStoreFinder(storeId: string): Promise<FinderData> {
+  const rows = await getFitmentRows(storeId);
+  const brands = new Map<string, number>();
+  for (const r of rows) if (r.brand) brands.set(r.brand, (brands.get(r.brand) ?? 0) + 1);
+  return {
+    facets: fitFacets(rows.flatMap((r) => r.fitment.fits), new Date().getFullYear(), storeIntlLocale()),
+    brands: [...brands].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+  };
+}
+
+/** Products that fit what the shopper has (those that fit everything included). */
+export async function getFittingIds(storeId: string, ride: Ride): Promise<string[]> {
+  return (await getFitmentRows(storeId)).filter((r) => fitsRide(r.fitment, ride)).map((r) => r.id);
 }

@@ -16,6 +16,8 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   LayoutList,
+  ScanSearch,
+  Tags,
   Shirt,
   Mail,
   Megaphone,
@@ -262,6 +264,22 @@ export const SECTION_META: Record<SectionKey, SectionMeta> = {
     get description() { return tr("أكبر أقسامك تابات فوق شبكة منتجات، العميل يقلّب بينهم من غير ما يسيب الصفحة. بتتملى لوحدها من منتجاتك."); },
     group: "core",
     themes: ["clothes"],
+  },
+  showFitFinder: {
+    icon: ScanSearch,
+    tint: "bg-(--sys-orange)",
+    get label() { return tr("دوّر بالموديل"); },
+    get description() { return tr("العميل يختار الماركة والموديل والسنة ويشوف المنتجات اللي بتناسبه بس. بيتملى من «يناسب» في خصائص منتجاتك."); },
+    group: "sales",
+    themes: ["warsha"],
+  },
+  showBrands: {
+    icon: Tags,
+    tint: "bg-(--sys-gray)",
+    get label() { return tr("الماركات اللي عندنا"); },
+    get description() { return tr("كل براند عندك وعدد منتجاته، وبيودّي على منتجاته على طول. بيتملى لوحده من براندات منتجاتك."); },
+    group: "core",
+    themes: ["warsha"],
   },
 };
 

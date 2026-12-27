@@ -154,6 +154,12 @@ const ROWS: Record<ThemePresetId, Row[]> = {
     ["purple", "#2d1b4e", "#f0ebf7", "#ff3e8a", "readex-pro"],
     ["noir", "#111111", "#f3f3f1", "#c8f031", "ibm-plex-sans-arabic"],
   ],
+  warsha: [
+    ["red", "#1a1c20", "#ececec", "#e5352b", "cairo"],
+    ["navy", "#12233f", "#e6ebf2", "#ff8a1f", "ibm-plex-sans-arabic"],
+    ["teal", "#0f3338", "#e3ecec", "#37c2a4", "readex-pro"],
+    ["blue", "#2a3138", "#e8ebee", "#3b9dff", "alexandria"],
+  ],
 };
 
 export function themeStyles(id: ThemePresetId): ThemeStyle[] {

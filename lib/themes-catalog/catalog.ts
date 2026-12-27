@@ -393,6 +393,24 @@ export const THEME_CATALOG: CatalogTheme[] = [
     demo: "clothes",
     shot: true,
   },
+  {
+    id: "warsha",
+    name: { ar: "كاشو ورشة", en: "Casho Warsha" },
+    tagline: { ar: "كل قطعة وبتركب على إيه، لقطع الغيار وأي مجال.", en: "Every part and what it fits, for auto parts and any field." },
+    about: {
+      ar: "ورشة معمول لأي حاجة بتتشترى حسب الموديل: العميل يختار الماركة والموديل والسنة ويشوف اللي يناسبه بس، والمتجر يفتكر موديله ويكتبله «يناسبك» على الكارت وفي صفحة المنتج. وفيه بحث برقم القطعة وكارت مواصفات زي الكتالوج. ولو منتجاتك ملهاش موديل، بيشتغل كمتجر عادي.",
+      en: "Warsha is made for anything bought by what it fits: shoppers pick a make, model and year and see only what suits them, and the store remembers it, marking 'fits yours' on cards and product pages. It searches by part number and shows specs like a catalogue. If your products have no models, it works as a regular store.",
+    },
+    highlights: {
+      ar: ["بحث بالماركة والموديل والسنة", "«يناسبك» على الكارت وصفحة المنتج", "بحث برقم القطعة ونسخه بضغطة", "جدول بالموديلات اللي بيناسبها", "حيطة ماركات بعدد منتجاتها", "فاتح وغامق"],
+      en: ["Search by make, model and year", "'Fits yours' on cards and product pages", "Search and copy part numbers", "A table of the models it fits", "A wall of brands with product counts", "Light and dark"],
+    },
+    bestFor: { ar: "قطع غيار السيارات والإكسسوارات", en: "Auto parts and accessories" },
+    fields: ["electronics", "home", "general"],
+    colors: { bg: "#f4f5f3", fg: "#171b1f", primary: "#171b1f", accent: "#ffb000" },
+    demo: "warsha",
+    shot: true,
+  },
 ];
 
 /** Newest first: the catalog follows the order themes shipped. */

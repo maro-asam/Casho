@@ -323,7 +323,7 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
         {hasAnyPixel(pixelConfig) && <StorePixels config={pixelConfig} />}
         {/* Studio layout choices that themes style globally (card style, spacing, motion,
             Casho Medical's pharmacy features, Casho Waraq's book look, Casho Clothes's
-            sticky buy bar and stock counter). */}
+            sticky buy bar and stock counter, Casho Warsha's model check). */}
         <div
           dir={storeDir}
           data-card={resolvedTheme.layout.productCardStyle}
@@ -332,6 +332,7 @@ export default async function StoreLayout({ children, params }: LayoutProps) {
           data-pharmacy={resolvedTheme.layout.pharmacy === false ? "off" : undefined}
           data-books={resolvedTheme.layout.books === false ? "off" : undefined}
           data-sticky-buy={resolvedTheme.layout.stickyBuy === false ? "off" : undefined}
+          data-fit={resolvedTheme.layout.fitCheck === false ? "off" : undefined}
           data-stock-count={resolvedTheme.layout.stockCount === false ? "off" : undefined}
           // `relative` makes the root the containing block of sr-only elements (the
           // skip link, hidden labels). Without it they hang off the page itself,

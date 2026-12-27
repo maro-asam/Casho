@@ -12,7 +12,7 @@ import { useThemesCopy } from "./copy";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 // The themes the stage changes through: the ones with real screenshots.
-const SHOW = ["clothes", "beit", "qirat", "waraq"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t && !!t.shot);
+const SHOW = ["warsha", "clothes", "beit", "qirat", "waraq"].map((id) => catalogTheme(id)).filter((t): t is CatalogTheme => !!t && !!t.shot);
 
 // Scroll map (0 → 1 while the stage is pinned): the screen rises and comes
 // forward until INTRO, then one theme per step, cross-fading at each edge.

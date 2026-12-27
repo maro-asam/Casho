@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
 import { normalizeProductsQueryParams } from "@/lib/products-query";
+import { productSearchWhere } from "@/lib/products/search";
 import { getStorefrontTheme } from "../_themes";
-import { PRODUCT_CARD_SELECT, getStoreCategoryLinks, getStoreFacets, getStoreThemeId, toProductCards, getStorefrontClosure } from "../_lib/storefront";
+import { PRODUCT_CARD_SELECT, getStoreCategoryLinks, getStoreFacets, getStoreThemeId, toProductCards, getStorefrontClosure, getFittingIds } from "../_lib/storefront";
+import { parseRide } from "@/lib/products/fitment";
 import { st } from "@/lib/i18n/storefront";
 import { loadStoreLocale } from "@/lib/i18n/storefront/server";
 
@@ -20,6 +22,7 @@ type StoreProductsRouteProps = {
     brand?: string;
     size?: string;
     color?: string;
+    fit?: string;
     sort?: string;
     page?: string;
   }>;
@@ -78,10 +81,13 @@ export default async function StoreProductsRoute({
     return <theme.StoreClosed storeSlug={store.slug} pause={closure.pause} />;
   }
 
+  const ride = parseRide(query.fit);
   const where = {
     storeId: store.id,
     isActive: true,
-    ...(query.search ? { name: { contains: query.search, mode: "insensitive" as const } } : {}),
+    // AND, not OR: `inStock` below already uses the OR key.
+    ...(query.search ? { AND: [{ OR: productSearchWhere(query.search) }] } : {}),
+    ...(ride ? { id: { in: await getFittingIds(store.id, ride) } } : {}),
     ...(query.category ? { category: { slug: query.category } } : {}),
     ...(query.featured ? { isFeatured: true } : {}),
     ...(query.inStock ? { OR: [{ stock: { gt: 0 } }, { isDigital: true }] } : {}),

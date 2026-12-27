@@ -13,6 +13,7 @@ import type { TrackedOrder } from "@/lib/orders/tracking";
 import type { PolicyBlock, PolicyType } from "@/lib/store-policies";
 import type { StorePause } from "@/lib/store/pause";
 import type { ProductAttribute } from "@/lib/products/attributes";
+import type { FitFacet } from "@/lib/products/fitment";
 import type { ProductsQuery } from "@/lib/products-query";
 import type { StoreNavbarVariant } from "@/constants/store-navbar";
 import type {
@@ -128,6 +129,9 @@ export type HomeBlockView = {
   overlayOpacity?: number;
 };
 
+/** What the store's products fit (makes → models → years) and its brands. */
+export type FinderData = { facets: FitFacet[]; brands: { name: string; count: number }[] };
+
 export type HomeViewProps = {
   store: { id: string; name: string; slug: string; description: string | null };
   dir: "rtl" | "ltr";
@@ -143,6 +147,8 @@ export type HomeViewProps = {
   whatsapp: string | null;
   /** Images and banners placed between sections, by block id (order is in `sections.sectionOrder`). */
   blocks: Record<string, HomeBlockView>;
+  /** Only for themes that set `usesFitment`. */
+  finder?: FinderData;
 };
 
 export type ListingViewProps = {
@@ -360,6 +366,8 @@ export type StorefrontTheme = {
   Policy: ComponentType<PolicyViewProps>;
   /** Closed storefront: lapsed subscription, or paused by the merchant (`pause`). */
   StoreClosed: ComponentType<StoreClosedProps>;
+  /** The theme has a model finder: the home page loads `finder` for it. */
+  usesFitment?: boolean;
   /** className applied to the storefront root (scopes the theme's CSS). */
   rootClassName: string;
 };
