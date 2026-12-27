@@ -155,7 +155,7 @@ export default function SearchBar({ shell, className, autoFocus, onDone }: { she
           aria-controls={listId}
           aria-activedescendant={active >= 0 ? `${id}-opt-${active}` : undefined}
           aria-autocomplete="list"
-          placeholder={st("دوّر على فستان، قميص، جاكيت…")}
+          placeholder={st("دوّر بالاسم أو الماركة أو رقم القطعة…")}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => {
