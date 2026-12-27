@@ -29,7 +29,7 @@ export function ConversationViewer({ messages, customerName }: Props) {
 
   if (textMessages.length === 0) {
     return (
-      <div className="flex h-40 items-center justify-center text-sm text-muted-foreground">
+      <div className="flex h-40 items-center justify-center text-[15px] text-muted-foreground">
         {tr("لا توجد رسائل نصية في هذه المحادثة")}
       </div>
     );
@@ -48,7 +48,7 @@ export function ConversationViewer({ messages, customerName }: Props) {
           {/* Avatar */}
           <div
             className={cn(
-              "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-xs",
+              "mt-0.5 grid size-7 shrink-0 place-items-center rounded-full text-[13px]",
               msg.isFromBusiness
                 ? "bg-primary/10 text-primary"
                 : "bg-muted text-muted-foreground",
@@ -70,10 +70,10 @@ export function ConversationViewer({ messages, customerName }: Props) {
                 : "rounded-se-sm bg-muted text-foreground",
             )}
           >
-            <p className="text-sm leading-5">{msg.content}</p>
+            <p className="text-[15px] leading-5">{msg.content}</p>
             <p
               className={cn(
-                "mt-1 text-[10px]",
+                "mt-1 text-[12px]",
                 msg.isFromBusiness
                   ? "text-primary-foreground/70"
                   : "text-muted-foreground",

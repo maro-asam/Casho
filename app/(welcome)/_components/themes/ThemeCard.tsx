@@ -25,9 +25,9 @@ export default function ThemeCard({ theme, live, priority }: { theme: CatalogThe
           </div>
         </div>
         <div className="th-card-body">
-          <h3 className="th-card-title">{theme.name[lang]}</h3>
+          <h3 className="al-item-title th-card-title">{theme.name[lang]}</h3>
           {isNewTheme(theme.id) && <span className="th-new">{c.card.new}</span>}
-          <p className="th-card-for">{theme.bestFor[lang]}</p>
+          <p className="al-item-note th-card-for">{theme.bestFor[lang]}</p>
         </div>
       </Link>
       {live && (

@@ -84,7 +84,7 @@ export default async function SharksApplicationPage({ params }: { params: Promis
             <h2 className="text-2xl font-bold">{app.businessName}</h2>
             <StatusText tone={meta.tone}>{bilingual(meta)}</StatusText>
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             {tr("{0} · اتقدّم {1}{2}", app.industry, fmtDateTime(app.createdAt), app.decidedAt && tr(" · القرار: {0} في {1}", nameOf(app.decidedById), fmtDateTime(app.decidedAt)))}
           </p>
         </div>
@@ -95,7 +95,7 @@ export default async function SharksApplicationPage({ params }: { params: Promis
           <Panel title={tr("الحالة والقرار")} description={tr("كل تغيير بيتسجل باسمك ووقته، والتاجر بيوصله إشعار.")}>
             <StatusControls applicationId={app.id} next={nextApplicationStatuses(app.status)} />
             {app.status === "INFO_REQUESTED" && app.infoRequest && (
-              <p className="mt-3 rounded-md bg-muted px-3 py-2 text-sm">
+              <p className="mt-3 rounded-md bg-muted px-3 py-2 text-[15px]">
                 <span className="text-muted-foreground">{tr("السؤال المفتوح:")} </span>
                 {app.infoRequest}
               </p>
@@ -103,32 +103,32 @@ export default async function SharksApplicationPage({ params }: { params: Promis
           </Panel>
 
           <Panel title={tr("الطلب")}>
-            <dl className="space-y-4 text-sm">
+            <dl className="space-y-4 text-[15px]">
               {answers
                 .filter((a) => a.value)
                 .map((a) => (
                   <div key={a.label}>
-                    <dt className="text-xs font-medium text-muted-foreground">{a.label}</dt>
+                    <dt className="text-[13px] font-medium text-muted-foreground">{a.label}</dt>
                     <dd className="mt-1 whitespace-pre-wrap leading-6">{a.value}</dd>
                   </div>
                 ))}
               <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2">
                 <div>
-                  <dt className="text-xs font-medium text-muted-foreground">{tr("شغال من")}</dt>
+                  <dt className="text-[13px] font-medium text-muted-foreground">{tr("شغال من")}</dt>
                   <dd className="mt-1">{app.operatingSince in OPERATING_SINCE ? bilingual(OPERATING_SINCE[app.operatingSince as OperatingSince]) : app.operatingSince}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-muted-foreground">{tr("المسارات المطلوبة")}</dt>
+                  <dt className="text-[13px] font-medium text-muted-foreground">{tr("المسارات المطلوبة")}</dt>
                   <dd className="mt-1" dir="ltr">
                     {app.requestedTracks.map((t) => TRACKS[t].name.en).join(" · ")}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-muted-foreground">{tr("اهتمام بالاستثمار مستقبلًا")}</dt>
+                  <dt className="text-[13px] font-medium text-muted-foreground">{tr("اهتمام بالاستثمار مستقبلًا")}</dt>
                   <dd className="mt-1">{app.investmentInterest ? tr("أيوه — للعلم فقط، مش طلب تمويل") : tr("لأ")}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium text-muted-foreground">{tr("الموافقات")}</dt>
+                  <dt className="text-[13px] font-medium text-muted-foreground">{tr("الموافقات")}</dt>
                   <dd className="mt-1 space-y-0.5">
                     <p>{tr("الشروط: {0}", fmtDateTime(app.termsAcceptedAt))}</p>
                     <p>{tr("التواصل بخصوص النشر: {0}", app.marketingOptIn ? tr("أيوه ({0})", fmtDateTime(app.marketingOptInAt)) : tr("لأ"))}</p>
@@ -136,7 +136,7 @@ export default async function SharksApplicationPage({ params }: { params: Promis
                 </div>
               </div>
               <div className="border-t border-border pt-4">
-                <dt className="text-xs font-medium text-muted-foreground">{tr("الروابط")}</dt>
+                <dt className="text-[13px] font-medium text-muted-foreground">{tr("الروابط")}</dt>
                 <dd className="mt-1 space-y-1">
                   {[app.storeUrl, ...app.links].map((l) => (
                     <a key={l} href={l} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-1 text-primary hover:underline" dir="ltr">
@@ -164,11 +164,11 @@ export default async function SharksApplicationPage({ params }: { params: Promis
                 {app.plan && (
                   <>
                     <div className="space-y-3 border-t border-border pt-6">
-                      <h3 className="text-sm font-semibold">{tr("المهام والمراحل")}</h3>
+                      <h3 className="text-[15px] font-semibold">{tr("المهام والمراحل")}</h3>
                       <TaskList planId={app.plan.id} tasks={app.plan.tasks} />
                     </div>
                     <div className="space-y-3 border-t border-border pt-6">
-                      <h3 className="text-sm font-semibold">{tr("تحديثات التنفيذ")}</h3>
+                      <h3 className="text-[15px] font-semibold">{tr("تحديثات التنفيذ")}</h3>
                       <NoteForm applicationId={app.id} kind="progress" />
                     </div>
                   </>
@@ -181,7 +181,7 @@ export default async function SharksApplicationPage({ params }: { params: Promis
 
           <Panel title={tr("القصة")} description={tr("النشر منفصل عن القبول: محتاج موافقة صريحة من البيزنس واعتماد داخلي.")}>
             {app.story ? (
-              <div className="flex flex-wrap items-center gap-3 text-sm">
+              <div className="flex flex-wrap items-center gap-3 text-[15px]">
                 <StatusText tone={STORY_STATUS[app.story.status].tone}>{bilingual(STORY_STATUS[app.story.status])}</StatusText>
                 <Link href={`/admin/sharks/stories/${app.story.id}`} className="text-primary hover:underline">
                   {tr("افتح القصة")}
@@ -218,7 +218,7 @@ export default async function SharksApplicationPage({ params }: { params: Promis
 
           <Panel title={bilingual({ ar: "التقييم", en: "Evaluation" })} description={avg !== null ? tr("المتوسط {0} / 100 من {1} تقييم", avg, app.evaluations.length) : tr("لسه محدش قيّم")}>
             {app.evaluations.filter((e) => e.reviewerId !== admin.id).length > 0 && (
-              <ul className="mb-4 space-y-1 border-b border-border pb-4 text-sm">
+              <ul className="mb-4 space-y-1 border-b border-border pb-4 text-[15px]">
                 {app.evaluations
                   .filter((e) => e.reviewerId !== admin.id)
                   .map((e) => (
@@ -245,16 +245,16 @@ export default async function SharksApplicationPage({ params }: { params: Promis
           <Panel title={tr("السجل")} flush>
             <ol className="divide-y divide-border">
               {app.events.map((e) => (
-                <li key={e.id} className="space-y-1 px-4 py-3 text-sm">
+                <li key={e.id} className="space-y-1 px-4 py-3 text-[15px]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-medium">
                       {EVENT_LABEL[e.kind] ?? e.kind}
                       {e.toStatus && tr(" ← {0}", bilingual(APPLICATION_STATUS[e.toStatus]))}
                     </span>
-                    {!e.visibleToApplicant && <span className="rounded bg-muted px-1.5 text-[11px] text-muted-foreground">{tr("داخلي")}</span>}
+                    {!e.visibleToApplicant && <span className="rounded bg-muted px-1.5 text-[12px] text-muted-foreground">{tr("داخلي")}</span>}
                   </div>
                   {e.message && <p className="whitespace-pre-wrap text-muted-foreground">{e.message}</p>}
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-[13px] text-muted-foreground">
                     {nameOf(e.actorId)} · {fmtDateTime(e.createdAt)}
                   </p>
                 </li>

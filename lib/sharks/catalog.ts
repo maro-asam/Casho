@@ -1,5 +1,5 @@
 import type { SharksApplicationStatus, SharksPlanStatus, SharksStoryStatus, SharksTaskStatus, SharksTrack } from "@prisma/client";
-import type { PillTone } from "@/components/saas-page/status-pill";
+import type { PillTone } from "@/components/saas-page/apple-kit";
 
 // Casho Sharks vocabulary: tracks, the benefits Casho can actually deliver,
 // the review rubric and status labels. Bilingual where the public site or the

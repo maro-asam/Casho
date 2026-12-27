@@ -36,7 +36,7 @@ export function useSharksAction<I>(action: (input: I) => Promise<SharksAdminResu
 export function FieldError({ message }: { message?: string }) {
   if (!message) return null;
   return (
-    <p role="alert" className="text-xs text-destructive">
+    <p role="alert" className="text-[13px] text-destructive">
       {trv(message)}
     </p>
   );

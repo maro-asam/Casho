@@ -3,11 +3,11 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Loader2, Minus, Plus, ShieldCheck } from "lucide-react";
+import { Loader2, Minus, Plus, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { createApiKey } from "@/actions/api-keys/manage.actions";
-import { Card, LargeTitle, SegmentedButtons, appleButton } from "@/components/saas-page";
+import { appleButton, BackLink, Card, LargeTitle, SegmentedButtons } from "@/components/saas-page";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import { SCOPE_GROUPS, scopeSummary, scopesFrom, type Access } from "../_lib/scopes";
@@ -65,13 +65,7 @@ export function CreateKeyForm({ storeId, baseUrl }: { storeId: string; baseUrl: 
   }
 
   const back = (
-    <Link
-      href={BASE_PATH}
-      className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-      {tr("مفاتيح API")}
-    </Link>
+    <BackLink href={BASE_PATH}>{tr("مفاتيح API")}</BackLink>
   );
 
   // One-time reveal replaces the form: the raw key never leaves this screen.

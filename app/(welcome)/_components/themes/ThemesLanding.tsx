@@ -1,5 +1,8 @@
 "use client";
 
+import FaqList from "../apple/FaqList";
+import Reveal from "../apple/Reveal";
+import SectionHead from "../apple/SectionHead";
 import ThemesGallery from "./ThemesGallery";
 import ThemesHero from "./ThemesHero";
 import { useThemesCopy } from "./copy";
@@ -12,35 +15,24 @@ export default function ThemesLanding({ popular, liveDemos }: { popular: string[
       <ThemesHero />
       <ThemesGallery popular={popular} liveDemos={liveDemos} />
 
-      <section aria-labelledby="themes-why" className="th-band th-band-gray">
-        <div className="th-wrap th-split">
-          <h2 id="themes-why" className="th-h2">
-            {why.title}
-          </h2>
-          <dl className="th-why">
+      <section aria-labelledby="themes-why" className="al-section al-section-surface">
+        <SectionHead id="themes-why" title={why.title} />
+        <Reveal className="al-container-wide al-body">
+          <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {why.items.map((item) => (
-              <div key={item.title}>
-                <dt>{item.title}</dt>
-                <dd>{item.text}</dd>
+              <div key={item.title} className="al-tile p-7">
+                <dt className="al-item-title">{item.title}</dt>
+                <dd className="al-item-note mt-1.5">{item.text}</dd>
               </div>
             ))}
           </dl>
-        </div>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="themes-faq" className="th-band">
-        <div className="th-wrap th-split">
-          <h2 id="themes-faq" className="th-h2">
-            {faq.title}
-          </h2>
-          <div className="th-faq">
-            {faq.items.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
+      <section aria-labelledby="themes-faq" className="al-section">
+        <SectionHead id="themes-faq" title={faq.title} />
+        <div className="al-container al-body">
+          <FaqList items={faq.items.map((item) => ({ question: item.q, answer: item.a }))} />
         </div>
       </section>
     </>

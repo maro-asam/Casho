@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { Gift } from "lucide-react";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { prisma } from "@/lib/prisma";
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
@@ -57,7 +56,6 @@ export default async function LoyaltyPage() {
   return (
     <div className="space-y-6" dir={tdir()}>
       <DashboardSectionHeader
-        icon={Gift}
         title={tr("نظام النقاط والمكافآت")}
         badge={totalCustomers}
         description={tr("فعّل برنامج الولاء وتابع نقاط عملائك")}

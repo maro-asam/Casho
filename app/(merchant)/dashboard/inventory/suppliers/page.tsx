@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Plus, Users } from "lucide-react";
+import { Plus, Users } from "lucide-react";
+import { appleButton, BackLink, LargeTitle, Pager, readPage, StatusText, Unavailable, type SearchParamsRecord } from "@/components/saas-page";
 import { GetSuppliersAction } from "@/actions/inventory/suppliers.actions";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -13,88 +13,79 @@ function formatBalance(piasters: number) {
   );
 }
 
-export default async function SuppliersPage({
-  searchParams,
-}: {
-  searchParams: { page?: string };
-}) {
+export default async function SuppliersPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await loadDashboardLocale();
-  const page = parseInt(searchParams.page ?? "1", 10);
+  const params = await searchParams;
+  const page = readPage(params);
   const data = await GetSuppliersAction({ page });
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Link href="/dashboard/inventory">
-            <Button variant="ghost" size="sm" className="gap-1">
-              <ArrowRight className="size-4 ltr:-scale-x-100" />
-              {tr("المخزون")}
-            </Button>
-          </Link>
-          <h1 className="text-xl font-bold">{tr("الموردون")}</h1>
-        </div>
-        <Link href="/dashboard/inventory/suppliers/new">
-          <Button size="sm" className="gap-2">
+    <div className="space-y-6">
+      <LargeTitle
+        eyebrow={<BackLink href="/inventory">{tr("المخزون")}</BackLink>}
+        title={tr("الموردون")}
+        actions={
+          <Link href="/inventory/suppliers/new" className={appleButton.filled}>
             <Plus className="size-4" />
             {tr("مورد جديد")}
-          </Button>
-        </Link>
-      </div>
+          </Link>
+        }
+      />
 
       {data.items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border py-16 text-center">
-          <Users className="mx-auto mb-3 size-10 text-muted-foreground/40" />
-          <p className="text-muted-foreground">{tr("لا يوجد موردون بعد")}</p>
-          <Link href="/dashboard/inventory/suppliers/new">
-            <Button size="sm" className="mt-4 gap-2">
+        <div className="apple-card">
+          <Unavailable
+            icon={Users}
+            title={tr("لا يوجد موردون بعد")}
+            action={
+              <Link href="/inventory/suppliers/new" className={appleButton.tinted}>
               <Plus className="size-4" />
               {tr("إضافة أول مورد")}
-            </Button>
-          </Link>
+            </Link>
+            }
+          />
         </div>
       ) : (
-        <div className="rounded-xl border border-border bg-card shadow-sm">
-          <table className="w-full text-sm">
+        <div className="apple-card overflow-hidden">
+          <div className="overflow-x-auto">
+          <table className="apple-table">
             <thead>
-              <tr className="border-b border-border bg-muted/50 text-start text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <th className="px-4 py-3">{tr("الاسم")}</th>
-                <th className="px-4 py-3">{tr("التواصل")}</th>
-                <th className="px-4 py-3 text-center">{tr("المنتجات")}</th>
-                <th className="px-4 py-3 text-center">{tr("طلبات الشراء")}</th>
-                <th className="px-4 py-3">{tr("الرصيد المستحق")}</th>
-                <th className="px-4 py-3">{tr("الحالة")}</th>
-                <th className="px-4 py-3" />
+              <tr>
+                <th>{tr("الاسم")}</th>
+                <th>{tr("التواصل")}</th>
+                <th className="text-center">{tr("المنتجات")}</th>
+                <th className="text-center">{tr("طلبات الشراء")}</th>
+                <th>{tr("الرصيد المستحق")}</th>
+                <th>{tr("الحالة")}</th>
+                <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody>
               {data.items.map((s) => (
-                <tr key={s.id} className="hover:bg-muted/30">
-                  <td className="px-4 py-3">
+                <tr key={s.id}>
+                  <td>
                     <p className="font-medium">{s.name}</p>
-                    {s.address && <p className="text-xs text-muted-foreground">{s.address}</p>}
+                    {s.address && <p className="text-[13px] text-muted-foreground">{s.address}</p>}
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">
+                  <td className="text-muted-foreground">
                     {s.phone && <p>{s.phone}</p>}
-                    {s.email && <p className="text-xs">{s.email}</p>}
+                    {s.email && <p className="text-[13px]">{s.email}</p>}
                   </td>
-                  <td className="px-4 py-3 text-center tabular-nums">{s._count.products}</td>
-                  <td className="px-4 py-3 text-center tabular-nums">{s._count.purchaseOrders}</td>
-                  <td className="px-4 py-3">
+                  <td className="text-center tabular-nums">{s._count.products}</td>
+                  <td className="text-center tabular-nums">{s._count.purchaseOrders}</td>
+                  <td>
                     {s.balance > 0 ? (
-                      <span className="font-semibold text-amber-600">
+                      <span className="font-semibold text-(--sys-orange)">
                         {formatBalance(s.balance)}
                       </span>
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
                   </td>
-                  <td className="px-4 py-3">
-                    <Badge variant={s.isActive ? "default" : "secondary"}>
-                      {s.isActive ? tr("نشط") : tr("غير نشط")}
-                    </Badge>
+                  <td>
+                    <StatusText tone={s.isActive ? "success" : "neutral"}>{s.isActive ? tr("نشط") : tr("غير نشط")}</StatusText>
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <Link href={`/dashboard/inventory/suppliers/${s.id}`}>
                       <Button variant="ghost" size="sm">{tr("تفاصيل")}</Button>
                     </Link>
@@ -103,21 +94,10 @@ export default async function SuppliersPage({
               ))}
             </tbody>
           </table>
+          </div>
           {data.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-border px-5 py-3 text-sm">
-              <span className="text-muted-foreground">{tr("{0} مورد", data.total)}</span>
-              <div className="flex gap-2">
-                {page > 1 && (
-                  <Link href={`?page=${page - 1}`}>
-                    <Button variant="outline" size="sm">{tr("السابق")}</Button>
-                  </Link>
-                )}
-                {page < data.totalPages && (
-                  <Link href={`?page=${page + 1}`}>
-                    <Button variant="outline" size="sm">{tr("التالي")}</Button>
-                  </Link>
-                )}
-              </div>
+            <div className="border-t-[0.5px] border-border">
+              <Pager page={data.page} pageSize={data.pageSize} total={data.total} basePath="/inventory/suppliers" searchParams={params} noun={tr("مورد")} />
             </div>
           )}
         </div>

@@ -85,7 +85,7 @@ export default async function AdminUserPage({ params }: PageProps) {
             <h1 className="text-2xl font-bold tracking-tight">{user.name ?? tr("بدون اسم")}</h1>
             {isSelf && <StatusText tone="info">{tr("ده حسابك")}</StatusText>}
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             <span dir="ltr">{user.email}</span> {tr("· سجّل")} {fmtDate(user.createdAt)}
           </p>
         </div>
@@ -121,7 +121,7 @@ export default async function AdminUserPage({ params }: PageProps) {
             {user.stores.length === 0 ? (
               <PanelEmpty>{tr("الحساب ده معندوش متجر.")}</PanelEmpty>
             ) : (
-              <table className="w-full text-sm">
+              <table className="w-full text-[15px]">
                 <thead>
                   <tr className={theadRow}>
                     <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
@@ -137,7 +137,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                         <Link href={`/admin/stores/${s.slug}`} className="font-medium after:absolute after:inset-0">
                           {s.name}
                         </Link>
-                        <p className="font-mono text-xs text-muted-foreground" dir="ltr">
+                        <p className="font-mono text-[13px] text-muted-foreground" dir="ltr">
                           {s.slug}
                         </p>
                       </td>
@@ -152,11 +152,11 @@ export default async function AdminUserPage({ params }: PageProps) {
               </table>
             )}
             {memberships.length > 0 && (
-              <div className="border-t border-border px-4 py-3 text-sm">
-                <p className="mb-1 text-xs text-muted-foreground">{tr("عضو في فريق:")}</p>
+              <div className="border-t border-border px-4 py-3 text-[15px]">
+                <p className="mb-1 text-[13px] text-muted-foreground">{tr("عضو في فريق:")}</p>
                 <div className="flex flex-wrap gap-2">
                   {memberships.map((m) => (
-                    <Link key={m.store.slug} href={`/admin/stores/${m.store.slug}`} className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted">
+                    <Link key={m.store.slug} href={`/admin/stores/${m.store.slug}`} className="rounded-md border border-border px-2 py-1 text-[13px] hover:bg-muted">
                       {m.store.name}
                     </Link>
                   ))}
@@ -171,17 +171,17 @@ export default async function AdminUserPage({ params }: PageProps) {
             ) : (
               <ul className="divide-y divide-border">
                 {activeSessions.map((s) => (
-                  <li key={s.id} className="flex items-center gap-3 px-4 py-3 text-sm">
+                  <li key={s.id} className="flex items-center gap-3 px-4 py-3 text-[15px]">
                     <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
                       <Monitor className="size-4" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium">{deviceLabel(s.userAgent)}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-[13px] text-muted-foreground">
                         <span dir="ltr">{s.ipAddress ?? tr("IP غير معروف")}</span> {tr("· بدأت")} {fmtDate(s.createdAt)}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs text-muted-foreground">{fmtRelative(s.lastUsedAt, now)}</span>
+                    <span className="shrink-0 text-[13px] text-muted-foreground">{fmtRelative(s.lastUsedAt, now)}</span>
                   </li>
                 ))}
               </ul>
@@ -192,7 +192,7 @@ export default async function AdminUserPage({ params }: PageProps) {
             title={tr("سجل الأمان")}
             flush
             actions={
-              <Link href={`/admin/security?q=${encodeURIComponent(user.email)}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+              <Link href={`/admin/security?q=${encodeURIComponent(user.email)}`} className="inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
                 {tr("السجل كامل")} <ArrowUpRight className="size-3" />
               </Link>
             }
@@ -204,9 +204,9 @@ export default async function AdminUserPage({ params }: PageProps) {
                 {user.securityLogs.map((log) => {
                   const meta = securityEventMeta(log.event);
                   return (
-                    <li key={log.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                    <li key={log.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-[15px]">
                       <StatusText tone={meta.tone}>{meta.label}</StatusText>
-                      <span className="text-xs text-muted-foreground">
+                      <span className="text-[13px] text-muted-foreground">
                         <span dir="ltr">{log.ipAddress ?? ""}</span> {log.ipAddress && "·"} {fmtDateTime(log.createdAt)}
                       </span>
                     </li>
@@ -229,7 +229,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                   ) : (
                     <span className="inline-flex items-center gap-2">
                       {tr("لأ")}
-                      <ActionButton action={markUserEmailVerifiedAction.bind(null, user.id)} size="xs" variant="ghost" className="h-6 px-1.5 text-xs">
+                      <ActionButton action={markUserEmailVerifiedAction.bind(null, user.id)} size="xs" variant="ghost" className="h-6 px-1.5 text-[13px]">
                         <MailCheck className="size-3" />
                         {tr("أكّده")}
                       </ActionButton>
@@ -271,7 +271,7 @@ export default async function AdminUserPage({ params }: PageProps) {
               ]}
             />
             {user.salesRep && (
-              <Link href={`/admin/sales/reps/${user.salesRep.id}`} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
+              <Link href={`/admin/sales/reps/${user.salesRep.id}`} className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-primary hover:underline">
                 {tr("ملف المندوب")} <ArrowUpRight className="size-3" />
               </Link>
             )}
@@ -301,12 +301,12 @@ export default async function AdminUserPage({ params }: PageProps) {
           />
 
           {user.role === UserRole.SALES && (
-            <p className="rounded-[12px] bg-(--fill-3) p-3 text-xs leading-5 text-muted-foreground">
+            <p className="rounded-[12px] bg-(--fill-3) p-3 text-[13px] leading-5 text-muted-foreground">
               {tr("صلاحية المندوب وإيقافه بيتداروا من صفحة فريق المبيعات.")}
             </p>
           )}
           {viewer.role !== UserRole.SUPER_ADMIN && user.role !== UserRole.SALES && (
-            <p className="rounded-[12px] bg-(--fill-3) p-3 text-xs leading-5 text-muted-foreground">{tr("تغيير الصلاحيات متاح للسوبر أدمن بس.")}</p>
+            <p className="rounded-[12px] bg-(--fill-3) p-3 text-[13px] leading-5 text-muted-foreground">{tr("تغيير الصلاحيات متاح للسوبر أدمن بس.")}</p>
           )}
         </div>
       </div>

@@ -8,7 +8,6 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import type { PillTone } from "./status-pill";
 import { hrefWith, type SearchParamsRecord } from "./url-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -43,6 +42,9 @@ export const appleMenu =
 
 /* ── Status tones → system colors. Color is never the only signal: always a label. */
 
+/** Meaning, not color: every status picks one of these. */
+export type PillTone = "neutral" | "info" | "success" | "warning" | "danger" | "accent";
+
 const TONE_DOT: Record<PillTone, string> = {
   neutral: "bg-(--sys-gray)",
   info: "bg-primary",
@@ -59,6 +61,15 @@ const TONE_FILL: Record<PillTone, string> = {
   warning: "bg-(--sys-orange)/14",
   danger: "bg-(--sys-red)/12",
   accent: "bg-(--sys-indigo)/12",
+};
+
+const TONE_TEXT: Record<PillTone, string> = {
+  neutral: "text-muted-foreground",
+  info: "text-primary",
+  success: "text-(--sys-green)",
+  warning: "text-(--sys-orange)",
+  danger: "text-(--sys-red)",
+  accent: "text-(--sys-indigo)",
 };
 
 export const toneDotClass = (tone: PillTone) => TONE_DOT[tone];
@@ -188,6 +199,45 @@ export function LargeTitle({
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
+  );
+}
+
+/** "‹ Orders" above a LargeTitle (its `eyebrow`): the one way back from a sub-page. */
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
+      {children}
+    </Link>
+  );
+}
+
+/** One number with its label. `tone` tints the icon only; the number stays in the label color. */
+export function Metric({
+  title,
+  value,
+  note,
+  icon: Icon,
+  tone = "info",
+}: {
+  title: string;
+  value: ReactNode;
+  note?: ReactNode;
+  icon?: LucideIcon;
+  tone?: PillTone;
+}) {
+  return (
+    <div className="apple-card min-w-0 p-4 sm:p-5">
+      <p className="flex items-center gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
+        {Icon && <Icon className={cn("size-4 shrink-0", TONE_TEXT[tone])} strokeWidth={2} aria-hidden />}
+        <span className="min-w-0">{title}</span>
+      </p>
+      <p className="mt-1.5 text-[22px] leading-7 font-semibold tabular-nums">{value}</p>
+      {note && <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">{note}</p>}
+    </div>
   );
 }
 

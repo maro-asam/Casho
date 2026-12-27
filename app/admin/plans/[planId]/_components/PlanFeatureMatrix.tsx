@@ -76,7 +76,7 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
       }
     >
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-[15px]">
           <thead>
             <tr className={theadRow}>
               <th className={cn(th, "ps-4")}>{tr("الميزة")}</th>
@@ -91,14 +91,14 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
               const changed = dirty.includes(feature.id);
               const numeric = feature.type !== "BOOLEAN"; // boolean features have no limit
               return (
-                <tr key={feature.id} className={cn(changed && "bg-amber-500/5")}>
+                <tr key={feature.id} className={cn(changed && "bg-(--sys-orange)/5")}>
                   <td className="py-3 ps-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium">{feature.name}</span>
                       {!feature.isActive && <StatusText tone="neutral">{tr("مخفية من المقارنة")}</StatusText>}
                       {changed && <StatusText tone="warning">{tr("متغيرة")}</StatusText>}
                     </div>
-                    {feature.description && <p className="mt-0.5 max-w-md text-xs text-muted-foreground">{feature.description}</p>}
+                    {feature.description && <p className="mt-0.5 max-w-md text-[13px] text-muted-foreground">{feature.description}</p>}
                   </td>
                   <td className="py-3">
                     <Switch checked={row.enabled} onCheckedChange={(v) => update(feature.id, { enabled: v })} aria-label={tr("تفعيل {0}", feature.name)} />
@@ -128,7 +128,7 @@ export function PlanFeatureMatrix({ planId, rows }: { planId: string; rows: Row[
                           onChange={(e) => update(feature.id, { limitValue: e.target.value ? Math.max(0, Math.floor(Number(e.target.value))) : null })}
                           aria-label={tr("حد {0}", feature.name)}
                         />
-                        {feature.unit && <span className="text-xs text-muted-foreground">{feature.unit}</span>}
+                        {feature.unit && <span className="text-[13px] text-muted-foreground">{feature.unit}</span>}
                       </div>
                     ) : (
                       <span className="text-muted-foreground">—</span>

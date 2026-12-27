@@ -53,7 +53,7 @@ function policyMeta(type: PolicyType) {
         title: tr("سياسة الشحن والتوصيل"),
         hint: tr("المحافظات اللي بتوصلها، مدة التوصيل، وتكلفة الشحن."),
         icon: Truck,
-        tint: "bg-sky-500",
+        tint: "bg-primary",
       };
     case "privacy":
       return {

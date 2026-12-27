@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import { Send } from "lucide-react";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { prisma } from "@/lib/prisma";
 import DashboardSectionHeader from "@/app/(merchant)/_components/main/DashboardSectionHeader";
@@ -37,7 +36,6 @@ export default async function TelegramPage() {
   return (
     <div className="space-y-6" dir={tdir()}>
       <DashboardSectionHeader
-        icon={Send}
         title={tr("ربط تيليجرام")}
         description={tr("احصل على إشعارات فورية لكل طلب جديد مباشرة على تيليجرام")}
       />

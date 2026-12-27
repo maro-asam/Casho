@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, UserCircle } from "lucide-react";
 
+import { BackLink, LargeTitle } from "@/components/saas-page";
 import { GetCustomerProfileAction, GetCustomerInsightsAction } from "@/actions/crm/customers.actions";
 import { GetTagsAction } from "@/actions/crm/customer-tags.actions";
 import { GetCustomerTimelineAction } from "@/actions/crm/customer-timeline.actions";
@@ -76,37 +76,16 @@ export default async function CustomerProfilePage({
   return (
     <div className="space-y-6" dir={tdir()}>
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/dashboard/crm" className="hover:text-foreground transition-colors">
-          CRM
-        </Link>
-        <ArrowRight className="size-3.5 ltr:-scale-x-100" />
-        <Link href="/dashboard/crm/customers" className="hover:text-foreground transition-colors">
-          {tr("العملاء")}
-        </Link>
-        <ArrowRight className="size-3.5 ltr:-scale-x-100" />
-        <span className="text-foreground font-medium">
-          {profile.name ?? profile.phone}
-        </span>
-      </div>
-
-      {/* Page Header */}
-      <div className="flex items-center gap-3">
-        <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-          <UserCircle className="size-4.5" />
-        </div>
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight">
-              {profile.name ?? profile.phone}
-            </h1>
+      <LargeTitle
+        eyebrow={<BackLink href="/crm/customers">{tr("العملاء")}</BackLink>}
+        title={
+          <span className="flex flex-wrap items-center gap-3">
+            {profile.name ?? profile.phone}
             <CustomerStatusBadge status={profile.status} />
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {tr("عميل منذ {0}", new Date(profile.createdAt).toLocaleDateString(intlLocale(), { year: "numeric", month: "long" }))}
-          </p>
-        </div>
-      </div>
+          </span>
+        }
+        subtitle={tr("عميل منذ {0}", new Date(profile.createdAt).toLocaleDateString(intlLocale(), { year: "numeric", month: "long" }))}
+      />
 
       <CustomerProfileClient
         customer={profile}

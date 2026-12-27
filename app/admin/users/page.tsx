@@ -117,7 +117,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                 icon={SearchX}
                 title={tr("مفيش مستخدمين بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -128,7 +128,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
           ) : (
             <>
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("المستخدم")}</th>
@@ -146,9 +146,9 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                           <Link href={`${BASE_PATH}/${u.id}`} className="block truncate font-medium after:absolute after:inset-0">
                             {u.name ?? tr("بدون اسم")}
                           </Link>
-                          <p className="truncate text-xs text-muted-foreground" dir="ltr">
+                          <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
                             {u.email}
-                            {!u.emailVerified && <span className="ms-1 text-amber-600 dark:text-amber-400">{tr("• غير متأكد")}</span>}
+                            {!u.emailVerified && <span className="ms-1 text-(--sys-orange)">{tr("• غير متأكد")}</span>}
                           </p>
                         </td>
                         <td className="hidden py-3 text-muted-foreground lg:table-cell" dir="ltr">
@@ -163,7 +163,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                           ) : (
                             <span className="block truncate">
                               {u.stores[0].name}
-                              {u._count.stores > 1 && <span className="text-xs text-muted-foreground"> +{u._count.stores - 1}</span>}
+                              {u._count.stores > 1 && <span className="text-[13px] text-muted-foreground"> +{u._count.stores - 1}</span>}
                             </span>
                           )}
                         </td>
@@ -184,10 +184,10 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
                       </Link>
                       <StatusText tone={ROLE_META[u.role].tone}>{ROLE_META[u.role].label}</StatusText>
                     </div>
-                    <p className="truncate text-xs text-muted-foreground" dir="ltr">
+                    <p className="truncate text-[13px] text-muted-foreground" dir="ltr">
                       {u.email}
                     </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
+                    <p className="mt-1 text-[13px] text-muted-foreground">
                       {tr("{0} · سجّل {1}", u.stores[0]?.name ?? tr("من غير متجر"), fmtDate(u.createdAt))}
                     </p>
                   </li>

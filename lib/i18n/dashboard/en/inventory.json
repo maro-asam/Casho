@@ -212,5 +212,6 @@
   "وحدة في المخزون": "Units in stock",
   "يجب إضافة منتج واحد على الأقل": "Add at least one product",
   "يجب اختيار سبب التسوية": "Choose an adjustment reason",
-  "يمكنك إضافة فروع لتتبع المخزون في كل فرع بشكل مستقل": "Add branches to track stock separately at each one"
+  "يمكنك إضافة فروع لتتبع المخزون في كل فرع بشكل مستقل": "Add branches to track stock separately at each one",
+  "مورد": "suppliers"
 }

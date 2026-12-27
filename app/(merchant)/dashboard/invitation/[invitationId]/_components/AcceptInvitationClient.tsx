@@ -42,7 +42,7 @@ export default function AcceptInvitationClient({ invitationId }: Props) {
 
   if (declined) {
     return (
-      <p className="text-center text-sm text-muted-foreground">
+      <p className="text-center text-[15px] text-muted-foreground">
         {tr("تم رفض الدعوة. جاري التحويل...")}
       </p>
     );
@@ -51,7 +51,7 @@ export default function AcceptInvitationClient({ invitationId }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <Button
-        className="h-11 w-full rounded-xl"
+        className="h-11 w-full"
         onClick={handleAccept}
         disabled={isPending}
       >
@@ -59,7 +59,7 @@ export default function AcceptInvitationClient({ invitationId }: Props) {
       </Button>
       <Button
         variant="ghost"
-        className="w-full rounded-xl text-muted-foreground"
+        className="w-full text-muted-foreground"
         onClick={handleDecline}
         disabled={isPending}
       >

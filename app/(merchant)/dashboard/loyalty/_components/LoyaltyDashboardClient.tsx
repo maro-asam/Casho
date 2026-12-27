@@ -3,11 +3,11 @@
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { Gift, Settings, Users, Plus, Minus } from "lucide-react";
+import { Unavailable } from "@/components/saas-page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -68,19 +68,19 @@ export default function LoyaltyDashboardClient({
 
   return (
     <Tabs defaultValue="settings" dir={tdir()}>
-      <TabsList className="rounded-xl mb-4">
-        <TabsTrigger value="settings" className="rounded-lg gap-1.5">
+      <TabsList className="mb-4">
+        <TabsTrigger value="settings" className="gap-1.5">
           <Settings className="size-3.5" />
           {tr("الإعدادات")}
         </TabsTrigger>
-        <TabsTrigger value="customers" className="rounded-lg gap-1.5">
+        <TabsTrigger value="customers" className="gap-1.5">
           <Users className="size-3.5" />
           {tr("العملاء ({0})", customers.length)}
         </TabsTrigger>
       </TabsList>
 
       <TabsContent value="settings">
-        <Card className="rounded-xl">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Gift className="size-5 text-primary" />
@@ -98,7 +98,7 @@ export default function LoyaltyDashboardClient({
                   name="loyaltyEnabled"
                   defaultChecked={settings?.loyaltyEnabled ?? false}
                 />
-                <Label htmlFor="loyaltyEnabled" className="text-sm font-medium">
+                <Label htmlFor="loyaltyEnabled" className="text-[15px] font-medium">
                   {tr("تفعيل نظام النقاط")}
                 </Label>
               </div>
@@ -112,9 +112,9 @@ export default function LoyaltyDashboardClient({
                     min="0.1"
                     step="0.1"
                     defaultValue={settings?.loyaltyPointsPerEGP ?? 1}
-                    className="rounded-xl"
+                   
                   />
-                  <p className="text-xs text-muted-foreground">{tr("مثال: 1 = نقطة لكل جنيه")}</p>
+                  <p className="text-[13px] text-muted-foreground">{tr("مثال: 1 = نقطة لكل جنيه")}</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label>{tr("قيمة النقطة (مليم)")}</Label>
@@ -124,9 +124,9 @@ export default function LoyaltyDashboardClient({
                     min="1"
                     step="1"
                     defaultValue={settings?.loyaltyPointsValuePiasters ?? 1}
-                    className="rounded-xl"
+                   
                   />
-                  <p className="text-xs text-muted-foreground">{tr("1 نقطة = كم مليم خصم")}</p>
+                  <p className="text-[13px] text-muted-foreground">{tr("1 نقطة = كم مليم خصم")}</p>
                 </div>
                 <div className="space-y-1.5">
                   <Label>{tr("الحد الأدنى للاسترداد (نقطة)")}</Label>
@@ -136,13 +136,13 @@ export default function LoyaltyDashboardClient({
                     min="1"
                     step="1"
                     defaultValue={settings?.loyaltyMinRedemption ?? 100}
-                    className="rounded-xl"
+                   
                   />
-                  <p className="text-xs text-muted-foreground">{tr("أقل عدد نقاط يمكن استردادها")}</p>
+                  <p className="text-[13px] text-muted-foreground">{tr("أقل عدد نقاط يمكن استردادها")}</p>
                 </div>
               </div>
 
-              <Button type="submit" className="rounded-xl" disabled={isPending}>
+              <Button type="submit" disabled={isPending}>
                 {tr("حفظ الإعدادات")}
               </Button>
             </form>
@@ -151,16 +151,10 @@ export default function LoyaltyDashboardClient({
       </TabsContent>
 
       <TabsContent value="customers">
-        <Card className="rounded-xl">
-          <CardContent className="p-0">
+        <Card>
+          <CardContent className="-my-6 p-0">
             {customers.length === 0 ? (
-              <div className="flex flex-col items-center justify-center min-h-52 text-center p-6">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-muted">
-                  <Users className="size-6 text-muted-foreground" />
-                </div>
-                <p className="font-semibold">{tr("لا يوجد عملاء بعد")}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{tr("سيظهر هنا العملاء الذين لديهم نقاط بعد أول طلب")}</p>
-              </div>
+              <Unavailable icon={Users} title={tr("لا يوجد عملاء بعد")} description={tr("سيظهر هنا العملاء الذين لديهم نقاط بعد أول طلب")} className="py-10" />
             ) : (
               <Table>
                 <TableHeader>
@@ -177,19 +171,16 @@ export default function LoyaltyDashboardClient({
                     <>
                       <TableRow key={customer.id}>
                         <TableCell className="font-medium">{customer.name || "—"}</TableCell>
-                        <TableCell className="text-muted-foreground font-mono text-sm">{customer.phone}</TableCell>
+                        <TableCell className="text-muted-foreground font-mono text-[15px]">{customer.phone}</TableCell>
                         <TableCell>{customer._count.orders}</TableCell>
                         <TableCell>
-                          <Badge className="gap-1 rounded-lg bg-amber-500">
-                            <Gift className="size-3" />
-                            {customer.points.toLocaleString("ar")}
-                          </Badge>
+                          <span className="font-semibold tabular-nums">{customer.points.toLocaleString("ar")}</span>
                         </TableCell>
                         <TableCell>
                           <Button
                             variant="outline"
                             size="sm"
-                            className="rounded-xl text-xs"
+                            className="text-[13px]"
                             onClick={() => setAdjustingId(adjustingId === customer.id ? null : customer.id)}
                           >
                             {tr("تعديل")}
@@ -206,18 +197,18 @@ export default function LoyaltyDashboardClient({
                                 placeholder={tr("عدد النقاط")}
                                 value={adjustPoints || ""}
                                 onChange={(e) => setAdjustPoints(Number(e.target.value))}
-                                className="w-32 rounded-xl"
+                                className="w-32"
                               />
                               <Input
                                 placeholder={tr("السبب (اختياري)")}
                                 value={adjustDesc}
                                 onChange={(e) => setAdjustDesc(e.target.value)}
-                                className="w-48 rounded-xl"
+                                className="w-48"
                               />
-                              <Button size="sm" className="rounded-xl gap-1 bg-emerald-500" onClick={() => handleAdjust(customer.id, 1)} disabled={isPending}>
+                              <Button size="sm" className="gap-1" onClick={() => handleAdjust(customer.id, 1)} disabled={isPending}>
                                 <Plus className="size-3.5" />{" "}{tr("إضافة")}
                               </Button>
-                              <Button size="sm" variant="destructive" className="rounded-xl gap-1" onClick={() => handleAdjust(customer.id, -1)} disabled={isPending}>
+                              <Button size="sm" variant="destructive" className="gap-1" onClick={() => handleAdjust(customer.id, -1)} disabled={isPending}>
                                 <Minus className="size-3.5" />{" "}{tr("خصم")}
                               </Button>
                             </div>

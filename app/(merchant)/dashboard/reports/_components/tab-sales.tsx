@@ -125,7 +125,7 @@ function Heatmap({ heatmap }: { heatmap: number[][] }) {
             ))}
             <div className="flex items-center gap-1 pt-1">
               <span className="w-16 shrink-0" />
-              <div className="grid flex-1 grid-cols-24 gap-0.5 text-[10px] text-muted-foreground">
+              <div className="grid flex-1 grid-cols-24 gap-0.5 text-[12px] text-muted-foreground">
                 {Array.from({ length: 24 }, (_, h) => (
                   <span key={h} className="text-center">
                     {h % 3 === 0 ? hourLabel(h) : ""}

@@ -34,7 +34,7 @@ export function StatusControls({ applicationId, next }: { applicationId: string;
     setMessage("");
   });
 
-  if (next.length === 0) return <p className="text-sm text-muted-foreground">{tr("مفيش انتقالات متاحة من الحالة دي.")}</p>;
+  if (next.length === 0) return <p className="text-[15px] text-muted-foreground">{tr("مفيش انتقالات متاحة من الحالة دي.")}</p>;
   const needsMessage = target === "INFO_REQUESTED";
 
   return (
@@ -98,7 +98,7 @@ export function EvaluationForm({ applicationId, initial }: { applicationId: stri
     >
       {RUBRIC.map((c) => (
         <div key={c.key} className="grid grid-cols-[1fr_auto] items-center gap-3">
-          <Label htmlFor={`score-${c.key}`} className="text-sm font-normal leading-snug">
+          <Label htmlFor={`score-${c.key}`} className="text-[15px] font-normal leading-snug">
             {bilingual(c)}
           </Label>
           <div className="flex items-center gap-1.5">
@@ -113,17 +113,17 @@ export function EvaluationForm({ applicationId, initial }: { applicationId: stri
               className="h-9 w-16 text-center tabular-nums"
               aria-invalid={errors[c.key] ? true : undefined}
             />
-            <span className="w-8 text-xs text-muted-foreground tabular-nums">/ {c.max}</span>
+            <span className="w-8 text-[13px] text-muted-foreground tabular-nums">/ {c.max}</span>
           </div>
           {errors[c.key] && <FieldError message={errors[c.key]} />}
         </div>
       ))}
-      <div className="flex items-center justify-between border-t border-border pt-3 text-sm">
+      <div className="flex items-center justify-between border-t border-border pt-3 text-[15px]">
         <span className="text-muted-foreground">{tr("الإجمالي")}</span>
         <span className="text-lg font-bold tabular-nums">{total} / 100</span>
       </div>
       <Textarea placeholder={tr("ملاحظات التقييم (داخلية)")} aria-label={tr("ملاحظات التقييم")} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} />
-      <p className="text-xs text-muted-foreground">{tr("التقييم أداة مساعدة للفريق، مش قرار تلقائي. التاجر مش بيشوفه.")}</p>
+      <p className="text-[13px] text-muted-foreground">{tr("التقييم أداة مساعدة للفريق، مش قرار تلقائي. التاجر مش بيشوفه.")}</p>
       <Button type="submit" size="sm" disabled={pending} className="w-full">
         {pending && <Loader2 className="size-4 animate-spin" />}
         {initial ? tr("حدّث تقييمك") : tr("سجّل تقييمك")}

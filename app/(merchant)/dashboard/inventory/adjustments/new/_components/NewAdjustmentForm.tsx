@@ -127,7 +127,7 @@ export function NewAdjustmentForm({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Header fields */}
-      <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <div className="apple-card p-5">
         <h2 className="mb-4 font-semibold">{tr("بيانات التسوية")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
@@ -198,8 +198,8 @@ export function NewAdjustmentForm({
       </div>
 
       {/* Product rows */}
-      <div className="rounded-xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border px-5 py-4">
+      <div className="apple-card">
+        <div className="px-5 pt-5 pb-3">
           <h2 className="font-semibold">{tr("المنتجات")}</h2>
           <div className="relative mt-3">
             <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -211,18 +211,18 @@ export function NewAdjustmentForm({
             />
           </div>
           {search && (
-            <div className="mt-1 max-h-48 overflow-y-auto rounded-lg border border-border bg-background shadow-lg">
+            <div className="mt-2 max-h-56 overflow-y-auto rounded-[14px] bg-popover shadow-[0_10px_40px_rgba(0,0,0,0.14),0_0_0_0.5px_var(--border)]">
               {filtered.slice(0, 10).map((p) => (
                 <button
                   key={p.id}
                   type="button"
-                  className="flex w-full items-center gap-3 px-3 py-2 text-start text-sm hover:bg-accent"
+                  className="flex w-full items-center gap-3 px-3 py-2 text-start text-[15px] hover:bg-accent"
                   onClick={() => addProduct(p)}
                 >
-                  <img src={p.image} className="size-8 rounded object-cover" alt={p.name} />
+                  <img src={p.image} className="size-8 rounded-[8px] object-cover" alt={p.name} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{p.name}</p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       {tr("مخزون: {0} {1}", p.stock, p.sku && `· ${p.sku}`)}
                     </p>
                   </div>
@@ -230,19 +230,19 @@ export function NewAdjustmentForm({
                 </button>
               ))}
               {filtered.length === 0 && (
-                <p className="px-3 py-2 text-sm text-muted-foreground">{tr("لا توجد نتائج")}</p>
+                <p className="px-3 py-2 text-[15px] text-muted-foreground">{tr("لا توجد نتائج")}</p>
               )}
             </div>
           )}
         </div>
 
         {rows.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-muted-foreground">
+          <p className="px-5 py-8 text-center text-[15px] text-muted-foreground">
             {tr("ابحث عن منتج وأضفه للتسوية")}
           </p>
         ) : (
-          <div className="divide-y divide-border">
-            <div className="grid grid-cols-[1fr_100px_100px_100px_40px] items-center gap-3 border-b border-border bg-muted/30 px-5 py-2 text-xs font-semibold uppercase text-muted-foreground">
+          <div className="divide-y divide-border overflow-x-auto">
+            <div className="grid min-w-[560px] grid-cols-[1fr_100px_100px_100px_40px] items-center gap-3 border-b border-border px-5 py-2 text-[13px] text-muted-foreground font-medium">
               <span>{tr("المنتج")}</span>
               <span className="text-center">{tr("المخزون الحالي")}</span>
               <span className="text-center">{tr("الكمية الجديدة")}</span>
@@ -254,13 +254,13 @@ export function NewAdjustmentForm({
               return (
                 <div
                   key={row.productId}
-                  className="grid grid-cols-[1fr_100px_100px_100px_40px] items-center gap-3 px-5 py-3"
+                  className="grid min-w-[560px] grid-cols-[1fr_100px_100px_100px_40px] items-center gap-3 px-5 py-3"
                 >
                   <div className="flex items-center gap-2.5">
-                    <img src={row.image} alt={row.name} className="size-9 rounded-md object-cover" />
-                    <span className="truncate text-sm font-medium">{row.name}</span>
+                    <img src={row.image} alt={row.name} className="size-9 rounded-[8px] object-cover" />
+                    <span className="truncate text-[15px] font-medium">{row.name}</span>
                   </div>
-                  <p className="text-center text-sm tabular-nums text-muted-foreground">
+                  <p className="text-center text-[15px] tabular-nums text-muted-foreground">
                     {row.currentStock}
                   </p>
                   <Input
@@ -271,7 +271,7 @@ export function NewAdjustmentForm({
                     onChange={(e) => updateQuantity(row.productId, parseInt(e.target.value) || 0)}
                   />
                   <p
-                    className={`text-center text-sm font-semibold tabular-nums ${diff > 0 ? "text-emerald-600" : diff < 0 ? "text-red-500" : "text-muted-foreground"}`}
+                    className={`text-center text-[15px] font-semibold tabular-nums ${diff > 0 ? "text-(--sys-green)" : diff < 0 ? "text-(--sys-red)" : "text-muted-foreground"}`}
                   >
                     {diff > 0 ? "+" : ""}
                     {diff}

@@ -40,7 +40,7 @@ export function TopupReview({ id, amountLabel, storeName }: { id: string; amount
 
   return (
     <div className="relative z-10 flex items-center justify-end gap-1.5">
-      <Button size="sm" onClick={() => setDialog("approve")} className="h-8 bg-emerald-600 text-white hover:bg-emerald-700">
+      <Button size="sm" onClick={() => setDialog("approve")} className="h-8 bg-(--sys-green) text-white hover:bg-(--sys-green)/85">
         <Check className="size-3.5" />
         {tr("اعتماد")}
       </Button>
@@ -63,7 +63,7 @@ export function TopupReview({ id, amountLabel, storeName }: { id: string; amount
                 <Button variant="outline" onClick={() => setDialog(null)} disabled={pending}>
                   {tr("رجوع")}
                 </Button>
-                <Button onClick={() => run(() => approveTopupRequestAction(id))} disabled={pending} className="bg-emerald-600 text-white hover:bg-emerald-700">
+                <Button onClick={() => run(() => approveTopupRequestAction(id))} disabled={pending} className="bg-(--sys-green) text-white hover:bg-(--sys-green)/85">
                   {pending && <Loader2 className="size-4 animate-spin" />}
                   {tr("اعتمد وأضف الرصيد")}
                 </Button>
@@ -78,7 +78,7 @@ export function TopupReview({ id, amountLabel, storeName }: { id: string; amount
               <div className="space-y-2">
                 <div className="flex flex-wrap gap-1.5">
                   {REASONS.map((r) => (
-                    <Button key={r} type="button" size="sm" variant={reason === r ? "default" : "outline"} className="h-7 text-xs" onClick={() => setReason(r)}>
+                    <Button key={r} type="button" size="sm" variant={reason === r ? "default" : "outline"} className="h-7 text-[13px]" onClick={() => setReason(r)}>
                       {tr(r)}
                     </Button>
                   ))}

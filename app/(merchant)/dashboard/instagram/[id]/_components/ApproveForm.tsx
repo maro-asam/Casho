@@ -103,53 +103,51 @@ export function ApproveForm({ order, storeProducts }: Props) {
   return (
     <div className="space-y-5">
       {/* Customer Info */}
-      <Card className="border-border shadow-sm">
+      <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold">{tr("بيانات العميل")}</CardTitle>
+          <CardTitle className="text-[15px] font-semibold">{tr("بيانات العميل")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="space-y-1.5">
-            <Label className="text-xs">{tr("الاسم *")}</Label>
+            <Label className="text-[13px]">{tr("الاسم *")}</Label>
             <Input
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder={tr("اسم العميل")}
-              className="rounded-xl"
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">{tr("رقم الهاتف *")}</Label>
+            <Label className="text-[13px]">{tr("رقم الهاتف *")}</Label>
             <Input
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder="01xxxxxxxxx"
               dir="ltr"
-              className="rounded-xl text-right"
+              className="text-end"
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">{tr("العنوان *")}</Label>
+            <Label className="text-[13px]">{tr("العنوان *")}</Label>
             <Input
               value={customerAddress}
               onChange={(e) => setCustomerAddress(e.target.value)}
               placeholder={tr("المدينة، الحي، الشارع")}
-              className="rounded-xl"
             />
           </div>
         </CardContent>
       </Card>
 
       {/* Products */}
-      <Card className="border-border shadow-sm">
+      <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-semibold">{tr("المنتجات")}</CardTitle>
+          <CardTitle className="text-[15px] font-semibold">{tr("المنتجات")}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {items.map((item, index) => (
-            <div key={item.suggestedItemId} className="rounded-xl border border-border/50 p-3">
+            <div key={item.suggestedItemId} className="rounded-[14px] bg-(--fill-3) p-3.5">
               <div className="mb-2 flex items-center gap-2">
                 <Package className="size-3.5 shrink-0 text-muted-foreground" />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   {tr("اقترح الذكاء الاصطناعي:")}{" "}
                   <span className="font-medium text-foreground">
                     {item.aiProductName}
@@ -160,9 +158,9 @@ export function ApproveForm({ order, storeProducts }: Props) {
 
               <div className="grid gap-2 sm:grid-cols-3">
                 <div className="sm:col-span-1">
-                  <Label className="mb-1 text-xs">{tr("المنتج *")}</Label>
+                  <Label className="mb-1 text-[13px]">{tr("المنتج *")}</Label>
                   <select
-                    className="h-9 w-full rounded-xl border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="h-11 w-full rounded-[12px] bg-card px-3 text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     value={item.matchedProductId}
                     onChange={(e) => handleProductChange(index, e.target.value)}
                   >
@@ -176,7 +174,7 @@ export function ApproveForm({ order, storeProducts }: Props) {
                 </div>
 
                 <div>
-                  <Label className="mb-1 text-xs">{tr("الكمية")}</Label>
+                  <Label className="mb-1 text-[13px]">{tr("الكمية")}</Label>
                   <Input
                     type="number"
                     min={1}
@@ -184,12 +182,11 @@ export function ApproveForm({ order, storeProducts }: Props) {
                     onChange={(e) =>
                       updateItem(index, { quantity: Math.max(1, parseInt(e.target.value) || 1) })
                     }
-                    className="rounded-xl"
                   />
                 </div>
 
                 <div>
-                  <Label className="mb-1 text-xs">{tr("السعر (جنيه)")}</Label>
+                  <Label className="mb-1 text-[13px]">{tr("السعر (جنيه)")}</Label>
                   <Input
                     type="number"
                     min={0}
@@ -199,7 +196,6 @@ export function ApproveForm({ order, storeProducts }: Props) {
                         unitPrice: Math.round((parseFloat(e.target.value) || 0) * 100),
                       })
                     }
-                    className="rounded-xl"
                   />
                 </div>
               </div>
@@ -209,14 +205,14 @@ export function ApproveForm({ order, storeProducts }: Props) {
       </Card>
 
       {/* Order Summary */}
-      <div className="flex items-center justify-between rounded-xl border border-border/50 bg-muted/30 px-4 py-3">
-        <p className="text-sm font-medium">{tr("الإجمالي")}</p>
+      <div className="flex items-center justify-between rounded-[12px] bg-muted/30 px-4 py-3">
+        <p className="text-[15px] font-medium">{tr("الإجمالي")}</p>
         <p className="text-lg font-bold">{formatPrice(subtotal)}</p>
       </div>
 
       {/* Approve Button */}
       <Button
-        className="w-full rounded-xl"
+        className="w-full"
         size="lg"
         onClick={handleApprove}
         disabled={isPending || !isValid}
@@ -235,7 +231,7 @@ export function ApproveForm({ order, storeProducts }: Props) {
       </Button>
 
       {!isValid && (
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-center text-[13px] text-muted-foreground">
           {tr("أكمل جميع البيانات المطلوبة (*) لتتمكن من الاعتماد")}
         </p>
       )}

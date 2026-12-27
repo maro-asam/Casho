@@ -39,9 +39,9 @@ export default async function SharksStoriesPage() {
                 <Link href={`/admin/sharks/stories/${s.id}`} className="font-semibold after:absolute after:inset-0 hover:underline">
                   {s.businessName}
                 </Link>
-                <p className="truncate text-sm text-muted-foreground">{s.title}</p>
+                <p className="truncate text-[15px] text-muted-foreground">{s.title}</p>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted-foreground">
                 <span>{hasValidConsent(s) ? tr("موافقة مسجلة") : s.consentRevokedAt ? tr("الموافقة اتسحبت") : tr("مفيش موافقة")}</span>
                 {s.videoUrl && (
                   <span className="inline-flex items-center gap-1">

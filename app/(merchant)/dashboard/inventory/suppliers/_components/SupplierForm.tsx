@@ -51,7 +51,7 @@ export function SupplierForm({ supplier }: { supplier?: Supplier }) {
   }
 
   return (
-    <div className="mx-auto max-w-xl rounded-xl border border-border bg-card p-6 shadow-sm">
+    <div className="mx-auto max-w-xl apple-card p-6">
       <div className="space-y-4">
         <div className="space-y-1.5">
           <Label>{tr("الاسم *")}</Label>

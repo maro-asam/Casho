@@ -126,7 +126,7 @@ export function DangerDelete({
                 <DialogDescription>{tr("الحاجات دي هتتمسح ومينفعش ترجع:")}</DialogDescription>
               </DialogHeader>
               {forcing && (
-                <div className="space-y-1.5 rounded-[12px] border border-destructive/30 bg-destructive/10 p-3 text-sm leading-6">
+                <div className="space-y-1.5 rounded-[12px] border border-destructive/30 bg-destructive/10 p-3 text-[15px] leading-6">
                   <p className="flex items-center gap-1.5 font-semibold text-destructive">
                     <AlertTriangle className="size-4 shrink-0" />
                     {tr("السجل المالي هيتمسح كمان")}
@@ -138,7 +138,7 @@ export function DangerDelete({
                   </ul>
                 </div>
               )}
-              <ul className="list-disc space-y-1 ps-5 text-sm leading-6">
+              <ul className="list-disc space-y-1 ps-5 text-[15px] leading-6">
                 {consequences.map((c) => (
                   <li key={c}>{c}</li>
                 ))}

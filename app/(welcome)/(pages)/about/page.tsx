@@ -51,72 +51,72 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16" dir="rtl">
       <header className="max-w-2xl">
-        <p className="text-sm font-medium text-primary">عن كاشو</p>
-        <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">بنساعد التاجر المصري يبيع أونلاين بشكل أبسط</h1>
-        <p className="mt-4 leading-8 text-muted-foreground">
+        <p className="text-[15px] font-medium text-(--al-link)">عن كاشو</p>
+        <h1 className="al-page-title">بنساعد التاجر المصري يبيع أونلاين بشكل أبسط</h1>
+        <p className="mt-4 leading-8 text-(--al-muted)">
           كاشو منصة تجارة إلكترونية مصرية. معظم التجار عندنا بدأوا بالبيع على الشات — رسايل كتير، طلبات بتضيع، وحسابات على ورقة.
           عملنا كاشو عشان أي تاجر يقدر يعمل متجر أونلاين حقيقي، يستقبل طلباته منظمة، ويدير مخزونه وعملاءه ومبيعاته من مكان واحد.
         </p>
       </header>
 
       <section aria-labelledby="what-title" className="mt-14">
-        <h2 id="what-title" className="text-xl font-semibold">
+        <h2 id="what-title" className="al-page-h2">
           كاشو بيقدّم إيه
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {PILLARS.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-2xl border border-border bg-card p-5">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div key={title} className="al-tile p-5">
+              <span className="grid size-10 place-items-center rounded-(--al-r-sm) bg-(--al-well) text-(--al-link)">
                 <Icon className="size-5" />
               </span>
               <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">{body}</p>
+              <p className="mt-2 text-[15px] leading-7 text-(--al-muted)">{body}</p>
             </div>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="principles-title" className="mt-14">
-        <h2 id="principles-title" className="text-xl font-semibold">
+        <h2 id="principles-title" className="al-page-h2">
           اللي بنمشي عليه
         </h2>
         <dl className="mt-6 grid gap-4 sm:grid-cols-3">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="rounded-2xl bg-muted/50 p-5">
+            <div key={p.title} className="al-tile p-5">
               <dt className="font-semibold">{p.title}</dt>
-              <dd className="mt-2 text-sm leading-7 text-muted-foreground">{p.body}</dd>
+              <dd className="mt-2 text-[15px] leading-7 text-(--al-muted)">{p.body}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section aria-labelledby="company-title" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-6">
-        <h2 id="company-title" className="text-xl font-semibold">
+      <section aria-labelledby="company-title" className="mt-14 al-tile p-5 sm:p-6">
+        <h2 id="company-title" className="al-page-h2">
           الشركة
         </h2>
-        <dl className="mt-4 divide-y divide-border text-sm">
+        <dl className="mt-4 divide-y divide-(--al-hair) text-[15px]">
           <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between">
-            <dt className="text-muted-foreground">الموقع</dt>
+            <dt className="text-(--al-muted)">الموقع</dt>
             <dd className="font-medium" dir="ltr">
               casho.store
             </dd>
           </div>
           <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between">
-            <dt className="text-muted-foreground">العنوان</dt>
+            <dt className="text-(--al-muted)">العنوان</dt>
             <dd className="font-medium">58 شارع الحجاز، برج أمون، مصر الجديدة، القاهرة</dd>
           </div>
           <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between">
-            <dt className="text-muted-foreground">البريد الإلكتروني</dt>
+            <dt className="text-(--al-muted)">البريد الإلكتروني</dt>
             <dd>
-              <a href="mailto:cashostore0@gmail.com" className="font-medium text-primary underline-offset-4 hover:underline" dir="ltr">
+              <a href="mailto:cashostore0@gmail.com" className="font-medium text-(--al-link) underline-offset-4 hover:underline" dir="ltr">
                 cashostore0@gmail.com
               </a>
             </dd>
           </div>
           <div className="flex flex-col gap-1 py-3 sm:flex-row sm:justify-between">
-            <dt className="text-muted-foreground">الموبايل</dt>
+            <dt className="text-(--al-muted)">الموبايل</dt>
             <dd>
-              <a href="tel:+201014344053" className="font-medium text-primary underline-offset-4 hover:underline" dir="ltr">
+              <a href="tel:+201014344053" className="font-medium text-(--al-link) underline-offset-4 hover:underline" dir="ltr">
                 01014344053
               </a>
             </dd>
@@ -124,22 +124,22 @@ export default function AboutPage() {
         </dl>
       </section>
 
-      <section className="mt-14 flex flex-col items-start gap-4 rounded-2xl bg-primary/5 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mt-14 flex flex-col items-start gap-4 al-tile p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-semibold">جاهز تبدأ متجرك؟</h2>
-          <p className="mt-1 text-sm text-muted-foreground">افتح متجرك النهارده، ولو عندك أي سؤال إحنا موجودين.</p>
+          <h2 className="al-page-h2">جاهز تبدأ متجرك؟</h2>
+          <p className="mt-1 text-[15px] text-(--al-muted)">افتح متجرك النهارده، ولو عندك أي سؤال إحنا موجودين.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/register"
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            className="al-btn al-btn-filled"
           >
             ابدأ دلوقتي
             <ArrowLeft className="size-4" />
           </Link>
           <Link
             href="/contact-us"
-            className="inline-flex h-10 items-center rounded-xl border border-border px-5 text-sm font-medium transition-colors hover:bg-muted"
+            className="al-btn al-btn-gray"
           >
             تواصل معانا
           </Link>

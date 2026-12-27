@@ -46,13 +46,13 @@ export function BlogPagination({ currentPage, totalPages, searchParams }: Props)
       {hasPrev ? (
         <Link
           href={buildHref(currentPage - 1, searchParams)}
-          className="flex h-10 items-center gap-1.5 rounded-xl border bg-card px-4 text-sm font-medium text-muted-foreground transition hover:border-primary hover:text-primary"
+          className="al-chip inline-flex items-center gap-1.5"
         >
           <ChevronRight className="size-4" />
           السابق
         </Link>
       ) : (
-        <span className="flex h-10 items-center gap-1.5 rounded-xl border bg-muted/40 px-4 text-sm font-medium text-muted-foreground/40 cursor-not-allowed select-none">
+        <span className="al-chip pointer-events-none inline-flex items-center gap-1.5 opacity-40">
           <ChevronRight className="size-4" />
           السابق
         </span>
@@ -64,7 +64,7 @@ export function BlogPagination({ currentPage, totalPages, searchParams }: Props)
           p === "…" ? (
             <span
               key={`ellipsis-${i}`}
-              className="flex h-10 w-10 items-center justify-center text-sm text-muted-foreground select-none"
+              className="flex size-9 items-center justify-center text-[15px] text-(--al-muted) select-none"
             >
               …
             </span>
@@ -72,11 +72,8 @@ export function BlogPagination({ currentPage, totalPages, searchParams }: Props)
             <Link
               key={p}
               href={buildHref(p, searchParams)}
-              className={`flex h-10 w-10 items-center justify-center rounded-xl text-sm font-medium transition ${
-                p === currentPage
-                  ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
-                  : "border bg-card text-muted-foreground hover:border-primary hover:text-primary"
-              }`}
+              aria-current={p === currentPage ? "page" : undefined}
+              className={`grid size-9 place-items-center rounded-full text-[15px] ${p === currentPage ? "bg-(--al-text) font-semibold text-(--al-bg)" : "hover:bg-(--al-tile)"}`}
             >
               {p}
             </Link>
@@ -88,13 +85,13 @@ export function BlogPagination({ currentPage, totalPages, searchParams }: Props)
       {hasNext ? (
         <Link
           href={buildHref(currentPage + 1, searchParams)}
-          className="flex h-10 items-center gap-1.5 rounded-xl border bg-card px-4 text-sm font-medium text-muted-foreground transition hover:border-primary hover:text-primary"
+          className="al-chip inline-flex items-center gap-1.5"
         >
           التالي
           <ChevronLeft className="size-4" />
         </Link>
       ) : (
-        <span className="flex h-10 items-center gap-1.5 rounded-xl border bg-muted/40 px-4 text-sm font-medium text-muted-foreground/40 cursor-not-allowed select-none">
+        <span className="al-chip pointer-events-none inline-flex items-center gap-1.5 opacity-40">
           التالي
           <ChevronLeft className="size-4" />
         </span>

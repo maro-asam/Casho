@@ -131,7 +131,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                 title={status === "PENDING" && !q && !method ? tr("مفيش طلبات مستنية") : tr("مفيش طلبات بالفلاتر دي")}
                 description={status === "PENDING" && !q && !method ? tr("كل طلبات الشحن اتراجعت.") : undefined}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("كل الطلبات")}
                   </Link>
                 }
@@ -142,7 +142,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
           ) : (
             <>
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("المتجر")}</th>
@@ -160,17 +160,17 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                           <Link href={`/admin/stores/${r.store.slug}`} className="font-medium hover:underline">
                             {r.store.name}
                           </Link>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-[13px] text-muted-foreground">
                             {tr("رصيده")} {fmtMoney(r.store.balance)} · <span title={fmtDateTime(r.createdAt)}>{fmtRelative(r.createdAt, now)}</span>
                           </p>
                         </td>
                         <td className="py-3">{TOPUP_METHOD_LABELS[r.method]}</td>
                         <td className="hidden max-w-56 py-3 lg:table-cell">
-                          <p className="truncate font-mono text-xs" dir="ltr">
+                          <p className="truncate font-mono text-[13px]" dir="ltr">
                             {r.transferRef || "—"}
                           </p>
                           {r.note && (
-                            <p className="truncate text-xs text-muted-foreground" title={r.note}>
+                            <p className="truncate text-[13px] text-muted-foreground" title={r.note}>
                               {r.note}
                             </p>
                           )}
@@ -178,7 +178,7 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                         <td className="py-3 text-end font-semibold tabular-nums">{fmtMoney(r.amount)}</td>
                         <td className="py-3">
                           <StatusText tone={TOPUP_STATUS_META[r.status].tone}>{TOPUP_STATUS_META[r.status].label}</StatusText>
-                          {r.status !== "PENDING" && <p className="mt-1 text-xs text-muted-foreground">{fmtRelative(r.updatedAt, now)}</p>}
+                          {r.status !== "PENDING" && <p className="mt-1 text-[13px] text-muted-foreground">{fmtRelative(r.updatedAt, now)}</p>}
                         </td>
                         <td className="py-3 pe-4">
                           <div className="flex items-center justify-end gap-1.5">
@@ -208,19 +208,19 @@ export default async function AdminTopupRequestsPage({ searchParams }: { searchP
                       </Link>
                       <span className="shrink-0 font-semibold tabular-nums">{fmtMoney(r.amount)}</span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
                       <StatusText tone={TOPUP_STATUS_META[r.status].tone}>{TOPUP_STATUS_META[r.status].label}</StatusText>
                       <span>{TOPUP_METHOD_LABELS[r.method]}</span>
                       <span>· {fmtRelative(r.createdAt, now)}</span>
                     </div>
                     {r.transferRef && (
-                      <p className="font-mono text-xs" dir="ltr">
+                      <p className="font-mono text-[13px]" dir="ltr">
                         {r.transferRef}
                       </p>
                     )}
                     <div className="flex items-center justify-between gap-2">
                       {r.receiptImage ? (
-                        <a href={r.receiptImage} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">
+                        <a href={r.receiptImage} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[13px] text-primary hover:underline">
                           <ImageIcon className="size-3.5" />
                           {tr("الإيصال")}
                         </a>

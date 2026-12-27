@@ -18,7 +18,7 @@ type SelectFilterProps = {
   className?: string;
 };
 
-/** Secondary filter kept in the URL. Use FilterTabs for the main segmentation. */
+/** Secondary filter kept in the URL. Use Segmented for the main segmentation. */
 export function SelectFilter({ param, allLabel, options, label, className }: SelectFilterProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -37,7 +37,7 @@ export function SelectFilter({ param, allLabel, options, label, className }: Sel
 
   return (
     <Select value={current} onValueChange={onChange} dir={tdir()} disabled={pending}>
-      <SelectTrigger aria-label={label} className={cn("h-9 w-full rounded-lg sm:w-44", className)}>
+      <SelectTrigger aria-label={label} className={cn("apple-filter w-full sm:w-44", className)}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

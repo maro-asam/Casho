@@ -131,7 +131,7 @@ export default async function JourneysPage({ searchParams }: { searchParams: Pro
                     <Link href={`/admin/analytics/journeys/${r.id}${filterParams(f)}`} className="font-medium text-primary">
                       {fmtDateTime(r.startedAt)}
                     </Link>
-                    {r.converted && <span className="ms-1.5 text-[11px] text-(--sys-green)">{tr("● حوّل")}</span>}
+                    {r.converted && <span className="ms-1.5 text-[12px] text-(--sys-green)">{tr("● حوّل")}</span>}
                     {r.storeName && <span className="block text-[12px] text-muted-foreground">{r.storeName}</span>}
                   </td>
                   <td className="max-w-48 truncate" dir="auto">

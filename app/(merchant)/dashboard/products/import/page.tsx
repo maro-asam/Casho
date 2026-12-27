@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ShoppingBag, ShoppingBasket } from "lucide-react";
-import { LargeTitle } from "@/components/saas-page";
+import { ChevronLeft, ShoppingBag, ShoppingBasket } from "lucide-react";
+import { BackLink, LargeTitle } from "@/components/saas-page";
 import ImportProductsForm from "../_components/ImportProductsForm";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -23,13 +23,7 @@ export default async function ImportProductsPage() {
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/products"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("المنتجات")}
-          </Link>
+          <BackLink href="/products">{tr("المنتجات")}</BackLink>
         }
         title={tr("استيراد منتجات")}
         subtitle={tr("ارفع ملف CSV أو Excel لإضافة منتجات بالجملة دفعة واحدة")}

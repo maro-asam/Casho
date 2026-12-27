@@ -5,27 +5,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { BannerLinkType } from "@prisma/client";
-import {
-  CalendarClock,
-  ChevronRight,
-  ExternalLink,
-  FileText,
-  ImageIcon,
-  ImageOff,
-  LayoutGrid,
-  Link2,
-  Loader2,
-  MessageCircle,
-  Package,
-  RefreshCw,
-  Search,
-  ShoppingBag,
-  Smartphone,
-  Star,
-  ImagePlus,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { CalendarClock, ExternalLink, FileText, ImageIcon, ImageOff, LayoutGrid, Link2, Loader2, MessageCircle, Package, RefreshCw, Search, ShoppingBag, Smartphone, Star, ImagePlus, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -34,7 +14,7 @@ import {
   type BannerField,
   type BannerProductOption,
 } from "@/actions/admin/banner.actions";
-import { Card, LargeTitle, SegmentedButtons, appleButton } from "@/components/saas-page";
+import { appleButton, BackLink, Card, LargeTitle, SegmentedButtons } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -203,13 +183,7 @@ export function BannerForm({
     <form onSubmit={submit} className="apple-form min-w-0 space-y-6">
       <LargeTitle
         eyebrow={
-          <Link
-            href="/banners"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("البانرز")}
-          </Link>
+          <BackLink href="/banners">{tr("البانرز")}</BackLink>
         }
         title={<span className="line-clamp-2 break-words">{title.trim() || (isEdit ? tr("تعديل البانر") : tr("بانر جديد"))}</span>}
         subtitle={tr("البانرز بتظهر أعلى الصفحة الرئيسية لمتجرك — اختار الصورة والكلام والمكان اللي العميل يروحله.")}

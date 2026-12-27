@@ -134,7 +134,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                 icon={SearchX}
                 title={tr("مفيش طلبات بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -145,7 +145,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
           ) : (
             <>
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full text-sm">
+                <table className="w-full text-[15px]">
                   <thead>
                     <tr className={theadRow}>
                       <th className={cn(th, "ps-4")}>{tr("الطلب")}</th>
@@ -161,7 +161,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                       <tr key={o.id} className="transition-colors hover:bg-muted/40">
                         <td className="py-3 ps-4">
                           <p className="font-medium">{o.fullName}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="text-[13px] text-muted-foreground">
                             <span className="font-mono" dir="ltr">
                               #{o.id.slice(0, 8)}
                             </span>{" "}
@@ -178,7 +178,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                           <StatusText tone={ORDER_STATUS_META[o.status].tone}>{ORDER_STATUS_META[o.status].label}</StatusText>
                         </td>
                         <td className="py-3 text-end font-medium tabular-nums">{fmtMoney(o.total)}</td>
-                        <td className="hidden py-3 pe-4 text-end text-xs text-muted-foreground xl:table-cell" title={fmtDateTime(o.createdAt)}>
+                        <td className="hidden py-3 pe-4 text-end text-[13px] text-muted-foreground xl:table-cell" title={fmtDateTime(o.createdAt)}>
                           {fmtRelative(o.createdAt, now)}
                         </td>
                       </tr>
@@ -194,13 +194,13 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
                       <p className="min-w-0 truncate font-medium">{o.fullName}</p>
                       <span className="shrink-0 font-medium tabular-nums">{fmtMoney(o.total)}</span>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       <Link href={`/admin/stores/${o.store.slug}`} className="hover:underline">
                         {o.store.name}
                       </Link>{" "}
                       · {fmtRelative(o.createdAt, now)}
                     </p>
-                    <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                    <div className="mt-2 flex items-center gap-2 text-[13px] text-muted-foreground">
                       <StatusText tone={ORDER_STATUS_META[o.status].tone}>{ORDER_STATUS_META[o.status].label}</StatusText>
                       {SOURCE_LABELS[o.source]}
                     </div>

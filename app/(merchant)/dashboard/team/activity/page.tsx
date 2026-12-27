@@ -1,18 +1,19 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronLeft, ChevronRight, History, SearchX } from "lucide-react";
+import { ChevronLeft, History, SearchX } from "lucide-react";
 
 import { GetStoreActivityAction } from "@/actions/team/team.actions";
 import {
+  appleButton,
+  BackLink,
+  initialOf,
   LargeTitle,
   Pager,
+  readPage,
+  readParam,
   Segmented,
   SelectFilter,
   Unavailable,
-  appleButton,
-  initialOf,
-  readPage,
-  readParam,
   type SearchParamsRecord,
 } from "@/components/saas-page";
 import { tdir, tr } from "@/lib/i18n/dashboard";
@@ -63,13 +64,7 @@ export default async function ActivityPage({ searchParams }: { searchParams?: Pr
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/team"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("الفريق")}
-          </Link>
+          <BackLink href="/team">{tr("الفريق")}</BackLink>
         }
         title={tr("سجل النشاط")}
         subtitle={tr("كل اللي فريقك عمله في المتجر: مين، إيه، إمتى، وفي أنهي فرع.")}

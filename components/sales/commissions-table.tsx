@@ -91,7 +91,7 @@ export function CommissionsTable({ rows, showRep = false, actions }: { rows: Row
             <div className="hidden w-44 shrink-0 lg:block">
               <p className="truncate text-[13px] text-foreground/80">{tr("دفعة {0}", fmtCohort(row.cohortMonth))}</p>
               <p className="truncate text-[12px] text-muted-foreground">{tr("مؤهل لحد {0}", fmtEligibleThrough(row.eligibleUntil))}</p>
-              <p dir="ltr" className="text-start font-mono text-[11px] text-(--label-3)" title={tr("مرجع حركة الرصيد (SUBSCRIPTION_CHARGE)")}>
+              <p dir="ltr" className="text-start font-mono text-[12px] text-(--label-3)" title={tr("مرجع حركة الرصيد (SUBSCRIPTION_CHARGE)")}>
                 {row.balanceTransactionId.slice(0, 8)}
               </p>
             </div>

@@ -1,26 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Copy,
-  Check,
-  Gift,
-  Users,
-  Wallet,
-  Link as LinkIcon,
-  Share2,
-  Trophy,
-  Star,
-  TrendingUp,
-  Calendar,
-} from "lucide-react";
+import { Copy, Check, Gift, Users, Wallet, Link as LinkIcon, Share2, Trophy, TrendingUp, Calendar } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { appleButton, Card, LargeTitle, Metric, Tag, Unavailable } from "@/components/saas-page";
 import { Progress } from "@/components/ui/progress";
 import { formatMoneyFromPiasters } from "@/lib/subscriptions";
 import type { ReferralLevel } from "@/lib/referral";
+import { cn } from "@/lib/utils";
 import { intlLocale, tdir, tr } from "@/lib/i18n/dashboard";
 
 type Referral = {
@@ -43,38 +30,11 @@ type Props = {
   freeMonthProgress: number;
 };
 
-const LEVEL_CONFIG: Record<
-  ReferralLevel,
-  { label: string; icon: string; badgeClass: string; ringClass: string }
-> = {
-  BRONZE: {
-    get label() { return tr("برونزي"); },
-    icon: "🥉",
-    badgeClass:
-      "bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700",
-    ringClass: "ring-amber-400",
-  },
-  SILVER: {
-    get label() { return tr("فضي"); },
-    icon: "🥈",
-    badgeClass:
-      "bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600",
-    ringClass: "ring-slate-400",
-  },
-  GOLD: {
-    get label() { return tr("ذهبي"); },
-    icon: "🥇",
-    badgeClass:
-      "bg-yellow-100 text-yellow-800 border border-yellow-300 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-700",
-    ringClass: "ring-yellow-400",
-  },
-  DIAMOND: {
-    get label() { return tr("ماسي"); },
-    icon: "💎",
-    badgeClass:
-      "bg-cyan-100 text-cyan-800 border border-cyan-300 dark:bg-cyan-900/30 dark:text-cyan-300 dark:border-cyan-700",
-    ringClass: "ring-cyan-400",
-  },
+const LEVEL_CONFIG: Record<ReferralLevel, { label: string; icon: string }> = {
+  BRONZE: { get label() { return tr("برونزي"); }, icon: "🥉" },
+  SILVER: { get label() { return tr("فضي"); }, icon: "🥈" },
+  GOLD: { get label() { return tr("ذهبي"); }, icon: "🥇" },
+  DIAMOND: { get label() { return tr("ماسي"); }, icon: "💎" },
 };
 
 export function ReferralPageClient({
@@ -141,21 +101,14 @@ export function ReferralPageClient({
 
   return (
     <div className="space-y-6" dir={tdir()}>
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-foreground">{tr("ادعُ واكسب")}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {tr("ادعُ تجاراً جدداً واحصل على مكافآت تتصاعد كلما ارتقيت في المستويات")}
-        </p>
-      </div>
+      <LargeTitle title={tr("ادعُ واكسب")} subtitle={tr("ادعُ تجاراً جدداً واحصل على مكافآت تتصاعد كلما ارتقيت في المستويات")} />
 
       {/* ── Level Badge Card ─────────────────────────────────── */}
-      <Card className="overflow-hidden">
-        <CardContent className="pt-6 pb-5">
+      <section className="apple-card p-5">
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:gap-6">
             {/* Big level badge */}
             <div
-              className={`flex size-20 shrink-0 items-center justify-center rounded-full bg-muted text-4xl ring-4 ${level.ringClass}`}
+              className={"flex size-20 shrink-0 items-center justify-center rounded-full bg-muted text-4xl"}
             >
               {level.icon}
             </div>
@@ -165,16 +118,12 @@ export function ReferralPageClient({
                 <span className="text-xl font-bold text-foreground">
                   {tr("المستوى الحالي")}
                 </span>
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-sm font-bold ${level.badgeClass}`}
-                >
-                  {level.icon} {level.label}
-                </span>
+                <Tag tone="info">{level.label}</Tag>
               </div>
 
               {nextLevelThreshold !== null ? (
                 <div className="mt-3 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <div className="flex items-center justify-between text-[13px] text-muted-foreground">
                     <span>
                       {tr("{0} / {1} دفعة", referralSuccessfulPayments, nextLevelThreshold)}
                     </span>
@@ -185,7 +134,7 @@ export function ReferralPageClient({
                   <Progress value={levelProgressPct} className="h-2" />
                 </div>
               ) : (
-                <p className="mt-2 text-sm font-medium text-cyan-600 dark:text-cyan-400">
+                <p className="mt-2 text-[15px] font-medium text-primary">
                   {tr("وصلت للمستوى الأعلى 💎 — أنت في قمة نظام الإحالة!")}
                 </p>
               )}
@@ -204,18 +153,18 @@ export function ReferralPageClient({
                 return (
                   <div
                     key={lvl}
-                    className={`flex flex-col items-center gap-1 rounded-lg p-2 text-center transition-colors ${
+                    className={`flex flex-col items-center gap-1 rounded-[14px] p-2.5 text-center transition-colors ${
                       isActive
-                        ? "bg-primary/10 ring-2 ring-primary"
+                        ? "bg-primary/10"
                         : isUnlocked
                           ? "bg-muted/60"
                           : "opacity-40"
                     }`}
                   >
                     <span className="text-xl">{cfg.icon}</span>
-                    <span className="text-[10px] font-semibold">{cfg.label}</span>
+                    <span className="text-[12px] font-semibold">{cfg.label}</span>
                     {isActive && (
-                      <span className="text-[9px] font-bold text-primary">
+                      <span className="text-[11px] font-bold text-primary">
                         {tr("أنت هنا")}
                       </span>
                     )}
@@ -224,260 +173,100 @@ export function ReferralPageClient({
               },
             )}
           </div>
-        </CardContent>
-      </Card>
+      </section>
 
-      {/* ── Stats Row ────────────────────────────────────────── */}
+      {/* ── Stats ────────────────────────────────────────────── */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {tr("إجمالي الأرباح")}
-            </CardTitle>
-            <Wallet className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-primary">
-              {formatMoneyFromPiasters(totalEarnedPiasters)}
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {tr("رصيد مضاف لمتجرك")}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {tr("الدفعات الناجحة")}
-            </CardTitle>
-            <TrendingUp className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">
-              {referralSuccessfulPayments}
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {tr("دفعات اشتراك مُحالة")}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              {tr("أشهر مجانية كُسبت")}
-            </CardTitle>
-            <Calendar className="size-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">
-              {freeMonthsEarned}
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {tr("شهر مجاني بالاشتراك")}
-            </p>
-          </CardContent>
-        </Card>
+        <Metric title={tr("إجمالي الأرباح")} value={formatMoneyFromPiasters(totalEarnedPiasters)} note={tr("رصيد مضاف لمتجرك")} icon={Wallet} />
+        <Metric title={tr("الدفعات الناجحة")} value={referralSuccessfulPayments} note={tr("دفعات اشتراك مُحالة")} icon={TrendingUp} />
+        <Metric title={tr("أشهر مجانية كُسبت")} value={freeMonthsEarned} note={tr("شهر مجاني بالاشتراك")} icon={Calendar} tone="success" />
       </div>
 
-      {/* ── Free Month Progress ───────────────────────────────── */}
-      <Card className="border-emerald-200 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20">
-        <CardContent className="pt-5">
-          <div className="flex items-start gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/40">
-              <Gift className="size-4 text-emerald-700 dark:text-emerald-400" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold text-foreground">
-                  {tr("شهر مجاني كل 3 دفعات")}
-                </p>
-                <span className="text-sm font-bold text-emerald-700 dark:text-emerald-400">
-                  {freeMonthProgress} / 3
-                </span>
-              </div>
-              <Progress
-                value={freeMonthPct}
-                className="mt-2 h-2.5 bg-emerald-100 dark:bg-emerald-900/40 [&>div]:bg-emerald-500"
-              />
-              <p className="mt-1.5 text-xs text-muted-foreground">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        {/* ── Referral code & link ─────────────────────────────── */}
+        <Card title={tr("رابط الإحالة الخاص بك")} icon={LinkIcon}>
+          <div className="space-y-4 px-5 pb-5">
+            <CopyField label={tr("كود الإحالة")} value={referralCode} copied={copiedCode} onCopy={copyCode} strong />
+            <CopyField label={tr("رابط التسجيل")} value={referralLink} copied={copiedLink} onCopy={copyLink} />
+            <button type="button" className={cn(appleButton.filled, "w-full")} onClick={shareLink}>
+              <Share2 className="size-4" />
+              {tr("مشاركة رابط الإحالة")}
+            </button>
+          </div>
+        </Card>
+
+        <div className="space-y-4">
+          {/* ── Free month progress ───────────────────────────── */}
+          <Card title={tr("شهر مجاني كل 3 دفعات")} icon={Gift} action={<span className="text-[15px] font-semibold tabular-nums" dir="ltr">{freeMonthProgress} / 3</span>}>
+            <div className="px-5 pb-5">
+              <Progress value={freeMonthPct} className="h-2 [&>div]:bg-(--sys-green)" />
+              <p className="mt-2 text-[13px] text-muted-foreground">
                 {freeMonthProgress === 0
                   ? tr("ابدأ الإحالة وسيُضاف شهر مجاني كل 3 دفعات ناجحة")
                   : tr("{0} دفع{1} متبقية للشهر المجاني القادم", paymentsUntilFreeMonth, paymentsUntilFreeMonth === 1 ? tr("ة") : tr("ات"))}
               </p>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </Card>
 
-      {/* ── CTA Banner ──────────────────────────────────────────── */}
-      <Card className="border-primary/20 bg-primary/5">
-        <CardContent className="pt-5">
-          <div className="flex items-start gap-3">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-              <Star className="size-4" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-foreground">
-                {tr("ادعُ المزيد وارتقِ في المستويات — احصل على مكافآت أكبر!")}
-              </p>
-              <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
-                <li className="flex items-center gap-2">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
-                    {tr("١")}
-                  </span>
-                  {tr("شارك رابطك — يسجل التاجر ويبدأ تجربته")}
+          {/* ── How it works ───────────────────────────────────── */}
+          <Card title={tr("ادعُ المزيد وارتقِ في المستويات — احصل على مكافآت أكبر!")}>
+            <ol className="space-y-2.5 px-5 pb-5 text-[15px] leading-[21px] text-muted-foreground">
+              {[
+                [tr("١"), tr("شارك رابطك — يسجل التاجر ويبدأ تجربته")],
+                [tr("٢"), tr("عند دفع الاشتراك — تحصل على 5 جنيه رصيد فوراً")],
+                [tr("٣"), tr("كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً")],
+                [tr("٤"), tr("كلما زادت إحالاتك ارتقيت من برونزي ← ماسي")],
+              ].map(([n, text]) => (
+                <li key={n} className="flex items-start gap-2.5">
+                  <span className="grid size-[22px] shrink-0 place-items-center rounded-full bg-primary/10 text-[12px] font-semibold text-primary">{n}</span>
+                  {text}
                 </li>
-                <li className="flex items-center gap-2">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
-                    {tr("٢")}
-                  </span>
-                  {tr("عند دفع الاشتراك — تحصل على 5 جنيه رصيد فوراً")}
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
-                    {tr("٣")}
-                  </span>
-                  {tr("كل 3 دفعات — شهر مجاني يُضاف لاشتراكك تلقائياً")}
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
-                    {tr("٤")}
-                  </span>
-                  {tr("كلما زادت إحالاتك ارتقيت من برونزي ← ماسي")}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* ── Referral code & link ─────────────────────────────── */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <LinkIcon className="size-4" />
-            {tr("رابط الإحالة الخاص بك")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {/* Code */}
-          <div>
-            <p className="mb-1.5 text-xs text-muted-foreground">{tr("كود الإحالة")}</p>
-            <div className="flex items-center gap-2">
-              <code className="flex-1 rounded-md border bg-muted px-3 py-2 font-mono text-sm font-bold tracking-widest">
-                {referralCode}
-              </code>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={copyCode}
-                className="shrink-0 gap-1.5"
-              >
-                {copiedCode ? (
-                  <Check className="size-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="size-3.5" />
-                )}
-                {tr("نسخ")}
-              </Button>
-            </div>
-          </div>
-
-          {/* Full link */}
-          <div>
-            <p className="mb-1.5 text-xs text-muted-foreground">{tr("رابط التسجيل")}</p>
-            <div className="flex items-center gap-2">
-              <div
-                className="flex-1 overflow-hidden rounded-md border bg-muted px-3 py-2 text-sm"
-                dir="ltr"
-              >
-                <span className="block truncate text-muted-foreground">
-                  {referralLink}
-                </span>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={copyLink}
-                className="shrink-0 gap-1.5"
-              >
-                {copiedLink ? (
-                  <Check className="size-3.5 text-emerald-500" />
-                ) : (
-                  <Copy className="size-3.5" />
-                )}
-                {tr("نسخ")}
-              </Button>
-            </div>
-          </div>
-
-          <Button className="w-full gap-2" onClick={shareLink}>
-            <Share2 className="size-4" />
-            {tr("مشاركة رابط الإحالة")}
-          </Button>
-        </CardContent>
-      </Card>
+              ))}
+            </ol>
+          </Card>
+        </div>
+      </div>
 
       {/* ── Referral history ─────────────────────────────────── */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Users className="size-4" />
-            {tr("سجل الإحالات")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          {referrals.length === 0 ? (
-            <div className="flex flex-col items-center gap-2 py-8 text-center">
-              <div className="flex size-12 items-center justify-center rounded-full bg-muted">
-                <Trophy className="size-6 text-muted-foreground" />
-              </div>
-              <p className="text-sm font-medium">{tr("لا توجد إحالات ناجحة بعد")}</p>
-              <p className="text-xs text-muted-foreground">
-                {tr("شارك رابطك مع التجار وابدأ في كسب الرصيد والمستويات")}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {referrals.map((ref, index) => (
-                <div
-                  key={ref.id}
-                  className="flex items-center justify-between rounded-lg border bg-card px-4 py-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-8 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                      {index + 1}
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium">{tr("تاجر جديد")}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {new Date(ref.createdAt).toLocaleDateString(intlLocale(), {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
-                      </p>
-                    </div>
-                  </div>
-                  <Badge
-                    variant="secondary"
-                    className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400"
-                  >
-                    +{formatMoneyFromPiasters(ref.amount)}
-                  </Badge>
+      <Card title={tr("سجل الإحالات")} icon={Users}>
+        {referrals.length === 0 ? (
+          <Unavailable icon={Trophy} title={tr("لا توجد إحالات ناجحة بعد")} description={tr("شارك رابطك مع التجار وابدأ في كسب الرصيد والمستويات")} className="py-12" />
+        ) : (
+          <ul className="apple-rows pb-2 [--row-inset:20px]">
+            {referrals.map((ref) => (
+              <li key={ref.id} className="flex items-center justify-between gap-3 px-5 py-3">
+                <div>
+                  <p className="text-[15px]">{tr("تاجر جديد")}</p>
+                  <p className="text-[13px] text-muted-foreground">
+                    {new Date(ref.createdAt).toLocaleDateString(intlLocale(), { year: "numeric", month: "long", day: "numeric" })}
+                  </p>
                 </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
+                <span className="text-[15px] font-semibold tabular-nums text-(--sys-green)">+{formatMoneyFromPiasters(ref.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       {/* Note */}
-      <p className="text-center text-xs text-muted-foreground">
+      <p className="text-center text-[13px] text-muted-foreground">
         {tr("الرصيد يُضاف لمتجرك تلقائياً ويُستخدم فقط في تجديد الاشتراك · الأشهر المجانية تُضاف مباشرة لمدة اشتراكك")}
       </p>
+    </div>
+  );
+}
+
+function CopyField({ label, value, copied, onCopy, strong }: { label: string; value: string; copied: boolean; onCopy: () => void; strong?: boolean }) {
+  return (
+    <div>
+      <p className="mb-1.5 text-[13px] text-muted-foreground">{label}</p>
+      <div className="flex items-center gap-2 rounded-[12px] bg-(--fill-3) ps-3.5 pe-1.5" dir="ltr">
+        <span className={cn("min-w-0 flex-1 truncate py-3 text-[15px]", strong ? "font-mono font-semibold tracking-widest" : "text-muted-foreground")}>{value}</span>
+        <button type="button" onClick={onCopy} className={cn(appleButton.plain, "mx-0 text-[13px]")}>
+          {copied ? <Check className="size-4 text-(--sys-green)" /> : <Copy className="size-4" />}
+          {tr("نسخ")}
+        </button>
+      </div>
     </div>
   );
 }

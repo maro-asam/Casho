@@ -5,10 +5,11 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, Tag, Users } from "lucide-react";
 
+import { Unavailable } from "@/components/saas-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -72,7 +73,7 @@ export function TagsClient({ tags }: { tags: TagItem[] }) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {/* Create form */}
       <Card className="p-5 lg:col-span-1 h-fit">
-        <h2 className="mb-4 text-sm font-semibold">{tr("إنشاء علامة جديدة")}</h2>
+        <h2 className="mb-4 text-[15px] font-semibold">{tr("إنشاء علامة جديدة")}</h2>
         <div className="space-y-3">
           <div className="space-y-1.5">
             <Label>{tr("اسم العلامة *")}</Label>
@@ -103,7 +104,7 @@ export function TagsClient({ tags }: { tags: TagItem[] }) {
             {name && (
               <div className="mt-2">
                 <span
-                  className="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium"
+                  className="inline-flex rounded-full px-2.5 py-0.5 text-[13px] font-medium"
                   style={{ backgroundColor: `${color}20`, color }}
                 >
                   {name}
@@ -125,13 +126,9 @@ export function TagsClient({ tags }: { tags: TagItem[] }) {
       {/* Tags grid */}
       <div className="lg:col-span-2">
         {tags.length === 0 ? (
-          <Card className="py-16">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <Tag className="size-12 text-muted-foreground/30" />
-              <p className="font-medium">{tr("لا توجد علامات بعد")}</p>
-              <p className="text-sm text-muted-foreground">{tr("أنشئ أول علامة لتصنيف عملائك")}</p>
-            </div>
-          </Card>
+          <section className="apple-card">
+          <Unavailable icon={Tag} title={tr("لا توجد علامات بعد")} description={tr("أنشئ أول علامة لتصنيف عملائك")} />
+        </section>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {tags.map((tag) => (
@@ -149,10 +146,10 @@ export function TagsClient({ tags }: { tags: TagItem[] }) {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold" style={{ color: tag.color ?? undefined }}>
+                  <p className="truncate text-[15px] font-semibold" style={{ color: tag.color ?? undefined }}>
                     {tag.name}
                   </p>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-1 text-[13px] text-muted-foreground">
                     <Users className="size-3" />
                     <span>{tr("{0} عميل", tag._count.assignments)}</span>
                   </div>
@@ -163,7 +160,7 @@ export function TagsClient({ tags }: { tags: TagItem[] }) {
                     <Button
                       size="icon"
                       variant="ghost"
-                      className="size-7 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive"
+                      className="size-7 text-muted-foreground hover:text-destructive"
                       disabled={pending}
                     >
                       <Trash2 className="size-3.5" />

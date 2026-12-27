@@ -3,11 +3,11 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, ExternalLink, Loader2 } from "lucide-react";
+import { ExternalLink, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import type { ProductFormState } from "@/actions/products/products.actions";
-import { LargeTitle, appleButton } from "@/components/saas-page";
+import { appleButton, BackLink, LargeTitle } from "@/components/saas-page";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
@@ -164,13 +164,7 @@ export function ProductForm({ action, categories, products = [], product, storef
     <form action={formAction} onSubmit={validateBeforeSubmit} className="apple-form space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/products"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("المنتجات")}
-          </Link>
+          <BackLink href="/products">{tr("المنتجات")}</BackLink>
         }
         title={<span className="line-clamp-2 break-words">{name.trim() || (isEdit ? tr("تعديل المنتج") : tr("منتج جديد"))}</span>}
         subtitle={

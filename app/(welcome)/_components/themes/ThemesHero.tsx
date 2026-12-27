@@ -61,10 +61,10 @@ export default function ThemesHero() {
         <h1 id="themes-title">{c.title}</h1>
         <p>{c.subtitle}</p>
         <div className="th-hero-cta">
-          <Link href="/register" className="th-btn th-btn-white">
+          <Link href="/register" className="al-btn th-btn-white">
             {c.primary}
           </Link>
-          <a href="#all-themes" className="th-btn th-btn-line">
+          <a href="#all-themes" className="al-btn th-btn-line">
             {c.secondary}
           </a>
         </div>
@@ -99,18 +99,18 @@ export default function ThemesHero() {
         </div>
 
         <div className="th-wall-foot">
-          <button type="button" className="th-round" onClick={() => go(active - 1)} aria-label={c.prev}>
+          <button type="button" className="al-icon-btn th-round" onClick={() => go(active - 1)} aria-label={c.prev}>
             <Prev className="size-5" aria-hidden />
           </button>
           <Link href={`/themes/${theme.id}`} className="th-wall-name">
             <b>{theme.name[lang]}</b>
             <span>{theme.bestFor[lang]}</span>
           </Link>
-          <button type="button" className="th-round" onClick={() => go(active + 1)} aria-label={c.next}>
+          <button type="button" className="al-icon-btn th-round" onClick={() => go(active + 1)} aria-label={c.next}>
             <Next className="size-5" aria-hidden />
           </button>
           {!reduce && (
-            <button type="button" className="th-round th-round-quiet" onClick={() => setPlaying(!playing)} aria-label={playing ? c.pause : c.play}>
+            <button type="button" className="al-icon-btn th-round th-round-quiet" onClick={() => setPlaying(!playing)} aria-label={playing ? c.pause : c.play}>
               {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
             </button>
           )}

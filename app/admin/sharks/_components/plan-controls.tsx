@@ -26,7 +26,7 @@ export type PlanValue = {
 };
 
 const dateInput = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : "");
-const select = "h-9 w-full rounded-md border border-input bg-background px-2 text-sm";
+const select = "h-9 w-full rounded-md border border-input bg-background px-2 text-[15px]";
 
 /**
  * What Casho agrees to deliver. Tracks are Benefits / Growth only (open ones,
@@ -54,7 +54,7 @@ export function PlanForm({
   const [status, setStatus] = useState<SharksPlanStatus>(plan?.status ?? "PLANNED");
   const { run, pending, errors } = useSharksAction(saveSharksPlanAction);
 
-  if (options.length === 0) return <p className="text-sm text-muted-foreground">{tr("المسارين مقفولين من إعدادات البرنامج — افتح مسار الأول عشان تعمل خطة.")}</p>;
+  if (options.length === 0) return <p className="text-[15px] text-muted-foreground">{tr("المسارين مقفولين من إعدادات البرنامج — افتح مسار الأول عشان تعمل خطة.")}</p>;
 
   const available = track ? benefitsForTrack(track) : [];
 
@@ -91,9 +91,9 @@ export function PlanForm({
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">{tr("المزايا المعتمدة للبيزنس ده")}</legend>
+        <legend className="text-[15px] font-medium">{tr("المزايا المعتمدة للبيزنس ده")}</legend>
         {available.map((k) => (
-          <label key={k} className="flex items-start gap-2 text-sm">
+          <label key={k} className="flex items-start gap-2 text-[15px]">
             <input
               type="checkbox"
               className="mt-1 size-4 accent-primary"
@@ -105,7 +105,7 @@ export function PlanForm({
         ))}
         <FieldError message={errors.benefits} />
         {benefits.includes("free_subscription") && (
-          <p className="rounded-md bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
+          <p className="rounded-md bg-muted px-3 py-2 text-[13px] leading-5 text-muted-foreground">
             {tr("الخطة بتسجّل الاتفاق بس — مش بتعدّل اشتراك المتجر تلقائيًا. فعّل المدة المجانية يدويًا من صفحة المتجر واكتبها في النطاق.")}
           </p>
         )}
@@ -169,13 +169,13 @@ export function TaskList({ planId, tasks }: { planId: string; tasks: TaskRow[] }
       {tasks.length > 0 ? (
         <ul className="apple-rows overflow-hidden rounded-[12px] bg-(--fill-3)">
           {tasks.map((t) => (
-            <li key={t.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">
+            <li key={t.id} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-[15px]">
               {t.isMilestone && <Flag className="size-3.5 text-primary" aria-label={tr("مرحلة")} />}
               <span className={cn("min-w-0 flex-1", (t.status === "DONE" || t.status === "CANCELED") && "text-muted-foreground line-through")}>{t.title}</span>
-              {t.dueOn && <span className="text-xs text-muted-foreground tabular-nums">{dateInput(t.dueOn)}</span>}
+              {t.dueOn && <span className="text-[13px] text-muted-foreground tabular-nums">{dateInput(t.dueOn)}</span>}
               <select
                 aria-label={tr("حالة: {0}", t.title)}
-                className="h-8 rounded-md border border-input bg-background px-2 text-xs"
+                className="h-8 rounded-md border border-input bg-background px-2 text-[13px]"
                 value={t.status}
                 disabled={setStatus.pending}
                 onChange={(e) => setStatus.run({ taskId: t.id, status: e.target.value })}
@@ -190,7 +190,7 @@ export function TaskList({ planId, tasks }: { planId: string; tasks: TaskRow[] }
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">{tr("مفيش مهام لسه.")}</p>
+        <p className="text-[15px] text-muted-foreground">{tr("مفيش مهام لسه.")}</p>
       )}
       <form
         className="flex flex-wrap items-end gap-2"
@@ -200,13 +200,13 @@ export function TaskList({ planId, tasks }: { planId: string; tasks: TaskRow[] }
         }}
       >
         <div className="min-w-48 flex-1 space-y-1">
-          <Label htmlFor="task-title" className="text-xs">
+          <Label htmlFor="task-title" className="text-[13px]">
             {tr("مهمة أو مرحلة جديدة")}
           </Label>
           <Input id="task-title" value={title} onChange={(e) => setTitle(e.target.value)} className="h-9" />
         </div>
         <Input aria-label={tr("تاريخ الاستحقاق")} type="date" dir="ltr" value={dueOn} onChange={(e) => setDueOn(e.target.value)} className="h-9 w-40" />
-        <label className="flex h-9 items-center gap-1.5 text-xs">
+        <label className="flex h-9 items-center gap-1.5 text-[13px]">
           <input type="checkbox" className="size-4 accent-primary" checked={isMilestone} onChange={(e) => setIsMilestone(e.target.checked)} />
           {tr("مرحلة")}
         </label>

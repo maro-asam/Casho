@@ -180,9 +180,9 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
   };
 
   const insightColors = {
-    info: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-    warning: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
-    success: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    info: "bg-primary/10 text-foreground",
+    warning: "bg-(--sys-orange)/12 text-foreground",
+    success: "bg-(--sys-green)/12 text-foreground",
   };
 
   return (
@@ -193,7 +193,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           {insights.map((ins, i) => (
             <div
               key={i}
-              className={cn("rounded-lg border px-3.5 py-2.5 text-sm", insightColors[ins.type])}
+              className={cn("rounded-[12px] px-3.5 py-2.5 text-[15px]", insightColors[ins.type])}
             >
               {ins.text}
             </div>
@@ -225,7 +225,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                   <span
                     key={t.tag.id}
                     onClick={() => handleRemoveTag(t.tag.id)}
-                    className="cursor-pointer rounded-full px-2 py-0.5 text-xs font-medium transition-opacity hover:opacity-70"
+                    className="cursor-pointer rounded-full px-2 py-0.5 text-[13px] font-medium transition-opacity hover:opacity-70"
                     style={{ backgroundColor: `${t.tag.color ?? "#6366f1"}20`, color: t.tag.color ?? "#6366f1" }}
                     title={tr("انقر لإزالة")}
                   >
@@ -234,7 +234,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 ))}
                 {availableTags.length > 0 && (
                   <select
-                    className="h-5 cursor-pointer rounded border-dashed bg-transparent text-xs text-muted-foreground"
+                    className="h-6 cursor-pointer rounded-full bg-(--fill-3) text-[13px] text-muted-foreground"
                     value=""
                     onChange={(e) => e.target.value && handleAssignTag(e.target.value)}
                   >
@@ -270,7 +270,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           {isEditing ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label className="text-xs">{tr("البريد الإلكتروني")}</Label>
+                <Label className="text-[13px]">{tr("البريد الإلكتروني")}</Label>
                 <Input
                   value={editData.email}
                   onChange={(e) => setEditData((d) => ({ ...d, email: e.target.value }))}
@@ -279,7 +279,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">{tr("العنوان")}</Label>
+                <Label className="text-[13px]">{tr("العنوان")}</Label>
                 <Input
                   value={editData.address}
                   onChange={(e) => setEditData((d) => ({ ...d, address: e.target.value }))}
@@ -287,7 +287,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">{tr("تاريخ الميلاد")}</Label>
+                <Label className="text-[13px]">{tr("تاريخ الميلاد")}</Label>
                 <Input
                   type="date"
                   value={editData.birthday}
@@ -295,7 +295,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">{tr("الحالة")}</Label>
+                <Label className="text-[13px]">{tr("الحالة")}</Label>
                 <Select
                   value={editData.status}
                   onValueChange={(v) => setEditData((d) => ({ ...d, status: v }))}
@@ -312,7 +312,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 </Select>
               </div>
               <div className="space-y-1 sm:col-span-2">
-                <Label className="text-xs">{tr("ملاحظة سريعة")}</Label>
+                <Label className="text-[13px]">{tr("ملاحظة سريعة")}</Label>
                 <Input
                   value={editData.notes}
                   onChange={(e) => setEditData((d) => ({ ...d, notes: e.target.value }))}
@@ -322,24 +322,24 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2 text-[15px]">
                 <Phone className="size-3.5 shrink-0 text-muted-foreground" />
                 <span dir="ltr">{customer.phone}</span>
               </div>
               {customer.email && (
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-[15px]">
                   <Mail className="size-3.5 shrink-0 text-muted-foreground" />
                   <span className="truncate">{customer.email}</span>
                 </div>
               )}
               {customer.address && (
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-[15px]">
                   <MapPin className="size-3.5 shrink-0 text-muted-foreground" />
                   <span className="truncate">{customer.address}</span>
                 </div>
               )}
               {customer.birthday && (
-                <div className="flex items-center gap-2 text-sm">
+                <div className="flex items-center gap-2 text-[15px]">
                   <Cake className="size-3.5 shrink-0 text-muted-foreground" />
                   <span>{new Date(customer.birthday).toLocaleDateString(intlLocale())}</span>
                 </div>
@@ -348,7 +348,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           )}
 
           {customer.notes && !isEditing && (
-            <div className="mt-3 rounded-lg bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+            <div className="mt-3 rounded-[12px] bg-(--fill-3) px-3 py-2 text-[15px] text-muted-foreground">
               {customer.notes}
             </div>
           )}
@@ -366,7 +366,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           { label: tr("درجة الصحة"), value: String(customer.healthScore.score) },
         ].map((s) => (
           <Card key={s.label} className="p-3.5 text-center">
-            <p className="text-[11px] text-muted-foreground">{s.label}</p>
+            <p className="text-[12px] text-muted-foreground">{s.label}</p>
             <p className="mt-0.5 text-lg font-bold">{s.value}</p>
           </Card>
         ))}
@@ -375,7 +375,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
       {/* Health Score Breakdown */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-sm">{tr("درجة الصحة")}</CardTitle>
+          <CardTitle className="text-[15px]">{tr("درجة الصحة")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4">
@@ -389,7 +389,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 { label: tr("القيمة (30%)"), value: customer.healthScore.monetaryScore },
               ].map((m) => (
                 <div key={m.label} className="space-y-1">
-                  <div className="flex justify-between text-xs">
+                  <div className="flex justify-between text-[13px]">
                     <span className="text-muted-foreground">{m.label}</span>
                     <span className="font-medium">{m.value}</span>
                   </div>
@@ -428,7 +428,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
         {/* Orders Tab */}
         <TabsContent value="orders" className="mt-4">
           {orders.length === 0 ? (
-            <div className="rounded-xl border py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-[14px] bg-(--fill-3) py-10 text-center text-[15px] text-muted-foreground">
               {tr("لا يوجد طلبات لهذا العميل")}
             </div>
           ) : (
@@ -438,25 +438,25 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-muted-foreground">#{order.id.slice(0, 8)}</span>
+                        <span className="text-[13px] font-mono text-muted-foreground">#{order.id.slice(0, 8)}</span>
                         <Badge
                           variant={order.status === "DELIVERED" ? "default" : order.status === "CANCELED" ? "destructive" : "secondary"}
-                          className="text-[10px]"
+                          className="text-[12px]"
                         >
                           {statusOrderMap[order.status] ?? order.status}
                         </Badge>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-[12px] text-muted-foreground">
                           {order.source === "POS" ? "POS" : order.source === "INSTAGRAM" ? tr("انستجرام") : tr("أونلاين")}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-muted-foreground">
+                      <p className="mt-1 text-[13px] text-muted-foreground">
                         {order.items.slice(0, 2).map((i) => `${i.product?.name ?? tr("منتج")} ×${i.quantity}`).join(tr("، "))}
                         {order.items.length > 2 && ` +${order.items.length - 2}`}
                       </p>
                     </div>
                     <div className="text-end">
                       <p className="font-semibold text-primary">{formatMoneyFromPiasters(order.total)}</p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-[12px] text-muted-foreground">
                         {new Date(order.createdAt).toLocaleDateString(intlLocale())}
                       </p>
                     </div>
@@ -527,19 +527,19 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           {customer.walletTransactions.length > 0 && (
             <div className="space-y-1.5">
               {customer.walletTransactions.map((tx) => (
-                <div key={tx.id} className="flex items-center justify-between rounded-lg border px-3 py-2.5">
+                <div key={tx.id} className="flex items-center justify-between rounded-[12px] bg-(--fill-3) px-3.5 py-2.5">
                   <div>
-                    <p className="text-xs font-medium">{tx.description ?? tx.type}</p>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[13px] font-medium">{tx.description ?? tx.type}</p>
+                    <p className="text-[12px] text-muted-foreground">
                       {new Date(tx.createdAt).toLocaleDateString(intlLocale())}
                     </p>
                   </div>
                   <span
                     className={cn(
-                      "text-sm font-semibold",
+                      "text-[15px] font-semibold",
                       tx.type === "CREDIT" || tx.type === "REFUND" || tx.type === "REWARD"
-                        ? "text-emerald-600"
-                        : "text-rose-600"
+                        ? "text-(--sys-green)"
+                        : "text-(--sys-red)"
                     )}
                   >
                     {tx.type === "CREDIT" || tx.type === "REFUND" || tx.type === "REWARD" ? "+" : "-"}
@@ -557,7 +557,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
             <div className="flex gap-2">
               <Textarea
                 placeholder={tr("أضف ملاحظة عن هذا العميل...")}
-                className="min-h-20 resize-none text-sm"
+                className="min-h-20 resize-none text-[15px]"
                 value={noteText}
                 onChange={(e) => setNoteText(e.target.value)}
               />
@@ -574,7 +574,7 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
           </Card>
 
           {customer.staffNotes.length === 0 ? (
-            <div className="rounded-xl border py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-[14px] bg-(--fill-3) py-8 text-center text-[15px] text-muted-foreground">
               {tr("لا توجد ملاحظات بعد")}
             </div>
           ) : (
@@ -583,8 +583,8 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                 <Card key={note.id} className="p-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1">
-                      <p className="text-sm">{note.content}</p>
-                      <p className="mt-1 text-[11px] text-muted-foreground">
+                      <p className="text-[15px]">{note.content}</p>
+                      <p className="mt-1 text-[12px] text-muted-foreground">
                         {note.authorName ?? tr("موظف")} •{" "}
                         {new Date(note.createdAt).toLocaleDateString(intlLocale())}
                       </p>
@@ -608,14 +608,14 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
         {/* Top Products Tab */}
         <TabsContent value="products" className="mt-4">
           {customer.topProducts.length === 0 ? (
-            <div className="rounded-xl border py-10 text-center text-sm text-muted-foreground">
+            <div className="rounded-[14px] bg-(--fill-3) py-10 text-center text-[15px] text-muted-foreground">
               {tr("لا يوجد بيانات مشتريات")}
             </div>
           ) : (
             <div className="space-y-2">
               {customer.topProducts.map((p, i) => (
                 <Card key={p.productId} className="flex items-center gap-3 p-3.5">
-                  <span className="w-6 text-center text-sm font-bold text-muted-foreground">
+                  <span className="w-6 text-center text-[15px] font-bold text-muted-foreground">
                     {i + 1}
                   </span>
                   {p.product?.image && (
@@ -624,11 +624,11 @@ export function CustomerProfileClient({ customer, orders, allTags, insights, tim
                       alt={p.product.name}
                       width={36}
                       height={36}
-                      className="size-9 rounded object-cover"
+                      className="size-9 rounded-[8px] object-cover"
                     />
                   )}
-                  <p className="flex-1 text-sm font-medium">{p.product?.name ?? tr("منتج محذوف")}</p>
-                  <span className="text-xs text-muted-foreground">
+                  <p className="flex-1 text-[15px] font-medium">{p.product?.name ?? tr("منتج محذوف")}</p>
+                  <span className="text-[13px] text-muted-foreground">
                     {tr("{0} وحدة", p._sum.quantity ?? 0)}
                   </span>
                 </Card>

@@ -14,10 +14,10 @@ export function SettingRow({
   bare?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center justify-between gap-4", !bare && "rounded-xl border border-border bg-card p-4")}>
+    <div className={cn("flex items-center justify-between gap-4", !bare && "apple-card p-4")}>
       <div className="space-y-0.5">
-        <p className="text-sm font-medium">{title}</p>
-        {description && <p className="text-xs leading-5 text-muted-foreground">{description}</p>}
+        <p className="text-[15px] font-medium">{title}</p>
+        {description && <p className="text-[13px] leading-5 text-muted-foreground">{description}</p>}
       </div>
       <div className="shrink-0">{control}</div>
     </div>
@@ -46,7 +46,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "flex-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+            "flex-1 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors",
             value === o.value ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >

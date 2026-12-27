@@ -55,7 +55,7 @@ export default async function SharksStoryEditorPage({ params }: { params: Promis
             <h2 className="text-2xl font-bold">{story.businessName}</h2>
             <StatusText tone={STORY_STATUS[story.status].tone}>{bilingual(STORY_STATUS[story.status])}</StatusText>
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             <Link href={`/admin/sharks/${story.application.id}`} className="text-primary hover:underline">
               {tr("طلب {0}", story.application.businessName)}
             </Link>
@@ -64,7 +64,7 @@ export default async function SharksStoryEditorPage({ params }: { params: Promis
           </p>
         </div>
         {story.status === "PUBLISHED" && (
-          <a href={`${appUrl}/sharks/${story.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
+          <a href={`${appUrl}/sharks/${story.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[15px] text-primary hover:underline">
             <ExternalLink className="size-4" />
             {tr("افتح الصفحة العامة")}
           </a>
@@ -74,10 +74,10 @@ export default async function SharksStoryEditorPage({ params }: { params: Promis
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-6">
           <Panel title={tr("مسار النشر")} description={tr("المقترح ← موافقة البيزنس ← الإنتاج ← مراجعة داخلية ← اعتماد ← نشر.")}>
-            <ul className="mb-5 grid gap-2 text-sm sm:grid-cols-2">
+            <ul className="mb-5 grid gap-2 text-[15px] sm:grid-cols-2">
               {checks.map((c) => (
                 <li key={c.label} className="flex items-center gap-2">
-                  {c.ok ? <Check className="size-4 text-emerald-600" aria-label={tr("تم")} /> : <X className="size-4 text-muted-foreground" aria-label={tr("لسه")} />}
+                  {c.ok ? <Check className="size-4 text-(--sys-green)" aria-label={tr("تم")} /> : <X className="size-4 text-muted-foreground" aria-label={tr("لسه")} />}
                   <span className={c.ok ? undefined : "text-muted-foreground"}>{c.label}</span>
                 </li>
               ))}
@@ -131,19 +131,19 @@ export default async function SharksStoryEditorPage({ params }: { params: Promis
                     { label: tr("سجّلها"), value: nameOf(story.consentRecordedById) },
                   ]}
                 />
-                <p className="whitespace-pre-wrap rounded-md bg-muted px-3 py-2 text-sm">{story.consentScope}</p>
+                <p className="whitespace-pre-wrap rounded-md bg-muted px-3 py-2 text-[15px]">{story.consentScope}</p>
                 <RevokeConsentButton storyId={story.id} published={story.status === "PUBLISHED"} />
               </div>
             ) : (
               <div className="space-y-3">
-                {story.consentRevokedAt && <p className="text-sm text-muted-foreground">{tr("الموافقة اتسحبت {0}.", fmtDateTime(story.consentRevokedAt))}</p>}
-                <p className="text-xs text-muted-foreground">
+                {story.consentRevokedAt && <p className="text-[15px] text-muted-foreground">{tr("الموافقة اتسحبت {0}.", fmtDateTime(story.consentRevokedAt))}</p>}
+                <p className="text-[13px] text-muted-foreground">
                   {story.application.marketingOptIn ? tr("التاجر قال وقت التقديم إنه مرحّب بالتواصل بخصوص النشر — لسه محتاج موافقة على القصة نفسها.") : tr("التاجر ماختارش التواصل بخصوص النشر وقت التقديم.")}
                 </p>
                 {story.status === "PROPOSED" || story.status === "AWAITING_CONSENT" ? (
                   <ConsentForm storyId={story.id} />
                 ) : (
-                  <p className="text-sm text-muted-foreground">{tr("رجّع القصة لـ «مقترحة» عشان تسجّل موافقة جديدة.")}</p>
+                  <p className="text-[15px] text-muted-foreground">{tr("رجّع القصة لـ «مقترحة» عشان تسجّل موافقة جديدة.")}</p>
                 )}
               </div>
             )}
@@ -157,7 +157,7 @@ export default async function SharksStoryEditorPage({ params }: { params: Promis
                 disabledReason={!parseVideoUrl(story.videoUrl) ? tr("رابط الفيديو مش مدعوم") : !consent ? tr("محتاج موافقة سارية من البيزنس") : null}
               />
             ) : (
-              <p className="text-sm text-muted-foreground">{tr("مفيش فيديو. ارفعه على YouTube أو Cloudinary وحط الرابط في المحتوى.")}</p>
+              <p className="text-[15px] text-muted-foreground">{tr("مفيش فيديو. ارفعه على YouTube أو Cloudinary وحط الرابط في المحتوى.")}</p>
             )}
           </Panel>
         </aside>

@@ -91,7 +91,7 @@ export function SetPasswordButton({ email, action }: Props) {
               <DialogTitle>{tr("اتغيرت كلمة المرور")}</DialogTitle>
               <DialogDescription>{tr("ابعتها لصاحب الحساب. مش هتظهر تاني بعد ما تقفل الشباك ده.")}</DialogDescription>
             </DialogHeader>
-            <div className="space-y-1.5 rounded-[12px] bg-(--fill-3) p-3 text-sm">
+            <div className="space-y-1.5 rounded-[12px] bg-(--fill-3) p-3 text-[15px]">
               <p className="text-muted-foreground">{tr("البريد")}</p>
               <p className="font-mono" dir="ltr">{email}</p>
               <p className="pt-2 text-muted-foreground">{tr("كلمة المرور الجديدة")}</p>
@@ -148,7 +148,7 @@ export function SetPasswordButton({ email, action }: Props) {
                   {tr("اعمل واحدة")}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{tr("٨ حروف على الأقل وفيها رقم.")}</p>
+              <p className="text-[13px] text-muted-foreground">{tr("٨ حروف على الأقل وفيها رقم.")}</p>
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={pending}>

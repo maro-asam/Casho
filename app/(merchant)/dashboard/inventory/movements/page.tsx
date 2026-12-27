@@ -1,9 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowRight, Filter } from "lucide-react";
+import { BackLink, LargeTitle, Pager, readPage, readParam, Segmented, type SearchParamsRecord } from "@/components/saas-page";
 import { GetMovementsAction } from "@/actions/inventory/movements.actions";
 import { StockMovementBadge } from "../_components/StockMovementBadge";
-import { Button } from "@/components/ui/button";
 import { StockMovementType } from "@prisma/client";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
@@ -23,36 +22,38 @@ async function MovementsTable({
   page,
   type,
   search,
+  params,
 }: {
   page: number;
-  type?: string;
+  type?: StockMovementType;
   search?: string;
+  params?: SearchParamsRecord;
 }) {
   const data = await GetMovementsAction({
     page,
     pageSize: 30,
-    type: type ? (type as StockMovementType) : undefined,
+    type,
     search,
   });
 
   return (
-    <div className="rounded-xl border border-border bg-card shadow-sm">
+    <div className="apple-card overflow-hidden">
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="apple-table">
           <thead>
-            <tr className="border-b border-border bg-muted/50 text-start text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              <th className="px-4 py-3">{tr("المنتج")}</th>
-              <th className="px-4 py-3">{tr("النوع")}</th>
-              <th className="px-4 py-3 text-center">{tr("الكمية")}</th>
-              <th className="px-4 py-3 text-center">{tr("قبل")}</th>
-              <th className="px-4 py-3 text-center">{tr("بعد")}</th>
-              <th className="px-4 py-3">{tr("الفرع")}</th>
-              <th className="px-4 py-3">{tr("ملاحظة")}</th>
-              <th className="px-4 py-3">{tr("التاريخ")}</th>
+            <tr>
+              <th>{tr("المنتج")}</th>
+              <th>{tr("النوع")}</th>
+              <th className="text-center">{tr("الكمية")}</th>
+              <th className="text-center">{tr("قبل")}</th>
+              <th className="text-center">{tr("بعد")}</th>
+              <th>{tr("الفرع")}</th>
+              <th>{tr("ملاحظة")}</th>
+              <th>{tr("التاريخ")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody>
             {data.items.length === 0 ? (
               <tr>
                 <td colSpan={8} className="py-12 text-center text-muted-foreground">
@@ -61,8 +62,8 @@ async function MovementsTable({
               </tr>
             ) : (
               data.items.map((m) => (
-                <tr key={m.id} className="hover:bg-muted/30">
-                  <td className="px-4 py-3">
+                <tr key={m.id}>
+                  <td>
                     <div className="flex items-center gap-2.5">
                       <img
                         src={m.product.image}
@@ -77,42 +78,42 @@ async function MovementsTable({
                           {m.product.name}
                         </Link>
                         {m.variant && (
-                          <p className="text-xs text-muted-foreground">{m.variant.name}</p>
+                          <p className="text-[13px] text-muted-foreground">{m.variant.name}</p>
                         )}
                         {m.product.sku && (
-                          <p className="font-mono text-xs text-muted-foreground">{m.product.sku}</p>
+                          <p className="font-mono text-[13px] text-muted-foreground">{m.product.sku}</p>
                         )}
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <StockMovementBadge type={m.type} />
                   </td>
-                  <td className="px-4 py-3 text-center">
+                  <td className="text-center">
                     <span
                       className={
                         m.quantity >= 0
-                          ? "font-semibold text-emerald-600"
-                          : "font-semibold text-red-500"
+                          ? "font-semibold text-(--sys-green)"
+                          : "font-semibold text-(--sys-red)"
                       }
                     >
                       {m.quantity >= 0 ? "+" : ""}
                       {m.quantity}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-center tabular-nums text-muted-foreground">
+                  <td className="text-center tabular-nums text-muted-foreground">
                     {m.stockBefore}
                   </td>
-                  <td className="px-4 py-3 text-center font-semibold tabular-nums">
+                  <td className="text-center font-semibold tabular-nums">
                     {m.stockAfter}
                   </td>
-                  <td className="px-4 py-3 text-muted-foreground">
+                  <td className="text-muted-foreground">
                     {m.branch?.name ?? "—"}
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-muted-foreground">
-                    <p className="truncate text-xs">{m.note ?? "—"}</p>
+                  <td className="max-w-xs text-muted-foreground">
+                    <p className="truncate text-[13px]">{m.note ?? "—"}</p>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-xs text-muted-foreground">
+                  <td className="whitespace-nowrap text-[13px] text-muted-foreground">
                     {new Intl.DateTimeFormat(intlLocale(), {
                       day: "2-digit",
                       month: "short",
@@ -129,72 +130,42 @@ async function MovementsTable({
 
       {/* Pagination */}
       {data.totalPages > 1 && (
-        <div className="flex items-center justify-between border-t border-border px-5 py-3 text-sm">
-          <span className="text-muted-foreground">
-            {tr("{0} - {1} من {2}", ((data.page - 1) * data.pageSize + 1).toLocaleString(intlLocale()), Math.min(data.page * data.pageSize, data.total).toLocaleString(intlLocale()), data.total.toLocaleString(intlLocale()))}
-          </span>
-          <div className="flex gap-2">
-            {data.page > 1 && (
-              <Link href={`?page=${data.page - 1}${type ? `&type=${type}` : ""}`}>
-                <Button variant="outline" size="sm">{tr("السابق")}</Button>
-              </Link>
-            )}
-            {data.page < data.totalPages && (
-              <Link href={`?page=${data.page + 1}${type ? `&type=${type}` : ""}`}>
-                <Button variant="outline" size="sm">{tr("التالي")}</Button>
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
+            <div className="border-t-[0.5px] border-border">
+              <Pager page={data.page} pageSize={data.pageSize} total={data.total} basePath="/inventory/movements" searchParams={params} noun={tr("حركة")} />
+            </div>
+          )}
     </div>
   );
 }
 
-export default async function MovementsPage({
-  searchParams,
-}: {
-  searchParams: { page?: string; type?: string; search?: string };
-}) {
+export default async function MovementsPage({ searchParams }: { searchParams?: Promise<SearchParamsRecord> }) {
   await loadDashboardLocale();
-  const page = parseInt(searchParams.page ?? "1", 10);
-  const type = searchParams.type;
-  const search = searchParams.search;
+  const params = await searchParams;
+  const page = readPage(params);
+  const rawType = readParam(params, "type");
+  const type = rawType && rawType in StockMovementType ? (rawType as StockMovementType) : undefined;
+  const search = readParam(params, "search");
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex items-center gap-3">
-        <Link href="/dashboard/inventory">
-          <Button variant="ghost" size="sm" className="gap-1">
-            <ArrowRight className="size-4 ltr:-scale-x-100" />
-            {tr("المخزون")}
-          </Button>
-        </Link>
-        <h1 className="text-xl font-bold">{tr("سجل حركات المخزون")}</h1>
-      </div>
+    <div className="space-y-6">
+      <LargeTitle
+        eyebrow={<BackLink href="/inventory">{tr("المخزون")}</BackLink>}
+        title={tr("سجل حركات المخزون")}
+        />
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        {MOVEMENT_TYPES.map((t) => (
-          <Link
-            key={t.value}
-            href={t.value ? `?type=${t.value}&page=1` : "?page=1"}
-          >
-            <Button
-              variant={type === t.value || (!type && !t.value) ? "default" : "outline"}
-              size="sm"
-            >
-              {t.label}
-            </Button>
-          </Link>
-        ))}
-      </div>
+      <Segmented
+        label={tr("نوع الحركة")}
+        param="type"
+        basePath="/inventory/movements"
+        searchParams={params}
+        segments={MOVEMENT_TYPES.map((t) => ({ label: t.label, value: t.value || undefined }))}
+      />
 
       <Suspense
         key={`${page}-${type}-${search}`}
-        fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}
+        fallback={<div className="h-64 apple-card animate-pulse" />}
       >
-        <MovementsTable page={page} type={type} search={search} />
+        <MovementsTable page={page} type={type} search={search} params={params} />
       </Suspense>
     </div>
   );

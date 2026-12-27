@@ -105,7 +105,7 @@ export default async function SettingsRoute() {
   const liveDomain = activeCustomDomain(store);
   const nav = [
     canView && { id: "store", label: tr("بيانات المتجر"), icon: Store, tint: "bg-primary" },
-    isOwner && { id: "domain", label: tr("دومين مخصص"), icon: Globe, tint: "bg-sky-500" },
+    isOwner && { id: "domain", label: tr("دومين مخصص"), icon: Globe, tint: "bg-primary" },
     isOwner && { id: "policies", label: tr("السياسات القانونية"), icon: Scale, tint: "bg-(--sys-indigo)" },
     canEdit && { id: "shipping", label: tr("الشحن"), icon: Truck, tint: "bg-(--sys-orange)" },
     canEdit && { id: "contact", label: tr("روابط التواصل"), icon: AtSign, tint: "bg-(--sys-green)" },
@@ -179,7 +179,7 @@ export default async function SettingsRoute() {
             {/* Its own page (DNS steps, verification) — linked from here instead of the sidebar. */}
             <Group id="domain" title={tr("دومين مخصص")} inset={58}>
               <Link href="/domain" className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-[15px] transition-colors hover:bg-(--fill-3)/60">
-                <IconTile icon={Globe} tint="bg-sky-500" />
+                <IconTile icon={Globe} tint="bg-primary" />
                 <span className="min-w-0 flex-1 truncate">
                   {store.customDomain ? (
                     <span dir="ltr">{store.customDomain}</span>

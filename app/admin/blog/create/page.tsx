@@ -135,7 +135,7 @@ const CreateBlogRoute = () => {
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">{tr("مقال جديد")}</h1>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] text-muted-foreground">
             {tr("اكتب المقال واحفظه كمسودة أو انشره على مدونة كاشو.")}
           </p>
         </div>
@@ -154,7 +154,7 @@ const CreateBlogRoute = () => {
         {/* Main */}
 
         <div className="space-y-6 lg:col-span-2">
-          <Card className="rounded-xl">
+          <Card>
             <CardHeader>
               <CardTitle>{tr("بيانات المقال")}</CardTitle>
 
@@ -182,7 +182,7 @@ const CreateBlogRoute = () => {
               />
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">{tr("محتوى المقال")}</label>
+                <label className="text-[15px] font-medium">{tr("محتوى المقال")}</label>
 
                 <div
                   data-color-mode="light"
@@ -201,14 +201,14 @@ const CreateBlogRoute = () => {
                   />
                 </div>
 
-                <p className="text-xs leading-6 text-muted-foreground">
+                <p className="text-[13px] leading-6 text-muted-foreground">
                   {tr("تقدر تستخدم Markdown زي: ## عنوان، **نص عريض**، - نقاط، وروابط.")}
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="size-4" />
@@ -242,7 +242,7 @@ const CreateBlogRoute = () => {
         {/* Sidebar */}
 
         <div className="space-y-6">
-          <Card className="rounded-xl">
+          <Card>
             <CardHeader>
               <CardTitle>{tr("النشر")}</CardTitle>
             </CardHeader>
@@ -271,12 +271,12 @@ const CreateBlogRoute = () => {
                   onCheckedChange={(value) => setFeatured(Boolean(value))}
                 />
 
-                <label className="text-sm font-medium">{tr("مقال مميز")}</label>
+                <label className="text-[15px] font-medium">{tr("مقال مميز")}</label>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl">
+          <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ImagePlus className="size-4" />
@@ -312,7 +312,7 @@ const CreateBlogRoute = () => {
                   ) : (
                     <Upload className="size-6 text-muted-foreground" />
                   )}
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-[15px] text-muted-foreground">
                     {isUploadingImage ? tr("جاري الرفع...") : tr("اضغط لاختيار صورة")}
                   </span>
                   <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={isUploadingImage} />
@@ -345,12 +345,12 @@ const CreateBlogRoute = () => {
             </CardContent>
           </Card>
 
-          <Card className="rounded-xl">
+          <Card>
             <CardHeader>
               <CardTitle>{tr("ملاحظات")}</CardTitle>
             </CardHeader>
 
-            <CardContent className="space-y-3 text-sm leading-7 text-muted-foreground">
+            <CardContent className="space-y-3 text-[15px] leading-7 text-muted-foreground">
               <p>{tr("• يمكنك حفظه كمسودة")}</p>
               <p>{tr("• المقال المنشور يظهر مباشرة")}</p>
               <p>{tr("• استخدم صورة جذابة")}</p>

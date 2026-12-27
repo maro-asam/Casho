@@ -98,7 +98,7 @@ export default async function AdminDomainsPage() {
             <PanelEmpty>{tr("لسه محدش اشترى دومين.")}</PanelEmpty>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full text-[15px]">
                 <thead>
                   <tr className={theadRow}>
                     <th className={cn(th, "ps-5")}>{tr("الدومين")}</th>
@@ -114,28 +114,28 @@ export default async function AdminDomainsPage() {
                         <p className="font-medium" dir="ltr">
                           {r.domain}
                         </p>
-                        <Link href={`/admin/stores/${r.store.slug}`} className="text-xs text-muted-foreground hover:underline">
+                        <Link href={`/admin/stores/${r.store.slug}`} className="text-[13px] text-muted-foreground hover:underline">
                           {r.store.name}
                         </Link>
                       </td>
                       <td className="py-3">
                         <StatusText tone={STATUS[r.status].tone}>{STATUS[r.status].label}</StatusText>
-                        {r.renewalOrderId && <p className="mt-1 text-xs text-muted-foreground">{tr("تجديد شغّال")}</p>}
+                        {r.renewalOrderId && <p className="mt-1 text-[13px] text-muted-foreground">{tr("تجديد شغّال")}</p>}
                         {r.lastError && r.status !== "ACTIVE" && (
-                          <p className="mt-1 max-w-40 truncate font-mono text-xs text-muted-foreground" dir="ltr" title={r.lastError}>
+                          <p className="mt-1 max-w-40 truncate font-mono text-[13px] text-muted-foreground" dir="ltr" title={r.lastError}>
                             {r.lastError}
                           </p>
                         )}
                       </td>
                       <td className="py-3 text-end tabular-nums">
                         <p className="font-semibold">{fmtMoney(r.pricePaid)}</p>
-                        <p className="text-xs text-muted-foreground" dir="ltr">
+                        <p className="text-[13px] text-muted-foreground" dir="ltr">
                           {usd(r.costUsdCents)} · renew {usd(r.renewalCostUsdCents)}
                         </p>
                       </td>
                       <td className="py-3 pe-5">
                         <p>{fmtDate(r.expiresAt)}</p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[13px] text-muted-foreground">
                           {r.status === "ACTIVE" ? (r.autoRenew ? tr("تجديد تلقائي") : tr("التجديد مقفول")) : fmtRelative(r.updatedAt, now)}
                         </p>
                       </td>

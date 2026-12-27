@@ -111,7 +111,7 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
             <Label htmlFor="pm-yearly">{tr("السعر السنوي (جنيه)")}</Label>
             <Input id="pm-yearly" dir="ltr" inputMode="decimal" value={yearly} onChange={(e) => setYearly(e.target.value)} aria-invalid={errors.yearly} />
             {yearlySaving !== null && Number.isFinite(yearlySaving) && (
-              <p className="text-xs text-muted-foreground">{yearlySaving > 0 ? tr("السنوي بيوفّر {0}٪ عن ١٢ شهر", yearlySaving) : tr("السنوي مش أرخص من ١٢ شهر")}</p>
+              <p className="text-[13px] text-muted-foreground">{yearlySaving > 0 ? tr("السنوي بيوفّر {0}٪ عن ١٢ شهر", yearlySaving) : tr("السنوي مش أرخص من ١٢ شهر")}</p>
             )}
           </div>
           <div className="space-y-1.5">
@@ -131,15 +131,15 @@ export function PlanMetadataForm({ plan }: { plan: Plan }) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
             <span>
-              <span className="block text-sm font-medium">{tr("ظاهرة للتجار")}</span>
-              <span className="block text-xs text-muted-foreground">{tr("لو مخفية محدش يقدر يختارها")}</span>
+              <span className="block text-[15px] font-medium">{tr("ظاهرة للتجار")}</span>
+              <span className="block text-[13px] text-muted-foreground">{tr("لو مخفية محدش يقدر يختارها")}</span>
             </span>
             <Switch checked={isActive} onCheckedChange={setIsActive} />
           </label>
           <label className="flex items-center justify-between gap-3 rounded-[12px] bg-(--fill-3) p-3">
             <span>
-              <span className="block text-sm font-medium">{tr("السعر مؤكد")}</span>
-              <span className="block text-xs text-muted-foreground">{tr("شيل علامة «مبدئي» من الباقة")}</span>
+              <span className="block text-[15px] font-medium">{tr("السعر مؤكد")}</span>
+              <span className="block text-[13px] text-muted-foreground">{tr("شيل علامة «مبدئي» من الباقة")}</span>
             </span>
             <Switch checked={pricingConfigured} onCheckedChange={setPricingConfigured} />
           </label>

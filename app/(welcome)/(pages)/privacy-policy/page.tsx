@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="max-w-3xl mx-auto py-16 px-4" dir="rtl">
-      <h1 className="text-3xl font-bold mb-2">سياسة الخصوصية</h1>
-      <p className="text-muted-foreground mb-10">آخر تحديث: مايو 2026</p>
+      <h1 className="al-page-title">سياسة الخصوصية</h1>
+      <p className="text-(--al-muted) mb-10">آخر تحديث: مايو 2026</p>
 
-      <section className="space-y-8 text-sm leading-relaxed text-foreground/80">
+      <section className="space-y-8 text-[17px] leading-8 text-(--al-text)">
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">١. مقدمة</h2>
+          <h2 className="text-[21px] font-bold mb-2">١. مقدمة</h2>
           <p>
             كاشو (<strong>casho.store</strong>) منصة متجر إلكتروني تتيح للتجار إنشاء متاجرهم
             وإدارة طلباتهم. نحن نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وفقاً لهذه
@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٢. البيانات التي نجمعها</h2>
+          <h2 className="text-[21px] font-bold mb-2">٢. البيانات التي نجمعها</h2>
           <ul className="list-disc list-inside space-y-1">
             <li>بيانات الحساب: الاسم، البريد الإلكتروني، رقم الهاتف.</li>
             <li>بيانات المتجر: اسم المتجر، المنتجات، الطلبات.</li>
@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٣. كيف نستخدم البيانات</h2>
+          <h2 className="text-[21px] font-bold mb-2">٣. كيف نستخدم البيانات</h2>
           <ul className="list-disc list-inside space-y-1">
             <li>تشغيل المنصة وتقديم خدماتها للتجار.</li>
             <li>معالجة الطلبات وإشعار التجار بها.</li>
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٤. مشاركة البيانات</h2>
+          <h2 className="text-[21px] font-bold mb-2">٤. مشاركة البيانات</h2>
           <p>
             لا نبيع بياناتك ولا نشاركها مع أطراف ثالثة إلا في الحالات التالية:
           </p>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٥. بيانات Instagram</h2>
+          <h2 className="text-[21px] font-bold mb-2">٥. بيانات Instagram</h2>
           <p>
             عند ربط حساب Instagram الخاص بك، نطلب الأذونات التالية:
           </p>
@@ -71,10 +71,10 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٦. حذف البيانات</h2>
+          <h2 className="text-[21px] font-bold mb-2">٦. حذف البيانات</h2>
           <p>
             يمكنك طلب حذف حسابك وجميع بياناتك بالتواصل معنا على:{" "}
-            <a href="mailto:cashostore0@gmail.com" className="text-primary underline">
+            <a href="mailto:cashostore0@gmail.com" className="text-(--al-link) underline">
               cashostore0@gmail.com
             </a>
             . سنقوم بحذف بياناتك خلال 30 يوماً.
@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٧. الأمان</h2>
+          <h2 className="text-[21px] font-bold mb-2">٧. الأمان</h2>
           <p>
             نستخدم تشفير AES-256-GCM لحماية رموز الوصول، واتصالات HTTPS لجميع البيانات
             المنقولة، وقواعد بيانات محمية بكلمات مرور قوية.
@@ -94,10 +94,10 @@ export default function PrivacyPolicyPage() {
         </div>
 
         <div>
-          <h2 className="text-lg font-semibold text-foreground mb-2">٨. التواصل معنا</h2>
+          <h2 className="text-[21px] font-bold mb-2">٨. التواصل معنا</h2>
           <p className="mb-1">
             لأي استفسار يتعلق بالخصوصية تواصل معنا على:{" "}
-            <a href="mailto:cashostore0@gmail.com" className="text-primary underline">
+            <a href="mailto:cashostore0@gmail.com" className="text-(--al-link) underline">
               cashostore0@gmail.com
             </a>
           </p>

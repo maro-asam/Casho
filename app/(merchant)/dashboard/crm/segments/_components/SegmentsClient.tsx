@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, RefreshCw, Users, Zap } from "lucide-react";
 
+import { Tag, Unavailable } from "@/components/saas-page";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -108,9 +109,9 @@ export function SegmentsClient({ segments }: { segments: Segment[] }) {
       {auto.length > 0 && (
         <div>
           <div className="mb-3 flex items-center gap-2">
-            <Zap className="size-4 text-amber-500" />
-            <h2 className="text-sm font-semibold">{tr("شرائح تلقائية")}</h2>
-            <Badge variant="secondary" className="text-xs">{auto.length}</Badge>
+            <Zap className="size-4 text-(--sys-orange)" />
+            <h2 className="text-[15px] font-semibold">{tr("شرائح تلقائية")}</h2>
+            <Badge variant="secondary" className="text-[13px]">{auto.length}</Badge>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {auto.map((seg) => (
@@ -125,8 +126,8 @@ export function SegmentsClient({ segments }: { segments: Segment[] }) {
         <div>
           <div className="mb-3 flex items-center gap-2">
             <Users className="size-4 text-primary" />
-            <h2 className="text-sm font-semibold">{tr("شرائح يدوية")}</h2>
-            <Badge variant="secondary" className="text-xs">{manual.length}</Badge>
+            <h2 className="text-[15px] font-semibold">{tr("شرائح يدوية")}</h2>
+            <Badge variant="secondary" className="text-[13px]">{manual.length}</Badge>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {manual.map((seg) => (
@@ -137,15 +138,9 @@ export function SegmentsClient({ segments }: { segments: Segment[] }) {
       )}
 
       {segments.length === 0 && (
-        <Card className="py-16">
-          <div className="flex flex-col items-center gap-3 text-center">
-            <Users className="size-12 text-muted-foreground/30" />
-            <p className="font-medium">{tr("لا توجد شرائح بعد")}</p>
-            <p className="text-sm text-muted-foreground">
-              {tr("اضغط «تحديث الشرائح التلقائية» لإنشاء شرائح ذكية تلقائياً")}
-            </p>
-          </div>
-        </Card>
+        <section className="apple-card">
+          <Unavailable icon={Users} title={tr("لا توجد شرائح بعد")} description={tr("اضغط «تحديث الشرائح التلقائية» لإنشاء شرائح ذكية تلقائياً")} />
+        </section>
       )}
 
       {/* Create Dialog */}
@@ -212,36 +207,27 @@ function SegmentCard({
 }) {
   return (
     <Card className="group relative overflow-hidden">
-      {/* Color strip */}
-      <div
-        className="absolute start-0 top-0 h-full w-1 rounded-s-xl"
-        style={{ backgroundColor: seg.color ?? "#6366f1" }}
-      />
-      <CardHeader className="ps-5 pb-2 pt-4">
+      <CardHeader>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <CardTitle className="text-sm font-semibold">{seg.name}</CardTitle>
+            <CardTitle className="flex items-center gap-2">
+              <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: seg.color ?? "#6155f5" }} />
+              {seg.name}
+            </CardTitle>
             {seg.description && (
-              <p className="mt-0.5 text-xs text-muted-foreground">{seg.description}</p>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">{seg.description}</p>
             )}
           </div>
-          <Badge
-            variant="secondary"
-            className="shrink-0 text-[10px]"
-            style={{
-              backgroundColor: `${seg.color ?? "#6366f1"}15`,
-              color: seg.color ?? "#6366f1",
-            }}
-          >
+          <Tag tone="neutral">
             {seg.type === "AUTOMATIC" ? tr("تلقائي") : tr("يدوي")}
-          </Badge>
+          </Tag>
         </div>
       </CardHeader>
-      <CardContent className="ps-5 pb-4 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-sm">
+      <CardContent className="flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-[15px]">
           <Users className="size-3.5 text-muted-foreground" />
           <span className="font-semibold">{seg._count.memberships}</span>
-          <span className="text-muted-foreground text-xs">{tr("عميل")}</span>
+          <span className="text-muted-foreground text-[13px]">{tr("عميل")}</span>
         </div>
 
         {seg.type === "MANUAL" && (
@@ -250,7 +236,7 @@ function SegmentCard({
               <Button
                 size="icon"
                 variant="ghost"
-                className="size-7 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-destructive"
+                className="size-7 text-muted-foreground hover:text-destructive"
                 disabled={pending}
               >
                 <Trash2 className="size-3.5" />

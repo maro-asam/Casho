@@ -80,7 +80,7 @@ export function BroadcastForm() {
       }}
     >
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-sm font-medium">{tr("مين يوصله؟")}</legend>
+        <legend className="mb-2 text-[15px] font-medium">{tr("مين يوصله؟")}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {AUDIENCES.map((a) => (
             <label
@@ -92,8 +92,8 @@ export function BroadcastForm() {
             >
               <input type="radio" name="audience" value={a.value} checked={audience === a.value} onChange={() => setAudience(a.value)} className="mt-1 accent-primary" />
               <span>
-                <span className="block text-sm font-medium">{a.label}</span>
-                <span className="block text-xs text-muted-foreground">{a.hint}</span>
+                <span className="block text-[15px] font-medium">{a.label}</span>
+                <span className="block text-[13px] text-muted-foreground">{a.hint}</span>
               </span>
             </label>
           ))}
@@ -101,7 +101,7 @@ export function BroadcastForm() {
         {audience === "store" && (
           <Input dir="ltr" value={storeSlug} onChange={(e) => setStoreSlug(e.target.value)} placeholder="store-slug" aria-label={tr("رابط المتجر")} className="mt-2" />
         )}
-        <p className="text-xs text-muted-foreground">
+        <p className="text-[13px] text-muted-foreground">
           {reach === null ? tr("بنحسب…") : audience === "store" && storeSlug && reach === 0 ? tr("مفيش متجر بالرابط ده.") : tr("هيوصل لـ {0} متجر.", nf.format(reach))}
         </p>
       </fieldset>
@@ -113,7 +113,7 @@ export function BroadcastForm() {
       <div className="space-y-1.5">
         <Label htmlFor="bc-message">{tr("الرسالة")}</Label>
         <Textarea id="bc-message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={600} placeholder={tr("جملتين واضحين: إيه الجديد وإيه المطلوب من التاجر.")} />
-        <p className="text-end text-xs tabular-nums text-muted-foreground">{tr("{0} / ٦٠٠", nf.format(message.length))}</p>
+        <p className="text-end text-[13px] tabular-nums text-muted-foreground">{tr("{0} / ٦٠٠", nf.format(message.length))}</p>
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="bc-href">{tr("صفحة يفتحها الإشعار (اختياري)")}</Label>
@@ -123,9 +123,9 @@ export function BroadcastForm() {
       {/* Preview, as the merchant sees it in the bell. */}
       {(title || message) && (
         <div className="rounded-[12px] bg-(--fill-3) p-3">
-          <p className="mb-2 text-xs text-muted-foreground">{tr("معاينة")}</p>
-          <p className="text-sm font-semibold">{title || tr("العنوان")}</p>
-          <p className="mt-0.5 text-sm leading-6 text-muted-foreground">{message || tr("الرسالة")}</p>
+          <p className="mb-2 text-[13px] text-muted-foreground">{tr("معاينة")}</p>
+          <p className="text-[15px] font-semibold">{title || tr("العنوان")}</p>
+          <p className="mt-0.5 text-[15px] leading-6 text-muted-foreground">{message || tr("الرسالة")}</p>
         </div>
       )}
 

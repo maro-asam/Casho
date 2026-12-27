@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight, Store } from "lucide-react";
+import { Store } from "lucide-react";
 
 import { GetTransferFormDataAction } from "@/actions/inventory/transfers.actions";
-import { LargeTitle, Unavailable, appleButton } from "@/components/saas-page";
+import { appleButton, BackLink, LargeTitle, Unavailable } from "@/components/saas-page";
 import { tdir, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 import { NewTransferForm } from "../_components/NewTransferForm";
@@ -22,13 +22,7 @@ export default async function NewTransferPage() {
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
         eyebrow={
-          <Link
-            href="/inventory/transfers"
-            className="apple-press -ms-1.5 mb-1 inline-flex h-8 items-center gap-0.5 rounded-full pe-2.5 ps-1 text-[15px] text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ChevronRight className="size-5 ltr:-scale-x-100" strokeWidth={2.2} />
-            {tr("التحويلات")}
-          </Link>
+          <BackLink href="/inventory/transfers">{tr("التحويلات")}</BackLink>
         }
         title={tr("تحويل جديد")}
         subtitle={

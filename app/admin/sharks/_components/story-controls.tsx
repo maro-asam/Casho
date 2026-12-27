@@ -104,25 +104,25 @@ export function StoryEditor({ storyId, content, locked, approved }: { storyId: s
             ltr
             hint={tr("الفيديو بيترفع على منصة خارجية (YouTube Shorts أو Cloudinary مثلاً) — مش على السيرفر. تغيير الرابط بيقفل نشر الفيديو لحد ما تفعّله تاني.")}
           />
-          {v.videoUrl && <p className="text-xs text-muted-foreground">{video ? tr("اتعرف عليه: {0}", video.kind) : tr("رابط مش مدعوم")}</p>}
+          {v.videoUrl && <p className="text-[13px] text-muted-foreground">{video ? tr("اتعرف عليه: {0}", video.kind) : tr("رابط مش مدعوم")}</p>}
           <ImageField label={tr("صورة غلاف الفيديو (اختياري)")} value={text("videoPosterUrl")} onChange={(x) => set("videoPosterUrl", x)} error={errors.videoPosterUrl} />
         </div>
 
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex items-center gap-2 text-[15px]">
           <Switch checked={v.showTrack} onCheckedChange={(on) => set("showTrack", on)} />
           {tr("اعرض مسار الدعم في القصة")}
         </label>
       </fieldset>
 
       {locked ? (
-        <p className="text-sm text-muted-foreground">{tr("القصة منشورة — شيلها من النشر الأول عشان تعدّلها.")}</p>
+        <p className="text-[15px] text-muted-foreground">{tr("القصة منشورة — شيلها من النشر الأول عشان تعدّلها.")}</p>
       ) : (
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={pending}>
             {pending && <Loader2 className="size-4 animate-spin" />}
             {tr("احفظ المحتوى")}
           </Button>
-          {approved && <p className="text-xs text-muted-foreground">{tr("الحفظ هيلغي الاعتماد ويرجّع القصة للمراجعة الداخلية.")}</p>}
+          {approved && <p className="text-[13px] text-muted-foreground">{tr("الحفظ هيلغي الاعتماد ويرجّع القصة للمراجعة الداخلية.")}</p>}
         </div>
       )}
     </form>
@@ -134,9 +134,9 @@ function TextField({ label, value, onChange, error, ltr, hint, prefix }: { label
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
-      {hint && <p className="text-xs leading-5 text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-[13px] leading-5 text-muted-foreground">{hint}</p>}
       <div className="flex items-center gap-1" dir={ltr ? "ltr" : undefined}>
-        {prefix && <span className="shrink-0 text-xs text-muted-foreground">{prefix}</span>}
+        {prefix && <span className="shrink-0 text-[13px] text-muted-foreground">{prefix}</span>}
         <Input id={id} dir={ltr ? "ltr" : undefined} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={error ? true : undefined} />
       </div>
       <FieldError message={error} />
@@ -149,7 +149,7 @@ function AreaField({ label, value, onChange, error, hint, rows }: { label: strin
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
-      {hint && <p className="text-xs leading-5 text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-[13px] leading-5 text-muted-foreground">{hint}</p>}
       <Textarea id={id} rows={rows} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={error ? true : undefined} />
       <FieldError message={error} />
     </div>
@@ -239,8 +239,8 @@ export function StoryWorkflow({
           </Button>
         ))}
       </div>
-      {status === "IN_REVIEW" && !canApprove.ok && <p className="text-xs text-muted-foreground">{tr("مينفعش تتعتمد: {0}", canApprove.reason)}</p>}
-      {(status === "APPROVED" || status === "UNPUBLISHED") && !canPublish.ok && <p className="text-xs text-muted-foreground">{tr("مينفعش تتنشر: {0}", canPublish.reason)}</p>}
+      {status === "IN_REVIEW" && !canApprove.ok && <p className="text-[13px] text-muted-foreground">{tr("مينفعش تتعتمد: {0}", canApprove.reason)}</p>}
+      {(status === "APPROVED" || status === "UNPUBLISHED") && !canPublish.ok && <p className="text-[13px] text-muted-foreground">{tr("مينفعش تتنشر: {0}", canPublish.reason)}</p>}
 
       <Dialog open={!!confirm} onOpenChange={(o) => !o && !busy && setConfirm(null)}>
         <DialogContent dir={tdir()}>
@@ -291,7 +291,7 @@ export function ConsentForm({ storyId }: { storyId: string }) {
         run({ storyId, givenBy, method, scope, givenAt });
       }}
     >
-      <p className="text-xs leading-5 text-muted-foreground">
+      <p className="text-[13px] leading-5 text-muted-foreground">
         {tr("سجّل موافقة صاحب البيزنس على نشر القصة (والصور والفيديو لو فيه). موافقته وقت التقديم على «التواصل بخصوص النشر» مش كفاية.")}
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -362,11 +362,11 @@ export function VideoPublishSwitch({ storyId, published, disabledReason }: { sto
   const { run, pending } = useSharksAction(setSharksVideoPublishedAction);
   return (
     <div className="space-y-1">
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex items-center gap-2 text-[15px]">
         <Switch checked={published} disabled={pending || (!published && !!disabledReason)} onCheckedChange={(on) => run({ storyId, published: on })} />
         {tr("الفيديو يظهر مع القصة المنشورة")}
       </label>
-      {!published && disabledReason && <p className="text-xs text-muted-foreground">{disabledReason}</p>}
+      {!published && disabledReason && <p className="text-[13px] text-muted-foreground">{disabledReason}</p>}
     </div>
   );
 }

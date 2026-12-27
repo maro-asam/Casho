@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useLang } from "../../_i18n/LanguageContext";
 import { THEME_FIELDS, THEME_STYLES, THEME_STYLE_ORDER, usedFields } from "@/lib/themes-catalog/catalog";
 import { NO_FILTERS, THEME_SORTS, activeCount, countOptions, filterThemes, isLive, readFilters, toggle, writeFilters, type FilterContext, type ThemeFilters, type ThemeSort } from "@/lib/themes-catalog/filter";
+import SectionHead from "../apple/SectionHead";
 import ThemeCard from "./ThemeCard";
 import { countLabel, fill, useThemesCopy } from "./copy";
 
@@ -48,12 +49,10 @@ export default function ThemesGallery({ popular, liveDemos }: { popular: string[
   ];
 
   return (
-    <section ref={top} id="all-themes" aria-labelledby="themes-all" className="th-gallery">
-      <div className="th-wrap">
+    <section ref={top} id="all-themes" aria-labelledby="themes-all" className="al-section th-gallery">
+      <SectionHead id="themes-all" title={g.title} />
+      <div className="th-wrap al-body">
         <div className="th-bar">
-          <h2 id="themes-all" className="th-h2">
-            {g.title}
-          </h2>
           <label className="th-search">
             <Search className="size-[18px] shrink-0" aria-hidden />
             <input type="search" value={filters.query} onChange={(e) => update({ query: e.target.value })} placeholder={g.search} aria-label={g.search} />
@@ -63,7 +62,7 @@ export default function ThemesGallery({ popular, liveDemos }: { popular: string[
               </button>
             )}
           </label>
-          <button type="button" className="th-open-filters" onClick={() => sheet.current?.showModal()}>
+          <button type="button" className="al-btn al-btn-gray th-open-filters" onClick={() => sheet.current?.showModal()}>
             <SlidersHorizontal className="size-[18px]" aria-hidden />
             {g.filters}
             {active > 0 && <b>{active}</b>}
@@ -93,12 +92,12 @@ export default function ThemesGallery({ popular, liveDemos }: { popular: string[
             {chips.length > 0 && (
               <div className="th-active">
                 {chips.map((chip) => (
-                  <button key={chip.key} type="button" onClick={() => update(chip.without)} aria-label={fill(g.remove, chip.label)}>
+                  <button key={chip.key} type="button" className="al-chip" aria-pressed onClick={() => update(chip.without)} aria-label={fill(g.remove, chip.label)}>
                     {chip.label}
                     <X className="size-3.5" aria-hidden />
                   </button>
                 ))}
-                <button type="button" className="th-reset" onClick={reset}>
+                <button type="button" className="al-link th-reset" onClick={reset}>
                   {g.reset}
                 </button>
               </div>
@@ -111,10 +110,10 @@ export default function ThemesGallery({ popular, liveDemos }: { popular: string[
                 ))}
               </div>
             ) : (
-              <div className="th-empty">
+              <div className="al-tile th-empty">
                 <p>{g.empty}</p>
                 <p>{g.emptyHint}</p>
-                <button type="button" className="th-btn th-btn-main" onClick={reset}>
+                <button type="button" className="al-btn al-btn-filled" onClick={reset}>
                   {g.reset}
                 </button>
               </div>
@@ -135,11 +134,11 @@ export default function ThemesGallery({ popular, liveDemos }: { popular: string[
             <Options filters={filters} ctx={ctx} update={update} idPrefix="sheet" />
           </div>
           <footer>
-            <button type="button" className="th-btn th-btn-main" onClick={() => sheet.current?.close()}>
+            <button type="button" className="al-btn al-btn-filled" onClick={() => sheet.current?.close()}>
               {fill(g.show, countLabel(c, shown.length))}
             </button>
             {active > 0 && (
-              <button type="button" className="th-reset" onClick={reset}>
+              <button type="button" className="al-link th-reset" onClick={reset}>
                 {g.reset}
               </button>
             )}

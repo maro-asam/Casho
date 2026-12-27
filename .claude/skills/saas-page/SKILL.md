@@ -14,31 +14,37 @@ Visual rules come from the `saas-design` skill; this skill is the concrete recip
 ## Anatomy (top → bottom)
 
 ```
-PageHeader        title · one-line purpose · page actions (secondary first, primary last)
-FilterTabs        main segmentation with live counts (status, type…)        ← ?status=
-DataCard
+LargeTitle        BackLink (sub-pages) · title · one-line purpose · actions (secondary first, primary last)
+Segmented         main segmentation with live counts (status, type…)        ← ?status=
+ListCard
  ├─ toolbar       SearchInput (?q=)  +  SelectFilter(s) for secondary facets (?source=…)
- ├─ content       desktop <Table>  /  mobile stacked <ul>   (or EmptyState)
- └─ footer        Pagination  "عرض ١–٢٠ من ٢٤٣ طلب"                       ← ?page=
+ ├─ content       .apple-table / <Table>  or  <ul className="apple-rows">   (or Unavailable)
+ └─ footer        Pager  "عرض ١–٢٠ من ٢٤٣ طلب"                       ← ?page=
 ```
 
-Only **one bordered surface** (the DataCard). No stat-card rows above lists — counts
-live in the tabs, where they also filter. KPIs belong on the overview page.
+Opaque white cards (`.apple-card`, 22px, no border, no shadow) on the grouped gray
+background. KPIs are `Metric` tiles, on overview pages only — above a list, counts live
+in the segments, where they also filter.
 
 ## Building blocks — `@/components/saas-page`
 
-| Component | Kind | Use |
-|---|---|---|
-| `PageHeader` | server | `title`, `description`, `actions` |
-| `FilterTabs` | server (links) | `tabs=[{label, value?, count?}]`, `param`, `basePath`, `searchParams`, `label` |
-| `SearchInput` | client | debounced, writes `?q=`, resets page |
-| `SelectFilter` | client | `param`, `allLabel`, `options`, `label` |
-| `DataCard` | server | `toolbar`, `footer`, children |
-| `Pagination` | server (links) | `page`, `pageSize`, `total`, `basePath`, `searchParams`, `noun` |
-| `EmptyState` | server | `icon`, `title` (what's missing), `description` (why / what next), `action` |
-| `StatusPill` / `toneDot` | any | the only badge style; tones `neutral info success warning danger accent` |
-| `SaasPageSkeleton` | server | body of the page's `loading.tsx` |
-| `readParam` / `readPage` / `hrefWith` | util | parse + build URL state |
+| Component | Use |
+|---|---|
+| `LargeTitle` | `title`, `subtitle`, `actions`, `eyebrow` (`<BackLink href>`) — every page's header |
+| `Segmented` / `SegmentedButtons` | URL-driven / local-state segmented control |
+| `ListCard` | list surface: `toolbar`, `footer`, children |
+| `SearchInput` / `SelectFilter` | client, write `?q=` / `?param=`, reset the page |
+| `Pager` | `page`, `pageSize`, `total`, `basePath`, `searchParams`, `noun` |
+| `Card` · `Rows` / `Row` | titled content card · Settings-style label / value rows |
+| `Metric` | one number with its label, note and a toned icon |
+| `Tag` / `StatusText` / `Dot` | status; tones `neutral info success warning danger accent`, always with a label |
+| `Unavailable` | empty state: `icon`, `title`, `description`, `action` |
+| `appleButton` | `filled` (one per view) `gray` `tinted` (inside a card) `plain` `destructive` |
+| `ListPageSkeleton` / `FormPageSkeleton` | body of the page's `loading.tsx` |
+| `readParam` / `readPage` / `hrefWith` | parse + build URL state |
+
+Colors are tokens only (`one-system.test.ts` fails Tailwind palette classes). If a part is
+missing, add it to the kit — never to the page.
 
 ## Rules
 
@@ -55,14 +61,13 @@ live in the tabs, where they also filter. KPIs belong on the overview page.
 6. **Mobile is designed, not squeezed**: table is `hidden md:block`; a `md:hidden` `<ul>`
    shows name + amount, id · date, status + one facet. Hide low-priority columns
    progressively (`hidden lg:table-cell`, `xl:table-cell`).
-7. **Table styling**: header row `bg-muted/40`, `h-10`, `text-xs font-medium text-muted-foreground`;
-   cells `py-3`, first/last `ps-4`/`pe-4`; money `tabular-nums`, end-aligned (`text-left` in RTL);
-   ids `font-mono dir="ltr"`, phones `dir="ltr"`; dates via `Intl` with `timeZone: "Africa/Cairo"`.
+7. **Table styling**: `.apple-table` in an `overflow-x-auto` (or the shadcn `<Table>`, styled by `.apple-auto`);
+   money `tabular-nums`; ids `font-mono dir="ltr"`, phones `dir="ltr"`; dates via `Intl` with `timeZone: "Africa/Cairo"`.
 8. **Status**: define `{value, label, tone}[]` once per domain in `_components/<domain>-meta.ts`
-   and reuse it for tabs, pills, menus. Editable status = small outlined trigger with `toneDot`
+   and reuse it for segments, tags, menus. Editable status = small gray capsule trigger with `Dot`
    + `DropdownMenu`, optimistic update with rollback + toast.
 9. **Links use clean paths** (`/orders`, `/orders/:id`) — middleware maps them to `/dashboard/*`.
-10. Every page gets a `loading.tsx` using `SaasPageSkeleton` with matching tabs/columns.
+10. Every page gets a `loading.tsx` using `ListPageSkeleton`.
 11. Copy is Egyptian Arabic, short and specific ("مفيش طلبات بالفلاتر دي", not "لا توجد بيانات").
 12. Remember the global `* { font-light }` reset: nested text inside bold parents needs its own `font-*`.
 
@@ -86,13 +91,13 @@ export default async function ThingsPage({ searchParams }: { searchParams?: Prom
 
   return (
     <div className="space-y-6" dir="rtl">
-      <PageHeader title="…" description="…" actions={…} />
+      <LargeTitle title="…" subtitle="…" actions={…} />
       <div className="space-y-4">
-        <FilterTabs label="…" param="status" basePath={BASE_PATH} searchParams={params} tabs={…} />
-        <DataCard toolbar={<><SearchInput placeholder="…" /><SelectFilter … /></>}
-                  footer={total > 0 && <Pagination … noun="…" />}>
-          {rows.length ? <ThingsTable rows={rows} /> : <EmptyState icon={SearchX} … />}
-        </DataCard>
+        <Segmented label="…" param="status" basePath={BASE_PATH} searchParams={params} segments={…} />
+        <ListCard toolbar={<><SearchInput placeholder="…" /><SelectFilter … /></>}
+                  footer={total > 0 && <Pager … noun="…" />}>
+          {rows.length ? <ThingsTable rows={rows} /> : <Unavailable icon={SearchX} … />}
+        </ListCard>
       </div>
     </div>
   );
@@ -104,19 +109,19 @@ export default async function ThingsPage({ searchParams }: { searchParams?: Prom
 Reference: `app/(merchant)/dashboard/orders/[id]/`.
 
 ```
-← back link to the list (text link, not a button)
-Header            title with record id (font-mono, dir=ltr) + StatusPill + facet chip · meta line · actions
+BackLink to the list
+Header            title with record id (font-mono, dir=ltr) + Tag + facet chip · meta line · actions
 grid lg:3 cols
  ├─ main (col-span-2)   workflow card (current state + ONE primary "next step" button + manual menu)
  │                      main content card (e.g. line items with totals footer)
- └─ side                small Panels: who (contact + call/WhatsApp), where, payment, extra details
+ └─ side                small Cards: who (contact + call/WhatsApp), where, payment, extra details
 ```
 
 - The **workflow card** owns status changes: a stepper whose steps depend on the record
   (e.g. COD skips "paid", POS skips "shipped"), one primary button for the likely next
   step, a menu for manual changes, destructive changes behind an `AlertDialog`,
   optimistic update + `router.refresh()`.
-- Side panels use a `Field` row (`dt` muted start / `dd` end-aligned). Copyable values
+- Side cards use `Rows` / `Row` (label start, value end). Copyable values
   (phone, address, ids, tracking) get a small copy button.
 - Money summary sits under the items (subtotal → shipping → discount → **total**), not in its own card.
 - Add a `loading.tsx` that mirrors the two-column layout.
@@ -129,4 +134,4 @@ grid lg:3 cols
 - [ ] Both empty states handled; `loading.tsx` added
 - [ ] Mobile list exists; columns hide by priority
 - [ ] Row opens the record; inline controls still clickable
-- [ ] Colors only via tokens + `StatusPill` tones; works in dark mode
+- [ ] Colors only via tokens + `Tag` tones; works in dark mode

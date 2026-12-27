@@ -99,7 +99,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                 icon={SearchX}
                 title={tr("مفيش تذاكر بالفلاتر دي")}
                 action={
-                  <Link href={BASE_PATH} className="text-sm text-primary hover:underline">
+                  <Link href={BASE_PATH} className="text-[15px] text-primary hover:underline">
                     {tr("مسح الفلاتر")}
                   </Link>
                 }
@@ -115,17 +115,17 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold">{t.title}</p>
                       {isAccountDeletionRequest(t.title) && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-[13px] font-medium text-destructive">
                           <UserX className="size-3" />
                           {tr("حذف حساب")}
                         </span>
                       )}
-                      <span className="text-xs text-muted-foreground" title={fmtDateTime(t.createdAt)}>
+                      <span className="text-[13px] text-muted-foreground" title={fmtDateTime(t.createdAt)}>
                         {fmtRelative(t.createdAt, now)}
                       </span>
                     </div>
-                    <p className="whitespace-pre-wrap wrap-break-word text-sm leading-6 text-muted-foreground">{t.message}</p>
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                    <p className="whitespace-pre-wrap wrap-break-word text-[15px] leading-6 text-muted-foreground">{t.message}</p>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
                       {t.user && (
                         <Link href={`/admin/users/${t.user.id}`} className="hover:text-foreground hover:underline">
                           {t.user.name ?? t.user.email}
@@ -146,7 +146,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                     {t.user && isAccountDeletionRequest(t.title) && (
                       <Link
                         href={`/admin/users/${t.user.id}`}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-destructive/30 px-2.5 text-xs text-destructive hover:bg-destructive/5"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-destructive/30 px-2.5 text-[13px] text-destructive hover:bg-destructive/5"
                       >
                         <UserX className="size-3.5" />
                         {tr("مراجعة الحذف")}
@@ -155,7 +155,7 @@ export default async function AdminSupportPage({ searchParams }: { searchParams?
                     {t.user && (
                       <a
                         href={`mailto:${t.user.email}?subject=${encodeURIComponent(tr("بخصوص: {0}", t.title))}`}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-xs hover:bg-muted"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-[13px] hover:bg-muted"
                       >
                         <Mail className="size-3.5" />
                         {tr("رد بالبريد")}
