@@ -50,6 +50,15 @@ export async function CreatePurchaseOrderAction(data: {
     throw new Error("بعض المنتجات غير موجودة");
   }
 
+  if (data.supplierId) {
+    const supplier = await prisma.supplier.findFirst({
+      where: { id: data.supplierId, storeId: store.id },
+      select: { isActive: true },
+    });
+    if (!supplier) throw new Error("المورد غير موجود");
+    if (!supplier.isActive) throw new Error("المورد ده متعطّل — فعّله الأول عشان تعمل له طلب شراء");
+  }
+
   // Goods are received into a branch: the chosen one, or the main branch.
   const branchId = data.branchId || (await getDefaultBranch(store.id)).id;
   assertBranchAllowed(store.ctx, branchId);

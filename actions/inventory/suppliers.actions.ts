@@ -19,7 +19,8 @@ export async function GetSuppliersAction(filters: {
   page?: number;
   pageSize?: number;
   search?: string;
-  includeInactive?: boolean;
+  /** Active ones by default: a deactivated supplier is not offered for new orders. */
+  status?: "active" | "inactive" | "all";
 } = {}) {
   await requireUserId();
   const store = await getStoreForUser();
@@ -28,9 +29,9 @@ export async function GetSuppliersAction(filters: {
   const pageSize = filters.pageSize ?? 20;
   const skip = (page - 1) * pageSize;
 
-  const where = {
+  const status = filters.status ?? "active";
+  const matches = {
     storeId: store.id,
-    ...(filters.includeInactive ? {} : { isActive: true }),
     ...(filters.search
       ? {
           OR: [
@@ -41,9 +42,11 @@ export async function GetSuppliersAction(filters: {
         }
       : {}),
   };
+  const where = { ...matches, ...(status === "all" ? {} : { isActive: status === "active" }) };
 
-  const [total, items] = await Promise.all([
-    prisma.supplier.count({ where }),
+  const [active, inactive, items] = await Promise.all([
+    prisma.supplier.count({ where: { ...matches, isActive: true } }),
+    prisma.supplier.count({ where: { ...matches, isActive: false } }),
     prisma.supplier.findMany({
       where,
       orderBy: { name: "asc" },
@@ -65,7 +68,10 @@ export async function GetSuppliersAction(filters: {
     }),
   ]);
 
-  return { items, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+  const counts = { active, inactive, all: active + inactive };
+  const total = counts[status];
+
+  return { items, total, counts, page, pageSize, totalPages: Math.ceil(total / pageSize) };
 }
 
 export async function GetSupplierDetailAction(supplierId: string) {

@@ -216,5 +216,13 @@
   "مورد": "suppliers",
   "تعديل المورد": "Edit supplier",
   "تفاصيل التسوية": "Adjustment details",
-  "التغيير": "Change"
+  "التغيير": "Change",
+  "حالة المورد": "Supplier status",
+  "مفيش موردين غير نشطين": "No inactive suppliers",
+  "مفيش موردين نشطين": "No active suppliers",
+  "المورد اللي تعطّله هيظهر هنا، وتقدر تفعّله تاني في أي وقت.": "Suppliers you deactivate appear here. You can activate them again at any time.",
+  "كل الموردين عندك متعطّلين. فعّل واحد منهم أو ضيف مورد جديد.": "All your suppliers are inactive. Activate one or add a new supplier.",
+  "المورد اتعطّل، ومش هيظهر في طلبات الشراء الجديدة": "Supplier deactivated. It won't be offered for new purchase orders",
+  "المورد اتفعّل، وتقدر تعمل له طلبات شراء": "Supplier activated. You can create purchase orders for it",
+  "المورد ده متعطّل — فعّله الأول عشان تعمل له طلب شراء": "This supplier is inactive. Activate it first to create a purchase order"
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plus, Users } from "lucide-react";
-import { appleButton, BackLink, LargeTitle, Pager, readPage, StatusText, Unavailable, type SearchParamsRecord } from "@/components/saas-page";
+import { appleButton, BackLink, LargeTitle, Pager, readPage, readParam, Segmented, StatusText, Unavailable, type SearchParamsRecord } from "@/components/saas-page";
 import { GetSuppliersAction } from "@/actions/inventory/suppliers.actions";
 import { Button } from "@/components/ui/button";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
@@ -17,7 +17,9 @@ export default async function SuppliersPage({ searchParams }: { searchParams?: P
   await loadDashboardLocale();
   const params = await searchParams;
   const page = readPage(params);
-  const data = await GetSuppliersAction({ page });
+  const rawStatus = readParam(params, "status");
+  const status = rawStatus === "inactive" || rawStatus === "all" ? rawStatus : "active";
+  const data = await GetSuppliersAction({ page, status });
 
   return (
     <div className="space-y-6">
@@ -32,7 +34,33 @@ export default async function SuppliersPage({ searchParams }: { searchParams?: P
         }
       />
 
-      {data.items.length === 0 ? (
+      {data.counts.all > 0 && (
+        <Segmented
+          label={tr("حالة المورد")}
+          param="status"
+          basePath="/inventory/suppliers"
+          searchParams={params}
+          segments={[
+            { label: tr("نشط"), count: data.counts.active },
+            { label: tr("غير نشط"), value: "inactive", count: data.counts.inactive },
+            { label: tr("الكل"), value: "all", count: data.counts.all },
+          ]}
+        />
+      )}
+
+      {data.counts.all > 0 && data.items.length === 0 ? (
+        <div className="apple-card">
+          <Unavailable
+            icon={Users}
+            title={status === "inactive" ? tr("مفيش موردين غير نشطين") : tr("مفيش موردين نشطين")}
+            description={
+              status === "inactive"
+                ? tr("المورد اللي تعطّله هيظهر هنا، وتقدر تفعّله تاني في أي وقت.")
+                : tr("كل الموردين عندك متعطّلين. فعّل واحد منهم أو ضيف مورد جديد.")
+            }
+          />
+        </div>
+      ) : data.items.length === 0 ? (
         <div className="apple-card">
           <Unavailable
             icon={Users}

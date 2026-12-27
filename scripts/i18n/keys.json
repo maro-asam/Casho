@@ -8915,6 +8915,7 @@
    "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx",
    "app/(merchant)/dashboard/inventory/transfers/page.tsx",
    "app/(merchant)/dashboard/shipping/shipments/page.tsx",
    "app/(merchant)/dashboard/team/_components/access-editor.tsx",
@@ -10008,6 +10009,15 @@
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/page.tsx"
+  ],
+  "المورد اتعطّل، ومش هيظهر في طلبات الشراء الجديدة": [
+   "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierStatusButton.tsx"
+  ],
+  "المورد اتفعّل، وتقدر تعمل له طلبات شراء": [
+   "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierStatusButton.tsx"
+  ],
+  "المورد اللي تعطّله هيظهر هنا، وتقدر تفعّله تاني في أي وقت.": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
   ],
   "الموردون": [
    "app/(merchant)/_components/main/dashboard-nav.ts",
@@ -12418,6 +12428,9 @@
   "تعذر تغيير المتجر": [
    "components/branch/StoreSwitcher.tsx"
   ],
+  "تعطيل": [
+   "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierStatusButton.tsx"
+  ],
   "تعطيل فرع": [
    "app/admin/_lib/format.ts"
   ],
@@ -12534,7 +12547,8 @@
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
   "تفعيل": [
-   "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx"
+   "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx",
+   "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierStatusButton.tsx"
   ],
   "تفعيل {0}": [
    "app/admin/plans/[planId]/_components/PlanFeatureMatrix.tsx",
@@ -13582,6 +13596,9 @@
   "حالة المقال": [
    "app/admin/blog/page.tsx"
   ],
+  "حالة المورد": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
+  ],
   "حالة: {0}": [
    "app/admin/sharks/_components/plan-controls.tsx"
   ],
@@ -13640,6 +13657,7 @@
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/_components/NewPOForm.tsx",
    "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierForm.tsx",
+   "app/(merchant)/dashboard/inventory/suppliers/_components/SupplierStatusButton.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/new/_components/NewAdjustmentForm.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/[poId]/_components/POActions.tsx"
   ],
@@ -19297,6 +19315,9 @@
   "كل المواعيد اتعملت في وقتها.": [
    "app/admin/leads/follow-ups/page.tsx"
   ],
+  "كل الموردين عندك متعطّلين. فعّل واحد منهم أو ضيف مورد جديد.": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
+  ],
   "كل الناس": [
    "app/(merchant)/dashboard/team/activity/page.tsx"
   ],
@@ -22630,6 +22651,12 @@
   ],
   "مفيش موافقة": [
    "app/admin/sharks/stories/page.tsx"
+  ],
+  "مفيش موردين غير نشطين": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
+  ],
+  "مفيش موردين نشطين": [
+   "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
   ],
   "مفيش ميزات لسه": [
    "app/admin/features/page.tsx"
@@ -27521,7 +27548,11 @@
   "الموافقة بتتسجل قبل الإنتاج بس": [
    "lib/sharks/workflow.ts"
   ],
+  "المورد ده متعطّل — فعّله الأول عشان تعمل له طلب شراء": [
+   "actions/inventory/purchase-orders.actions.ts"
+  ],
   "المورد غير موجود": [
+   "actions/inventory/purchase-orders.actions.ts",
    "actions/inventory/suppliers.actions.ts"
   ],
   "الميزة غير موجودة": [

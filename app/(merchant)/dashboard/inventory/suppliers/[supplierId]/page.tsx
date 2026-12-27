@@ -3,6 +3,7 @@ import { Edit } from "lucide-react";
 import { appleButton, BackLink, LargeTitle, Tag, type PillTone } from "@/components/saas-page";
 import { GetSupplierDetailAction } from "@/actions/inventory/suppliers.actions";
 import { Button } from "@/components/ui/button";
+import { SupplierStatusButton } from "../_components/SupplierStatusButton";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -34,10 +35,13 @@ export default async function SupplierDetailPage({
           </span>
         }
         actions={
-          <Link href={`/inventory/suppliers/${supplier.id}/edit`} className={appleButton.gray}>
-            <Edit className="size-4" />
-            {tr("تعديل")}
-          </Link>
+          <>
+            <SupplierStatusButton supplierId={supplier.id} isActive={supplier.isActive} />
+            <Link href={`/inventory/suppliers/${supplier.id}/edit`} className={appleButton.gray}>
+              <Edit className="size-4" />
+              {tr("تعديل")}
+            </Link>
+          </>
         }
       />
 
