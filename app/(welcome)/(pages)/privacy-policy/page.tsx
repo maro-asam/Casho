@@ -1,10 +1,12 @@
 import { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "سياسة الخصوصية | كاشو",
-  description: "سياسة الخصوصية لمنصة كاشو للتجارة الإلكترونية",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: "سياسة الخصوصية | كاشو Casho",
+  description:
+    "إيه البيانات اللي منصة كاشو بتجمعها من التجار، وبتستخدمها في إيه، وإزاي بتحميها، وإزاي تطلب حذف حسابك وبياناتك.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

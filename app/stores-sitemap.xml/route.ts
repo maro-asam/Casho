@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { indexableStoreSitemaps, storeSlugFromHost } from "@/lib/seo/store-seo";
+import { SITE_URL } from "@/lib/seo/site";
 
-const BASE_URL = process.env.APP_URL || "https://casho.store";
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -18,7 +18,7 @@ export async function GET() {
     return new Response("Not found", { status: 404 });
   }
 
-  const urls = [`${BASE_URL}/sitemap.xml`, ...(await indexableStoreSitemaps())];
+  const urls = [`${SITE_URL}/sitemap.xml`, ...(await indexableStoreSitemaps())];
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <sitemap><loc>${xml(u)}</loc></sitemap>`).join("\n") +

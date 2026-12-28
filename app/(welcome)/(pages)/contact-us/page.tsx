@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { breadcrumbNode, graph, sitePageMetadata } from "@/lib/seo/site";
+import { jsonLd } from "@/lib/seo/store-seo";
 import Link from "next/link";
 import { ArrowLeft, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "تواصل معانا | كاشو",
-  description: "بيانات التواصل مع منصة كاشو للتجارة الإلكترونية — البريد الإلكتروني، رقم الموبايل، وعنوان الشركة.",
-  alternates: { canonical: "https://casho.store/contact-us" },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: "تواصل مع كاشو Casho | تليفون وواتساب وعنوان",
+  description:
+    "كلّم فريق كاشو على الموبايل أو واتساب 01014344053 أو بالإيميل، أو زورنا في 58 شارع الحجاز، مصر الجديدة، القاهرة. للاستفسار عن المتجر والكاشير والاشتراك.",
+  path: "/contact-us",
+});
 
 const EMAIL = "cashostore0@gmail.com";
 const PHONE = "01014344053";
@@ -51,6 +54,10 @@ const PAGES = [
 export default function ContactUsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16" dir="rtl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(graph(breadcrumbNode([{ name: "تواصل معانا", path: "/contact-us" }]))) }}
+      />
       <header className="max-w-2xl">
         <h1 className="al-page-title">تواصل معانا</h1>
         <p className="mt-3 leading-7 text-(--al-muted)">

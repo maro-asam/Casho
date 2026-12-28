@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { breadcrumbNode, graph, sitePageMetadata } from "@/lib/seo/site";
+import { jsonLd } from "@/lib/seo/store-seo";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import {
@@ -15,20 +18,49 @@ import { BlogPagination } from "./_components/blog-pagination";
 
 const POSTS_PER_PAGE = 9;
 
-export const metadata: Metadata = {
-  title: "مدونة كاشو | مقالات تساعدك تنجح في البيع أونلاين",
-  description: "نصائح عملية، تسويق، إدارة الطلبات، وأفكار تساعدك تزود مبيعاتك وتكبر متجرك الإلكتروني.",
-  alternates: { canonical: "/blog" },
-};
-
 type BlogRouteProps = {
   searchParams: Promise<{ q?: string; category?: string; page?: string }>;
 };
 
+/** One address per list: a category and each page of it are their own pages; a search never is. */
+function listPath(category: string | undefined, page: number) {
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (page > 1) params.set("page", String(page));
+  const qs = params.toString();
+  return `/blog${qs ? `?${qs}` : ""}`;
+}
+
+const readPage = (value?: string) => Math.max(1, parseInt(value ?? "1", 10) || 1);
+
+export async function generateMetadata({ searchParams }: BlogRouteProps): Promise<Metadata> {
+  const { q, category: slug, page: pageParam } = await searchParams;
+  const page = readPage(pageParam);
+  const category = slug ? await prisma.blogCategory.findUnique({ where: { slug }, select: { name: true, slug: true } }) : null;
+  const suffix = page > 1 ? ` (صفحة ${page})` : "";
+
+  const base = sitePageMetadata({
+    title: category
+      ? `${category.name}: مقالات للتجار${suffix} | مدونة كاشو`
+      : `مدونة كاشو: دليلك للبيع أونلاين في مصر${suffix}`,
+    description: category
+      ? `مقالات «${category.name}» من مدونة كاشو: خطوات عملية ونصائح لأصحاب المتاجر الإلكترونية والمحلات في مصر${suffix}.`
+      : `مقالات عملية عن إنشاء متجر إلكتروني، التسويق، الشحن، الدفع، وإدارة الطلبات للتجار في مصر، من فريق كاشو${suffix}.`,
+    path: listPath(category?.slug, page),
+  });
+  // A page past the end is "not found", but it streams with a 200, so say noindex here too.
+  const pastEnd =
+    page > 1 &&
+    (page - 1) * POSTS_PER_PAGE >=
+      (await prisma.blogPost.count({ where: { status: "PUBLISHED", ...(category ? { category: { slug: category.slug } } : {}) } }));
+  // Search results and unknown categories: endless near-copies of the list.
+  return q || pastEnd || (slug && !category) ? { ...base, alternates: undefined, robots: { index: false, follow: true } } : base;
+}
+
 const BlogRoute = async ({ searchParams }: BlogRouteProps) => {
   const { q, category, page: pageParam } = await searchParams;
 
-  const page = Math.max(1, parseInt(pageParam ?? "1", 10) || 1);
+  const page = readPage(pageParam);
   const hasFilters = !!(q || category);
   const isFirstPage = page === 1;
 
@@ -75,10 +107,26 @@ const BlogRoute = async ({ searchParams }: BlogRouteProps) => {
   ]);
 
   const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE);
+  // Past the last page: a real 404, not an empty list that answers 200.
+  if (page > 1 && page > totalPages) notFound();
+  const activeCategory = categories.find((c) => c.slug === category);
   const isEmpty = !featuredPost && regularPosts.length === 0;
 
   return (
     <main className="py-10 md:py-14 lg:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            graph(
+              breadcrumbNode([
+                { name: "المدونة", path: "/blog" },
+                ...(activeCategory ? [{ name: activeCategory.name, path: listPath(activeCategory.slug, 1) }] : []),
+              ]),
+            ),
+          ),
+        }}
+      />
       <div className="wrapper">
         {/* Hero */}
         <div className="mx-auto max-w-3xl text-center">
@@ -88,9 +136,9 @@ const BlogRoute = async ({ searchParams }: BlogRouteProps) => {
           </span>
 
           <h1 className="al-page-title">
-            مقالات تساعدك تنجح في البيع
+            {activeCategory ? activeCategory.name : "مقالات تساعدك تنجح في البيع"}
             <span className="al-gradient-text block pb-[0.06em]">
-              وتكبر متجرك بثقة
+              {activeCategory ? "مقالات ونصايح للتجار" : "وتكبر متجرك بثقة"}
             </span>
           </h1>
 

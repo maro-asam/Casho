@@ -4,7 +4,8 @@ import ThemeDetail from "../../_components/themes/ThemeDetail";
 import FinalCTA from "../../_components/apple/FinalCTA";
 import { THEME_CATALOG, THEME_FIELDS, catalogTheme } from "@/lib/themes-catalog/catalog";
 import { demoStoreUrl, loadLiveDemos } from "@/lib/themes-catalog/server";
-import { jsonLd } from "@/lib/seo/store-seo";
+import { jsonLd, metaText } from "@/lib/seo/store-seo";
+import { sitePageMetadata } from "@/lib/seo/site";
 import "../../_components/themes/themes.css";
 
 const BASE_URL = "https://casho.store";
@@ -20,19 +21,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const theme = catalogTheme(id);
   if (!theme) return {};
-  const fields = theme.fields.filter((f) => f !== "general").map((f) => THEME_FIELDS[f].ar);
-  return {
-    title: `ثيم ${theme.name.ar} لمتجرك الإلكتروني — ${theme.bestFor.ar} | ثيمات كاشو`,
-    description: `${theme.tagline.ar} ${theme.about.ar}`.slice(0, 300),
-    alternates: { canonical: `/themes/${theme.id}` },
-    keywords: [theme.name.ar, theme.name.en, `ثيم ${theme.bestFor.ar}`, ...fields.map((f) => `ثيم متجر ${f}`), "ثيمات كاشو"],
-    openGraph: {
-      title: `${theme.name.ar} — ثيمات كاشو`,
-      description: theme.tagline.ar,
-      type: "website",
-      url: `/themes/${theme.id}`,
-    },
-  };
+  return sitePageMetadata({
+    title: `ثيم متجر إلكتروني ${theme.name.ar}: ${theme.bestFor.ar} | كاشو`,
+    description: metaText(`${theme.tagline.ar} ${theme.about.ar}`),
+    path: `/themes/${theme.id}`,
+    image: null, // opengraph-image.tsx draws it
+  });
 }
 
 export default async function ThemePage({ params }: { params: Promise<{ id: string }> }) {

@@ -409,14 +409,17 @@ export const translations = {
       },
       links: {
         product: [
+          { name: "إنشاء متجر إلكتروني", href: "/online-store" },
+          { name: "سيستم كاشير", href: "/pos-system" },
           { name: "المميزات", href: "/#features" },
-          { name: "الأسعار", href: "/#pricing" },
+          { name: "الأسعار", href: "/pricing" },
           { name: "الأسئلة الشائعة", href: "/#faq" },
           { name: "ثيمات كاشو", href: "/themes" },
           { name: "كاشو ولا شوبيفاي؟", href: "/compare/shopify" },
         ],
         company: [
           { name: "عن كاشو", href: "/about" },
+          { name: "المدونة", href: "/blog" },
           { name: "Casho Sharks", href: "/sharks" },
           { name: "ابدأ دلوقتي", href: "/register" },
           { name: "تسجيل الدخول", href: "/login" },
@@ -842,14 +845,17 @@ export const translations = {
       },
       links: {
         product: [
+          { name: "Online store", href: "/online-store" },
+          { name: "POS system", href: "/pos-system" },
           { name: "Features", href: "/#features" },
-          { name: "Pricing", href: "/#pricing" },
+          { name: "Pricing", href: "/pricing" },
           { name: "FAQ", href: "/#faq" },
           { name: "Casho Themes", href: "/themes" },
           { name: "Casho vs Shopify", href: "/compare/shopify" },
         ],
         company: [
           { name: "About Casho", href: "/about" },
+          { name: "Blog", href: "/blog" },
           { name: "Casho Sharks", href: "/sharks" },
           { name: "Get Started", href: "/register" },
           { name: "Sign In", href: "/login" },

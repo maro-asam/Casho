@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { ROBOTS_STORE_SITEMAPS, indexableStoreSitemaps, storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
+import { SITE_URL } from "@/lib/seo/site";
 
-const BASE_URL = process.env.APP_URL || "https://casho.store";
 
 /** Host-aware: the platform gets its own rules; each store (subdomain / custom domain) gets its own. */
 export default async function robots(): Promise<MetadataRoute.Robots> {
@@ -35,6 +35,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   // here is how a new store gets found (a robots.txt sitemap may sit on any host).
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/dashboard/", "/admin/", "/api/", "/store/"] }],
-    sitemap: [`${BASE_URL}/sitemap.xml`, `${BASE_URL}/stores-sitemap.xml`, ...(await indexableStoreSitemaps(ROBOTS_STORE_SITEMAPS))],
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/stores-sitemap.xml`, ...(await indexableStoreSitemaps(ROBOTS_STORE_SITEMAPS))],
   };
 }

@@ -1,10 +1,12 @@
 import { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "سياسة الاسترداد | كاشو",
-  description: "سياسة الاسترداد واسترجاع المبالغ لمنصة كاشو للتجارة الإلكترونية",
-  alternates: { canonical: "/refund-policy" },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: "سياسة الاسترداد | كاشو Casho",
+  description:
+    "شروط استرداد رصيد واشتراك منصة كاشو: الحالات المضمونة، والحالات غير المشمولة، وخطوات تقديم طلب الاسترداد خلال 14 يوم.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

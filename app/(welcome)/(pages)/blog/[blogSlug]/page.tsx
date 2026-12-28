@@ -14,7 +14,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ShareButtons } from "../_components/share-buttons";
 import type { Metadata } from "next";
-import { jsonLd as safeJsonLd } from "@/lib/seo/store-seo";
+import { absoluteUrl, jsonLd, metaText } from "@/lib/seo/store-seo";
+import { ORG_ID, SITE_URL, breadcrumbNode, graph, isInternalHref, organizationNode, sitePageMetadata } from "@/lib/seo/site";
 
 type BlogDetailsRouteProps = {
   params: Promise<{
@@ -53,34 +54,17 @@ export async function generateMetadata({
 
   if (!post) return {};
 
-  const appUrl = process.env.APP_URL || "https://casho.store";
-  const postUrl = `${appUrl}/blog/${blogSlug}`;
-  const title = post.seoTitle || post.title;
-  const description = post.seoDescription || post.excerpt || "";
-  const image = post.coverImage || `${appUrl}/og-home.jpg`;
-
-  return {
-    title,
-    description,
+  const base = sitePageMetadata({
+    title: post.seoTitle || post.title,
+    description: metaText(post.seoDescription || post.excerpt),
+    path: `/blog/${blogSlug}`,
+    image: post.coverImage || undefined,
+    type: "article",
     keywords: post.seoKeywords,
-    openGraph: {
-      title,
-      description,
-      url: postUrl,
-      type: "article",
-      publishedTime: post.publishedAt?.toISOString(),
-      authors: [post.authorName],
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [image],
-    },
-    alternates: {
-      canonical: postUrl,
-    },
+  });
+  return {
+    ...base,
+    openGraph: { ...base.openGraph, type: "article", publishedTime: post.publishedAt?.toISOString(), authors: [post.authorName] },
   };
 }
 
@@ -101,58 +85,54 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
     return notFound();
   }
 
-  await prisma.blogPost.update({
-    where: { id: post.id },
-    data: { views: { increment: 1 } },
+  // Raw on purpose: an update() would also move `updatedAt` (@updatedAt), and the
+  // article's dateModified and the sitemap would claim an edit on every rebuild.
+  await prisma.$executeRaw`UPDATE "BlogPost" SET "views" = "views" + 1 WHERE "id" = ${post.id}`;
+
+  // The next three in the same category, going round: "the newest three" would
+  // link every article to the same ones and leave the older ones with no links.
+  const siblings = await prisma.blogPost.findMany({
+    where: { status: "PUBLISHED", categoryId: post.categoryId ?? undefined },
+    orderBy: [{ publishedAt: "desc" }, { id: "asc" }],
+    select: { id: true, slug: true, title: true, excerpt: true, coverImage: true },
   });
+  const at = siblings.findIndex((s) => s.id === post.id);
+  const relatedPosts = [...siblings.slice(at + 1), ...siblings.slice(0, Math.max(at, 0))].slice(0, 3);
 
-  const relatedPosts = await prisma.blogPost.findMany({
-    where: {
-      status: "PUBLISHED",
-      id: { not: post.id },
-      categoryId: post.categoryId ?? undefined,
-    },
-    orderBy: { publishedAt: "desc" },
-    take: 3,
-  });
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
 
-  const appUrl = process.env.APP_URL || "https://casho.store";
-  const postUrl = `${appUrl}/blog/${post.slug}`;
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.seoDescription || post.excerpt || "",
-    image: post.coverImage || `${appUrl}/og-home.jpg`,
-    datePublished: (post.publishedAt || post.createdAt).toISOString(),
-    dateModified: post.updatedAt.toISOString(),
-    author: {
-      "@type": "Person",
-      name: post.authorName,
+  const structured = graph(
+    {
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: metaText(post.seoDescription || post.excerpt),
+      image: absoluteUrl(post.coverImage || "/og-home.jpg", SITE_URL),
+      datePublished: (post.publishedAt || post.createdAt).toISOString(),
+      dateModified: post.updatedAt.toISOString(),
+      // The default author is the team, not a person.
+      author:
+        post.authorName === "Casho Team"
+          ? { "@type": "Organization", "@id": ORG_ID, name: "فريق كاشو", url: `${SITE_URL}/about` }
+          : { "@type": "Person", name: post.authorName },
+      publisher: { "@id": ORG_ID },
+      mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+      ...(post.category && { articleSection: post.category.name }),
+      ...(post.seoKeywords.length && { keywords: post.seoKeywords.join(", ") }),
+      inLanguage: "ar",
+      url: postUrl,
     },
-    publisher: {
-      "@type": "Organization",
-      name: "كاشو",
-      logo: {
-        "@type": "ImageObject",
-        url: `${appUrl}/logo.svg`,
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": postUrl,
-    },
-    keywords: post.seoKeywords.join(", "),
-    inLanguage: "ar",
-    url: postUrl,
-  };
+    organizationNode,
+    breadcrumbNode([
+      { name: "المدونة", path: "/blog" },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ]),
+  );
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(structured) }}
       />
       <main className="py-10 md:py-14 lg:py-20">
         <div className="wrapper">
@@ -172,10 +152,17 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
 
         {/* Header */}
         <div className="mx-auto px-4 text-center">
-          <span className="al-eyebrow inline-flex items-center gap-2">
-            <BookOpen className="size-4" />
-            {post.category?.name || "عام"}
-          </span>
+          {post.category ? (
+            <Link href={`/blog?category=${encodeURIComponent(post.category.slug)}`} className="al-eyebrow inline-flex items-center gap-2 hover:underline">
+              <BookOpen className="size-4" />
+              {post.category.name}
+            </Link>
+          ) : (
+            <span className="al-eyebrow inline-flex items-center gap-2">
+              <BookOpen className="size-4" />
+              عام
+            </span>
+          )}
 
           <h1 className="al-page-title">
             {post.title}
@@ -223,10 +210,11 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              // The page's h1 is the article's title.
               h1: ({ children }) => (
-                <h1 className="mb-6 text-4xl font-bold leading-tight text-(--al-text)">
+                <h2 className="mb-6 mt-12 text-4xl font-bold leading-tight text-(--al-text)">
                   {children}
-                </h1>
+                </h2>
               ),
               h2: ({ children }) => (
                 <h2 className="mb-4 mt-12 text-2xl font-bold leading-snug text-(--al-text) md:text-3xl">
@@ -267,8 +255,7 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
               a: ({ href, children }) => (
                 <a
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(isInternalHref(href) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   className="font-semibold text-(--al-link) underline underline-offset-4"
                 >
                   {children}
@@ -330,6 +317,11 @@ const BlogDetailsRoute = async ({ params }: BlogDetailsRouteProps) => {
               ابدأ الآن
               <ArrowLeft className="size-4" />
             </Link>
+            <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[15px]">
+              <Link href="/online-store" className="al-link">إنشاء متجر إلكتروني</Link>
+              <Link href="/pos-system" className="al-link">سيستم كاشير للمحلات</Link>
+              <Link href="/pricing" className="al-link">أسعار كاشو</Link>
+            </p>
           </div>
 
           {/* Related */}

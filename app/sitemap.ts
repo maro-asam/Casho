@@ -5,9 +5,9 @@ import { policyPath, readStoredPolicies, visiblePolicyTypes } from "@/lib/store-
 import { absoluteUrl, isPlaceholderImage, storeBaseUrl, storeSlugFromHost } from "@/lib/seo/store-seo";
 import { REAL_CATEGORIES, REAL_PRODUCTS } from "@/lib/demo-data/where";
 import { storeIndexBlock } from "@/lib/seo/indexing";
+import { SITE_URL } from "@/lib/seo/site";
+import { getPublishedStories } from "@/lib/sharks/public";
 import { THEME_CATALOG } from "@/lib/themes-catalog/catalog";
-
-const BASE_URL = process.env.APP_URL || "https://casho.store";
 
 /**
  * A store's own sitemap: home, listings, every real active product and its
@@ -89,81 +89,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A store host (even one whose store is gone) never serves the platform's pages.
   if (storeSlug) return storeSitemap(storeSlug);
 
-  const posts = await prisma.blogPost.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true, updatedAt: true },
-    orderBy: { publishedAt: "desc" },
-  });
+  const [posts, categories, stories] = await Promise.all([
+    prisma.blogPost.findMany({
+      where: { status: "PUBLISHED" },
+      select: { slug: true, updatedAt: true, coverImage: true },
+      orderBy: { publishedAt: "desc" },
+    }),
+    prisma.blogCategory.findMany({ where: { posts: { some: { status: "PUBLISHED" } } }, select: { slug: true } }),
+    getPublishedStories(),
+  ]);
 
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/compare/shopify`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/themes`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    ...THEME_CATALOG.map((t) => ({
-      url: `${BASE_URL}/themes/${t.id}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
+  // `lastModified` only where we know it: a date that moves on every request
+  // teaches Google to ignore all of them. /login and /register are left out on
+  // purpose, they redirect to the app host.
+  const page = (path: string, priority: number) => ({ url: `${SITE_URL}${path}`, priority });
+
+  return [
+    page("", 1),
+    page("/online-store", 0.9),
+    page("/pos-system", 0.9),
+    page("/pricing", 0.9),
+    page("/themes", 0.9),
+    page("/compare/shopify", 0.8),
+    ...THEME_CATALOG.map((t) => ({ ...page(`/themes/${t.id}`, 0.7), images: [`${SITE_URL}/themes/${t.id}-desktop.webp`] })),
+    { ...page("/blog", 0.8), ...(posts.length && { lastModified: new Date(Math.max(...posts.map((p) => p.updatedAt.getTime()))) }) },
+    ...categories.map((c) => page(`/blog?category=${encodeURIComponent(c.slug)}`, 0.5)),
+    ...posts.map((post) => ({
+      ...page(`/blog/${post.slug}`, 0.7),
+      lastModified: post.updatedAt,
+      ...(post.coverImage && { images: [absoluteUrl(post.coverImage, SITE_URL)!.replace(/&/g, "&amp;")] }),
     })),
-    {
-      url: `${BASE_URL}/register`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/login`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/privacy-policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/refund-policy`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/terms`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    page("/sharks", 0.6),
+    ...stories.map((s) => page(`/sharks/${s.slug}`, 0.5)),
+    page("/about", 0.6),
+    page("/contact-us", 0.6),
+    page("/privacy-policy", 0.2),
+    page("/refund-policy", 0.2),
+    page("/terms", 0.2),
   ];
-
-  const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: post.updatedAt,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...blogPages];
 }

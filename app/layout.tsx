@@ -9,6 +9,7 @@ import { Cairo, Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import NextTopLoader from "nextjs-toploader";
 import { cn } from "@/lib/utils";
+import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 import { SiteThemeProvider } from "@/theme/theme-provider";
 import { MetaPixel } from "@/components/meta/meta-pixel";
 import { Analytics } from "@vercel/analytics/next";
@@ -22,32 +23,17 @@ const cairoFont = Cairo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://casho.store"),
+  metadataBase: new URL(SITE_URL),
 
   verification: {
     google: "RI4hEmywBWkqnDsiidR5uwHT-H1fdZ3CzU2Y6f-d8Zw",
   },
 
-  title: "كاشو | متجر أونلاين وكاشير ومخزون في سيستم واحد",
-
+  // Defaults for a page that sets none. Every public page sets its own through
+  // sitePageMetadata (lib/seo/site.ts).
+  title: "كاشو Casho | إنشاء متجر إلكتروني وسيستم كاشير في مصر",
   description:
-    "كاشو منصة مصرية تعمل بيها متجرك الأونلاين وكاشير محلك على نفس المخزون. ثيمات لكل مجال، دفع بفودافون كاش وإنستاباي والكروت، وشحن ببوسطة وأرامكس.",
-
-  keywords: [
-    "كاشو",
-    "Casho",
-    "متجر إلكتروني",
-    "إنشاء متجر إلكتروني",
-    "منصة تجارة إلكترونية",
-    "بيع أونلاين",
-    "متجر اون لاين",
-    "متجر إلكتروني مصر",
-    "بديل شوبيفاي عربي",
-    "بيع منتجات أونلاين",
-    "متجر ملابس أونلاين",
-    "عمل متجر إلكتروني",
-    "منصة متاجر عربية",
-  ],
+    "اعمل متجرك الإلكتروني وكاشير محلك على نفس المخزون مع كاشو Casho. ثيمات عربية لكل مجال، دفع بفودافون كاش وإنستاباي، وشحن ببوسطة. جرّب ٣ أيام مجانًا.",
 
   authors: [{ name: "Casho Team" }],
   creator: "Casho",
@@ -70,38 +56,23 @@ export const metadata: Metadata = {
   },
 
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
     shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 
   openGraph: {
-    title: "كاشو | متجر أونلاين وكاشير ومخزون في سيستم واحد",
-    description:
-      "متجرك الأونلاين وكاشير محلك على نفس المخزون، من أول طلب لحد الفرع التاني. جرّب ٣ أيام مجانًا.",
-    url: "https://casho.store",
-    siteName: "Casho",
+    siteName: SITE_NAME,
     locale: "ar_EG",
     type: "website",
-    images: [
-      {
-        // WhatsApp and Facebook don't show SVG share images: a real 1200×630 picture of the hero.
-        url: "/og-home.jpg",
-        width: 1200,
-        height: 630,
-        alt: "كاشو: متجر أونلاين وكاشير ومخزون في سيستم واحد",
-      },
-    ],
+    // WhatsApp and Facebook don't show SVG share images: a real 1200×630 picture of the hero.
+    images: [{ url: "/og-home.jpg", width: 1200, height: 630, alt: "كاشو Casho | إنشاء متجر إلكتروني وسيستم كاشير في مصر" }],
   },
 
-  twitter: {
-    card: "summary_large_image",
-    title: "كاشو | متجر أونلاين وكاشير ومخزون في سيستم واحد",
-    description:
-      "متجرك الأونلاين وكاشير محلك على نفس المخزون، من أول طلب لحد الفرع التاني.",
-    images: ["/og-home.jpg"],
-    creator: "@casho",
-  },
+  twitter: { card: "summary_large_image", images: ["/og-home.jpg"] },
 
   category: "Ecommerce",
 };
