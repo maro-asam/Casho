@@ -5,6 +5,7 @@ import { ArrowUpRight, ExternalLink, Mail, MessageCircle, RefreshCcw, RotateCw }
 
 import { UserRole } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { isDemoEmail } from "@/lib/demo-stores/where";
 import { requireAdminPage } from "@/lib/admin/page-guard";
 import {
   adminActivateStoreSubscriptionAction,
@@ -115,19 +116,21 @@ export default async function AdminStoreDetailsPage({ params }: PageProps) {
   const meta = SUBSCRIPTION_META[store.subscriptionStatus];
   const enoughForRenewal = store.balance >= store.monthlyPrice;
   const hasSubscription = !!store.subscriptionEndsAt;
+  const isDemo = isDemoEmail(store.user.email);
   const storeUrl = storePublicUrl(store);
   const whatsapp = store.user.phone_number?.replace(/[^\d]/g, "");
   const cycleWord = store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري");
 
   return (
     <div className="space-y-6">
-      <BackLink href="/admin/stores">{tr("كل المتاجر")}</BackLink>
+      {isDemo ? <BackLink href="/admin/demo-stores">{tr("متاجر تجريبية")}</BackLink> : <BackLink href="/admin/stores">{tr("كل المتاجر")}</BackLink>}
 
       {/* Header */}
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-bold tracking-tight">{store.name}</h1>
+            {isDemo && <StatusText tone="neutral">{tr("تجريبي")}</StatusText>}
             <StatusText tone={meta.tone}>{meta.label}</StatusText>
             {store.plan && <StatusText tone="neutral">{store.plan.name} · {cycleWord}</StatusText>}
           </div>

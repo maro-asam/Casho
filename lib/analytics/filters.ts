@@ -7,6 +7,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { addDaysToKey, cairoDayKey, cairoMidnight } from "@/app/(merchant)/dashboard/reports/_lib/range";
+import { notDemoStoreSql } from "@/lib/demo-stores/where";
 import { tr } from "@/lib/i18n/dashboard";
 
 export type RangePreset = "today" | "yesterday" | "7d" | "30d" | "90d" | "month" | "last_month" | "custom";
@@ -222,6 +223,8 @@ export function scopeWhere(f: Pick<AnalyticsFilter, "scope" | "storeId" | "devic
   } else if (f.scope === "storefront") {
     parts.push(Prisma.sql`${t}."scope" = 'STOREFRONT'`);
   }
+  // Casho's demo stores aren't merchants: their visits only show when one is picked.
+  if (!f.storeId && (f.scope === "storefront" || f.scope === "all")) parts.push(notDemoStoreSql(Prisma.sql`${t}."storeId"`));
   if (f.device !== "all") parts.push(Prisma.sql`${t}."device" = ${f.device}`);
   return parts.length ? Prisma.join(parts, " AND ") : Prisma.sql`TRUE`;
 }

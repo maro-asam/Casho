@@ -5,6 +5,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { notDemoStoreSql } from "@/lib/demo-stores/where";
 import type { AnalyticsFilter } from "../filters";
 import { pathPattern, type FunnelDefinition, type FunnelStep } from "../funnels";
 import { computeFunnel, type FunnelResult, type StepOccurrence } from "../metrics";
@@ -18,7 +19,7 @@ function scopeSql(def: FunnelDefinition, f: AnalyticsFilter, alias: string): Pri
   const parts: Prisma.Sql[] = [];
   if (def.scope === "STOREFRONT") {
     parts.push(Prisma.sql`${t}."scope" = 'STOREFRONT'`);
-    if (f.storeId) parts.push(Prisma.sql`${t}."storeId" = ${f.storeId}`);
+    parts.push(f.storeId ? Prisma.sql`${t}."storeId" = ${f.storeId}` : notDemoStoreSql(Prisma.sql`${t}."storeId"`));
   } else {
     // A Casho journey crosses the site (signup pages) and the dashboard.
     parts.push(Prisma.sql`${t}."scope" IN ('MARKETING', 'APP')`);

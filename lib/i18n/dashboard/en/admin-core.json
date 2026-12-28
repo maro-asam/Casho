@@ -779,5 +779,11 @@
   "الكريسماس اشتغل في كاشو": "Christmas is on across Casho",
   "الكريسماس اتقفل في كاشو كلها": "Christmas is off across Casho",
   "حصلت مشكلة، جرّب تاني": "Something went wrong, try again",
-  "بيانات غير صحيحة": "Invalid data"
+  "بيانات غير صحيحة": "Invalid data",
+  "متاجر تجريبية": "Demo stores",
+  "تجريبي": "Demo",
+  "متاجر كاشو اللي بتعرض الثيمات. مش محسوبة مع المتاجر والمستخدمين والطلبات ولا في أرقام النظرة العامة.": "Casho's own stores that show the themes. They aren't counted with stores, users and orders, or in the overview numbers.",
+  "ابحث باسم المتجر أو الرابط": "Search by store name or link",
+  "مفيش متاجر تجريبية": "No demo stores",
+  "ظاهر في صفحة الثيمات": "Shown on the themes page"
 }

@@ -4,6 +4,7 @@ import { SearchX, ShoppingCart } from "lucide-react";
 import { OrderSource, OrderStatus, Prisma } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { REAL_STORE_ORDERS } from "@/lib/demo-stores/where";
 import {
   ListCard,
   Unavailable,
@@ -45,6 +46,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams?:
   const since = range ? new Date(new Date().getTime() - Number(range) * 86_400_000) : undefined;
 
   const baseWhere: Prisma.OrderWhereInput = {
+    ...REAL_STORE_ORDERS,
     ...(source && { source }),
     ...(since && { createdAt: { gte: since } }),
     ...(q && {
