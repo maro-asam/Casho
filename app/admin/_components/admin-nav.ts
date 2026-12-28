@@ -22,6 +22,7 @@ import {
   Users,
   Wallet,
   type LucideIcon,
+  Quote,
 } from "lucide-react";
 import { tr } from "@/lib/i18n/dashboard";
 
@@ -84,6 +85,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
       { get name() { return tr("الليدز"); }, href: "/admin/leads", icon: Target, badge: "leads", roles: ["SUPER_ADMIN"] },
       { name: "Casho Sharks", href: "/admin/sharks", icon: Telescope, badge: "sharks" },
       { get name() { return tr("أمثلة كاشو"); }, href: "/admin/showcase", icon: LayoutTemplate },
+      { get name() { return tr("آراء التجار"); }, href: "/admin/testimonials", icon: Quote },
       { get name() { return tr("المدونة"); }, href: "/admin/blog", icon: FileText },
       { get name() { return tr("الإشعارات"); }, href: "/admin/notifications", icon: Bell },
     ],

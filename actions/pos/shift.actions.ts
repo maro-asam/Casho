@@ -10,6 +10,8 @@ import { expectedDrawerCash } from "@/lib/pos/cash";
 import { BranchAccessError, requireBranchScope, type BranchAccessContext } from "@/lib/store/branch-context";
 import { recordStoreAudit } from "@/lib/audit/store-audit";
 import { PosError, posResult, type PosResult } from "@/lib/pos/errors";
+import { drawerExpenseSchema, spentAtOf } from "@/lib/expenses/rules";
+import { cairoDayKey } from "@/app/(merchant)/dashboard/reports/_lib/range";
 
 const egp = (piasters: number) => `${(piasters / 100).toFixed(2)} ج`;
 
@@ -262,6 +264,55 @@ async function addCashMovement(input: { shiftId: string; type: "CASH_IN" | "CASH
   });
 
   revalidatePath("/pos");
+  return { success: true as const };
+}
+
+/**
+ * Cash taken from the drawer for a store expense («مصروف من الدرج»): one cash
+ * out on the cashier's own open shift and the expense it was for, together, in
+ * the shift's branch, today. The drawer's expected cash drops by the same amount.
+ */
+export async function RecordDrawerExpenseAction(input: {
+  shiftId: string;
+  category: string;
+  label?: string;
+  amount: number;
+  note?: string;
+}): Promise<PosResult<{ success: true }>> {
+  return posResult(() => recordDrawerExpense(input));
+}
+
+async function recordDrawerExpense(input: { shiftId: string; category: string; label?: string; amount: number; note?: string }) {
+  const ctx = await requirePosContext("pos.register");
+  if (!ctx.shift || ctx.shift.id !== input.shiftId) throw new PosError("الوردية غير موجودة أو مغلقة");
+
+  const parsed = drawerExpenseSchema.safeParse(input);
+  if (!parsed.success) throw new PosError(parsed.error.issues[0]?.message ?? "راجع البيانات");
+  const { amount, category, label, note } = parsed.data;
+  const shift = ctx.shift;
+
+  await prisma.$transaction(async (tx) => {
+    const entry = await tx.posShiftEntry.create({
+      data: { shiftId: shift.id, type: PosShiftEntryType.CASH_OUT, amount: -amount, note: label ?? note ?? null },
+    });
+    await tx.storeExpense.create({
+      data: {
+        storeId: ctx.storeId,
+        branchId: shift.branchId,
+        category,
+        label,
+        amount,
+        method: "CASH",
+        note,
+        spentAt: spentAtOf(cairoDayKey(new Date())),
+        shiftEntryId: entry.id,
+        createdById: ctx.userId,
+      },
+    });
+  });
+
+  revalidatePath("/pos");
+  revalidatePath("/dashboard/expenses");
   return { success: true as const };
 }
 

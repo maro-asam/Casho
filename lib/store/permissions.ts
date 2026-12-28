@@ -65,6 +65,7 @@ export const PERMISSION_KEYS = [
   // Finance
   "finance.revenue",
   "finance.profit",
+  "finance.expenses",
   "finance.reports",
   "finance.payment_methods",
   // Discounts
@@ -209,6 +210,7 @@ export function permissionGroups(): PermissionGroup[] {
       items: [
         { key: "finance.revenue", label: tr("عرض الإيرادات"), hint: tr("صافي المبيعات ومتوسط الطلب") },
         { key: "finance.profit", label: tr("تقارير الأرباح"), hint: tr("التكلفة والربح في التقارير") },
+        { key: "finance.expenses", label: tr("المصروفات"), hint: tr("تسجيل مصروفات فروعه وتعديلها ومسحها") },
         { key: "finance.reports", label: tr("تصدير التقارير المالية"), hint: tr("Excel للطلبات والتقارير") },
         { key: "finance.payment_methods", label: tr("إدارة طرق الدفع") },
         { key: "billing.manage", label: tr("الرصيد والاشتراك والفواتير"), ownerOnly: true },

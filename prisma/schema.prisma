@@ -340,6 +340,8 @@ model Store {
   branchInventory      BranchInventory[]
   suppliers            Supplier[]
   purchaseOrders       PurchaseOrder[]
+  expenses             StoreExpense[]
+  recurringExpenses    StoreRecurringExpense[]
   stockTransfers       StockTransfer[]
   inventoryAdjustments InventoryAdjustment[]
   productVariants      ProductVariant[]
@@ -1252,19 +1254,19 @@ model StorePaymentSettings {
 
   /// Deposit (عربون) on cash on delivery (lib/payments/cod-deposit.ts): the shopper pays part
   /// up front, the rest to the courier. OFF = plain cash on delivery.
-  codDepositMode        CodDepositMode     @default(OFF)
+  codDepositMode     CodDepositMode     @default(OFF)
   /// FIXED: piasters. PERCENT: whole percent (1–100). SHIPPING: unused.
-  codDepositValue       Int                @default(0)
+  codDepositValue    Int                @default(0)
   /// Bounds on the computed deposit, piasters (null = none). Mostly for PERCENT.
-  codDepositMin         Int?
-  codDepositMax         Int?
+  codDepositMin      Int?
+  codDepositMax      Int?
   /// Only orders whose total reaches this (piasters) ask for a deposit (null = every order).
-  codDepositMinOrder    Int?
-  codDepositAudience    CodDepositAudience @default(ALL)
+  codDepositMinOrder Int?
+  codDepositAudience CodDepositAudience @default(ALL)
   /// How the deposit can be paid: manual method keys with transfer details and/or "paymob". Empty = every one available.
-  codDepositMethods     String[]           @default([])
+  codDepositMethods  String[]           @default([])
   /// The merchant's own line to shoppers ("العربون بيتخصم من الإجمالي…").
-  codDepositNote        String?
+  codDepositNote     String?
 
   kashierEnabled         Boolean     @default(false)
   kashierMode            KashierMode @default(TEST)
@@ -2176,6 +2178,8 @@ model PosShiftEntry {
   amount    Int
   note      String?
   createdAt DateTime          @default(now())
+  /// Set when the cash out was a store expense (lib/expenses).
+  expense   StoreExpense?
 
   @@index([shiftId, createdAt])
 }
@@ -2299,17 +2303,19 @@ model Branch {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  inventory      BranchInventory[]
-  movements      StockMovement[]
-  transfersFrom  StockTransfer[]       @relation("TransferFrom")
-  transfersTo    StockTransfer[]       @relation("TransferTo")
-  purchaseOrders PurchaseOrder[]
-  adjustments    InventoryAdjustment[]
-  shifts         PosShift[]
-  orders         Order[]
-  posReturns     PosReturn[]
-  heldOrders     PosHeldOrder[]
-  members        StoreMemberBranch[]
+  inventory         BranchInventory[]
+  movements         StockMovement[]
+  transfersFrom     StockTransfer[]         @relation("TransferFrom")
+  transfersTo       StockTransfer[]         @relation("TransferTo")
+  purchaseOrders    PurchaseOrder[]
+  expenses          StoreExpense[]
+  recurringExpenses StoreRecurringExpense[]
+  adjustments       InventoryAdjustment[]
+  shifts            PosShift[]
+  orders            Order[]
+  posReturns        PosReturn[]
+  heldOrders        PosHeldOrder[]
+  members           StoreMemberBranch[]
 
   /// Billing for additional branches (lib/branches/billing). FREE = the main
   /// branch and branches from before branch fees. A billed branch is active
@@ -4396,4 +4402,98 @@ model SeasonalSettings {
   christmas   Boolean  @default(true)
   updatedById String?
   updatedAt   DateTime @updatedAt
+}
+
+/// A merchant's review of Casho on the landing page («آراء التجار»), managed at
+/// /admin/testimonials. Only real merchants' words, with their permission.
+model LandingTestimonial {
+  id        String  @id @default(uuid())
+  /// The merchant's name as they agreed to show it.
+  name      String
+  /// Their store's name.
+  storeName String
+  /// Optional link to the store.
+  storeUrl  String?
+  /// Their words, as they said them (up to 280 characters).
+  quote     String
+  /// Optional photo of the merchant or their logo.
+  photoUrl  String?
+  published Boolean @default(true)
+  sortOrder Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}
+
+enum ExpenseMethod {
+  CASH
+  WALLET
+  BANK
+  CARD
+  OTHER
+}
+
+/// What the store spent (rent, salaries, ads…), for net profit in the reports (lib/expenses).
+model StoreExpense {
+  id           String                 @id @default(uuid())
+  storeId      String
+  store        Store                  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  /// Null = the whole store, not one branch.
+  branchId     String?
+  branch       Branch?                @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  /// A key of EXPENSE_CATEGORIES (lib/expenses/rules.ts).
+  category     String
+  /// The merchant's own name for it (category "other", or a more precise label).
+  label        String?
+  /// Piasters.
+  amount       Int
+  /// Cairo midnight of the day it was spent.
+  spentAt      DateTime
+  method       ExpenseMethod          @default(CASH)
+  note         String?
+  receiptUrl   String?
+  /// Recorded by a monthly expense, for that month ("2026-12").
+  recurringId  String?
+  recurring    StoreRecurringExpense? @relation(fields: [recurringId], references: [id], onDelete: SetNull)
+  period       String?
+  /// Taken from a POS drawer: the cash out it came with.
+  shiftEntryId String?                @unique
+  shiftEntry   PosShiftEntry?         @relation(fields: [shiftEntryId], references: [id], onDelete: SetNull)
+  createdById  String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  @@unique([recurringId, period])
+  @@index([storeId, spentAt])
+  @@index([storeId, branchId, spentAt])
+}
+
+/// A fixed monthly expense (rent, a salary) recorded on its day every month.
+model StoreRecurringExpense {
+  id          String        @id @default(uuid())
+  storeId     String
+  store       Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  branchId    String?
+  branch      Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  category    String
+  label       String?
+  amount      Int
+  method      ExpenseMethod @default(CASH)
+  note        String?
+  /// 1–28, so every month has it.
+  dayOfMonth  Int
+  isActive    Boolean       @default(true)
+  /// First month it records ("2026-12"); moved to the current month when switched back on.
+  startPeriod String
+  /// Last month already recorded: a month deleted by hand is not recorded again.
+  lastPeriod  String?
+  createdById String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  expenses StoreExpense[]
+
+  @@index([storeId, isActive])
 }

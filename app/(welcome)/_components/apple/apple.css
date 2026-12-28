@@ -1104,3 +1104,47 @@
   .ls-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; }
   .ls-item { min-width: 0; }
 }
+
+/* ---------- Merchants' reviews (Testimonials.tsx) ---------- */
+.tm-list { display: grid; gap: 20px; }
+@media (min-width: 768px) { .tm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1080px) { .tm-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border-radius: var(--al-r-lg);
+  background: var(--al-tile);
+}
+.tm-mark { width: 28px; height: 28px; color: var(--al-tint); }
+.tm-quote { flex: 1; font-size: 18px; line-height: 1.75; color: var(--al-text); }
+.tm-who { display: flex; align-items: center; gap: 12px; }
+.tm-photo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--al-tint) 14%, transparent);
+  color: var(--al-tint);
+  font-weight: 700;
+}
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; }
+.tm-name { display: block; font-weight: 700; color: var(--al-text); }
+.tm-store { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--al-muted); }
+@media (max-width: 767px) {
+  .tm-list {
+    display: flex;
+    margin-inline: 0;
+    padding-inline: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px;
+    scrollbar-width: none;
+  }
+  .tm-list::-webkit-scrollbar { display: none; }
+  .tm-list > li { flex: 0 0 84vw; scroll-snap-align: start; }
+}

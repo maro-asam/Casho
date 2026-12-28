@@ -82,6 +82,12 @@ export function activityLabel(action: string): string {
       return tr("لغى طلب");
     case "order.deposit_confirmed":
       return tr("أكد وصول عربون طلب");
+    case "expense.created":
+      return tr("سجّل مصروف");
+    case "expense.updated":
+      return tr("عدّل مصروف");
+    case "expense.deleted":
+      return tr("مسح مصروف");
     default:
       return action;
   }

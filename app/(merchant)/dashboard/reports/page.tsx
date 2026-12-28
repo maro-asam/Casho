@@ -18,6 +18,7 @@ import { TabCoupons } from "./_components/tab-coupons";
 import { TabCustomers } from "./_components/tab-customers";
 import { TabInventory } from "./_components/tab-inventory";
 import { TabOverview } from "./_components/tab-overview";
+import { loadExpenseTotals, recordDueRecurringExpenses } from "@/lib/expenses/server";
 import { TabPos } from "./_components/tab-pos";
 import { PRODUCT_SORTS, PROFIT_SORTS, TabProducts, type ProductSort } from "./_components/tab-products";
 import { TabSales } from "./_components/tab-sales";
@@ -57,6 +58,9 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
   const { scope, branches } = await requireBranchScope(REPORT_PERMISSIONS, readParam(params, "branch") ?? ALL_BRANCHES);
   const fullData = await getReportsData(ctx.storeId, range, scope.branchIds);
   const data = showProfit ? fullData : withoutCosts(fullData);
+  // Net profit: the period's store expenses, for whoever may see profit.
+  if (showProfit) await recordDueRecurringExpenses(ctx.storeId);
+  const expenses = showProfit ? await loadExpenseTotals(ctx.storeId, scope.branchIds, range) : null;
   const multiBranch = branches.length > 1;
 
   const rawTab = readParam(params, "tab");
@@ -140,7 +144,7 @@ export default async function ReportsPage({ searchParams }: { searchParams?: Pro
             <RangePicker preset={range.preset} fromKey={range.fromKey} toKey={range.toKey} todayKey={cairoDayKey(new Date())} />
           </div>
 
-          {tab === "overview" && <TabOverview data={data} showProfit={showProfit} />}
+          {tab === "overview" && <TabOverview data={data} showProfit={showProfit} expenses={expenses} />}
           {tab === "sales" && <TabSales data={data} />}
           {tab === "products" && <TabProducts data={data} sort={sort} params={params} showProfit={showProfit} />}
           {tab === "customers" && <TabCustomers data={data} />}

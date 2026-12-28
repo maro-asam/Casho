@@ -23,10 +23,12 @@ export const MEDIA_SOURCES: MediaSource[] = [
   { table: "Banner", text: ["image", "mobileImage"], owner: "store" },
   { table: "StorePopup", json: ["config"], owner: "store" },
   { table: "TopupRequest", text: ["receiptImage"], owner: "store" },
+  { table: "StoreExpense", text: ["receiptUrl"], owner: "store" },
   { table: "Order", text: ["paymentProofUrl"], owner: "store" }, // shoppers' transfer screenshots
   { table: "ProductReview", text: ["customerAvatar"], owner: "store" },
   // Goes with the store: story → application → store all cascade.
   { table: "SharksStory", text: ["coverImageUrl", "logoUrl", "videoUrl", "videoPosterUrl"], owner: "sharksStory" },
   { table: "BlogPost", text: ["coverImage", "content"], arrays: ["gallery"] },
   { table: "ShowcaseSite", text: ["imageUrl"] }, // outlives the store (storeId → null)
+  { table: "LandingTestimonial", text: ["photoUrl"] },
 ];

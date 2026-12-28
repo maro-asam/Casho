@@ -21,11 +21,23 @@ import type { Delta, ReportsData } from "../_lib/types";
 import { Note, Panel, ShareBar, Stat } from "./report-ui";
 import { TrendChart } from "./trend-chart";
 import { intlLocale, tr } from "@/lib/i18n/dashboard";
+import { expenseCategoryLabel, netProfitOf } from "@/lib/expenses/rules";
+import type { ExpenseTotals } from "@/lib/expenses/server";
 
 const pct = (v: number) => formatPercent(v);
 
-export function TabOverview({ data, showProfit = true }: { data: ReportsData; showProfit?: boolean }) {
+export function TabOverview({
+  data,
+  showProfit = true,
+  expenses = null,
+}: {
+  data: ReportsData;
+  showProfit?: boolean;
+  /** The period's store expenses (lib/expenses); null without finance.profit. */
+  expenses?: ExpenseTotals | null;
+}) {
   const { kpis, pnl } = data;
+  const net = expenses && expenses.count > 0 && pnl.costCoverage > 0 ? netProfitOf(pnl.grossProfit.current, expenses.total) : null;
   const coverageNote =
     pnl.costCoverage < 0.999 && pnl.netSales.current > 0
       ? tr("محسوب على {0} من المبيعات", formatPercent(pnl.costCoverage * 100))
@@ -48,7 +60,13 @@ export function TabOverview({ data, showProfit = true }: { data: ReportsData; sh
             delta={kpis.grossProfit}
             format={formatMoney}
             hint={tr("صافي المبيعات ناقص تكلفة البضاعة المباعة. المنتجات اللي ملهاش سعر تكلفة مش داخلة في الحساب.")}
-            sub={coverageNote && <span className="text-[#c93400] dark:text-(--sys-orange)">{coverageNote}</span>}
+            sub={
+              coverageNote ? (
+                <span className="text-[#c93400] dark:text-(--sys-orange)">{coverageNote}</span>
+              ) : net !== null ? (
+                <span>{tr("الصافي بعد المصروفات: {0}", formatMoney(net))}</span>
+              ) : undefined
+            }
           />
         ) : (
           <Stat
@@ -108,9 +126,10 @@ export function TabOverview({ data, showProfit = true }: { data: ReportsData; sh
 
       <div className="grid gap-5 lg:grid-cols-5">
         <div className="lg:col-span-3">
-          <ProfitStatement data={data} showProfit={showProfit} />
+          <ProfitStatement data={data} showProfit={showProfit} expenses={expenses} />
         </div>
         <div className="space-y-5 lg:col-span-2">
+          {expenses && expenses.count > 0 && <Expenses expenses={expenses} />}
           <Insights insights={data.insights} />
           <Channels data={data} />
         </div>
@@ -154,9 +173,10 @@ function Row({
 }
 
 /** A small income statement: gross → discounts → returns → net → cost → profit. */
-function ProfitStatement({ data, showProfit }: { data: ReportsData; showProfit: boolean }) {
+function ProfitStatement({ data, showProfit, expenses }: { data: ReportsData; showProfit: boolean; expenses: ExpenseTotals | null }) {
   const { pnl } = data;
   const hasCost = pnl.costCoverage > 0;
+  const hasExpenses = Boolean(expenses && (expenses.count > 0 || expenses.previous > 0));
 
   return (
     <Panel
@@ -178,6 +198,29 @@ function ProfitStatement({ data, showProfit }: { data: ReportsData; showProfit: 
               strong
               note={tr("هامش الربح {0}", formatPercent(pnl.margin.current))}
             />
+            {expenses && hasExpenses && (
+              <>
+                <Row
+                  label={tr("المصروفات")}
+                  note={tr("إيجار ومرتبات وإعلانات وغيره")}
+                  value={expenses.total}
+                  delta={{ current: expenses.total, previous: expenses.previous }}
+                  sign="-"
+                  muted
+                  invert
+                />
+                <Row
+                  label={tr("صافي الربح")}
+                  value={netProfitOf(pnl.grossProfit.current, expenses.total)}
+                  delta={{
+                    current: netProfitOf(pnl.grossProfit.current, expenses.total),
+                    previous: netProfitOf(pnl.grossProfit.previous, expenses.previous),
+                  }}
+                  strong
+                  note={tr("اللي فضلك فعلًا بعد تكلفة البضاعة والمصروفات")}
+                />
+              </>
+            )}
           </>
         ) : (
           <div className="pt-2">
@@ -185,6 +228,17 @@ function ProfitStatement({ data, showProfit }: { data: ReportsData; showProfit: 
           </div>
         )}
       </div>
+
+      {showProfit && expenses && !hasExpenses && (
+        <div className="mt-3">
+          <Note icon={Info}>
+            {tr("سجّل مصروفاتك زي الإيجار والمرتبات والإعلانات، وهنحسبلك صافي الربح هنا.")}{" "}
+            <Link href="/expenses" className="text-primary hover:underline">
+              {tr("سجّل مصروف")}
+            </Link>
+          </Note>
+        </div>
+      )}
 
       {showProfit && hasCost && pnl.costCoverage < 0.999 && (
         <div className="mt-3">
@@ -246,6 +300,37 @@ function Insights({ insights }: { insights: ReportsData["insights"] }) {
       ) : (
         <p className="text-[15px] text-muted-foreground">{tr("محتاجين بيانات أكتر في الفترة دي عشان نطلع ملاحظات مفيدة.")}</p>
       )}
+    </Panel>
+  );
+}
+
+/** Where the period's expenses went, biggest first. */
+function Expenses({ expenses }: { expenses: ExpenseTotals }) {
+  return (
+    <Panel
+      title={tr("المصروفات")}
+      description={tr("{0} في الفترة", formatMoney(expenses.total))}
+      action={
+        <Link href="/expenses" className="text-[15px] text-primary hover:underline">
+          {tr("كل المصروفات")}
+        </Link>
+      }
+    >
+      <ul className="space-y-4">
+        {expenses.byCategory.slice(0, 6).map((t) => {
+          const share = expenses.total > 0 ? t.amount / expenses.total : 0;
+          return (
+            <li key={t.category} className="space-y-1.5">
+              <div className="flex items-center gap-2 text-[15px]">
+                <span className="flex-1">{expenseCategoryLabel(t.category)}</span>
+                <span className="font-semibold tabular-nums">{formatMoney(t.amount)}</span>
+              </div>
+              <ShareBar value={share} />
+              <p className="text-[13px] text-muted-foreground tabular-nums">{formatPercent(share * 100)}</p>
+            </li>
+          );
+        })}
+      </ul>
     </Panel>
   );
 }

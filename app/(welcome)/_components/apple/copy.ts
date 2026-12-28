@@ -348,6 +348,12 @@ const ar = {
     title: "أسئلة؟",
     titleMuted: "عندنا إجابات.",
   },
+  testimonials: {
+    eyebrow: "آراء التجار",
+    title: "التجار بيقولوا إيه.",
+    accent: "بكلامهم هما.",
+    visit: "زور المتجر",
+  },
   stats: {
     label: "كاشو بالأرقام",
     stores: "تاجر سجّلوا على كاشو",
@@ -699,6 +705,12 @@ const en: LandingCopy = {
     eyebrow: "FAQ",
     title: "Questions?",
     titleMuted: "We've got answers.",
+  },
+  testimonials: {
+    eyebrow: "Merchants",
+    title: "What merchants say.",
+    accent: "In their own words.",
+    visit: "Visit the store",
   },
   stats: {
     label: "Casho in numbers",

@@ -40,7 +40,10 @@ export type StoreAuditAction =
   | "pos.refund"
   | "pos.shift_closed"
   | "order.cancelled"
-  | "order.deposit_confirmed";
+  | "order.deposit_confirmed"
+  | "expense.created"
+  | "expense.updated"
+  | "expense.deleted";
 
 export type StoreAuditEntry = {
   storeId: string;

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { Clock, Loader2 } from "lucide-react";
+import { Clock, Loader2, ReceiptText } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { egpNumber } from "./pos-format";
 import { Tile } from "./pos-ui";
-import { OpenShiftAction, CloseShiftAction, GetOpenShiftCashAction } from "@/actions/pos/shift.actions";
+import { OpenShiftAction, CloseShiftAction, GetOpenShiftCashAction, RecordDrawerExpenseAction } from "@/actions/pos/shift.actions";
+import { EXPENSE_CATEGORY_KEYS, expenseCategoryLabel } from "@/lib/expenses/rules";
 import { intlLocale, tdir, tr, trv } from "@/lib/i18n/dashboard";
 
 type ActiveShift = {
@@ -33,6 +34,9 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
   const [error, setError] = useState<string | null>(null);
   const [isPending, start] = useTransition();
   const [confirmClose, setConfirmClose] = useState(false);
+  // «مصروف من الدرج»: cash taken out for the store, recorded as an expense.
+  const [expense, setExpense] = useState<{ amount: string; category: string; label: string } | null>(null);
+  const [cashVersion, setCashVersion] = useState(0);
   const [now] = useState(() => Date.now());
   /** The drawer's expected cash as the server counts it (card sales, cash in/out and refunds included). */
   const [cash, setCash] = useState<{ shiftId: string; expectedCash: number } | null>(null);
@@ -48,7 +52,30 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
     return () => {
       cancelled = true;
     };
-  }, [open, activeShift]);
+  }, [open, activeShift, cashVersion]);
+
+  const handleExpense = () => {
+    if (!activeShift || !expense) return;
+    setError(null);
+    start(async () => {
+      try {
+        const res = await RecordDrawerExpenseAction({
+          shiftId: activeShift.id,
+          category: expense.category,
+          label: expense.label.trim() || undefined,
+          amount: parseFloat(expense.amount || "0"),
+        });
+        if (!res.ok) {
+          setError(trv(res.error));
+          return;
+        }
+        setExpense(null);
+        setCashVersion((v) => v + 1);
+      } catch {
+        setError(tr("حدث خطأ — اتأكد من النت وجرّب تاني"));
+      }
+    });
+  };
 
   const handleOpen = () => {
     setError(null);
@@ -162,6 +189,52 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
                 {isPending ? tr("جاري الفتح...") : tr("فتح الوردية")}
               </button>
             </>
+          ) : expense ? (
+            /* Cash out of the drawer for a store expense */
+            <>
+              {amountRow("drawer-expense", tr("المبلغ اللي اتسحب (ج)"), expense.amount, (v) => setExpense({ ...expense, amount: v }), "0", true)}
+              <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={tr("نوع المصروف")}>
+                {EXPENSE_CATEGORY_KEYS.map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="radio"
+                    aria-checked={expense.category === key}
+                    onClick={() => setExpense({ ...expense, category: key })}
+                    className={cn(
+                      "apple-press h-9 rounded-full px-3.5 text-[14px]",
+                      expense.category === key ? "bg-primary font-semibold text-primary-foreground" : "bg-card text-foreground",
+                    )}
+                  >
+                    {expenseCategoryLabel(key)}
+                  </button>
+                ))}
+              </div>
+              <input
+                value={expense.label}
+                onChange={(e) => setExpense({ ...expense, label: e.target.value })}
+                maxLength={60}
+                placeholder={expense.category === "other" ? tr("اتصرفت في إيه؟") : tr("تفاصيل (اختياري)")}
+                aria-label={tr("تفاصيل المصروف")}
+                className="h-12 w-full rounded-[14px] bg-card px-4 text-[15px] outline-none placeholder:text-(--label-3) focus-visible:ring-2 focus-visible:ring-ring"
+              />
+              <p className="px-1 text-[13px] text-muted-foreground">{tr("بيتخصم من النقدية المتوقعة في الدرج، وبيتسجّل في مصروفات المتجر.")}</p>
+              {error && <p className="px-1 text-[13px] text-(--sys-red)">{error}</p>}
+              <div className="space-y-1">
+                <button
+                  type="button"
+                  onClick={handleExpense}
+                  disabled={isPending}
+                  className="apple-press flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-primary text-[17px] font-semibold text-primary-foreground disabled:opacity-60"
+                >
+                  {isPending && <Loader2 className="size-4 animate-spin" />}
+                  {tr("سجّل المصروف")}
+                </button>
+                <button type="button" onClick={() => { setExpense(null); setError(null); }} className="h-11 w-full rounded-full text-[15px] text-primary hover:bg-primary/8">
+                  {tr("رجوع")}
+                </button>
+              </div>
+            </>
           ) : !confirmClose ? (
             /* Shift info */
             <>
@@ -189,6 +262,14 @@ export default function ShiftModal({ open, onOpenChange, activeShift, cashierNam
                   className="apple-press h-[50px] w-full rounded-full bg-primary text-[17px] font-semibold text-primary-foreground"
                 >
                   {tr("كمّل البيع")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setError(null); setExpense({ amount: "", category: "supplies", label: "" }); }}
+                  className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full text-[15px] text-primary hover:bg-primary/8"
+                >
+                  <ReceiptText className="size-4" />
+                  {tr("مصروف من الدرج")}
                 </button>
                 <button type="button" onClick={() => setConfirmClose(true)} className="h-11 w-full rounded-full text-[15px] text-(--sys-red) hover:bg-(--sys-red)/8">
                   {tr("إغلاق الوردية")}

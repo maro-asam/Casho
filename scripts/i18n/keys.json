@@ -417,6 +417,9 @@
   "{0} · {1} قطعة في {2} صنف": [
    "app/(merchant)/dashboard/inventory/transfers/[transferId]/page.tsx"
   ],
+  "{0} · {1} من المصروفات": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "{0} · {1}٪": [
    "app/(merchant)/pos/_components/CartPanel.tsx"
   ],
@@ -844,6 +847,9 @@
   "{0} في الشهر": [
    "app/(merchant)/dashboard/inventory/branches/_components/branch-meta.ts"
   ],
+  "{0} في الفترة": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
+  ],
   "{0} فيه غلط": [
    "components/leads/import-wizard.tsx"
   ],
@@ -954,6 +960,9 @@
   "{0} مشاهدة · {1} تحويل": [
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
   ],
+  "{0} مصروف شهري شغال": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "{0} مللي": [
    "app/admin/analytics/performance/page.tsx"
   ],
@@ -979,6 +988,9 @@
   ],
   "{0} من {1} طلب اتشحن": [
    "app/(merchant)/dashboard/fraud/page.tsx"
+  ],
+  "{0} من {1} ظاهرين في «آراء التجار» في الصفحة الرئيسية. الترتيب هنا هو ترتيبهم هناك.": [
+   "app/admin/testimonials/page.tsx"
   ],
   "{0} من {1} ظاهرين في سكشن «مبني بكاشو» في الصفحة الرئيسية. الترتيب هنا هو ترتيبهم هناك.": [
    "app/admin/showcase/page.tsx"
@@ -1684,6 +1696,10 @@
   "آر تو إس": [
    "lib/shipping/carriers.ts"
   ],
+  "آراء التجار": [
+   "app/admin/_components/admin-nav.ts",
+   "app/admin/testimonials/page.tsx"
+  ],
   "آراء العملاء": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
   ],
@@ -1900,6 +1916,7 @@
    "lib/analytics/funnels.ts"
   ],
   "أضف": [
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/admin/sharks/_components/plan-controls.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx",
    "app/admin/stores/[storeSlug]/_components/store-manage.tsx"
@@ -1916,6 +1933,9 @@
   "أضف أول ميزة وبعدين فعّلها في الباقات.": [
    "app/admin/features/page.tsx"
   ],
+  "أضف الرأي": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
   "أضف الرقم": [
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
   ],
@@ -1927,6 +1947,9 @@
   ],
   "أضف المزيد...": [
    "app/(merchant)/dashboard/products/_components/TagInput.tsx"
+  ],
+  "أضف المصروف الشهري": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "أضف الميزة": [
    "app/admin/features/_components/create-feature-dialog.tsx"
@@ -2099,6 +2122,9 @@
    "app/(merchant)/dashboard/reports/_components/tab-sales.tsx",
    "app/(merchant)/dashboard/inventory/transfers/_components/NewTransferForm.tsx"
   ],
+  "أقل بـ {0} من الشهر اللي قبله": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "أقل شحن {0}، والباقي بيفضل في رصيدك.": [
    "app/(merchant)/dashboard/inventory/branches/_components/NewBranchDialog.tsx"
   ],
@@ -2128,6 +2154,9 @@
   ],
   "أكبر أقسامك تابات فوق شبكة منتجات، العميل يقلّب بينهم من غير ما يسيب الصفحة. بتتملى لوحدها من منتجاتك.": [
    "app/(merchant)/(builder)/builder/_components/section-meta.tsx"
+  ],
+  "أكبر بند": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "أكبر تحدي": [
    "app/admin/sharks/[id]/page.tsx"
@@ -2162,6 +2191,9 @@
   ],
   "أكتر المنتجات رجوعًا": [
    "app/(merchant)/dashboard/reports/_components/tab-pos.tsx"
+  ],
+  "أكتر بـ {0} من الشهر اللي قبله": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "أكتر حاجات اتضغط عليها": [
    "app/admin/analytics/pages/detail/page.tsx"
@@ -2615,6 +2647,9 @@
   ],
   "أي عميل جديد": [
    "app/admin/sales/campaign/page.tsx"
+  ],
+  "أي فلوس صرفتها على المتجر غير تمن البضاعة.": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "أي قارئ USB أو بلوتوث بيشتغل مع الكاشير في دقيقة.": [
    "app/(merchant)/pos/_components/ScannerHelpDialog.tsx"
@@ -3185,6 +3220,9 @@
   "إعلان سوشيال: utm_medium مدفوع (paid/cpc/cpm/paid_social) من مصدر سوشيال، أو ttclid.": [
    "lib/analytics/channel.ts"
   ],
+  "إعلانات وتسويق": [
+   "lib/expenses/rules.ts"
+  ],
   "إغلاق": [
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -3432,6 +3470,12 @@
   ],
   "إنهاء كل الجلسات": [
    "app/admin/_lib/format.ts"
+  ],
+  "إيجار": [
+   "lib/expenses/rules.ts"
+  ],
+  "إيجار ومرتبات وإعلانات وغيره": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "إيداع نقدي": [
    "app/(merchant)/pos/shifts/[shiftId]/page.tsx"
@@ -3982,6 +4026,9 @@
   "اتصرفت {0}": [
    "components/sales/commissions-table.tsx"
   ],
+  "اتصرفت في إيه؟": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
+  ],
   "اتصل": [
    "components/leads/lead-detail.tsx"
   ],
@@ -4278,6 +4325,8 @@
   "احفظ": [
    "app/admin/features/_components/FeatureRow.tsx",
    "app/admin/showcase/_components/showcase-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
   "احفظ {0} تعديل": [
@@ -4742,6 +4791,9 @@
   "ازاي متجرك ومنتجاته بيظهروا في البحث وفي المشاركات — وإيه اللي يخليهم يظهروا أحسن.": [
    "app/(merchant)/dashboard/seo/page.tsx"
   ],
+  "اسأل تجارك عن رأيهم في كاشو، وخد موافقتهم، وحط كلامهم هنا زي ما قالوه.": [
+   "app/admin/testimonials/page.tsx"
+  ],
   "اسأل عملائك عن رأيهم — هيدوك أفكار ببلاش.": [
    "app/(merchant)/dashboard/_components/overview/daily-quote.ts"
   ],
@@ -4932,6 +4984,9 @@
    "app/admin/sharks/_components/story-controls.tsx",
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
   ],
+  "اسم التاجر": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
   "اسم الحدث": [
    "app/admin/analytics/funnels/funnel-builder.tsx"
   ],
@@ -4997,6 +5052,7 @@
    "app/(merchant)/_components/main/StoreFamilyMenu.tsx",
    "app/(merchant)/dashboard/settings/page.tsx",
    "app/admin/showcase/_components/showcase-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
    "app/(merchant)/dashboard/settings/_components/StoreSettingsForm.tsx"
   ],
   "اسم المتجر بيغيّره صاحب المتجر بس": [
@@ -5491,7 +5547,8 @@
    "app/admin/users/[userId]/page.tsx"
   ],
   "اقفله لو عايز تجهّزه وتنشره بعدين.": [
-   "app/admin/showcase/_components/showcase-form-dialog.tsx"
+   "app/admin/showcase/_components/showcase-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
   ],
   "اقفلها لو بتبيع أكواد أو كروت هدايا مش محتاجة حساب: الطلب بيتأكد من غير خانة المعرّف.": [
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
@@ -5624,6 +5681,9 @@
   ],
   "اكتب محتوى المقال هنا...": [
    "app/admin/blog/create/page.tsx"
+  ],
+  "اكتبه زي ما قاله بالظبط، من غير تجميل.": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
   ],
   "اكتساب {0} · تجديد {1}{2}": [
    "app/admin/sales/reps/[repId]/page.tsx"
@@ -6040,7 +6100,8 @@
    "app/(merchant)/dashboard/inventory/page.tsx"
   ],
   "الإيصال": [
-   "app/admin/topup-requests/page.tsx"
+   "app/admin/topup-requests/page.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "الإيميل": [
    "components/leads/lead-detail.tsx",
@@ -6450,6 +6511,7 @@
    "app/admin/transactions/page.tsx",
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx",
@@ -7901,10 +7963,14 @@
    "app/(merchant)/(builder)/builder/_components/panels/WhatsAppPanel.tsx"
   ],
   "الشهر": [
-   "app/admin/profit/page.tsx"
+   "app/admin/profit/page.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "الشهر الحالي لسه مكملش.": [
    "app/admin/profit/page.tsx"
+  ],
+  "الشهر اللي بعده": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "الشهر اللي فات": [
    "lib/analytics/filters.ts"
@@ -7912,12 +7978,19 @@
   "الشهر اللي فات {0}": [
    "app/admin/sales/page.tsx"
   ],
+  "الشهر اللي قبله": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "الشهر ده": [
    "lib/analytics/filters.ts",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/(merchant)/dashboard/reports/_lib/range.ts"
   ],
   "الصافي الحالي {0}. اكتب مبلغ موجب للإضافة أو سالب للخصم — الصافي مينفعش يقل عن صفر. العمولة الأصلية بتفضل زي ما هي.": [
    "app/admin/sales/_components/sales-dialogs.tsx"
+  ],
+  "الصافي بعد المصروفات: {0}": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "الصحة": [
    "app/(merchant)/dashboard/crm/customers/page.tsx"
@@ -8609,7 +8682,9 @@
   ],
   "الفرع": [
    "components/branch/BranchSwitcher.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/(merchant)/dashboard/team/page.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/inventory/adjustments/page.tsx",
    "app/(merchant)/dashboard/inventory/movements/page.tsx",
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
@@ -9100,6 +9175,9 @@
   "اللي عمله، واللي اتغيّر في حسابه": [
    "app/(merchant)/dashboard/team/[memberId]/page.tsx"
   ],
+  "اللي فضلك فعلًا بعد تكلفة البضاعة والمصروفات": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
+  ],
   "اللي في الثيم ده بس": [
    "app/(merchant)/(builder)/builder/_components/studio-tabs.ts"
   ],
@@ -9195,6 +9273,7 @@
    "app/(merchant)/dashboard/balance/history/export/route.ts"
   ],
   "المبلغ (ج.م)": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/deposit-card.tsx"
   ],
   "المبلغ (جنيه)": [
@@ -9206,6 +9285,9 @@
   "المبلغ الزيادة لازم يكون من الكاش عشان يرجع فكة.": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx"
   ],
+  "المبلغ اللي اتسحب (ج)": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
+  ],
   "المبلغ اللي استلمته": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx"
   ],
@@ -9216,6 +9298,9 @@
   ],
   "المبلغ بالظبط": [
    "app/(merchant)/pos/_components/PaymentDialog.tsx"
+  ],
+  "المبلغ ده اتسحب من درج الكاشير، فهو ثابت زي ما الوردية حسبته. تقدر تغيّر نوعه وملاحظته.": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "المبلغ هيتضاف لرصيد «{0}» فورًا، والاشتراك هيتجدد لو كان مستحق. اتأكد إن التحويل وصل فعلًا.": [
    "app/admin/topup-requests/_components/topup-review.tsx"
@@ -9316,6 +9401,10 @@
   ],
   "المتجر عمله": [
    "app/(merchant)/dashboard/team/[memberId]/page.tsx"
+  ],
+  "المتجر كله": [
+   "app/(merchant)/dashboard/expenses/page.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "المتجر مبعتش طلبات شحن.": [
    "app/admin/stores/[storeSlug]/page.tsx"
@@ -9616,6 +9705,15 @@
   ],
   "المصدر والمبيعات": [
    "components/leads/lead-form.tsx"
+  ],
+  "المصروف ده إيه؟": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "المصروفات": [
+   "lib/store/permissions.ts",
+   "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/dashboard/expenses/page.tsx",
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "المطلوب عند الاستلام": [
    "app/(merchant)/print/orders/[id]/invoice/page.tsx"
@@ -10356,6 +10454,8 @@
    "components/leads/admin-lead-actions.tsx",
    "app/admin/analytics/settings/settings-form.tsx",
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx",
    "app/(merchant)/dashboard/pixels/_components/pixels-form.tsx"
   ],
   "امسح {0}": [
@@ -10696,6 +10796,9 @@
   ],
   "بتتسجّل دلوقتي": [
    "app/admin/domains/page.tsx"
+  ],
+  "بتتسجّل لوحدها في يومها كل شهر.": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "بتحجز الشحنة مع {0} زي ما متعوّد، وتكتب رقم البوليصة في الطلب — كاشو يتابع الحالة والتحصيل ويوري العميل التتبع.": [
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
@@ -11339,6 +11442,9 @@
   "بيتحفظوا مشفّرين — محدش يقدر يشوفهم بعد كده.": [
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx"
   ],
+  "بيتخصم من النقدية المتوقعة في الدرج، وبيتسجّل في مصروفات المتجر.": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
+  ],
   "بيترفع": [
    "lib/leads/constants.ts"
   ],
@@ -11864,6 +11970,7 @@
   "تحويل بنكي": [
    "constants/welcome/payment-methods.ts",
    "lib/balance-ui/meta.ts",
+   "lib/expenses/rules.ts",
    "app/admin/_lib/format.ts",
    "app/(merchant)/pos/_components/pos-ui.tsx",
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
@@ -12079,6 +12186,9 @@
   "تسجيل كمرتجع": [
    "app/(merchant)/dashboard/orders/[id]/_components/order-progress.tsx"
   ],
+  "تسجيل مصروفات فروعه وتعديلها ومسحها": [
+   "lib/store/permissions.ts"
+  ],
   "تسجيل يدوي": [
    "app/(merchant)/dashboard/orders/[id]/_components/shipment-card.tsx",
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
@@ -12280,11 +12390,13 @@
    "app/admin/analytics/funnels/page.tsx",
    "app/admin/sales/_components/campaign-dialogs.tsx",
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
    "app/(merchant)/(builder)/builder/_components/BuilderShell.tsx",
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-row-actions.tsx",
    "app/(merchant)/dashboard/categories/_components/category-row-actions.tsx",
    "app/(merchant)/dashboard/coupons/_components/coupon-row-actions.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx",
    "app/(merchant)/dashboard/loyalty/_components/LoyaltyDashboardClient.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-row-actions.tsx",
    "app/(merchant)/dashboard/products/_components/product-row-actions.tsx",
@@ -12338,6 +12450,9 @@
   "تعديل التصنيف": [
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx"
   ],
+  "تعديل الرأي": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
   "تعديل الطلبات": [
    "lib/store/permissions.ts"
   ],
@@ -12363,6 +12478,12 @@
   ],
   "تعديل المراجعة": [
    "app/(merchant)/dashboard/reviews/_components/review-form-dialog.tsx"
+  ],
+  "تعديل المصروف": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "تعديل المصروف الشهري": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "تعديل المقال": [
    "app/admin/blog/_components/EditBlogForm.tsx",
@@ -12468,6 +12589,9 @@
   "تعويض عن عطل، عرض خاص…": [
    "app/admin/stores/[storeSlug]/_components/store-manage.tsx"
   ],
+  "تغليف": [
+   "lib/expenses/rules.ts"
+  ],
   "تغميق الصورة": [
    "app/(merchant)/(builder)/builder/_components/block-editor.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
@@ -12524,7 +12648,9 @@
    "app/(merchant)/dashboard/inventory/suppliers/page.tsx"
   ],
   "تفاصيل (اختياري)": [
-   "components/leads/lead-work-actions.tsx"
+   "components/leads/lead-work-actions.tsx",
+   "app/(merchant)/pos/_components/ShiftModal.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "تفاصيل إضافية": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx",
@@ -12548,6 +12674,9 @@
    "components/leads/lead-detail.tsx",
    "components/leads/lead-form.tsx",
    "lib/leads/import.ts"
+  ],
+  "تفاصيل المصروف": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
   ],
   "تفاعل": [
    "app/admin/analytics/acquisition/page.tsx",
@@ -13944,6 +14073,9 @@
   "حسب المصدر": [
    "app/admin/leads/page.tsx"
   ],
+  "حسب النوع": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "حسب عدد المنتجات": [
    "app/(merchant)/dashboard/services/page.tsx"
   ],
@@ -14452,6 +14584,9 @@
   "خمّنا من أسماء الأعمدة. غيّر اللي محتاج، أو سيبه «متجاهل».": [
    "components/leads/import-wizard.tsx"
   ],
+  "خيارات «{0}»": [
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
+  ],
   "خيارات {0}": [
    "components/leads/leads-table.tsx",
    "app/(merchant)/dashboard/inventory/branches/_components/BranchActions.tsx"
@@ -14565,6 +14700,9 @@
   ],
   "دفعة الشهر": [
    "components/sales/customer-detail.tsx"
+  ],
+  "دفعته منين؟": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "دفعوا": [
    "app/admin/analytics/acquisition/page.tsx",
@@ -14748,6 +14886,10 @@
   "رأي العميل…": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
   ],
+  "رأي جديد": [
+   "app/admin/testimonials/page.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
   "رئيسي": [
    "app/(merchant)/dashboard/inventory/suppliers/[supplierId]/page.tsx"
   ],
@@ -14799,6 +14941,9 @@
    "app/admin/notifications/_components/broadcast-form.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
+  ],
+  "رابط المتجر (اختياري)": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
   ],
   "رابط المتجر هيبقى:": [
    "app/(merchant)/dashboard/settings/_components/StoreSettingsForm.tsx"
@@ -15003,6 +15148,7 @@
    "app/admin/sharks/_components/application-controls.tsx",
    "app/admin/sharks/_components/story-controls.tsx",
    "app/admin/showcase/_components/showcase-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
    "app/admin/topup-requests/_components/topup-review.tsx",
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx",
    "app/(merchant)/dashboard/api-keys/_components/api-keys-list.tsx",
@@ -15012,6 +15158,8 @@
    "app/(merchant)/dashboard/domain/_components/domain-search.tsx",
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx",
    "app/(merchant)/dashboard/domain/_components/owned-domains.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx",
    "app/(merchant)/dashboard/integrations/_import/ShopCard.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-row-actions.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/paymob-sheet.tsx",
@@ -15147,6 +15295,9 @@
   ],
   "رسوم فرع إضافي": [
    "app/(merchant)/dashboard/balance/history/export/route.ts"
+  ],
+  "رسوم وعمولات": [
+   "lib/expenses/rules.ts"
   ],
   "رصاصي": [
    "app/(merchant)/(builder)/builder/_components/panels/StylePicker.tsx"
@@ -15552,6 +15703,12 @@
   "زي yourstore.com بدل رابط كاشو.": [
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
   ],
+  "زي الإيجار والمرتبات والنت. ضيفها مرة واحدة ومش هتحتاج تكتبها كل شهر.": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "زي الإيجار والمرتبات: بيتسجّل لوحده في يومه كل شهر، وتقدر تعدّل أو تمسح أي شهر.": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
   "زي الشهر اللي فات": [
    "app/admin/page.tsx"
   ],
@@ -15712,6 +15869,9 @@
   "سجل الإسناد": [
    "app/admin/leads/[leadId]/page.tsx"
   ],
+  "سجّل الإيجار والمرتبات والإعلانات وأي فلوس بتصرفها على المتجر، والتقارير هتحسبلك صافي الربح.": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "سجل الاستيراد": [
    "app/(merchant)/dashboard/integrations/_import/ImportHistory.tsx"
   ],
@@ -15760,6 +15920,10 @@
   ],
   "سجل المدفوعات الموثّقة": [
    "components/sales/customer-detail.tsx"
+  ],
+  "سجّل المصروف": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "سجّل المقابلة": [
    "app/admin/sharks/_components/application-controls.tsx"
@@ -15812,6 +15976,13 @@
   ],
   "سجل مشتريات العميل": [
    "lib/store/permissions.ts"
+  ],
+  "سجّل مصروف": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx",
+   "app/(merchant)/dashboard/team/_components/team-format.ts"
+  ],
+  "سجّل مصروفاتك زي الإيجار والمرتبات والإعلانات، وهنحسبلك صافي الربح هنا.": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "سجّل مقابلة": [
    "components/leads/lead-work-actions.tsx"
@@ -16145,6 +16316,9 @@
   "شحن محلي ودولي، بوليصة تلقائية وتتبع من جوه كاشو.": [
    "lib/shipping/carriers.ts"
   ],
+  "شحن وتوصيل": [
+   "lib/expenses/rules.ts"
+  ],
   "شحنات Kashier": [
    "lib/cron/jobs.ts"
   ],
@@ -16285,6 +16459,9 @@
   "شغّل حساب": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
+  "شغّله تاني": [
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
+  ],
   "شغّله دلوقتي": [
    "app/admin/_components/cron-status.tsx"
   ],
@@ -16375,6 +16552,7 @@
    "components/sales/customers-table.tsx",
    "app/admin/stores/page.tsx",
    "app/(merchant)/dashboard/change-plan/page.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
    "app/(merchant)/dashboard/change-plan/_components/plan-change-dialog.tsx",
    "app/(merchant)/dashboard/change-plan/_components/plan-picker.tsx",
@@ -16396,10 +16574,14 @@
    "app/admin/analytics/page.tsx"
   ],
   "شوف السكشن": [
-   "app/admin/showcase/page.tsx"
+   "app/admin/showcase/page.tsx",
+   "app/admin/testimonials/page.tsx"
   ],
   "شوف المميزات": [
    "app/(merchant)/(builder)/builder/_components/panels/ThemePanel.tsx"
+  ],
+  "شوف صافي الربح في التقارير": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "شوف متجرك في جوجل": [
    "app/(merchant)/dashboard/seo/page.tsx"
@@ -16448,8 +16630,10 @@
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
   ],
   "شيل الصورة": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/media-input.tsx"
   ],
@@ -16524,6 +16708,9 @@
   "صاحب المتجر محددلكش أي صفحة تشتغل فيها. كلّمه يديك الصلاحيات اللي محتاجها من صفحة الفريق.": [
    "app/(merchant)/dashboard/no-access/page.tsx"
   ],
+  "صاحب المتجر مش مديك صلاحية المصروفات.": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "صاحب المتجر مش مديك صلاحية تشوف أرقام المبيعات.": [
    "app/(merchant)/dashboard/page.tsx"
   ],
@@ -16543,7 +16730,8 @@
   ],
   "صافي الربح": [
    "app/admin/_components/overview-trend.tsx",
-   "app/admin/profit/page.tsx"
+   "app/admin/profit/page.tsx",
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "صافي الربح ({0})": [
    "app/admin/profit/page.tsx"
@@ -16746,7 +16934,17 @@
    "app/(merchant)/(builder)/builder/_components/StudioNavigator.tsx"
   ],
   "صورة الإيصال": [
-   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
+   "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "صورة الإيصال أو الفاتورة (اختياري).": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "صورة التاجر أو لوجو المتجر": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
+  "صورة التاجر أو لوجو المتجر (اختياري).": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
   ],
   "صورة التحويل": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
@@ -16862,6 +17060,9 @@
   ],
   "صياغة مناسبة للبيع": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "صيانة": [
+   "lib/expenses/rules.ts"
   ],
   "صيدليات وصحة": [
    "constants/store-themes.ts"
@@ -17115,6 +17316,9 @@
    "app/admin/analytics/acquisition/page.tsx",
    "app/admin/analytics/campaigns/page.tsx"
   ],
+  "طريقة تانية": [
+   "lib/expenses/rules.ts"
+  ],
   "طريقة حساب {0}": [
    "app/admin/analytics/_components/info-tip.tsx"
   ],
@@ -17330,6 +17534,7 @@
   ],
   "ظاهر": [
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
    "app/(merchant)/dashboard/banners/_components/banners-table.tsx",
    "app/(merchant)/dashboard/products/_components/products-table.tsx"
   ],
@@ -17341,7 +17546,9 @@
   ],
   "ظاهر في الصفحة الرئيسية": [
    "app/admin/showcase/_components/showcase-form-dialog.tsx",
-   "app/admin/showcase/_components/showcase-row.tsx"
+   "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx"
   ],
   "ظاهر في المتجر": [
    "app/(merchant)/dashboard/products/page.tsx",
@@ -17508,6 +17715,9 @@
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
   "عدّل كميات المخزون": [
+   "app/(merchant)/dashboard/team/_components/team-format.ts"
+  ],
+  "عدّل مصروف": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
   "عدّل منتج": [
@@ -18368,10 +18578,12 @@
    "app/admin/blog/create/page.tsx",
    "app/admin/sharks/_components/story-controls.tsx",
    "app/admin/showcase/_components/showcase-form-dialog.tsx",
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx",
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx",
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/categories/_components/category-form-dialog.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx",
    "app/(merchant)/dashboard/seo/_components/seo-form.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -18925,6 +19137,7 @@
    "app/(merchant)/dashboard/services/page.tsx"
   ],
   "كارت": [
+   "lib/expenses/rules.ts",
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx",
    "app/(merchant)/dashboard/qr-code/_components/qr-studio.tsx"
   ],
@@ -18963,6 +19176,7 @@
    "app/(merchant)/(builder)/builder/_components/theme-features.ts"
   ],
   "كاش": [
+   "lib/expenses/rules.ts",
    "app/(merchant)/pos/_components/pos-ui.tsx",
    "app/(merchant)/dashboard/orders/_components/order-meta.ts"
   ],
@@ -19154,6 +19368,7 @@
   ],
   "كل الأنواع": [
    "app/(merchant)/dashboard/coupons/page.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/admin/sales/commissions/page.tsx"
   ],
   "كل الأولويات": [
@@ -19246,6 +19461,7 @@
   ],
   "كل الفروع": [
    "components/branch/BranchSwitcher.tsx",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/(merchant)/dashboard/reports/page.tsx",
    "app/(merchant)/dashboard/team/page.tsx",
    "app/(merchant)/pos/shifts/page.tsx",
@@ -19272,6 +19488,9 @@
   ],
   "كل اللي اتنقل محفوظ. لما تستكمل هنكمل من نفس المكان من غير تكرار.": [
    "app/(merchant)/dashboard/integrations/_import/ProgressPanel.tsx"
+  ],
+  "كل اللي المتجر بيصرفه غير تمن البضاعة، عشان تعرف صافي ربحك.": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "كل اللي تقدر تضيفه لمتجرك — ثيمات وخطوط وأدوات من Casho وشركاء — كل تطبيق ليه صفحته وإعداداته.": [
    "app/(merchant)/dashboard/apps/page.tsx"
@@ -19326,6 +19545,9 @@
   ],
   "كل المصادر": [
    "components/leads/leads-filters.tsx"
+  ],
+  "كل المصروفات": [
+   "app/(merchant)/dashboard/reports/_components/tab-overview.tsx"
   ],
   "كل المقالات": [
    "app/admin/blog/create/page.tsx",
@@ -19529,6 +19751,15 @@
   "كلام بس": [
    "app/(merchant)/(builder)/builder/_components/panels/LayoutPanel.tsx"
   ],
+  "كلام تاجر حقيقي عن كاشو، بموافقته. بيظهر في «آراء التجار» في الصفحة الرئيسية.": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
+  "كلام تجار حقيقيين عن كاشو بيظهر في الصفحة الرئيسية. السكشن بيستخبى لوحده لو مفيش ولا رأي ظاهر.": [
+   "app/admin/testimonials/page.tsx"
+  ],
+  "كلامه": [
+   "app/admin/testimonials/_components/testimonial-form-dialog.tsx"
+  ],
   "كلّم الدعم": [
    "app/(merchant)/dashboard/trial-expired/page.tsx"
   ],
@@ -19615,6 +19846,9 @@
   ],
   "كن أول من يعرف عن العروض الحصرية": [
    "app/(merchant)/(builder)/builder/_components/section-editors.tsx"
+  ],
+  "كهربا ومية ونت": [
+   "lib/expenses/rules.ts"
   ],
   "كوبون": [
    "app/(merchant)/(builder)/builder/_components/StudioSearch.tsx",
@@ -19860,6 +20094,7 @@
   "لتحت": [
    "app/admin/analytics/funnels/funnel-builder.tsx",
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "لحد {0}": [
@@ -20074,6 +20309,9 @@
   "لسه مفيش مراجعات": [
    "app/(merchant)/dashboard/reviews/page.tsx"
   ],
+  "لسه مفيش مصروفات": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "لسه مفيش ملفات اترفعت.": [
    "app/admin/leads/imports/page.tsx"
   ],
@@ -20131,6 +20369,7 @@
   "لفوق": [
    "app/admin/analytics/funnels/funnel-builder.tsx",
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/SectionsPanel.tsx"
   ],
   "لقينا دلوقتي:": [
@@ -21001,6 +21240,7 @@
   "متوقف": [
    "lib/balance-ui/meta.ts",
    "lib/coupons/coupon-status.ts",
+   "app/(merchant)/dashboard/expenses/page.tsx",
    "app/(merchant)/dashboard/offers/page.tsx",
    "app/(merchant)/dashboard/team/page.tsx",
    "app/admin/stores/[storeSlug]/page.tsx",
@@ -21170,6 +21410,9 @@
   "مثلاً: أفضل مندوب في الشهر": [
    "app/admin/sales/_components/sales-dialogs.tsx"
   ],
+  "مثلًا: إعلانات فيسبوك": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
   "مثلًا: رفع نسبة المستوى ٢ لشهر رمضان": [
    "app/admin/sales/_components/rules-form.tsx"
   ],
@@ -21181,6 +21424,9 @@
   ],
   "مثلًا: عرض الإطلاق بدأ": [
    "app/admin/sales/_components/campaign-dialogs.tsx"
+  ],
+  "مثلًا: مرتب أحمد": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "مثلاً: ملابس، عطور، أكل بيتي": [
    "app/(merchant)/dashboard/sharks/_components/ApplyFlow.tsx"
@@ -21357,6 +21603,9 @@
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx",
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
   ],
+  "محفظة": [
+   "lib/expenses/rules.ts"
+  ],
   "محفوظ — سيبه فاضي عشان يفضل زي ما هو": [
    "app/(merchant)/dashboard/shipping/integrations/_components/ShippingIntegrationsClient.tsx"
   ],
@@ -21403,6 +21652,7 @@
   "مخفي": [
    "app/(merchant)/dashboard/products/page.tsx",
    "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
    "app/(merchant)/dashboard/banners/_components/banners-table.tsx",
    "app/(merchant)/dashboard/banners/_components/product-picker.tsx",
    "app/(merchant)/dashboard/offers/_components/offer-form.tsx",
@@ -21555,6 +21805,9 @@
   "مرة واحدة لما {0} عملاء جداد يدفعوا جوه الشهر": [
    "app/admin/sales/campaign/page.tsx"
   ],
+  "مرتبات": [
+   "lib/expenses/rules.ts"
+  ],
   "مرتبة حسب اللي كان بيتباع أكتر": [
    "app/(merchant)/dashboard/reports/_components/tab-inventory.tsx"
   ],
@@ -21699,6 +21952,9 @@
   "مُسترد: {0}": [
    "app/(merchant)/dashboard/crm/page.tsx"
   ],
+  "مستلزمات المحل": [
+   "lib/expenses/rules.ts"
+  ],
   "مُستلم": [
    "app/(merchant)/dashboard/inventory/purchase-orders/page.tsx",
    "app/(merchant)/dashboard/inventory/suppliers/[supplierId]/page.tsx"
@@ -21768,10 +22024,13 @@
    "app/admin/analytics/campaigns/cost-manager.tsx",
    "app/admin/analytics/funnels/funnel-builder.tsx",
    "app/admin/sales/_components/campaign-dialogs.tsx",
-   "app/admin/showcase/_components/showcase-row.tsx"
+   "app/admin/showcase/_components/showcase-row.tsx",
+   "app/admin/testimonials/_components/testimonial-row.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
   ],
   "مسح «{0}»؟": [
-   "app/admin/showcase/_components/showcase-row.tsx"
+   "app/admin/showcase/_components/showcase-row.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
   ],
   "مسح البحث": [
    "components/saas-page/search-input.tsx",
@@ -21809,11 +22068,17 @@
    "app/(merchant)/dashboard/image-compressor/_components/image-compressor.tsx",
    "app/(merchant)/dashboard/shipping/_components/ShippingMethodsClient.tsx"
   ],
+  "مسح رأي «{0}»؟": [
+   "app/admin/testimonials/_components/testimonial-row.tsx"
+  ],
   "مسح فرع": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
   "مسح ليد": [
    "app/admin/_lib/format.ts"
+  ],
+  "مسح مصروف": [
+   "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
   "مُسلَّم": [
    "app/(merchant)/dashboard/crm/customers/[id]/_components/CustomerProfileClient.tsx"
@@ -21952,6 +22217,9 @@
   "مش هو": [
    "components/leads/admin-lead-actions.tsx"
   ],
+  "مش هيتسجّل تاني في الشهور الجاية. الشهور اللي اتسجّلت قبل كده هتفضل في المصروفات.": [
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
+  ],
   "مش هيتضافوا": [
    "app/admin/leads/imports/[importId]/page.tsx"
   ],
@@ -22023,6 +22291,34 @@
   ],
   "مصر": [
    "app/(merchant)/dashboard/payment-methods/_components/method-meta.ts"
+  ],
+  "مصروف": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مصروف جديد": [
+   "app/(merchant)/dashboard/expenses/page.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "مصروف شهري": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مصروف شهري ثابت": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "مصروف من الدرج": [
+   "app/(merchant)/pos/_components/ShiftModal.tsx"
+  ],
+  "مصروفات {0}": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مصروفات تانية": [
+   "lib/expenses/rules.ts"
+  ],
+  "مصروفات ثابتة كل شهر": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مصروفات شهرية ثابتة": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "مصري 01xxxxxxxxx أو دولي بـ +": [
    "components/leads/lead-form.tsx"
@@ -22187,6 +22483,9 @@
   ],
   "مفيش — كل الصفوف سليمة": [
    "app/admin/leads/imports/[importId]/page.tsx"
+  ],
+  "مفيش آراء لسه": [
+   "app/admin/testimonials/page.tsx"
   ],
   "مفيش أحداث بالفلاتر دي": [
    "app/admin/security/page.tsx"
@@ -22638,6 +22937,15 @@
   "مفيش مصادر متسجلة.": [
    "app/admin/leads/page.tsx"
   ],
+  "مفيش مصروفات في {0}": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مفيش مصروفات في الشهر اللي قبله": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "مفيش مصروفات من النوع ده في {0}": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
   "مفيش مطابقات محتاجة قرار": [
    "app/admin/leads/matches/page.tsx"
   ],
@@ -23050,7 +23358,8 @@
    "app/(merchant)/dashboard/inventory/adjustments/[adjustmentId]/page.tsx"
   ],
   "ملاحظة (اختياري)": [
-   "app/admin/sales/_components/sales-dialogs.tsx"
+   "app/admin/sales/_components/sales-dialogs.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "ملاحظة (بتظهر في سجل التاجر)": [
    "app/admin/stores/[storeSlug]/_components/store-manage.tsx"
@@ -23357,6 +23666,9 @@
   ],
   "من حسابك على Bosta: الإعدادات ← API Integration": [
    "lib/shipping/carriers.ts"
+  ],
+  "من درج الكاشير": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
   ],
   "من رسالة التحويل": [
    "app/(merchant)/dashboard/balance/_components/topup-studio.tsx"
@@ -23676,6 +23988,9 @@
   ],
   "مواسم جاية": [
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
+  ],
+  "مواصلات": [
+   "lib/expenses/rules.ts"
   ],
   "موافقة": [
    "app/(merchant)/dashboard/inventory/transfers/[transferId]/_components/transfer-workflow.tsx"
@@ -24337,6 +24652,11 @@
   "نوع المصدر": [
    "app/admin/analytics/acquisition/page.tsx"
   ],
+  "نوع المصروف": [
+   "app/(merchant)/dashboard/expenses/page.tsx",
+   "app/(merchant)/pos/_components/ShiftModal.tsx",
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
   "نوع الملف لازم يكون CSV أو XLSX أو XLS": [
    "components/leads/import-wizard.tsx"
   ],
@@ -24519,6 +24839,9 @@
   "هيتدفع عند الاستلام": [
    "app/(merchant)/dashboard/orders/[id]/page.tsx"
   ],
+  "هيتشال من المصروفات ومن حساب صافي الربح.": [
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
+  ],
   "هيتصدّر الطلبات اللي ظاهرة بالفلاتر الحالية": [
    "app/(merchant)/dashboard/orders/_components/export-orders-button.tsx"
   ],
@@ -24542,6 +24865,9 @@
   ],
   "هيتنقل": [
    "app/(merchant)/dashboard/integrations/_import/PreviewPanel.tsx"
+  ],
+  "هيختفي من الصفحة الرئيسية.": [
+   "app/admin/testimonials/_components/testimonial-row.tsx"
   ],
   "هيختفي من الصفحة الرئيسية. المتجر نفسه مش هيتأثر.": [
    "app/admin/showcase/_components/showcase-row.tsx"
@@ -24869,6 +25195,9 @@
   "وقّف حساب": [
    "app/(merchant)/dashboard/team/_components/team-format.ts"
   ],
+  "وقّفه": [
+   "app/(merchant)/dashboard/expenses/_components/expense-menus.tsx"
+  ],
   "وكل بيعة هتتسجل هنا ومن نفس المخزون.": [
    "app/(merchant)/dashboard/_components/overview/ChannelBreakdown.tsx"
   ],
@@ -25061,6 +25390,15 @@
    "app/(merchant)/dashboard/change-plan/_components/subscription-hero.tsx",
    "app/(merchant)/dashboard/settings/_components/StorePauseSettings.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/PopupsPanel.tsx"
+  ],
+  "يوم {0}": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
+  ],
+  "يوم {0} من كل شهر": [
+   "app/(merchant)/dashboard/expenses/page.tsx"
+  ],
+  "يوم كام في الشهر؟": [
+   "app/(merchant)/dashboard/expenses/_components/expense-form-dialog.tsx"
   ],
   "يوم واحد بخصم كبير — جهّز الكود من بدري.": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
@@ -25534,6 +25872,15 @@
   "اتحفظ «{0}»": [
    "actions/admin/showcase.actions.ts"
   ],
+  "اتحفظ المصروف": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "اتحفظ المصروف الشهري": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "اتحفظ رأي «{0}»": [
+   "actions/admin/testimonials.actions.ts"
+  ],
   "اتحفظ وصفحة الدفع اتحدثت": [
    "actions/payment-methods/payment-methods.actions.ts"
   ],
@@ -25568,7 +25915,8 @@
    "lib/billing/renewal.ts"
   ],
   "اتخفى من الصفحة الرئيسية": [
-   "actions/admin/showcase.actions.ts"
+   "actions/admin/showcase.actions.ts",
+   "actions/admin/testimonials.actions.ts"
   ],
   "اتدعيت تشتغل في متجر {0}": [
    "actions/team/team.actions.ts"
@@ -25593,6 +25941,9 @@
   ],
   "اتسجّل استلام فلوس {0} شحنة": [
    "actions/store/shipments.actions.ts"
+  ],
+  "اتسجّل المصروف": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "اتسجلت {0}": [
    "lib/leads/service.ts"
@@ -25638,6 +25989,12 @@
   ],
   "اتضاف الليد — بس الرقم أو الإيميل ده بتاع حساب كاشو موجود{0}. تقدر تربطه من صفحة الليد.": [
    "actions/leads/admin-leads.actions.ts"
+  ],
+  "اتضاف المصروف الشهري": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "اتضاف رأي «{0}»": [
+   "actions/admin/testimonials.actions.ts"
   ],
   "اتضاف للسلة": [
    "actions/store/offers.actions.ts"
@@ -25735,8 +26092,17 @@
   "اتمسح الإعلان": [
    "actions/admin/sales-campaign.actions.ts"
   ],
+  "اتمسح الرأي": [
+   "actions/admin/testimonials.actions.ts"
+  ],
   "اتمسح المثال": [
    "actions/admin/showcase.actions.ts"
+  ],
+  "اتمسح المصروف": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "اتمسح المصروف الشهري": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "اتمسح: {0} زيارة، {1} صفحة، {2} حدث.": [
    "actions/admin/analytics.actions.ts"
@@ -25767,6 +26133,9 @@
   ],
   "اختار التقييم من ١ لـ ٥ نجوم.": [
    "actions/products/reviews.actions.ts"
+  ],
+  "اختار الفرع": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "اختار اللون": [
    "actions/store/offers.actions.ts"
@@ -26430,7 +26799,8 @@
    "actions/admin/sales.actions.ts"
   ],
   "التاريخ لازم يكون النهارده أو قبله": [
-   "actions/admin/sales.actions.ts"
+   "actions/admin/sales.actions.ts",
+   "actions/expenses/expenses.actions.ts"
   ],
   "التاريخ مش صحيح.": [
    "actions/admin/banner.actions.ts",
@@ -26677,6 +27047,9 @@
   ],
   "الذكاء الاصطناعي غير متاح في باقتك الحالية. يرجى الترقية.": [
    "actions/ai/generate-marketing.actions.ts"
+  ],
+  "الرأي مش موجود": [
+   "actions/admin/testimonials.actions.ts"
   ],
   "الرابط ده محجوز": [
    "lib/sharks/validation.ts"
@@ -27070,6 +27443,9 @@
   "الفرع ده لسه ما اتدفعش — ادفعه عشان يشتغل": [
    "actions/inventory/branches.actions.ts"
   ],
+  "الفرع ده مش من فروعك": [
+   "actions/expenses/expenses.actions.ts"
+  ],
   "الفرع رجع يشتغل": [
    "lib/branches/billing.ts"
   ],
@@ -27078,6 +27454,9 @@
   ],
   "الفرع مش محتاج دفع دلوقتي": [
    "actions/inventory/branches.actions.ts"
+  ],
+  "الفرع مش موجود": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "الفيديو اتفعّل للنشر": [
    "actions/admin/sharks.actions.ts"
@@ -27459,6 +27838,15 @@
   ],
   "المستوى 3 — Pro": [
    "lib/sales/rules.ts"
+  ],
+  "المصروف الشهري اتوقف": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "المصروف الشهري اشتغل تاني": [
+   "actions/expenses/expenses.actions.ts"
+  ],
+  "المصروف مش موجود": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "المطابقة دي اتحسمت قبل كده": [
    "lib/leads/conversion.ts"
@@ -28658,6 +29046,9 @@
   "دمياط": [
    "lib/integrations/woocommerce/mappers.ts"
   ],
+  "ده اتسحب من درج الكاشير، فهو محسوب في الوردية. تقدر تغيّر نوعه بس.": [
+   "actions/expenses/expenses.actions.ts"
+  ],
   "ده تقييم كتبه العميل بنفسه — تقدر تنشره أو ترفضه أو تمسحه، بس مينفعش تعدّل كلامه.": [
    "actions/products/reviews.actions.ts"
   ],
@@ -29687,6 +30078,9 @@
   "مش مسموح لك تعمل ده": [
    "actions/leads/admin-leads.actions.ts",
    "actions/leads/shared.ts"
+  ],
+  "مش مسموحلك بالمصروفات": [
+   "actions/expenses/expenses.actions.ts"
   ],
   "مش مسموحلك تشوف سجل المبيعات": [
    "lib/pos/pos-context.ts"

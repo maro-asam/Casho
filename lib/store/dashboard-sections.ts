@@ -48,6 +48,7 @@ const MEMBER_SECTIONS: [prefix: string, permissions: readonly StorePermission[]]
   ["/coupons/new", ["discounts.create"]],
   ["/coupons", ["discounts.view"]],
   ["/payment-methods", ["finance.payment_methods"]],
+  ["/expenses", ["finance.expenses"]],
   // Their own account (language, sessions) is there; the store's settings need settings.view.
   ["/settings", ANY_MEMBER],
   // Store notifications, filtered to what the member's permissions cover.

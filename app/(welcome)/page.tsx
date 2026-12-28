@@ -3,6 +3,8 @@ import { getPublishedShowcase } from "@/lib/showcase/public";
 import HeroBlueprint from "./_components/apple/HeroBlueprint";
 import PosStage from "./_components/apple/PosStage";
 import LiveStats from "./_components/apple/LiveStats";
+import Testimonials from "./_components/apple/Testimonials";
+import { getPublishedTestimonials } from "@/lib/testimonials/public";
 import { getLandingStats } from "@/lib/landing/stats-server";
 import { THEME_CATALOG } from "@/lib/themes-catalog/catalog";
 import Bento from "./_components/apple/Bento";
@@ -33,11 +35,12 @@ const DESCRIPTION =
 export const metadata: Metadata = sitePageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 
 export default async function Page() {
-  const [plans, showcase, seasonal, stats] = await Promise.all([
+  const [plans, showcase, seasonal, stats, testimonials] = await Promise.all([
     loadWelcomePlans(),
     getPublishedShowcase(),
     getSeasonalSettings(),
     getLandingStats(),
+    getPublishedTestimonials(),
   ]);
 
   const structured = graph(
@@ -59,6 +62,7 @@ export default async function Page() {
       <Bento />
       <ThemesRail />
       {showcase.length > 0 && <Showcase sites={showcase} />}
+      {testimonials.length > 0 && <Testimonials items={testimonials} />}
       <SharksTeaser />
       <ApplePricing plans={plans} />
       <AppleFAQ />
