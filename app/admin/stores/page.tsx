@@ -4,6 +4,7 @@ import { SearchX, Store } from "lucide-react";
 import { Prisma, SubscriptionStatus } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { REAL_STORES } from "@/lib/demo-stores/where";
 import { countUnseenStores } from "@/lib/admin/new-stores";
 import {
   ListCard,
@@ -54,6 +55,7 @@ export default async function AdminStoresPage({ searchParams }: { searchParams?:
   const in7Days = new Date(now.getTime() + 7 * 86_400_000);
 
   const baseWhere: Prisma.StoreWhereInput = {
+    ...REAL_STORES, // Casho's demo stores have their own page
     ...(planId && { planId }),
     ...(q && {
       OR: [

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { getPublishedShowcase } from "@/lib/showcase/public";
 import HeroBlueprint from "./_components/apple/HeroBlueprint";
 import PosStage from "./_components/apple/PosStage";
+import LiveStats from "./_components/apple/LiveStats";
+import { getLandingStats } from "@/lib/landing/stats-server";
+import { THEME_CATALOG } from "@/lib/themes-catalog/catalog";
 import Bento from "./_components/apple/Bento";
 import ThemesRail from "./_components/apple/ThemesRail";
 import Showcase from "./_components/apple/Showcase";
@@ -30,7 +33,12 @@ const DESCRIPTION =
 export const metadata: Metadata = sitePageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" });
 
 export default async function Page() {
-  const [plans, showcase, seasonal] = await Promise.all([loadWelcomePlans(), getPublishedShowcase(), getSeasonalSettings()]);
+  const [plans, showcase, seasonal, stats] = await Promise.all([
+    loadWelcomePlans(),
+    getPublishedShowcase(),
+    getSeasonalSettings(),
+    getLandingStats(),
+  ]);
 
   const structured = graph(
     organizationNode,
@@ -46,6 +54,7 @@ export default async function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <LandingPageTracker />
       <HeroBlueprint snow={seasonal.christmas} />
+      <LiveStats stats={stats} themeCount={THEME_CATALOG.length} />
       <PosStage posPlan={cheapestPosPlan(plans)} />
       <Bento />
       <ThemesRail />

@@ -348,6 +348,15 @@ const ar = {
     title: "أسئلة؟",
     titleMuted: "عندنا إجابات.",
   },
+  stats: {
+    label: "كاشو بالأرقام",
+    stores: "تاجر سجّلوا على كاشو",
+    orders: "طلب من عملاء حقيقيين",
+    salesPiasters: "ج.م مبيعات التجار",
+    products: "منتج على متاجرهم",
+    themes: "ثيم جاهز لكل مجال",
+    minutes: "دقايق ومتجرك شغال",
+  },
   cta: {
     title1: "متجرك الجاي",
     title2: "يبدأ النهارده.",
@@ -690,6 +699,15 @@ const en: LandingCopy = {
     eyebrow: "FAQ",
     title: "Questions?",
     titleMuted: "We've got answers.",
+  },
+  stats: {
+    label: "Casho in numbers",
+    stores: "merchants signed up",
+    orders: "orders from real customers",
+    salesPiasters: "EGP sold by merchants",
+    products: "products in their stores",
+    themes: "ready themes, one per field",
+    minutes: "minutes to a live store",
   },
   cta: {
     title1: "Your next store",

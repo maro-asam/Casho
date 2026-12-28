@@ -1,6 +1,7 @@
 
 import { SubscriptionStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { REAL_STORE_ORDERS, REAL_STORES, REAL_USERS } from "@/lib/demo-stores/where";
 import { cairoMonthStart, getMonthlyFinance, monthKey } from "./finance";
 
 const MONTHS = 12;
@@ -32,28 +33,29 @@ export async function getAdminOverview() {
     latestStores,
     latestActivity,
   ] = await Promise.all([
-    prisma.store.groupBy({ by: ["subscriptionStatus"], _count: { _all: true } }),
-    prisma.user.count(),
-    prisma.store.count({ where: { createdAt: { gte: thisMonth } } }),
-    prisma.store.count({ where: { createdAt: { gte: lastMonth, lt: thisMonth } } }),
+    prisma.store.groupBy({ by: ["subscriptionStatus"], where: REAL_STORES, _count: { _all: true } }),
+    prisma.user.count({ where: REAL_USERS }),
+    prisma.store.count({ where: { ...REAL_STORES, createdAt: { gte: thisMonth } } }),
+    prisma.store.count({ where: { ...REAL_STORES, createdAt: { gte: lastMonth, lt: thisMonth } } }),
     prisma.topupRequest.count({ where: { status: "PENDING" } }),
     prisma.topupRequest.aggregate({ where: { status: "PENDING" }, _sum: { amount: true } }),
     prisma.serviceRequest.count({ where: { status: "PENDING" } }),
     prisma.supportRequest.count({ where: { status: "PENDING" } }),
     // Active stores renewing in ≤3 days whose balance can't cover the next charge.
     prisma.store.findMany({
-      where: { subscriptionStatus: SubscriptionStatus.ACTIVE, subscriptionEndsAt: { gte: now, lte: in3Days } },
+      where: { ...REAL_STORES, subscriptionStatus: SubscriptionStatus.ACTIVE, subscriptionEndsAt: { gte: now, lte: in3Days } },
       select: { balance: true, monthlyPrice: true },
     }),
     prisma.plan.count({ where: { isActive: true, pricingConfigured: false } }),
     getMonthlyFinance(MONTHS, now),
-    prisma.store.findMany({ where: { createdAt: { gte: since } }, select: { createdAt: true } }),
+    prisma.store.findMany({ where: { ...REAL_STORES, createdAt: { gte: since } }, select: { createdAt: true } }),
     prisma.order.aggregate({
-      where: { createdAt: { gte: thisMonth }, status: { not: "CANCELED" } },
+      where: { ...REAL_STORE_ORDERS, createdAt: { gte: thisMonth }, status: { not: "CANCELED" } },
       _sum: { total: true },
       _count: { _all: true },
     }),
     prisma.store.findMany({
+      where: REAL_STORES,
       take: 6,
       orderBy: { createdAt: "desc" },
       select: {

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { REAL_STORES } from "@/lib/demo-stores/where";
 import { syncStorePricesFromPlans } from "@/lib/billing/sync-prices";
 import { requireAdmin } from "./admin-guard.actions";
 import { FeatureType } from "@prisma/client";
@@ -74,6 +75,7 @@ export async function GetPlanSubscriptionsOverviewAction() {
   const plans = await prisma.plan.findMany({ orderBy: { sortOrder: "asc" } });
   const counts = await prisma.store.groupBy({
     by: ["planId", "billingCycle", "subscriptionStatus"],
+    where: REAL_STORES,
     _count: { _all: true },
   });
 

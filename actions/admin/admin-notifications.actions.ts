@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { NotificationType, Prisma, SubscriptionStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { REAL_STORES } from "@/lib/demo-stores/where";
 import { requireAdmin } from "@/actions/admin/admin-guard.actions";
 
 type ActionResult = { success: boolean; message: string };
@@ -27,13 +28,13 @@ const schema = z.object({
 function audienceWhere(audience: BroadcastAudience, storeSlug?: string): Prisma.StoreWhereInput {
   switch (audience) {
     case "active":
-      return { subscriptionStatus: SubscriptionStatus.ACTIVE };
+      return { ...REAL_STORES, subscriptionStatus: SubscriptionStatus.ACTIVE };
     case "attention":
-      return { subscriptionStatus: { in: [SubscriptionStatus.GRACE_PERIOD, SubscriptionStatus.PAST_DUE, SubscriptionStatus.INACTIVE] } };
+      return { ...REAL_STORES, subscriptionStatus: { in: [SubscriptionStatus.GRACE_PERIOD, SubscriptionStatus.PAST_DUE, SubscriptionStatus.INACTIVE] } };
     case "store":
       return { slug: storeSlug ?? "" };
     default:
-      return {};
+      return REAL_STORES;
   }
 }
 
