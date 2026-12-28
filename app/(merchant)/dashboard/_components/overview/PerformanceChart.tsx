@@ -56,10 +56,26 @@ export default function PerformanceChart({
   const [metric, setMetric] = useState<Metric>("revenue");
   const config = METRICS[metric];
   const total = data.reduce((sum, point) => sum + point[metric], 0);
-  const hasData = data.some((p) => p.revenue > 0 || p.orders > 0 || p.visits > 0);
+  // A flat line at zero says nothing: an empty metric gets a short note instead,
+  // so a new store's page isn't half an empty chart.
+  const hasData = data.some((p) => p[metric] > 0);
+  const empty = {
+    revenue: {
+      title: tr("لسه مفيش مبيعات في آخر ٣٠ يوم"),
+      text: tr("أول ما يوصلك طلب، هتشوف إيراداتك يوم بيوم هنا."),
+    },
+    orders: {
+      title: tr("لسه مفيش طلبات في آخر ٣٠ يوم"),
+      text: tr("شارك لينك متجرك، وأول طلب هيظهر هنا."),
+    },
+    visits: {
+      title: tr("لسه مفيش زيارات في آخر ٣٠ يوم"),
+      text: tr("شارك لينك متجرك على صفحاتك، والزيارات هتظهر هنا يوم بيوم."),
+    },
+  }[metric];
 
   return (
-    <section className="apple-card h-full">
+    <section className={cn("apple-card", hasData && "h-full")}>
       <div className="flex flex-col gap-4 p-5 pb-2 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <h2 className="text-[17px] leading-[22px] font-semibold">{tr("الأداء")}</h2>
@@ -143,12 +159,10 @@ export default function PerformanceChart({
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="flex h-72 flex-col items-center justify-center gap-2 rounded-2xl bg-background text-center">
-            <LineChart className="size-7 text-(--label-3)" strokeWidth={1.6} />
-            <p className="text-[17px] font-semibold">{tr("لسه مفيش بيانات في آخر ٣٠ يوم")}</p>
-            <p className="max-w-xs text-[13px] leading-5 text-muted-foreground">
-              {tr("أول ما يوصلك زيارات وطلبات، هتشوف أداء متجرك يوم بيوم هنا.")}
-            </p>
+          <div className="flex min-h-36 flex-col items-center justify-center gap-1.5 rounded-2xl bg-background px-4 py-6 text-center">
+            <LineChart className="size-6 text-(--label-3)" strokeWidth={1.6} />
+            <p className="text-[15px] font-semibold">{empty.title}</p>
+            <p className="max-w-xs text-[13px] leading-5 text-muted-foreground">{empty.text}</p>
           </div>
         )}
       </div>

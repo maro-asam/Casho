@@ -42,7 +42,7 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
       {snow && <WelcomeSnowPile />}
     <section
       aria-label={tr("رسالة ترحيب")}
-      className="apple-card relative isolate flex flex-col gap-5 overflow-hidden px-5 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
+      className="apple-card relative isolate flex flex-col gap-3 overflow-hidden p-4 sm:gap-5 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
     >
       {/* Ambient brand glow behind the greeting — depth from light, not borders. */}
       <div
@@ -55,26 +55,26 @@ export default function WelcomeBanner({ greeting, storeName, quote, today, yeste
           <span className="text-[15px] font-semibold text-muted-foreground">{tr("{0}،", greeting)}</span>
           <span
             // pb + generous leading keep Arabic descenders inside the clipped gradient.
-            className="apple-gradient-text min-w-0 truncate pb-1 text-[26px] leading-[1.3] font-bold ltr:tracking-[-0.02em]"
+            className="apple-gradient-text min-w-0 truncate pb-1 text-[22px] leading-[1.3] font-bold sm:text-[26px] ltr:tracking-[-0.02em]"
           >
             {storeName}
           </span>
           {snow && <WelcomeSnowToggle />}
         </h2>
-        <p className="mt-0.5 line-clamp-2 max-w-xl text-[14px] leading-6 text-muted-foreground lg:line-clamp-1">
+        <p className="mt-0.5 hidden max-w-xl text-[14px] leading-6 text-muted-foreground sm:line-clamp-2 lg:line-clamp-1">
           <span className="sr-only">{tr("جملة النهارده")}: </span>
           {quote}
         </p>
       </div>
 
       {onboarding ? (
-        <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-background p-2 ps-3">
+        <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-background p-2 ps-2.5 sm:ps-3">
           <span className="grid size-[29px] shrink-0 place-items-center rounded-[7px] bg-(--sys-indigo) text-white">
             <Video className="size-4" />
           </span>
           <div className="min-w-0">
             <p className="text-[14px] font-semibold">{tr("أول مرة معانا؟")}</p>
-            <p className="text-[12px] text-muted-foreground">{tr("احجز مكالمة زووم مجانية مع فريق كاشو")}</p>
+            <p className="hidden text-[12px] text-muted-foreground sm:block">{tr("احجز مكالمة زووم مجانية مع فريق كاشو")}</p>
           </div>
           <Link
             href={onboarding.href}

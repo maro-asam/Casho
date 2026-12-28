@@ -941,7 +941,8 @@
    "app/(merchant)/dashboard/reports/_components/tab-pos.tsx"
   ],
   "{0} مستني": [
-   "app/(merchant)/_components/main/DashboardSidebar.tsx"
+   "app/(merchant)/_components/main/DashboardSidebar.tsx",
+   "app/(merchant)/_components/main/MobileTabBar.tsx"
   ],
   "{0} مشاهدة": [
    "app/(merchant)/dashboard/blog/page.tsx",
@@ -1495,11 +1496,6 @@
   ],
   "TTL سيبه على الافتراضي (Auto). امسح أي سجل A أو CNAME قديم بنفس الاسم — وإلا الدومين هيفضل يروح للمكان القديم.": [
    "app/(merchant)/dashboard/domain/_components/domain-status.tsx"
-  ],
-  "Upsell و Cross-sell": [
-   "app/(merchant)/_components/main/dashboard-nav.ts",
-   "app/(merchant)/dashboard/offers/page.tsx",
-   "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
   ],
   "utm_medium = email أو newsletter.": [
    "lib/analytics/channel.ts"
@@ -2341,7 +2337,7 @@
   "أنشئ متجرك الأول وبعدها اعمل أكواد خصم لعملائك.": [
    "app/(merchant)/dashboard/coupons/page.tsx"
   ],
-  "أنشئ متجرك الأول وبعدها اعمل عروض Upsell و Cross-sell.": [
+  "أنشئ متجرك الأول وبعدها اعمل عروض الشراء مع بعض.": [
    "app/(merchant)/dashboard/offers/page.tsx"
   ],
   "أنشئ متجرك الأول وبعدها اعمل مفاتيح API.": [
@@ -2579,11 +2575,11 @@
   "أول ما يوصلك أوردر جديد أو تحديث مهم، هيظهر هنا فورًا.": [
    "app/(merchant)/_components/notifications/NotificationsBell.tsx"
   ],
-  "أول ما يوصلك زيارات وطلبات، هتشوف أداء متجرك يوم بيوم هنا.": [
-   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
-  ],
   "أول ما يوصلك طلب من المتجر أو تبيع من الكاشير، هتلاقي هنا المبيعات والأرباح والعملاء والمخزون بالتفصيل.": [
    "app/(merchant)/dashboard/reports/page.tsx"
+  ],
+  "أول ما يوصلك طلب، هتشوف إيراداتك يوم بيوم هنا.": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
   ],
   "أول مرة معانا؟": [
    "app/(merchant)/dashboard/_components/overview/WelcomeBanner.tsx"
@@ -6757,6 +6753,9 @@
   "التنفيذ": [
    "app/(merchant)/dashboard/inventory/transfers/_components/NewTransferForm.tsx"
   ],
+  "التنقل السريع": [
+   "app/(merchant)/_components/main/MobileTabBar.tsx"
+  ],
   "التواريخ والأهلية": [
    "components/sales/customer-detail.tsx"
   ],
@@ -7315,6 +7314,7 @@
   ],
   "الرئيسية": [
    "app/(merchant)/_components/main/DashboardSearch.tsx",
+   "app/(merchant)/_components/main/MobileTabBar.tsx",
    "app/(merchant)/_components/shared/header/index.tsx",
    "app/(merchant)/(builder)/builder/_components/popups/popup-editor.tsx"
   ],
@@ -8128,6 +8128,7 @@
    "lib/store/permissions.ts",
    "app/admin/analytics/page.tsx",
    "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/_components/main/MobileTabBar.tsx",
    "app/(merchant)/dashboard/orders/page.tsx",
    "app/admin/sharks/_components/sharks-admin-nav.tsx",
    "app/(merchant)/dashboard/_components/overview/KpiGrid.tsx",
@@ -8844,6 +8845,8 @@
    "app/(merchant)/print/orders/[id]/invoice/page.tsx"
   ],
   "الكاشير": [
+   "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/_components/main/MobileTabBar.tsx",
    "app/(merchant)/dashboard/reports/page.tsx",
    "app/(merchant)/pos/_components/ReceiptDialog.tsx",
    "app/(merchant)/dashboard/orders/_components/order-meta.ts",
@@ -9507,6 +9510,10 @@
   "المزايا المعتمدة للبيزنس ده": [
    "app/admin/sharks/_components/plan-controls.tsx"
   ],
+  "المزيد": [
+   "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/_components/main/MobileTabBar.tsx"
+  ],
   "المسؤول": [
    "app/admin/sharks/_components/plan-controls.tsx"
   ],
@@ -9814,6 +9821,7 @@
    "lib/store/permissions.ts",
    "app/(merchant)/dashboard/page.tsx",
    "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/_components/main/MobileTabBar.tsx",
    "app/(merchant)/dashboard/products/page.tsx",
    "app/(merchant)/dashboard/reports/page.tsx",
    "app/(merchant)/pos/_components/PosTerminal.tsx",
@@ -16060,8 +16068,14 @@
   "شارك لينك متجرك": [
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx"
   ],
+  "شارك لينك متجرك على صفحاتك، والزيارات هتظهر هنا يوم بيوم.": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
+  ],
   "شارك لينك متجرك وأول طلب هيظهر هنا.": [
    "app/(merchant)/dashboard/_components/overview/RecentOrdersTable.tsx"
+  ],
+  "شارك لينك متجرك، وأول طلب هيظهر هنا.": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
   ],
   "شارك متجرك وجيب أول طلب": [
    "app/(merchant)/_components/main/StarterGuideCard.tsx"
@@ -17628,6 +17642,11 @@
   "عروض ١١.١١": [
    "app/(merchant)/(builder)/builder/_components/seasons.ts"
   ],
+  "عروض الشراء مع بعض": [
+   "app/(merchant)/_components/main/dashboard-nav.ts",
+   "app/(merchant)/dashboard/offers/page.tsx",
+   "app/(merchant)/dashboard/offers/_components/offer-form.tsx"
+  ],
   "عروض شغّالة": [
    "app/(merchant)/dashboard/offers/page.tsx"
   ],
@@ -18995,6 +19014,9 @@
   "كاشو ستيدج": [
    "constants/store-themes.ts"
   ],
+  "كاشو شاركس": [
+   "app/(merchant)/_components/main/dashboard-nav.ts"
+  ],
   "كاشو فَرحة": [
    "constants/store-themes.ts"
   ],
@@ -19989,9 +20011,6 @@
   "لسه مفيش بيانات سكرول للجهاز ده.": [
    "app/admin/analytics/heatmaps/heatmap-viewer.tsx"
   ],
-  "لسه مفيش بيانات في آخر ٣٠ يوم": [
-   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
-  ],
   "لسه مفيش تصنيفات": [
    "app/(merchant)/dashboard/categories/page.tsx"
   ],
@@ -20004,6 +20023,9 @@
   "لسه مفيش حركات": [
    "app/(merchant)/dashboard/balance/page.tsx",
    "app/(merchant)/dashboard/balance/history/page.tsx"
+  ],
+  "لسه مفيش زيارات في آخر ٣٠ يوم": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
   ],
   "لسه مفيش شحنات": [
    "app/(merchant)/dashboard/shipping/shipments/page.tsx"
@@ -20018,6 +20040,9 @@
    "app/(merchant)/dashboard/orders/page.tsx",
    "app/(merchant)/dashboard/_components/overview/RecentOrdersTable.tsx",
    "app/(merchant)/dashboard/payment-methods/_components/method-performance.tsx"
+  ],
+  "لسه مفيش طلبات في آخر ٣٠ يوم": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
   ],
   "لسه مفيش فترة اشتراك بدأت": [
    "app/(merchant)/dashboard/change-plan/_components/subscription-hero.tsx"
@@ -20039,6 +20064,9 @@
   ],
   "لسه مفيش مبيعات": [
    "app/(merchant)/dashboard/coupons/_components/coupons-table.tsx"
+  ],
+  "لسه مفيش مبيعات في آخر ٣٠ يوم": [
+   "app/(merchant)/dashboard/_components/overview/PerformanceChart.tsx"
   ],
   "لسه مفيش متاجر عليها زيارات كفاية": [
    "app/admin/analytics/stores/page.tsx"
@@ -24207,9 +24235,6 @@
   ],
   "نقطة البيع · {0}{1}": [
    "app/(merchant)/pos/_components/PosTerminal.tsx"
-  ],
-  "نقطة البيع (POS)": [
-   "app/(merchant)/_components/main/dashboard-nav.ts"
   ],
   "نقطة البيع | كاشو": [
    "app/(merchant)/pos/layout.tsx"

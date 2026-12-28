@@ -28,7 +28,7 @@ import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 export async function generateMetadata(): Promise<Metadata> {
   await loadDashboardLocale();
   return {
-    title: tr("Upsell و Cross-sell"),
+    title: tr("عروض الشراء مع بعض"),
   };
 }
 
@@ -52,7 +52,7 @@ export default async function OffersRoute({ searchParams }: { searchParams?: Pro
   if (!store) {
     return (
       <div className="apple-card">
-        <Unavailable icon={Store} title={tr("لسه معندكش متجر")} description={tr("أنشئ متجرك الأول وبعدها اعمل عروض Upsell و Cross-sell.")} />
+        <Unavailable icon={Store} title={tr("لسه معندكش متجر")} description={tr("أنشئ متجرك الأول وبعدها اعمل عروض الشراء مع بعض.")} />
       </div>
     );
   }
@@ -165,7 +165,7 @@ export default async function OffersRoute({ searchParams }: { searchParams?: Pro
   return (
     <div className="space-y-6" dir={tdir()}>
       <LargeTitle
-        title={tr("Upsell و Cross-sell")}
+        title={tr("عروض الشراء مع بعض")}
         subtitle={tr("زوّد متوسط قيمة الطلب: اعرض ترقية، أو منتج مكمّل، أو بديل أوفر في اللحظة اللي العميل بيضيف فيها للسلة.")}
         actions={
           storeOfferCount > 0 && (

@@ -6,7 +6,7 @@ import { useDashboardSnow } from "@/lib/seasonal/snow-pref";
 import { tr } from "@/lib/i18n/dashboard";
 import { cn } from "@/lib/utils";
 
-/** Snow falling onto the greeting card and settling on its top edge (the canvas overlaps the card's 22px corners). */
+/** Snow falling onto the greeting card and settling on its top edge (the canvas overlaps the card's 22px corners). Not on phones. */
 export function WelcomeSnowPile() {
   const [on] = useDashboardSnow();
   if (!on) return null;
@@ -14,9 +14,12 @@ export function WelcomeSnowPile() {
     <Snowfall
       mode="pile"
       density={2600}
-      maxFlakes={90}
+      maxFlakes={36}
+      maxPile={10}
       cornerRadius={22}
-      className="absolute inset-x-0 bottom-[calc(100%-22px)] z-10 h-[134px] w-full text-slate-400/80 [--snow-shadow:rgba(15,23,42,0.16)] dark:text-white/90 dark:[--snow-shadow:rgba(0,0,0,0.55)]"
+      // Desktop only, and close to the card: on phones (and spread over the
+      // page title) the separate flakes read as specks on the screen.
+      className="pointer-events-none absolute inset-x-0 bottom-[calc(100%-22px)] z-10 hidden h-[70px] w-full sm:block text-slate-400/80 [--snow-shadow:rgba(15,23,42,0.16)] dark:text-white/90 dark:[--snow-shadow:rgba(0,0,0,0.55)]"
     />
   );
 }
@@ -33,7 +36,7 @@ export function WelcomeSnowToggle() {
       aria-label={label}
       title={label}
       className={cn(
-        "apple-press grid size-7 shrink-0 place-items-center self-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "apple-press hidden size-7 shrink-0 place-items-center self-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid",
         on ? "bg-primary/10 text-primary hover:bg-primary/15" : "bg-(--fill-3) text-muted-foreground hover:bg-muted",
       )}
     >

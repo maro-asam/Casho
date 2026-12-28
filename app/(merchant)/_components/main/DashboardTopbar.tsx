@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ExternalLink, Headset, Languages, LogOut, Moon, Settings, ShieldCheck, Sun, Wallet } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -17,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { displayHost } from "@/helpers/BuildStoreURL";
+import { cn } from "@/lib/utils";
 import NotificationsBell from "../notifications/NotificationsBell";
 import DashboardSearch from "./DashboardSearch";
 import { NewFamilyStoreDialog, StoreFamilyItems } from "./StoreFamilyMenu";
@@ -41,6 +43,43 @@ type Props = {
   /** Casho staff (admins, media buyers): where «لوحة التحكم» goes. */
   adminPanelHref?: string | null;
 };
+
+/**
+ * The page's own large title already names it, so the bar shows the name only
+ * once that title has scrolled under the bar (or when the page has none).
+ */
+function usePageTitleInView() {
+  const pathname = usePathname();
+  const [titleInView, setTitleInView] = useState(true);
+
+  useEffect(() => {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    let frame = 0;
+    const check = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const title = main.querySelector("h1");
+        // 72px: the floating bar's bottom edge.
+        setTitleInView(Boolean(title && title.getBoundingClientRect().bottom > 72));
+      });
+    };
+    check();
+    // Pages stream in after navigation: look again when their content changes.
+    const observer = new MutationObserver(check);
+    observer.observe(main, { childList: true, subtree: true });
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [pathname]);
+
+  return titleInView;
+}
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -170,6 +209,7 @@ function AccountMenu({
 }
 
 export default function DashboardTopbar({ store, active, initialNotifications, initialUnreadCount, menuSlot, storeFamily, workspaces, adminPanelHref }: Props) {
+  const titleInView = usePageTitleInView();
   return (
     <div className="sticky top-0 z-30 px-3 pt-3 sm:px-5">
       {/* Scroll edge effect: content softens as it slides under the floating bar. */}
@@ -192,7 +232,15 @@ export default function DashboardTopbar({ store, active, initialNotifications, i
                 </li>
               </>
             )}
-            <li className="truncate text-[15px] font-semibold">{active.child?.name ?? active.item.name}</li>
+            <li
+              className={cn(
+                "truncate text-[15px] font-semibold transition-[opacity,translate] duration-300 ease-(--ease-apple)",
+                titleInView && "translate-y-1 opacity-0",
+              )}
+              aria-hidden={titleInView || undefined}
+            >
+              {active.child?.name ?? active.item.name}
+            </li>
           </ol>
         ) : (
           <span className="truncate text-sm font-semibold">{store.name}</span>

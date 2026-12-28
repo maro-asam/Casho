@@ -260,8 +260,12 @@ export function Segmented({
   const current = (Array.isArray(raw) ? raw[0] : raw) || undefined;
 
   return (
-    <nav aria-label={label} className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
-      <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px]">
+    // Phones: the row slides sideways, and its far edge fades so the cut-off segment reads as "more this way".
+    <nav
+      aria-label={label}
+      className="-mx-4 overflow-x-auto px-4 [scrollbar-width:none] max-sm:ltr:mask-[linear-gradient(to_left,transparent,black_36px)] max-sm:rtl:mask-[linear-gradient(to_right,transparent,black_36px)] sm:mx-0 sm:px-0"
+    >
+      <ul className="inline-flex min-w-max items-center gap-0.5 rounded-full bg-(--sys-gray)/14 p-[3px] max-sm:me-6">
         {segments.map((segment) => {
           const active = segment.value === current;
           return (

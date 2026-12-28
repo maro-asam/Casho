@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ChevronDown, PanelRightClose, PanelRightOpen } from "lucide-react";
 
@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { displayHost } from "@/helpers/BuildStoreURL";
 import { cn } from "@/lib/utils";
-import { visibleNav, type ActiveNav, type NavBadges, type NavItem } from "./dashboard-nav";
+import { visibleNav, type ActiveNav, type NavBadges, type NavItem, type NavSection } from "./dashboard-nav";
 import { useDashboardAccess } from "./dashboard-access";
 import { isRtl, tr } from "@/lib/i18n/dashboard";
 
@@ -35,6 +35,35 @@ function initialsOf(name: string) {
     .toUpperCase();
 }
 
+/** Which titled groups the merchant opened or closed, remembered in this browser. */
+const SECTIONS_KEY = "casho-sidebar-sections";
+
+function readSectionsRaw() {
+  try {
+    return localStorage.getItem(SECTIONS_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function parseSectionPrefs(raw: string): Record<string, boolean> {
+  try {
+    const parsed = JSON.parse(raw || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function subscribeStorage(callback: () => void) {
+  window.addEventListener("storage", callback);
+  return () => window.removeEventListener("storage", callback);
+}
+
+function sectionHasActive(section: NavSection, active: ActiveNav | null) {
+  return Boolean(active && section.items.some((item) => item.href === active.item.href));
+}
+
 const countLabel = (count: number) => (count > 99 ? "99+" : String(count));
 
 // macOS sidebar rows: monochrome glyphs, tinted glyph + soft fill on the current page.
@@ -49,6 +78,23 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
   const [openGroups, setOpenGroups] = useState<Set<string>>(
     () => new Set(active?.child ? [active.item.href] : []),
   );
+
+  // Titled groups fold so the sidebar fits a laptop screen: the group of the
+  // page that's open starts open, the rest follow what the merchant chose last.
+  const sectionsRaw = useSyncExternalStore(subscribeStorage, readSectionsRaw, () => "");
+  const sectionPrefs = useMemo(() => parseSectionPrefs(sectionsRaw), [sectionsRaw]);
+  const sectionOpen = (section: NavSection) =>
+    !section.id || collapsed || (sectionPrefs[section.id] ?? sectionHasActive(section, active));
+  const toggleSection = (section: NavSection) => {
+    if (!section.id) return;
+    const next = { ...parseSectionPrefs(readSectionsRaw()), [section.id]: !sectionOpen(section) };
+    try {
+      localStorage.setItem(SECTIONS_KEY, JSON.stringify(next));
+    } catch {
+      // Storage blocked — nothing to remember.
+    }
+    window.dispatchEvent(new Event("storage"));
+  };
 
   const toggleGroup = (href: string) =>
     setOpenGroups((prev) => {
@@ -202,18 +248,39 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
           </Button>
         )}
 
-        <div className={cn(collapsed ? "space-y-2" : "space-y-5")}>
-          {nav.sections.map((section, i) => (
-            <div key={section.title ?? i}>
-              {section.title &&
-                (collapsed ? (
-                  <div className="mx-3 mb-2 border-t-[0.5px] border-sidebar-border" />
-                ) : (
-                  <p className="mb-1 px-2.5 text-[11px] font-semibold text-muted-foreground">{section.title}</p>
-                ))}
-              <div className="space-y-0.5">{section.items.map(renderItem)}</div>
-            </div>
-          ))}
+        <div className={cn(collapsed ? "space-y-2" : "space-y-3")}>
+          {nav.sections.map((section, i) => {
+            const open = sectionOpen(section);
+            const panelId = `nav-section-${section.id ?? i}`;
+            const count = section.items.reduce((sum, item) => sum + (badges?.[item.href] ?? 0), 0);
+            return (
+              <div key={section.id ?? i}>
+                {section.title &&
+                  (collapsed ? (
+                    <div className="mx-3 mb-2 border-t-[0.5px] border-sidebar-border" />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(section)}
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      className="apple-press flex h-7 w-full items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold text-muted-foreground hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                    >
+                      <span className="flex-1 text-start">{section.title}</span>
+                      {!open && count > 0 && <span aria-hidden className="size-1.5 rounded-full bg-(--sys-red)" />}
+                      <ChevronDown
+                        className={cn("size-3.5 transition-transform duration-300 ease-(--ease-apple)", !open && "rtl:rotate-90 ltr:-rotate-90")}
+                      />
+                    </button>
+                  ))}
+                {open && (
+                  <div id={panelId} className="space-y-0.5">
+                    {section.items.map(renderItem)}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </nav>
 

@@ -104,7 +104,7 @@ export function OfferForm({ offer, initialType, storefrontUrl }: Props) {
     <form onSubmit={submit} className="apple-form min-w-0 space-y-6">
       <LargeTitle
         eyebrow={
-          <BackLink href={BASE_PATH}>{tr("Upsell و Cross-sell")}</BackLink>
+          <BackLink href={BASE_PATH}>{tr("عروض الشراء مع بعض")}</BackLink>
         }
         title={<span className="line-clamp-2 break-words">{name.trim() || (offer ? tr("تعديل العرض") : tr("عرض جديد"))}</span>}
         subtitle={tr("بيظهر للعميل في اللحظة اللي بيضيف فيها للسلة — والسعر بيتحسب لوحده في السلة والطلب.")}

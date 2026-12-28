@@ -17,6 +17,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import DashboardSidebar from "./DashboardSidebar";
 import DashboardTopbar from "./DashboardTopbar";
+import MobileTabBar from "./MobileTabBar";
 import { findActiveNav, type NavBadges } from "./dashboard-nav";
 import { isRtl, tdir, tr } from "@/lib/i18n/dashboard";
 import type { StoreFamilyEntry } from "@/lib/store-family/rules";
@@ -187,14 +188,17 @@ export default function DashboardShell({
             adminPanelHref={adminPanelHref}
           />
 
+          {/* Phones: room under the page for the tab bar, and pages' floating save bars stop above it. */}
           <main
             id="main-content"
-            className="apple-auto apple-form mx-auto w-full max-w-385 flex-1 px-4 pt-4 pb-10 sm:px-6 md:px-8 md:pt-6"
+            className="apple-auto apple-form mx-auto w-full max-w-385 flex-1 px-4 pt-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6 md:px-8 md:pt-6 md:pb-10 max-md:[&_.sticky.bottom-3]:bottom-[calc(5.25rem+env(safe-area-inset-bottom))] max-md:[&_.sticky.bottom-4]:bottom-[calc(5.25rem+env(safe-area-inset-bottom))]"
           >
             {notice}
             {children}
           </main>
         </div>
+
+        <MobileTabBar active={active} badges={badges} moreOpen={mobileOpen} onMore={() => setMobileOpen(true)} />
       </div>
     </TooltipProvider>
     </DashboardAccessProvider>

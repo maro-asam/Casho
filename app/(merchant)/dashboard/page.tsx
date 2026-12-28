@@ -140,6 +140,11 @@ const MerchantDashboardRoute = async () => {
     },
   ];
 
+  // Until the essentials are done, «جهّز متجرك للبيع» above already lists
+  // products, payment and shipping: the status card keeps the balance and the subscription.
+  const setupReady = Boolean(setup?.steps.every((s) => s.group !== "essential" || s.done));
+  const shownStatusRows = setup && !setupReady ? statusRows.filter((row) => row.href === "/balance") : statusRows;
+
   const now = new Date();
   const isNewMerchant = now.getTime() - store.createdAt.getTime() < NEW_MERCHANT_DAYS * 24 * 60 * 60 * 1000;
   // The onboarding call is booked on the Casho team's WhatsApp, with the store prefilled.
@@ -223,7 +228,7 @@ const MerchantDashboardRoute = async () => {
             <RecentOrdersTable orders={store.orders} />
           </div>
         )}
-        {isOwner && <StoreStatus balance={formatMoneyFromPiasters(store.balance)} rows={statusRows} />}
+        {isOwner && <StoreStatus balance={formatMoneyFromPiasters(store.balance)} rows={shownStatusRows} />}
       </div>
     </div>
   );

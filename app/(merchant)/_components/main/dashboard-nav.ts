@@ -54,7 +54,9 @@ export type NavItem = NavLeaf & {
 };
 
 export type NavSection = {
-  /** Omitted for the top, most-used group. */
+  /** Remembers whether the group is open in the sidebar; omitted (with the title) for the top group. */
+  id?: string;
+  /** Omitted for the top, most-used group, which is always open. */
   title?: string;
   items: NavItem[];
 };
@@ -83,17 +85,17 @@ export const NAV_SECTIONS: NavSection[] = [
         ],
       },
       { get name() { return tr("التقارير"); }, href: "/reports", icon: ChartNoAxesCombined },
-      { get name() { return tr("نقطة البيع (POS)"); }, href: "/pos", icon: MonitorCheck },
+      { get name() { return tr("الكاشير"); }, href: "/pos", icon: MonitorCheck },
     ],
   },
   {
+    id: "store",
     get title() { return tr("المتجر"); },
     items: [
       { get name() { return tr("تخصيص المتجر"); }, href: "/customization", icon: PaintRoller },
       { get name() { return tr("التصنيفات"); }, href: "/categories", icon: Tag },
       { get name() { return tr("البانرات"); }, href: "/banners", icon: ImageIcon },
       { get name() { return tr("المراجعات"); }, href: "/reviews", icon: Star },
-      { get name() { return tr("المدونة"); }, href: "/blog", icon: BookOpen },
       {
         get name() { return tr("التطبيقات"); },
         href: "/apps",
@@ -117,10 +119,11 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    id: "marketing",
     get title() { return tr("التسويق"); },
     items: [
       { get name() { return tr("أكواد الخصم"); }, href: "/coupons", icon: CirclePercent },
-      { get name() { return tr("Upsell و Cross-sell"); }, href: "/offers", icon: TrendingUp },
+      { get name() { return tr("عروض الشراء مع بعض"); }, href: "/offers", icon: TrendingUp },
       { get name() { return tr("نظام النقاط"); }, href: "/loyalty", icon: Gift },
       { get name() { return tr("عربات التسوق المهجورة"); }, href: "/abandoned-carts", icon: ShoppingCartIcon },
       { get name() { return tr("الظهور في جوجل"); }, href: "/seo", icon: Rocket },
@@ -128,6 +131,7 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    id: "operations",
     get title() { return tr("العمليات"); },
     items: [
       {
@@ -167,12 +171,21 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    id: "account",
     get title() { return tr("الحساب"); },
     items: [
       { get name() { return tr("الرصيد"); }, href: "/balance", icon: Wallet },
       { get name() { return tr("الخطة والاشتراك"); }, href: "/change-plan", icon: BanknoteArrowUp },
+    ],
+  },
+  {
+    // Pages merchants open now and then: out of the way, a click from anywhere.
+    id: "more",
+    get title() { return tr("المزيد"); },
+    items: [
+      { get name() { return tr("المدونة"); }, href: "/blog", icon: BookOpen },
       { get name() { return tr("خدمات إضافية"); }, href: "/services", icon: Layers },
-      { name: "Casho Sharks", href: "/sharks", icon: Telescope },
+      { get name() { return tr("كاشو شاركس"); }, href: "/sharks", icon: Telescope },
       { get name() { return tr("ادعُ واكسب"); }, href: "/referral", icon: HandCoins },
     ],
   },
