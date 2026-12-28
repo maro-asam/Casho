@@ -4,6 +4,9 @@ import { getPublishedShowcase } from "@/lib/showcase/public";
 import type { WelcomePlan } from "./_components/Pricing";
 import HeroBlueprint from "./_components/apple/HeroBlueprint";
 import PosStage from "./_components/apple/PosStage";
+import LiveStats from "./_components/apple/LiveStats";
+import { getLandingStats } from "@/lib/landing/stats-server";
+import { THEME_CATALOG } from "@/lib/themes-catalog/catalog";
 import Bento from "./_components/apple/Bento";
 import ThemesRail from "./_components/apple/ThemesRail";
 import Showcase from "./_components/apple/Showcase";
@@ -45,7 +48,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const [allPlans, showcase, seasonal] = await Promise.all([getAllActivePlans(), getPublishedShowcase(), getSeasonalSettings()]);
+  const [allPlans, showcase, seasonal, stats] = await Promise.all([
+    getAllActivePlans(),
+    getPublishedShowcase(),
+    getSeasonalSettings(),
+    getLandingStats(),
+  ]);
   const plans: WelcomePlan[] = allPlans.map((plan) => ({
     id: plan.id,
     key: plan.key,
@@ -135,6 +143,7 @@ export default async function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <LandingPageTracker />
       <HeroBlueprint snow={seasonal.christmas} />
+      <LiveStats stats={stats} themeCount={THEME_CATALOG.length} />
       <PosStage posPlan={posPlan} />
       <Bento />
       <ThemesRail />
