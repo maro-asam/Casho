@@ -36,7 +36,10 @@ function initialsOf(name: string) {
 }
 
 /** Which titled groups the merchant opened or closed, remembered in this browser. */
-const SECTIONS_KEY = "casho-sidebar-sections";
+const SECTIONS_KEY = "casho-sidebar-sections-v2";
+
+/** Groups that start folded: pages merchants open now and then. */
+const FOLDED_BY_DEFAULT = new Set(["more"]);
 
 function readSectionsRaw() {
   try {
@@ -79,12 +82,12 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
     () => new Set(active?.child ? [active.item.href] : []),
   );
 
-  // Titled groups fold so the sidebar fits a laptop screen: the group of the
-  // page that's open starts open, the rest follow what the merchant chose last.
+  // Every group starts open (except «المزيد», unless its page is open); the
+  // merchant can fold any group and the sidebar remembers it.
   const sectionsRaw = useSyncExternalStore(subscribeStorage, readSectionsRaw, () => "");
   const sectionPrefs = useMemo(() => parseSectionPrefs(sectionsRaw), [sectionsRaw]);
   const sectionOpen = (section: NavSection) =>
-    !section.id || collapsed || (sectionPrefs[section.id] ?? sectionHasActive(section, active));
+    !section.id || collapsed || (sectionPrefs[section.id] ?? (!FOLDED_BY_DEFAULT.has(section.id) || sectionHasActive(section, active)));
   const toggleSection = (section: NavSection) => {
     if (!section.id) return;
     const next = { ...parseSectionPrefs(readSectionsRaw()), [section.id]: !sectionOpen(section) };
@@ -248,7 +251,7 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
           </Button>
         )}
 
-        <div className={cn(collapsed ? "space-y-2" : "space-y-3")}>
+        <div className={cn(collapsed ? "space-y-2" : "space-y-4")}>
           {nav.sections.map((section, i) => {
             const open = sectionOpen(section);
             const panelId = `nav-section-${section.id ?? i}`;
@@ -264,12 +267,16 @@ export default function DashboardSidebar({ store, active, badges, collapsed = fa
                       onClick={() => toggleSection(section)}
                       aria-expanded={open}
                       aria-controls={panelId}
-                      className="apple-press flex h-7 w-full items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold text-muted-foreground hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+                      className="group/section apple-press mb-0.5 flex h-6 w-full items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold text-muted-foreground hover:text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
                     >
                       <span className="flex-1 text-start">{section.title}</span>
                       {!open && count > 0 && <span aria-hidden className="size-1.5 rounded-full bg-(--sys-red)" />}
+                      {/* Like a macOS sidebar: the fold arrow shows on hover, or while the group is folded. */}
                       <ChevronDown
-                        className={cn("size-3.5 transition-transform duration-300 ease-(--ease-apple)", !open && "rtl:rotate-90 ltr:-rotate-90")}
+                        className={cn(
+                          "size-3.5 transition-[transform,opacity] duration-300 ease-(--ease-apple)",
+                          open ? "opacity-0 group-hover/section:opacity-100 group-focus-visible/section:opacity-100" : "rtl:rotate-90 ltr:-rotate-90",
+                        )}
                       />
                     </button>
                   ))}
