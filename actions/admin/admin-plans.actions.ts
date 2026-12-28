@@ -27,6 +27,9 @@ function revalidatePlanPaths() {
   revalidatePath("/dashboard/change-plan");
   // The landing page's pricing section is cached.
   revalidatePath("/");
+  revalidatePath("/pricing");
+  revalidatePath("/pos-system");
+  revalidatePath("/online-store");
 }
 
 // ─── Read ───────────────────────────────────────────────────────────────────

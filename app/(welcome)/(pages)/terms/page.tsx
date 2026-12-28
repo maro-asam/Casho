@@ -1,10 +1,12 @@
 import { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "الشروط والأحكام | كاشو",
-  description: "الشروط والأحكام لاستخدام منصة كاشو للتجارة الإلكترونية",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: "الشروط والأحكام | كاشو Casho",
+  description:
+    "الشروط والأحكام لاستخدام منصة كاشو: الاشتراك والرصيد، مسؤوليات التاجر، والاستخدام المسموح للمتاجر على المنصة.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

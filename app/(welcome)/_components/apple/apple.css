@@ -285,6 +285,7 @@
 }
 .al-chip:hover { background: color-mix(in srgb, var(--al-tile) 88%, var(--al-text)); }
 .al-chip[aria-pressed="true"] { background: var(--al-text); color: var(--al-bg); font-weight: 500; }
+.al-chip[aria-current="page"] { background: var(--al-text); color: var(--al-bg); font-weight: 500; }
 .al-chip:focus-visible { outline: 2px solid var(--al-tint); outline-offset: 2px; }
 
 /* Horizontal rail — edge-bleeding cards aligned to the text column */

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useCallback } from "react";
@@ -46,6 +47,14 @@ export function BlogFilters({
     }, 350);
   };
 
+  const categoryHref = (slug?: string) => {
+    const params = new URLSearchParams();
+    if (searchQuery) params.set("q", searchQuery);
+    if (slug) params.set("category", slug);
+    const qs = params.toString();
+    return `/blog${qs ? `?${qs}` : ""}`;
+  };
+
   return (
     <>
       <div className="mx-auto mt-10 max-w-xl">
@@ -63,32 +72,20 @@ export function BlogFilters({
 
       {categories.length > 0 && (
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button
-            onClick={() =>
-              updateParams({ category: undefined, q: searchQuery || undefined })
-            }
-            type="button"
-              aria-pressed={!activeCategory}
-              className="al-chip"
-          >
+          {/* Links, not buttons: each category is a page search engines can follow. */}
+          <Link href={categoryHref()} aria-current={!activeCategory ? "page" : undefined} className="al-chip inline-flex items-center">
             الكل
-          </button>
+          </Link>
 
           {categories.map((category) => (
-            <button
+            <Link
               key={category.id}
-              onClick={() =>
-                updateParams({
-                  category: category.slug,
-                  q: searchQuery || undefined,
-                })
-              }
-              type="button"
-              aria-pressed={activeCategory === category.slug}
-              className="al-chip"
+              href={categoryHref(category.slug)}
+              aria-current={activeCategory === category.slug ? "page" : undefined}
+              className="al-chip inline-flex items-center"
             >
               {category.name}
-            </button>
+            </Link>
           ))}
         </div>
       )}

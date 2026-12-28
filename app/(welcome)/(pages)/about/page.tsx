@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { breadcrumbNode, graph, organizationNode, sitePageMetadata } from "@/lib/seo/site";
+import { jsonLd } from "@/lib/seo/store-seo";
 import Link from "next/link";
 import { ArrowLeft, ArrowRightLeft, Boxes, CreditCard, Megaphone, ShieldCheck, Store } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "عن كاشو | كاشو",
-  description: "كاشو منصة تجارة إلكترونية مصرية بتساعد التجار يعملوا متجرهم أونلاين ويديروا طلباتهم ومخزونهم ومبيعاتهم من مكان واحد.",
-  alternates: { canonical: "https://casho.store/about" },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: "عن كاشو Casho | منصة التجارة الإلكترونية المصرية",
+  description:
+    "كاشو منصة تجارة إلكترونية مصرية بتساعد التجار يعملوا متجرهم أونلاين ويديروا طلباتهم ومخزونهم وكاشير محلاتهم من مكان واحد. اعرف إحنا مين وبنقدّم إيه.",
+  path: "/about",
+});
 
 const PILLARS = [
   {
@@ -50,6 +53,10 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16" dir="rtl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(graph(organizationNode, breadcrumbNode([{ name: "عن كاشو", path: "/about" }]))) }}
+      />
       <header className="max-w-2xl">
         <p className="text-[15px] font-medium text-(--al-link)">عن كاشو</p>
         <h1 className="al-page-title">بنساعد التاجر المصري يبيع أونلاين بشكل أبسط</h1>

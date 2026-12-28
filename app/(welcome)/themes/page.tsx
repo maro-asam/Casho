@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/seo/site";
 import ThemesLanding from "../_components/themes/ThemesLanding";
 import FinalCTA from "../_components/apple/FinalCTA";
 import { THEMES_FAQ_AR } from "../_components/themes/copy";
@@ -10,18 +11,12 @@ import "../_components/themes/themes.css";
 const BASE_URL = "https://casho.store";
 const COUNT = THEME_CATALOG.length;
 
-export const metadata: Metadata = {
-  title: `ثيمات كاشو — ${COUNT} ثيم جاهز لمتجرك الإلكتروني | Casho Themes`,
-  description: `اختار من ${COUNT} ثيم متجر إلكتروني متصممين للسوق العربي: ملابس، مجوهرات، أثاث، قهوة، صيدليات، سوبر ماركت، شحن ألعاب وأكتر. فاتح وغامق، عربي وإنجليزي، وبتتغير من غير ما تخسر منتج.`,
-  alternates: { canonical: "/themes" },
-  keywords: ["ثيمات متاجر", "قوالب متجر إلكتروني", "ثيم متجر عربي", "تصميم متجر إلكتروني", "Casho themes", "ecommerce themes Arabic"],
-  openGraph: {
-    title: "ثيمات كاشو — Casho Themes",
-    description: `${COUNT} ثيم متصممين للسوق العربي، لكل مجال. اختار ثيمك وابدأ تبيع.`,
-    type: "website",
-    url: "/themes",
-  },
-};
+export const metadata: Metadata = sitePageMetadata({
+  title: `ثيمات متاجر إلكترونية عربية: ${COUNT} ثيم جاهز | كاشو Casho`,
+  description:
+    `اختار من ${COUNT} ثيم متجر إلكتروني متصممين للسوق العربي: ملابس، مجوهرات، أثاث، قهوة، صيدليات، سوبر ماركت وأكتر. عربي وإنجليزي، فاتح وغامق.`,
+  path: "/themes",
+});
 
 // A demo store that opens or closes shows here within 10 minutes.
 export const revalidate = 600;

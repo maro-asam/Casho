@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { sitePageMetadata } from "@/lib/seo/site";
+import { metaText } from "@/lib/seo/store-seo";
 import { notFound } from "next/navigation";
 import { getPublicProgram, getPublishedStory } from "@/lib/sharks/public";
 import { acceptingApplications } from "@/lib/sharks/workflow";
@@ -12,17 +14,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const story = await getPublishedStory(slug).catch(() => null);
   if (!story) return { title: "Casho Sharks", robots: { index: false } };
-  return {
-    title: `${story.businessName} — Casho Sharks`,
-    description: story.summary,
-    alternates: { canonical: `/sharks/${story.slug}` },
-    openGraph: {
-      title: `${story.businessName} — Casho Sharks`,
-      description: story.summary,
-      type: "article",
-      ...(story.coverImageUrl && { images: [{ url: story.coverImageUrl }] }),
-    },
-  };
+  return sitePageMetadata({
+    title: `${story.businessName} | Casho Sharks من كاشو`,
+    description: metaText(story.summary),
+    path: `/sharks/${story.slug}`,
+    image: story.coverImageUrl || undefined,
+    type: "article",
+  });
 }
 
 /** Only published, consented stories resolve; everything else is a plain 404. */

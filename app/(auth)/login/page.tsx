@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
+import { APP_HOST_URL, sitePageMetadata } from "@/lib/seo/site";
 import { AuthSplit } from "../_components/auth-split";
 import { LoginAside } from "../_components/login-aside";
 import { LoginForm } from "../_components/forms/login-form";
 
-export const metadata: Metadata = { title: "تسجيل الدخول | كاشو" };
+export const metadata: Metadata = {
+  ...sitePageMetadata({
+    title: "تسجيل الدخول | كاشو Casho",
+    description: "ادخل على لوحة تحكم متجرك في كاشو: الطلبات والمنتجات والمخزون والكاشير والتقارير من مكان واحد.",
+    path: `${APP_HOST_URL}/login`,
+  }),
+  robots: { index: true, follow: true },
+};
 
 // Errors the Google OAuth callback redirects back with.
 const GOOGLE_ERRORS: Record<string, string> = {

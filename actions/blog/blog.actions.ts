@@ -129,7 +129,7 @@ export async function updateBlogPostAction(
 
     const blog = await prisma.blogPost.findUnique({
       where: { id: blogId },
-      select: { id: true, slug: true },
+      select: { id: true, slug: true, publishedAt: true },
     });
 
     if (!blog) {
@@ -178,7 +178,8 @@ export async function updateBlogPostAction(
           status: input.status || BlogStatus.DRAFT,
 
           publishedAt:
-            input.status === BlogStatus.PUBLISHED ? new Date() : null,
+            // The first publish date stays: editing an article must not make it look new.
+            input.status === BlogStatus.PUBLISHED ? (blog.publishedAt ?? new Date()) : null,
 
           categoryId: input.categoryId || null,
 
@@ -201,6 +202,7 @@ export async function updateBlogPostAction(
 
     revalidatePath("/blog");
     revalidatePath(`/blog/${blog.slug}`);
+    if (slug !== blog.slug) revalidatePath(`/blog/${slug}`);
     revalidatePath("/admin/blog");
 
     return {

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbNode, graph, sitePageMetadata } from "@/lib/seo/site";
+import { jsonLd } from "@/lib/seo/store-seo";
 import { getPublicProgram, getPublishedStories } from "@/lib/sharks/public";
 import { acceptingApplications } from "@/lib/sharks/workflow";
 import SharksHero from "../_components/sharks/SharksHero";
@@ -9,17 +11,12 @@ import HowItWorks from "../_components/sharks/HowItWorks";
 import Plainly from "../_components/sharks/Plainly";
 import SharksCTA from "../_components/sharks/SharksCTA";
 
-export const metadata: Metadata = {
-  title: "Casho Sharks — كاشو",
+export const metadata: Metadata = sitePageMetadata({
+  title: "Casho Sharks | برنامج كاشو لدعم المشاريع الواعدة في مصر",
   description:
     "Casho Sharks برنامج بيختار مشاريع واعدة من تجار كاشو ويساعدها تاخد خطوتها الجاية بالأدوات والخبرة والفرص المتاحة جوه منظومة كاشو.",
-  alternates: { canonical: "/sharks" },
-  openGraph: {
-    title: "Casho Sharks",
-    description: "Some businesses deserve more than a chance. A support program for promising businesses building on Casho.",
-    type: "website",
-  },
-};
+  path: "/sharks",
+});
 
 // Published stories change rarely; publish/unpublish revalidates this path.
 export const revalidate = 300;
@@ -31,6 +28,10 @@ export default async function SharksPage() {
   // Light / dark alternation, one idea per section (same system as the home page).
   return (
     <div className="al">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(graph(breadcrumbNode([{ name: "Casho Sharks", path: "/sharks" }]))) }}
+      />
       <SharksHero open={open} />
       <Manifesto />
       <MeetTheSharks open={open} stories={stories} />

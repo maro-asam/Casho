@@ -37,7 +37,7 @@ const PRODUCT_COPY = {
   ar: {
     label: "المنتج",
     items: [
-      { title: "كاشير + متجر", text: "مخزون واحد لكل قنوات البيع", href: "/#why", icon: ScanBarcode },
+      { title: "كاشير + متجر", text: "مخزون واحد لكل قنوات البيع", href: "/pos-system", icon: ScanBarcode },
       { title: "كل المميزات", text: "الطلبات والعروض والإشعارات", href: "/#features", icon: LayoutGrid },
       { title: "الثيمات", text: `${THEME_CATALOG.length} ثيم لكل مجال`, href: "/themes", icon: Palette },
       { title: "طرق الدفع", text: "فودافون كاش، إنستاباي، فوري، كروت", href: "/#features", icon: CreditCard },
@@ -51,7 +51,7 @@ const PRODUCT_COPY = {
   en: {
     label: "Product",
     items: [
-      { title: "POS + Store", text: "One inventory for every channel", href: "/#why", icon: ScanBarcode },
+      { title: "POS + Store", text: "One inventory for every channel", href: "/pos-system", icon: ScanBarcode },
       { title: "All features", text: "Orders, offers and alerts", href: "/#features", icon: LayoutGrid },
       { title: "Themes", text: `${THEME_CATALOG.length} themes for every field`, href: "/themes", icon: Palette },
       { title: "Payments", text: "Vodafone Cash, InstaPay, Fawry, cards", href: "/#features", icon: CreditCard },
