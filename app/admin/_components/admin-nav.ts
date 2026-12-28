@@ -5,6 +5,7 @@ import {
   BriefcaseBusiness,
   Camera,
   FileText,
+  FlaskConical,
   Globe,
   Handshake,
   Headset,
@@ -52,6 +53,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
     get title() { return tr("العملاء"); },
     items: [
       { get name() { return tr("المتاجر"); }, href: "/admin/stores", icon: Store, badge: "stores", badgeTone: "news" },
+      { get name() { return tr("متاجر تجريبية"); }, href: "/admin/demo-stores", icon: FlaskConical },
       { get name() { return tr("المستخدمين"); }, href: "/admin/users", icon: Users },
       { get name() { return tr("طلبات المتاجر"); }, href: "/admin/orders", icon: ShoppingCart },
     ],

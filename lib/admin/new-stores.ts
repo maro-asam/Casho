@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { REAL_STORES } from "@/lib/demo-stores/where";
 
 /** When this browser's admin last opened /admin/stores (ISO time). Per browser, no schema change. */
 export const STORES_SEEN_COOKIE = "casho_admin_stores_seen";
@@ -17,5 +18,5 @@ export function parseSeenAt(raw: string | undefined): Date | null {
 /** Stores created since the admin last opened the stores page — the sidebar's "new" badge. */
 export const countUnseenStores = cache(async () => {
   const seenAt = parseSeenAt((await cookies()).get(STORES_SEEN_COOKIE)?.value) ?? new Date(Date.now() - FIRST_VISIT_WINDOW);
-  return prisma.store.count({ where: { createdAt: { gt: seenAt } } });
+  return prisma.store.count({ where: { ...REAL_STORES, createdAt: { gt: seenAt } } });
 });

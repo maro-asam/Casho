@@ -1035,6 +1035,7 @@
   ],
   "{0} منتج · {1} طلب": [
    "components/sales/customer-detail.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx"
   ],
   "{0} منتج · {1} قطعة": [
@@ -3548,6 +3549,9 @@
   "ابحث باسم العميل أو بريده أو المتجر": [
    "app/admin/sales/commissions/page.tsx"
   ],
+  "ابحث باسم المتجر أو الرابط": [
+   "app/admin/demo-stores/page.tsx"
+  ],
   "ابحث باسم المتجر أو الرابط…": [
    "app/admin/analytics/_components/filter-bar.tsx"
   ],
@@ -4059,6 +4063,7 @@
    "app/(merchant)/dashboard/fraud/page.tsx"
   ],
   "اتعمل": [
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/admin/stores/[storeSlug]/page.tsx"
   ],
@@ -6176,6 +6181,7 @@
   ],
   "الاشتراك": [
    "app/(merchant)/dashboard/page.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/admin/leads/[leadId]/page.tsx",
    "app/admin/sharks/[id]/page.tsx",
@@ -6773,6 +6779,7 @@
    "app/(merchant)/dashboard/reports/_lib/reports-data.ts"
   ],
   "الثيم": [
+   "app/admin/demo-stores/page.tsx",
    "app/(merchant)/onboarding/_components/OnboardingWizard.tsx",
    "app/(merchant)/(builder)/builder/_components/BuilderTopBar.tsx",
    "app/(merchant)/(builder)/builder/_components/panels/DesignPanel.tsx"
@@ -9272,6 +9279,7 @@
   "المتجر": [
    "components/branch/StoreSwitcher.tsx",
    "components/leads/lead-detail.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/orders/page.tsx",
    "app/admin/stores/page.tsx",
    "app/admin/topup-requests/page.tsx",
@@ -10109,6 +10117,7 @@
    "components/leads/lead-detail.tsx",
    "components/leads/lead-form.tsx",
    "components/leads/leads-table.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/admin/stores/[storeSlug]/page.tsx"
   ],
@@ -10419,6 +10428,7 @@
   ],
   "انتهى": [
    "components/sales/announcement-card.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/(merchant)/dashboard/reports/_components/tab-coupons.tsx"
   ],
@@ -11728,6 +11738,9 @@
   ],
   "تجربة مستخدم أنظف": [
    "app/(merchant)/dashboard/services/page.tsx"
+  ],
+  "تجريبي": [
+   "app/admin/stores/[storeSlug]/page.tsx"
   ],
   "تجميل وعطور": [
    "constants/store-themes.ts"
@@ -15587,6 +15600,7 @@
    "app/admin/analytics/page.tsx"
   ],
   "زيارة المتجر": [
+   "app/admin/demo-stores/page.tsx",
    "app/(merchant)/_components/main/DashboardTopbar.tsx",
    "app/admin/stores/[storeSlug]/page.tsx"
   ],
@@ -17319,6 +17333,9 @@
    "app/(merchant)/dashboard/products/page.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/products/_components/product-form/product-form.tsx"
+  ],
+  "ظاهر في صفحة الثيمات": [
+   "app/admin/demo-stores/page.tsx"
   ],
   "ظاهر لحد {0}": [
    "components/sales/announcement-card.tsx"
@@ -20695,6 +20712,11 @@
   "متاجر بدأت فترة التجربة المجانية في الفترة (كل متجر جديد بياخد تجربة تلقائيًا).": [
    "app/admin/analytics/page.tsx"
   ],
+  "متاجر تجريبية": [
+   "app/admin/_components/admin-nav.ts",
+   "app/admin/demo-stores/page.tsx",
+   "app/admin/stores/[storeSlug]/page.tsx"
+  ],
   "متاجر جديدة": [
    "app/admin/_components/overview-trend.tsx"
   ],
@@ -20706,6 +20728,9 @@
   ],
   "متاجر عليها طلبات": [
    "app/admin/orders/page.tsx"
+  ],
+  "متاجر كاشو اللي بتعرض الثيمات. مش محسوبة مع المتاجر والمستخدمين والطلبات ولا في أرقام النظرة العامة.": [
+   "app/admin/demo-stores/page.tsx"
   ],
   "متاجرك": [
    "app/(merchant)/_components/main/StoreFamilyMenu.tsx"
@@ -20743,6 +20768,7 @@
    "components/leads/import-wizard.tsx"
   ],
   "متجر": [
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/admin/analytics/_lib/format.ts",
    "app/admin/stores/[storeSlug]/page.tsx"
@@ -21725,6 +21751,7 @@
   ],
   "مسح الفلاتر": [
    "app/admin/blog/page.tsx",
+   "app/admin/demo-stores/page.tsx",
    "app/admin/orders/page.tsx",
    "app/admin/security/page.tsx",
    "app/admin/service-requests/page.tsx",
@@ -22522,7 +22549,11 @@
    "components/leads/lead-detail.tsx"
   ],
   "مفيش متاجر بالفلاتر دي": [
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx"
+  ],
+  "مفيش متاجر تجريبية": [
+   "app/admin/demo-stores/page.tsx"
   ],
   "مفيش متاجر لسه": [
    "app/admin/stores/page.tsx"
@@ -24979,6 +25010,7 @@
    "app/(merchant)/dashboard/crm/analytics/_components/CRMAnalyticsClient.tsx"
   ],
   "ينتهي": [
+   "app/admin/demo-stores/page.tsx",
    "app/admin/stores/page.tsx",
    "app/(merchant)/dashboard/banners/_components/banner-form.tsx",
    "app/(merchant)/dashboard/coupons/_components/coupon-form-dialog.tsx"

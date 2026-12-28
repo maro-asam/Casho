@@ -167,8 +167,8 @@ describe("tenant isolation in queries", () => {
   });
 
   it("alias names are sanitised and devices are parameters", () => {
-    const { text, values } = sqlOf(scopeWhere({ scope: "all", storeId: null, device: "mobile" }, `s"; DROP`));
-    expect(text).toBe(`"sDROP"."device" = $1`);
+    const { text, values } = sqlOf(scopeWhere({ scope: "app", storeId: null, device: "mobile" }, `s"; DROP`));
+    expect(text).toBe(`"sDROP"."scope" = 'APP' AND "sDROP"."device" = $1`);
     expect(values).toEqual(["mobile"]);
   });
 });

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { GetPlanWithFeaturesForAdminAction } from "@/actions/admin/admin-plans.actions";
 import { StatusText } from "@/components/saas-page";
 import { prisma } from "@/lib/prisma";
+import { REAL_STORES } from "@/lib/demo-stores/where";
 import { BackLink, Panel, PanelEmpty } from "../../_components/admin-ui";
 import { fmtNum, fmtRelative } from "../../_lib/format";
 import { PlanFeatureMatrix } from "./_components/PlanFeatureMatrix";
@@ -35,7 +36,7 @@ export default async function AdminPlanEditorPage({ params }: { params: Promise<
   const { plan, rows } = data;
 
   const [storeCount, audit] = await Promise.all([
-    prisma.store.count({ where: { planId: plan.id } }),
+    prisma.store.count({ where: { ...REAL_STORES, planId: plan.id } }),
     prisma.planAuditLog.findMany({
       where: { planId: plan.id },
       orderBy: { createdAt: "desc" },

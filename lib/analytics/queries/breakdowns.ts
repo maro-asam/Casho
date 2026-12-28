@@ -6,6 +6,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { notDemoStoreSql } from "@/lib/demo-stores/where";
 import { isStorefrontView, scopeWhere, type AnalyticsFilter } from "../filters";
 import { cachedQuery, num, rangeSql } from "./shared";
 
@@ -199,7 +200,7 @@ export const getStoresTable = cachedQuery("stores", async (f: AnalyticsFilter): 
       SELECT s."storeId", count(*)::int AS sessions, count(DISTINCT s."visitorId")::int AS visitors,
              COALESCE(sum(s."pageviews"), 0)::int AS pageviews, count(*) FILTER (WHERE s."engaged")::int AS engaged
       FROM "AnalyticsSession" s
-      WHERE s."scope" = 'STOREFRONT' AND ${rangeSql(Prisma.sql`s."startedAt"`, f.from, f.to)} ${device}
+      WHERE s."scope" = 'STOREFRONT' AND ${notDemoStoreSql(Prisma.sql`s."storeId"`)} AND ${rangeSql(Prisma.sql`s."startedAt"`, f.from, f.to)} ${device}
       GROUP BY 1
     ),
     sales AS (

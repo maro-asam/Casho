@@ -5,6 +5,7 @@
  */
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { notDemoEmailSql, notDemoStoreSql } from "@/lib/demo-stores/where";
 import { isStorefrontView, scopeWhere, type AnalyticsFilter } from "../filters";
 import type { SessionTotals } from "../metrics";
 import { bucketSql, bucketsFor, cachedQuery, cairo, num, previousBuckets, rangeSql, type Bucket } from "./shared";
@@ -142,7 +143,7 @@ async function cashoBusiness(f: AnalyticsFilter, from: Date, to: Date): Promise<
     prisma.$queryRaw<{ total: number; verified: number }[]>`
       SELECT count(*)::int AS total, count(*) FILTER (WHERE u."emailVerified")::int AS verified
       FROM "User" u
-      WHERE ${rangeSql(Prisma.sql`u."createdAt"`, from, to)} AND u."role" = 'USER'
+      WHERE ${rangeSql(Prisma.sql`u."createdAt"`, from, to)} AND u."role" = 'USER' AND ${notDemoEmailSql(Prisma.sql`u."email"`)}
     `,
     prisma.$queryRaw<{ n: number }[]>`
       SELECT count(*)::int AS n FROM "Store" st WHERE ${rangeSql(Prisma.sql`st."trialStartDate"`, from, to)}
@@ -186,7 +187,7 @@ async function cashoBusiness(f: AnalyticsFilter, from: Date, to: Date): Promise<
 }
 
 async function storefrontBusiness(f: AnalyticsFilter, from: Date, to: Date): Promise<Business> {
-  const storeWhere = f.storeId ? Prisma.sql`o."storeId" = ${f.storeId}` : Prisma.sql`TRUE`;
+  const storeWhere = f.storeId ? Prisma.sql`o."storeId" = ${f.storeId}` : notDemoStoreSql(Prisma.sql`o."storeId"`);
   const [tracked, all] = await Promise.all([
     prisma.$queryRaw<{ orders: number; revenue: number; buyers: number }[]>`
       SELECT count(*)::int AS orders, COALESCE(sum(o."total"), 0)::float8 AS revenue, count(DISTINCT e."visitorId")::int AS buyers
@@ -223,7 +224,7 @@ async function businessSeries(f: AnalyticsFilter, from: Date, to: Date) {
     prisma.$queryRaw<Record<string, unknown>[]>`
       SELECT ${bucketSql(Prisma.sql`u."createdAt"`, f.granularity)} AS bucket, count(*)::int AS signups,
              count(*) FILTER (WHERE u."emailVerified")::int AS verified
-      FROM "User" u WHERE ${rangeSql(Prisma.sql`u."createdAt"`, from, to)} AND u."role" = 'USER' GROUP BY 1
+      FROM "User" u WHERE ${rangeSql(Prisma.sql`u."createdAt"`, from, to)} AND u."role" = 'USER' AND ${notDemoEmailSql(Prisma.sql`u."email"`)} GROUP BY 1
     `,
     prisma.$queryRaw<Record<string, unknown>[]>`
       SELECT ${bucketSql(Prisma.sql`st."trialStartDate"`, f.granularity)} AS bucket, count(*)::int AS trials

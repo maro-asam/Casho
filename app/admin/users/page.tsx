@@ -4,6 +4,7 @@ import { SearchX, Users } from "lucide-react";
 import { Prisma, UserRole } from "@prisma/client";
 
 import { prisma } from "@/lib/prisma";
+import { REAL_USERS } from "@/lib/demo-stores/where";
 import {
   ListCard,
   Unavailable,
@@ -42,6 +43,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams?: 
   const facet = facetParam && facetParam in STORE_FILTER ? (facetParam as keyof typeof STORE_FILTER) : undefined;
 
   const baseWhere: Prisma.UserWhereInput = {
+    ...REAL_USERS,
     ...(facet === "with" && { stores: { some: {} } }),
     ...(facet === "without" && { stores: { none: {} } }),
     ...(facet === "unverified" && { emailVerified: false }),
