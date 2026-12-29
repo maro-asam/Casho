@@ -62,10 +62,10 @@ export async function loadStoreSetup(storeId: string, now = new Date()): Promise
   });
   if (!store) return null;
 
-  // The entry plan only matters for a trial store that never picked one (it renews onto it).
+  // A store that never picked a plan is charged the entry plan.
   const [demo, entryPlan] = await Promise.all([
     hasDemoData(storeId),
-    !store.planSelected && isInTrial(store, now) ? getEntryPlan() : Promise.resolve(null),
+    store.planSelected ? Promise.resolve(null) : getEntryPlan(),
   ]);
   const subscription = subscriptionSetup(store, resolveRenewal(store, store.planSelected ? null : entryPlan).price, now);
   const s = store.settings;

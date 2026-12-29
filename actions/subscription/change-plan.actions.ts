@@ -10,6 +10,7 @@ import { createStoreNotification, formatPiastersAsEgp } from "@/lib/notification
 import { grantReferralRewardIfEligible, trackPaidReferralLevel } from "@/lib/referral";
 import { recordSalesCommissionsForStore } from "@/lib/sales/engine";
 import { recordLeadConversionForStore } from "@/lib/leads/conversion";
+import { isTrialActive } from "@/lib/subscriptions";
 import { quotePlanChange, type PlanQuote } from "@/lib/billing/plan-quote";
 import { readMainVisit, recordServerEvent } from "@/lib/analytics/server-events";
 
@@ -17,6 +18,7 @@ const STORE_BILLING_SELECT = {
   id: true,
   slug: true,
   planId: true,
+  planSelected: true,
   balance: true,
   monthlyPrice: true,
   billingCycle: true,
@@ -38,7 +40,14 @@ function parseBillingCycle(value: string): BillingCycle {
 const cycleWord = (cycle: BillingCycle) => (cycle === "YEARLY" ? "سنوي" : "شهري");
 
 export type PreviewPlanChangeResult =
-  | { success: true; preview: PlanChangePreview; quote: PlanQuote; balance: number }
+  | {
+      success: true;
+      preview: PlanChangePreview;
+      quote: PlanQuote;
+      balance: number;
+      /** Set while the trial runs: everything stays open until then, whatever the plan. */
+      trialEndsAt: Date | null;
+    }
   | { success: false; message: string };
 
 /** Feature diff + downgrade overages + exact money effect, for the confirmation dialog. */
@@ -56,7 +65,7 @@ export async function PreviewPlanChangeAction(targetPlanId: string, billingCycle
 
     const preview = await previewPlanChange(store.id, target.id);
     const quote = quotePlanChange(store, target, parseBillingCycle(billingCycleInput));
-    return { success: true, preview, quote, balance: store.balance };
+    return { success: true, preview, quote, balance: store.balance, trialEndsAt: isTrialActive(store) ? store.trialEndDate : null };
   } catch (error) {
     console.error("PreviewPlanChangeAction Error:", error);
     return { success: false, message: "مقدرناش نجهّز تفاصيل التغيير. جرّب تاني." };
@@ -108,6 +117,18 @@ export async function ConfirmPlanChangeAction(targetPlanId: string, billingCycle
       if (quote.shortfall > 0) {
         if (quote.mode === "activate") {
           await tx.store.update({ where: { id: store.id }, data: { ...planData, autoRenew: true } });
+          if (!store.planSelected || store.planId !== target.id || store.billingCycle !== billingCycle) {
+            await tx.planAuditLog.create({
+              data: {
+                actorUserId: userId,
+                storeId: store.id,
+                planId: target.id,
+                action: "subscription_selected",
+                before: { planId: store.planId, billingCycle: store.billingCycle, price: store.monthlyPrice },
+                after: { planId: target.id, billingCycle, price: quote.price, charge: 0, mode: quote.mode },
+              },
+            });
+          }
           return { kind: "saved" as const, store, quote };
         }
         return { kind: "short" as const, quote };
@@ -171,7 +192,7 @@ export async function ConfirmPlanChangeAction(targetPlanId: string, billingCycle
         });
       }
 
-      const direction = !store.plan ? "selected" : store.planId === target.id && store.billingCycle === billingCycle ? "activated" : target.sortOrder > store.plan.sortOrder ? "upgraded" : target.sortOrder < store.plan.sortOrder ? "downgraded" : "cycle_changed";
+      const direction = !store.plan || !store.planSelected ? "selected" : store.planId === target.id && store.billingCycle === billingCycle ? "activated" : target.sortOrder > store.plan.sortOrder ? "upgraded" : target.sortOrder < store.plan.sortOrder ? "downgraded" : "cycle_changed";
       await tx.planAuditLog.create({
         data: {
           actorUserId: userId,
@@ -224,7 +245,10 @@ export async function ConfirmPlanChangeAction(targetPlanId: string, billingCycle
       storeId: store.id,
       type: downgraded ? NotificationType.PLAN_DOWNGRADED : NotificationType.PLAN_UPGRADED,
       title: "باقتك اتحدثت",
-      message: `إنت دلوقتي على باقة ${target.name} (${cycleWord(billingCycle)}).`,
+      message:
+        quote.mode === "trial"
+          ? `اخترت باقة ${target.name} (${cycleWord(billingCycle)}). كل المميزات مفتوحة لحد آخر التجربة، وبعدها هتشتغل على باقتك.`
+          : `إنت دلوقتي على باقة ${target.name} (${cycleWord(billingCycle)}).`,
       href: "/change-plan",
     });
 
@@ -239,7 +263,7 @@ export async function ConfirmPlanChangeAction(targetPlanId: string, billingCycle
 
     const message =
       quote.mode === "trial"
-        ? `تمام! إنت على ${target.name} — مفيش أي خصم لحد ما التجربة تخلص`
+        ? `تمام! اخترت ${target.name} — مفيش أي خصم لحد ما التجربة تخلص، وكل المميزات مفتوحة لحد وقتها`
         : quote.charge > 0
           ? `تم التحويل لـ ${target.name} واتخصم ${formatPiastersAsEgp(quote.charge)}`
           : quote.charge < 0

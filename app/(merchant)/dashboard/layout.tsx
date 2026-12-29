@@ -115,12 +115,12 @@ export default async function DashboardLayout({
     redirect(home === "/pos" ? "/pos" : `/dashboard${home === "/" ? "" : home}`);
   }
 
-  // Onboarding gate — treat planSelected=true (legacy) as equivalent to onboardingCompleted
+  // Onboarding gate — treat planSelected=true (legacy) as equivalent to onboardingCompleted.
+  // Change-plan waits for onboarding too: choosing there would mark setup as done.
   const onboardingDone = store.onboardingCompleted || store.planSelected;
-  const isOnChangePlan = pathname.includes("/change-plan");
   const isOnOnboarding = pathname.includes("/onboarding");
 
-  if (ctx.isOwner && !onboardingDone && !isOnChangePlan && !isOnOnboarding) {
+  if (ctx.isOwner && !onboardingDone && !isOnOnboarding) {
     // A media buyer who never set up a store came for the Analytics Center, not onboarding.
     if (account && isMediaBuyer(account.role)) redirect(MEDIA_BUYER_HOME);
     redirect("/onboarding");

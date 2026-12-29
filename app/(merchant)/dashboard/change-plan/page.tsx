@@ -7,7 +7,9 @@ import { Card, LargeTitle, Unavailable, appleButton } from "@/components/saas-pa
 import { hasRunningPaidPeriod, isInTrial } from "@/lib/billing/plan-quote";
 import { formatMoney } from "@/lib/balance-ui/meta";
 import { getAllActivePlans, getEntitlementsSnapshot, PLAN_KEYS } from "@/lib/entitlements";
+import { RENEWAL_PLAN_SELECT, getRenewalQuote } from "@/lib/billing/renewal";
 import { prisma } from "@/lib/prisma";
+import { isTrialActive } from "@/lib/subscriptions";
 import { cn } from "@/lib/utils";
 import { PlanPicker } from "./_components/plan-picker";
 import { featureValueLabel, nf, type PlanForUI } from "./_components/plan-types";
@@ -66,6 +68,7 @@ export default async function ChangePlanRoute() {
       balance: true,
       monthlyPrice: true,
       billingCycle: true,
+      planSelected: true,
       planId: true,
       autoRenew: true,
       subscriptionStatus: true,
@@ -73,7 +76,7 @@ export default async function ChangePlanRoute() {
       gracePeriodEndsAt: true,
       trialStartDate: true,
       trialEndDate: true,
-      plan: { select: { name: true, key: true } },
+      plan: { select: RENEWAL_PLAN_SELECT },
     },
   });
 
@@ -86,7 +89,8 @@ export default async function ChangePlanRoute() {
   }
 
   const now = new Date();
-  const [allPlans, snapshot, history] = await Promise.all([
+  const [due, allPlans, snapshot, history] = await Promise.all([
+    getRenewalQuote(store),
     getAllActivePlans(),
     getEntitlementsSnapshot(store.id),
     prisma.planAuditLog.findMany({
@@ -122,8 +126,12 @@ export default async function ChangePlanRoute() {
       })),
   }));
   const planById = new Map(plans.map((p) => [p.id, p]));
-  const currentPlan = store.planId ? (planById.get(store.planId) ?? null) : null;
+  // The plan the store pays for (the entry plan when it never chose), not the trial's.
+  const currentPlanId = due.plan?.id ?? null;
+  const currentPlan = currentPlanId ? (planById.get(currentPlanId) ?? null) : null;
   const inTrial = isInTrial(store, now);
+  // Everything stays open until here even once the first period is paid (inTrial is false then).
+  const trialEndsAt = isTrialActive({ ...store, now }) ? store.trialEndDate : null;
   const covered = inTrial || hasRunningPaidPeriod(store, now);
 
   // ── Usage of counted resources (only features shown to merchants) ──
@@ -177,7 +185,7 @@ export default async function ChangePlanRoute() {
           }
         />
 
-        <SubscriptionHero store={store} plan={store.plan} inTrial={inTrial} now={now} />
+        <SubscriptionHero store={store} plan={due.plan} price={due.price} trialEndsAt={trialEndsAt} inTrial={inTrial} now={now} />
 
         {/* ── Usage, iPhone-Storage style ─────────────────────── */}
         {usage.length > 0 && (
@@ -219,7 +227,7 @@ export default async function ChangePlanRoute() {
 
       <PlanPicker
         plans={plans}
-        currentPlanId={store.planId}
+        currentPlanId={currentPlanId}
         currentCycle={store.billingCycle}
         recommendedPlanId={recommendedPlanId}
         recommendReason={recommendReason}
@@ -246,8 +254,8 @@ export default async function ChangePlanRoute() {
                     <span className="text-[13px] text-muted-foreground tabular-nums">
                       {formatMoney(p.monthlyPrice)} / {tr("شهر")}
                     </span>
-                    <span className={cn("h-4 text-[12px] font-semibold", p.id === store.planId ? "text-primary" : "")}>
-                      {p.id === store.planId ? tr("باقتك") : ""}
+                    <span className={cn("h-4 text-[12px] font-semibold", p.id === currentPlanId ? "text-primary" : "")}>
+                      {p.id === currentPlanId ? tr("باقتك") : ""}
                     </span>
                   </div>
                 ))}

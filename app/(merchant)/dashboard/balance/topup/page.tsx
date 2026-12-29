@@ -5,6 +5,7 @@ import { ChevronRight, Store, XCircle } from "lucide-react";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { LargeTitle, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { cn } from "@/lib/utils";
+import { RENEWAL_PLAN_SELECT, getRenewalQuote } from "@/lib/billing/renewal";
 import { prisma } from "@/lib/prisma";
 import { getBillingPeriodDays } from "@/lib/subscriptions";
 import { getKashierConfig } from "@/lib/kashier";
@@ -28,7 +29,7 @@ export default async function TopupRoute({ searchParams }: TopupRouteProps) {
 
   const store = await prisma.store.findFirst({
     where: { userId },
-    select: { id: true, balance: true, monthlyPrice: true, billingCycle: true, subscriptionEndsAt: true },
+    select: { id: true, balance: true, monthlyPrice: true, planSelected: true, billingCycle: true, subscriptionEndsAt: true, plan: { select: RENEWAL_PLAN_SELECT } },
   });
 
   if (!store) {
@@ -39,6 +40,7 @@ export default async function TopupRoute({ searchParams }: TopupRouteProps) {
     );
   }
 
+  const { price } = await getRenewalQuote(store);
   const requested = Number(readParam(params, "amount"));
   const failed = readParam(params, "topup");
 
@@ -63,7 +65,7 @@ export default async function TopupRoute({ searchParams }: TopupRouteProps) {
       <TopupStudio
         storeId={store.id}
         balance={store.balance}
-        price={store.monthlyPrice}
+        price={price}
         periodDays={getBillingPeriodDays(store.billingCycle)}
         cycleWord={store.billingCycle === "YEARLY" ? tr("سنة") : tr("شهر")}
         nextRenewal={store.subscriptionEndsAt?.toISOString() ?? null}

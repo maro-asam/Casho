@@ -13,7 +13,8 @@ export type RenewalOutcome = "none" | "renewed" | "past_due";
 
 const RENEWABLE: SubscriptionStatus[] = [SubscriptionStatus.ACTIVE, SubscriptionStatus.GRACE_PERIOD, SubscriptionStatus.PAST_DUE];
 
-const PLAN_SELECT = { id: true, key: true, name: true, monthlyPrice: true, yearlyPrice: true } as const;
+/** The plan fields `getRenewalQuote` needs: `plan: { select: RENEWAL_PLAN_SELECT }`. */
+export const RENEWAL_PLAN_SELECT = { id: true, key: true, name: true, monthlyPrice: true, yearlyPrice: true } as const;
 
 const STORE_SELECT = {
   id: true,
@@ -28,7 +29,7 @@ const STORE_SELECT = {
   gracePeriodEndsAt: true,
   trialEndDate: true,
   planId: true,
-  plan: { select: PLAN_SELECT },
+  plan: { select: RENEWAL_PLAN_SELECT },
 } as const;
 
 type BillingStore = {
@@ -46,10 +47,14 @@ const cycleWord = (cycle: BillingCycle) => (cycle === "YEARLY" ? "سنوي" : "�
 
 /** The cheapest active plan — where a trial lands when the merchant never picked one. */
 export async function getEntryPlan(): Promise<RenewalPlan | null> {
-  return prisma.plan.findFirst({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { monthlyPrice: "asc" }], select: PLAN_SELECT });
+  return prisma.plan.findFirst({ where: { isActive: true }, orderBy: [{ sortOrder: "asc" }, { monthlyPrice: "asc" }], select: RENEWAL_PLAN_SELECT });
 }
 
-/** Price + plan of the store's next period (see `resolveRenewal`). */
+/**
+ * Price + plan of the store's next period (see `resolveRenewal`). Every screen
+ * that names the plan or the amount due reads both from here, because this is
+ * what gets charged — never from `store.plan` / `store.monthlyPrice`.
+ */
 export async function getRenewalQuote(store: Parameters<typeof resolveRenewal>[0]) {
   return resolveRenewal(store, store.planSelected ? null : await getEntryPlan());
 }
@@ -248,7 +253,7 @@ async function warnUpcomingShortfalls(now: Date) {
         autoRenew: true,
         subscriptionEndsAt: { gt: now, lte: soon },
       },
-      select: { id: true, balance: true, monthlyPrice: true, billingCycle: true, planSelected: true, subscriptionEndsAt: true, plan: { select: PLAN_SELECT } },
+      select: { id: true, balance: true, monthlyPrice: true, billingCycle: true, planSelected: true, subscriptionEndsAt: true, plan: { select: RENEWAL_PLAN_SELECT } },
       take: 500,
     }),
     getEntryPlan(),
@@ -286,7 +291,7 @@ export async function sweepSubscriptions(now = new Date()) {
           { subscriptionStatus: SubscriptionStatus.PAST_DUE, autoRenew: true },
         ],
       },
-      select: { id: true, balance: true, monthlyPrice: true, billingCycle: true, planSelected: true, subscriptionStatus: true, plan: { select: PLAN_SELECT } },
+      select: { id: true, balance: true, monthlyPrice: true, billingCycle: true, planSelected: true, subscriptionStatus: true, plan: { select: RENEWAL_PLAN_SELECT } },
       take: 1000,
     }),
     getEntryPlan(),

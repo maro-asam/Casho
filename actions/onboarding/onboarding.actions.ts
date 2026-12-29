@@ -9,7 +9,6 @@ import { getThemePreset, isPresetOpenTo, isThemePresetId, type ThemePresetId } f
 import { mutateAppearance } from "@/lib/studio/mutate";
 import { clearDemoData, seedDemoData } from "@/lib/demo-data/seed";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
-import { readMainVisit, recordServerEvent } from "@/lib/analytics/server-events";
 
 const handle = z.string().trim().max(255).optional().default("");
 
@@ -130,17 +129,7 @@ export async function CompleteOnboardingAction(input: OnboardingInput): Promise<
       data: {
         businessCategory: store.user.businessType || undefined,
         onboardingCompleted: true,
-        planSelected: true,
       },
-    });
-    // Analytics Center funnel: the store picked its plan (first selection only).
-    await recordServerEvent({
-      name: "subscription_selected",
-      scope: "APP",
-      dedupeKey: `subscription_selected_${store.id}`,
-      refId: store.id,
-      props: { via: "onboarding" },
-      visit: await readMainVisit(),
     });
 
     return { success: true, storeUrl, seeded: seeded && { products: seeded.products, orders: seeded.orders } };

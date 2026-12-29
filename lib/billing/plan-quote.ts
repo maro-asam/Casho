@@ -20,6 +20,8 @@ export type PlanQuoteStore = {
   monthlyPrice: number; // price of the current billing period, piasters
   billingCycle: BillingCycle;
   planId: string | null;
+  /** false = the merchant never chose: `planId` is only the trial's plan. */
+  planSelected?: boolean;
   subscriptionStatus: SubscriptionStatus;
   subscriptionEndsAt: Date | null;
   trialEndDate: Date | null;
@@ -110,7 +112,8 @@ export function quotePlanChange(store: PlanQuoteStore, target: PlanQuoteTarget, 
   const base = { cycle, price, credit: 0, remainingDays };
 
   const covered = isInTrial(store, now) || hasRunningPaidPeriod(store, now);
-  if (store.planId === target.id && store.billingCycle === cycle && covered) {
+  // A store that never chose sits on the trial's plan: picking that same plan is a real choice, not "already on it".
+  if (store.planSelected !== false && store.planId === target.id && store.billingCycle === cycle && covered) {
     return { ...base, mode: "same", charge: 0, balanceAfter: store.balance, shortfall: 0, periodEndsAt: store.subscriptionEndsAt, firstChargeAt: null };
   }
 

@@ -2,6 +2,7 @@ import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { FEATURE_KEYS, PLAN_KEYS, type FeatureKey } from "./feature-keys";
 import { getFeatureUsage, hasUsageCounter } from "./usage";
+import { isTrialActive } from "@/lib/subscriptions";
 import { FeatureNotAvailableError, PlanLimitReachedError } from "./errors";
 
 type ResolvedPlanFeature = {
@@ -81,7 +82,8 @@ export const getDefaultTrialPlanId = cache(async (): Promise<string> => {
   return plan.id;
 });
 
-const getPlatinumFallback = cache(async (): Promise<EntitlementContext | null> => {
+/** Everything open: what a running trial gets, and the fallback for a store with no plan. */
+const getFullAccessContext = cache(async (): Promise<EntitlementContext | null> => {
   const plan = await prisma.plan.findUnique({
     where: { key: PLAN_KEYS.PLATINUM },
     include: PLAN_FEATURES_INCLUDE,
@@ -89,13 +91,25 @@ const getPlatinumFallback = cache(async (): Promise<EntitlementContext | null> =
   return plan ? toContext(plan) : null;
 });
 
-// Per-request memoized: a store's plan is fetched at most once per request
-// regardless of how many entitlement checks run against it.
+/**
+ * What the store may use right now. While the free trial runs, that's every
+ * feature whatever plan it will pay for (and even once it has paid early):
+ * `Store.planId` is the plan it pays for, not a limit on the trial.
+ *
+ * Per-request memoized: a store's plan is fetched at most once per request
+ * regardless of how many entitlement checks run against it, and nothing is
+ * kept past the request, so access narrows the moment the trial ends.
+ */
 export const getEntitlementContext = cache(async (storeId: string): Promise<EntitlementContext> => {
   const store = await prisma.store.findUnique({
     where: { id: storeId },
-    select: { plan: { include: PLAN_FEATURES_INCLUDE } },
+    select: { subscriptionStatus: true, trialEndDate: true, plan: { include: PLAN_FEATURES_INCLUDE } },
   });
+
+  if (store && isTrialActive(store)) {
+    const full = await getFullAccessContext();
+    if (full) return full;
+  }
 
   if (store?.plan) return toContext(store.plan);
 
@@ -106,7 +120,7 @@ export const getEntitlementContext = cache(async (storeId: string): Promise<Enti
   // platform *access* is governed separately by Store.subscriptionStatus,
   // so this can never let an inactive/canceled store back in, it can only
   // avoid wrongly blocking an active one due to a data gap.
-  const fallback = await getPlatinumFallback();
+  const fallback = await getFullAccessContext();
   if (!fallback) {
     throw new Error("No Platinum plan configured. Run `npx tsx prisma/seed-plans.ts`.");
   }

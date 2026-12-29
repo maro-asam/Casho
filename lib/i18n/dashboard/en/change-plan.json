@@ -109,5 +109,13 @@
  "قريبًا": "Soon",
  "للبراندات والسلاسل الكبيرة. جاية قريب.": "For big brands and chains. Coming soon.",
  "كلّمنا لو مهتم": "Tell us you're interested",
- "لو بيزنسك محتاج أكتر من Scale، قولنا محتاج إيه وهنجهزهالك.": "If your business needs more than Scale, tell us what you need and we'll set it up."
+ "لو بيزنسك محتاج أكتر من Scale، قولنا محتاج إيه وهنجهزهالك.": "If your business needs more than Scale, tell us what you need and we'll set it up.",
+ "كل المميزات مفتوحة لحد {0}": "Every feature is open until {0}",
+ "اختيار باقة {0}": "Choose the {0} plan",
+ "كل المميزات مفتوحة ليك لحد {0}، مهما كانت الباقة.": "Every feature is open to you until {0}, whichever plan you pick.",
+ "مفيش أي حاجة عملتها هتتمسح بعدها.": "Nothing you created will be deleted afterwards.",
+ "مش موجود في {0} بعد التجربة": "Not in {0} after the trial",
+ "بعد التجربة هتبقى فوق حدود {0}": "After the trial you'll be over {0}'s limits",
+ "تمام! اخترت {0} — مفيش أي خصم لحد ما التجربة تخلص، وكل المميزات مفتوحة لحد وقتها": "All set! You chose {0} — nothing is charged until the trial ends, and every feature stays open until then",
+ "اخترت باقة {0} ({1}). كل المميزات مفتوحة لحد آخر التجربة، وبعدها هتشتغل على باقتك.": "You chose the {0} plan ({1}). Every feature is open until the trial ends, then you move to your plan."
 }

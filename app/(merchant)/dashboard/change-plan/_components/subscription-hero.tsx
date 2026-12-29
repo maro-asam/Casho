@@ -17,7 +17,6 @@ const DAY = 86_400_000;
 export type HeroStore = {
   id: string;
   balance: number;
-  monthlyPrice: number;
   billingCycle: "MONTHLY" | "YEARLY";
   autoRenew: boolean;
   subscriptionStatus: SubscriptionStatus;
@@ -31,15 +30,20 @@ type Notice = { tone: "warning" | "danger" | "info"; text: string; action?: { la
 export function SubscriptionHero({
   store,
   plan,
+  price,
+  trialEndsAt,
   inTrial,
   now,
 }: {
   store: HeroStore;
+  /** The plan and price the next charge uses (getRenewalQuote). */
   plan: { name: string; key: string } | null;
+  price: number;
+  /** Every feature is open until then; null once the trial is over. */
+  trialEndsAt: Date | null;
   inTrial: boolean;
   now: Date;
 }) {
-  const price = store.monthlyPrice;
   const cycleWord = store.billingCycle === "YEARLY" ? tr("سنة") : tr("شهر");
   const endsAt = store.subscriptionEndsAt;
   const shortfall = Math.max(0, price - store.balance);
@@ -107,6 +111,7 @@ export function SubscriptionHero({
                   {store.billingCycle === "YEARLY" ? tr("سنوي") : tr("شهري")} · {formatMoney(price)} / {cycleWord}
                 </span>
               </div>
+              {trialEndsAt && <p className="text-[13px] font-semibold text-(--sys-green)">{tr("كل المميزات مفتوحة لحد {0}", df.format(trialEndsAt))}</p>}
             </div>
           </div>
 
@@ -151,7 +156,7 @@ export function SubscriptionHero({
               <RenewSubscriptionModal
                 storeId={store.id}
                 balance={store.balance}
-                monthlyPrice={store.monthlyPrice}
+                monthlyPrice={price}
                 subscriptionStatus={store.subscriptionStatus}
                 subscriptionEndsAt={store.subscriptionEndsAt}
                 gracePeriodEndsAt={store.gracePeriodEndsAt}

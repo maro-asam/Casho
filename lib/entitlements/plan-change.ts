@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
+import { isTrialActive } from "@/lib/subscriptions";
 import { getFeatureUsage, hasUsageCounter } from "./usage";
-import type { FeatureKey } from "./feature-keys";
+import { PLAN_KEYS, type FeatureKey } from "./feature-keys";
 
 const PLAN_WITH_FEATURES_INCLUDE = {
   planFeatures: { include: { feature: true } },
@@ -39,13 +40,22 @@ export type PlanChangePreview = {
  * before they confirm, and enforcement (assertCanUse) naturally blocks
  * further creation afterward since it always compares live usage to the
  * live plan limit.
+ *
+ * During the free trial everything is open whatever the plan, so the
+ * comparison starts from the full plan: "lost" is what the target plan won't
+ * include once the trial ends.
  */
 export async function previewPlanChange(storeId: string, targetPlanId: string): Promise<PlanChangePreview> {
   const store = await prisma.store.findUnique({
     where: { id: storeId },
-    select: { plan: { include: PLAN_WITH_FEATURES_INCLUDE } },
+    select: { subscriptionStatus: true, trialEndDate: true, plan: { include: PLAN_WITH_FEATURES_INCLUDE } },
   });
-  if (!store?.plan) throw new Error("Store has no current plan configured.");
+  const trialAccess =
+    store && isTrialActive(store)
+      ? await prisma.plan.findUnique({ where: { key: PLAN_KEYS.PLATINUM }, include: PLAN_WITH_FEATURES_INCLUDE })
+      : null;
+  const fromPlan = trialAccess ?? store?.plan;
+  if (!fromPlan) throw new Error("Store has no current plan configured.");
 
   const targetPlan = await prisma.plan.findUnique({
     where: { id: targetPlanId },
@@ -53,7 +63,6 @@ export async function previewPlanChange(storeId: string, targetPlanId: string): 
   });
   if (!targetPlan) throw new Error("Target plan not found.");
 
-  const fromPlan = store.plan;
   const direction =
     targetPlan.sortOrder > fromPlan.sortOrder
       ? "upgrade"

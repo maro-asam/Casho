@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Clock, MessageCircle, PauseCircle, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
+import { RENEWAL_PLAN_SELECT, getRenewalQuote } from "@/lib/billing/renewal";
 import { prisma } from "@/lib/prisma";
 import { getDashboardContext } from "@/lib/store/store-guard";
 import { formatMoney } from "@/lib/balance-ui/meta";
-import { tdir, tr } from "@/lib/i18n/dashboard";
+import { tdir, tr, trv } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,17 +29,20 @@ export default async function TrialExpiredPage() {
     where: { id: ctx?.storeId ?? "00000000-0000-0000-0000-000000000000" },
     select: {
       monthlyPrice: true,
+      planSelected: true,
       billingCycle: true,
       balance: true,
       trialEndDate: true,
       subscriptionEndsAt: true,
       autoRenew: true,
-      plan: { select: { name: true } },
+      plan: { select: RENEWAL_PLAN_SELECT },
       _count: { select: { balanceTransactions: { where: { type: "SUBSCRIPTION_CHARGE" } } } },
     },
   });
 
-  const price = store?.monthlyPrice ?? 0;
+  // What the renewal will really charge, and on which plan.
+  const due = store ? await getRenewalQuote(store) : null;
+  const price = due?.price ?? 0;
   const balance = store?.balance ?? 0;
   const shortfall = Math.max(0, price - balance);
   const neverPaid = (store?._count.balanceTransactions ?? 0) === 0 && !!store?.trialEndDate;
@@ -63,7 +67,7 @@ export default async function TrialExpiredPage() {
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-[13px] text-muted-foreground">{tr("باقتك")}</p>
-              <p className="font-semibold">{store?.plan?.name ?? "—"}</p>
+              <p className="font-semibold">{trv(due?.plan?.name) ?? "—"}</p>
             </div>
             <p className="text-lg font-bold tabular-nums">
               {formatMoney(price)} <span className="text-[15px] font-normal text-muted-foreground">/ {cycleWord}</span>

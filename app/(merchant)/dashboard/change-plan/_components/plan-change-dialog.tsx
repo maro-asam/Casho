@@ -56,17 +56,20 @@ function PlanChangeBody({ plan, cycle, currentPlan, currentCycle, onClose }: Pro
   const samePlan = currentPlan?.id === plan.id;
   const up = !currentPlan || plan.sortOrder > currentPlan.sortOrder;
   const cycleWord = cycle === "YEARLY" ? tr("سنوي") : tr("شهري");
-  const title = samePlan && cycle === currentCycle
+  const ok = result?.success ? result : null;
+  const quote = ok?.quote;
+  const preview = ok?.preview;
+  // While the trial runs nothing closes today: the lists say what changes after it.
+  const trialEndsAt = ok?.trialEndsAt ? new Date(ok.trialEndsAt) : null;
+  const title = quote?.mode === "trial"
+    ? tr("اختيار باقة {0}", plan.name)
+    : samePlan && cycle === currentCycle
     ? tr("تفعيل باقة {0}", plan.name)
     : samePlan
     ? tr("تحويل {0} لاشتراك {1}", plan.name, cycleWord)
     : up
       ? tr("ترقية لباقة {0}", plan.name)
       : tr("النزول لباقة {0}", plan.name);
-
-  const ok = result?.success ? result : null;
-  const quote = ok?.quote;
-  const preview = ok?.preview;
 
   function confirm() {
     startTransition(async () => {
@@ -127,11 +130,18 @@ function PlanChangeBody({ plan, cycle, currentPlan, currentCycle, onClose }: Pro
           </p>
         ) : (
           <>
+            {trialEndsAt && (
+              <p className="rounded-[14px] bg-(--sys-green)/10 p-4 text-[15px] leading-6">
+                {tr("كل المميزات مفتوحة ليك لحد {0}، مهما كانت الباقة.", df.format(trialEndsAt))}
+                {preview && (preview.featuresLost.length > 0 || preview.overages.length > 0) && <> {tr("مفيش أي حاجة عملتها هتتمسح بعدها.")}</>}
+              </p>
+            )}
+
             {/* ── What changes ─────────────────────────────── */}
             {preview && (preview.featuresGained.length > 0 || preview.featuresLost.length > 0) && (
               <div className="grid gap-2 sm:grid-cols-2">
                 {preview.featuresGained.length > 0 && <FeatureList title={tr("هتكسب")} items={preview.featuresGained.map((f) => trv(f.name))} kind="gain" />}
-                {preview.featuresLost.length > 0 && <FeatureList title={tr("هتخسر")} items={preview.featuresLost.map((f) => trv(f.name))} kind="loss" />}
+                {preview.featuresLost.length > 0 && <FeatureList title={trialEndsAt ? tr("مش موجود في {0} بعد التجربة", plan.name) : tr("هتخسر")} items={preview.featuresLost.map((f) => trv(f.name))} kind="loss" />}
               </div>
             )}
 
@@ -139,7 +149,7 @@ function PlanChangeBody({ plan, cycle, currentPlan, currentCycle, onClose }: Pro
               <div className="rounded-[14px] bg-(--sys-orange)/10 p-4">
                 <p className="mb-1.5 flex items-center gap-2 text-[15px] font-semibold">
                   <AlertTriangle className="size-[18px] shrink-0 text-(--sys-orange)" />
-                  {tr("إنت فوق حدود {0}", plan.name)}
+                  {trialEndsAt ? tr("بعد التجربة هتبقى فوق حدود {0}", plan.name) : tr("إنت فوق حدود {0}", plan.name)}
                 </p>
                 <ul className="space-y-1 text-[13px] leading-5 text-foreground/80">
                   {preview.overages.map((o) => (

@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, ChevronLeft, Clock, Gift, History, Plus, S
 import { requireUserId } from "@/actions/auth/require-user-id.actions";
 import { Card, LargeTitle, Row, Rows, StatusText, Unavailable, appleButton, readParam, type SearchParamsRecord } from "@/components/saas-page";
 import { METHOD_LABELS, TOPUP_STATUS, formatMoney } from "@/lib/balance-ui/meta";
+import { RENEWAL_PLAN_SELECT, getRenewalQuote } from "@/lib/billing/renewal";
 import { prisma } from "@/lib/prisma";
 import { getBillingPeriodDays } from "@/lib/subscriptions";
 import { cn } from "@/lib/utils";
@@ -58,12 +59,13 @@ export default async function BalanceRoute({ searchParams }: BalanceRouteProps) 
       id: true,
       balance: true,
       monthlyPrice: true,
+      planSelected: true,
       autoRenew: true,
       billingCycle: true,
       subscriptionStatus: true,
       subscriptionEndsAt: true,
       gracePeriodEndsAt: true,
-      plan: { select: { name: true } },
+      plan: { select: RENEWAL_PLAN_SELECT },
     },
   });
 
@@ -101,7 +103,7 @@ export default async function BalanceRoute({ searchParams }: BalanceRouteProps) 
   const visibleRequests = requests.filter((r) => !ONLINE_METHODS.has(r.method) || now.getTime() - r.createdAt.getTime() < ONLINE_STALE_MS);
 
   // ── Runway: how far the balance carries the subscription ────────────
-  const price = store.monthlyPrice;
+  const { plan, price } = await getRenewalQuote(store);
   const periodDays = getBillingPeriodDays(store.billingCycle);
   const cycleWord = store.billingCycle === "YEARLY" ? tr("سنة") : tr("شهر");
   const renewals = price > 0 ? Math.floor(store.balance / price) : 0;
@@ -269,7 +271,7 @@ export default async function BalanceRoute({ searchParams }: BalanceRouteProps) 
 
         {/* ── Side: subscription + year summary ──────────────────── */}
         <aside className="space-y-6 xl:sticky xl:top-20 xl:self-start">
-          <Card title={trv(store.plan?.name) ?? tr("الباقة الحالية")} subtitle={tr("الباقة")} action={<StatusText tone={status.tone}>{status.label}</StatusText>}>
+          <Card title={trv(plan?.name) ?? tr("الباقة الحالية")} subtitle={tr("الباقة")} action={<StatusText tone={status.tone}>{status.label}</StatusText>}>
             <Rows className="pb-0">
               <Row label={tr("سعر ال{0}", cycleWord)}>
                 <span className="tabular-nums">{formatMoney(price)}</span>
@@ -294,7 +296,7 @@ export default async function BalanceRoute({ searchParams }: BalanceRouteProps) 
               <RenewSubscriptionModal
                 storeId={store.id}
                 balance={store.balance}
-                monthlyPrice={store.monthlyPrice}
+                monthlyPrice={price}
                 subscriptionStatus={store.subscriptionStatus}
                 subscriptionEndsAt={store.subscriptionEndsAt}
                 gracePeriodEndsAt={store.gracePeriodEndsAt}
