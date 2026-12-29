@@ -67,6 +67,8 @@ type Props = {
   initialWhatsapp: string;
   initialLanguage: "ar" | "en";
   suggestedTheme: ThemePresetId;
+  /** Moving from a platform we import (asked at signup): the last step opens on it. */
+  importFrom: ImportFrom | null;
   trialDaysLeft: number | null;
   demo: {
     products: number;
@@ -106,8 +108,8 @@ export default function OnboardingWizard(props: Props) {
   const [shippingMode, setShippingMode] = useState<"flat" | "free">("flat");
   const [shippingPrice, setShippingPrice] = useState("50");
   // Start
-  const [start, setStart] = useState<Start>("demo");
-  const [importFrom, setImportFrom] = useState<ImportFrom>("shopify");
+  const [start, setStart] = useState<Start>(props.importFrom ? "import" : "demo");
+  const [importFrom, setImportFrom] = useState<ImportFrom>(props.importFrom ?? "shopify");
   const enterHref = start === "import" ? IMPORT_FROM[importFrom].href : "/dashboard";
 
   const [result, setResult] = useState<{ storeUrl: string; seeded: { products: number; orders: number } | null } | null>(null);

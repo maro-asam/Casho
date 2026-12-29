@@ -17,7 +17,8 @@ import { SetPasswordButton } from "../../_components/set-password";
 import { adminDeleteUserAction } from "@/actions/admin/admin-delete.actions";
 import { getUserDeletionCheck } from "@/lib/admin/deletion";
 import { ROLE_META, SUBSCRIPTION_META, deviceLabel, fmtDate, fmtDateTime, fmtMoney, fmtRelative, securityEventMeta } from "../../_lib/format";
-import { tr, bilingual } from "@/lib/i18n/dashboard";
+import { signupNeedParts } from "@/lib/onboarding/signup-need";
+import { tr, trv, bilingual } from "@/lib/i18n/dashboard";
 
 type PageProps = { params: Promise<{ userId: string }> };
 
@@ -47,6 +48,8 @@ export default async function AdminUserPage({ params }: PageProps) {
       password: true,
       country: true,
       businessType: true,
+      signupNeed: true,
+      currentPlatform: true,
       referralCode: true,
       createdAt: true,
       referredBy: { select: { id: true, name: true, email: true } },
@@ -240,6 +243,7 @@ export default async function AdminUserPage({ params }: PageProps) {
                 { label: tr("طريقة الدخول"), value: signIn },
                 { label: tr("الدولة"), value: user.country ?? "—" },
                 { label: tr("نوع النشاط"), value: user.businessType ?? "—" },
+                { label: tr("احتياجه من كاشو"), value: signupNeedParts(user).map((part) => trv(part)).join(" · ") || "—" },
                 { label: tr("كود الإحالة"), value: user.referralCode ?? "—", ltr: !!user.referralCode },
               ]}
             />

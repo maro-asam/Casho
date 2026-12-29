@@ -14,7 +14,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { isNeedAnswered, type CurrentPlatform, type SignupNeed } from "@/lib/onboarding/signup-need";
 import { cn } from "@/lib/utils";
+import { NeedPicker } from "../need-picker";
 import { ReferralCodeField } from "../referral-code-field";
 import { FIELD_CLASS, FormField, PRIMARY_BUTTON_CLASS } from "./form-field";
 
@@ -76,6 +78,8 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
   const [storeName, setStoreName] = useState("");
   const [country, setCountry] = useState("");
   const [businessType, setBusinessType] = useState("");
+  const [need, setNeed] = useState<SignupNeed | null>(null);
+  const [platform, setPlatform] = useState<CurrentPlatform | null>(null);
   // Google gives no phone — asked here, required like the email signup.
   const [phone, setPhone] = useState("");
   const [phoneTouched, setPhoneTouched] = useState(false);
@@ -189,6 +193,13 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
         <input type="hidden" name="businessType" value={businessType} />
       </FormField>
 
+      <div className="space-y-2">
+        <p className="px-1 text-[13px] font-semibold text-muted-foreground">إنت فين دلوقتي؟</p>
+        <NeedPicker need={need} platform={platform} onNeed={setNeed} onPlatform={setPlatform} errors={state?.fieldErrors} />
+        <input type="hidden" name="signupNeed" value={need ?? ""} />
+        <input type="hidden" name="currentPlatform" value={platform ?? ""} />
+      </div>
+
       <ReferralCodeField
         name="refCode"
         value={referralCode}
@@ -199,7 +210,7 @@ export function CompleteGoogleForm({ email, name, refCode }: Props) {
 
       <Button
         type="submit"
-        disabled={busy || !country || !businessType || !phoneOk}
+        disabled={busy || !country || !businessType || !isNeedAnswered(need, platform) || !phoneOk}
         className={cn(PRIMARY_BUTTON_CLASS, "w-full")}
       >
         {busy ? (

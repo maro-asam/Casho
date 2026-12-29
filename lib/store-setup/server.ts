@@ -1,4 +1,4 @@
-import { isInTrial, resolveRenewal } from "@/lib/billing/plan-quote";
+import { resolveRenewal } from "@/lib/billing/plan-quote";
 import { getEntryPlan } from "@/lib/billing/renewal";
 import { hasDemoData } from "@/lib/demo-data/seed";
 import { REAL_BANNERS, REAL_CATEGORIES, REAL_ORDERS, REAL_PRODUCTS } from "@/lib/demo-data/where";

@@ -63,6 +63,8 @@ export async function RegisterAction(
     name: formData.get("name")?.toString() ?? "",
     country: formData.get("country")?.toString() ?? "",
     businessType: formData.get("businessType")?.toString() ?? "",
+    signupNeed: formData.get("signupNeed")?.toString() ?? "",
+    currentPlatform: formData.get("currentPlatform")?.toString() ?? "",
     email: formData.get("email")?.toString() ?? "",
     phoneNumber: formData.get("phoneNumber")?.toString() ?? "",
     password: formData.get("password")?.toString() ?? "",
@@ -90,7 +92,7 @@ export async function RegisterAction(
     };
   }
 
-  const { storeName, name, country, businessType, email, phoneNumber, password } = parsed.data;
+  const { storeName, name, country, businessType, signupNeed, currentPlatform, email, phoneNumber, password } = parsed.data;
 
   try {
     const emailTaken = await prisma.user.findUnique({ where: { email }, select: { id: true } });
@@ -151,6 +153,8 @@ export async function RegisterAction(
           name: name || null,
           country: country || null,
           businessType: businessType || null,
+          signupNeed,
+          currentPlatform,
           referralCode: generateReferralCode(),
           referredById: referredById || null,
           // Locked until the emailed code is entered — unless email can't be

@@ -8,6 +8,7 @@ import { DEMO_CUSTOMERS, demoKitFor, demoThumb } from "@/lib/demo-data/kits";
 import { cookies } from "next/headers";
 import { isPresetOpenTo, isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
 import { SIGNUP_THEME_COOKIE, normalizeSignupTheme } from "@/lib/onboarding/theme-cookie";
+import { importPlatformFor } from "@/lib/onboarding/signup-need";
 import { DEMO_ORDER_COUNT } from "@/lib/demo-data/seed";
 import { storeFamilyOf } from "@/lib/store-family/rules";
 import { loadStoreFamily } from "@/lib/store-family/server";
@@ -49,7 +50,7 @@ export default async function OnboardingPage() {
       name: true,
       slug: true,
       trialEndDate: true,
-      user: { select: { name: true, businessType: true, phone_number: true } },
+      user: { select: { name: true, businessType: true, phone_number: true, signupNeed: true, currentPlatform: true } },
       settings: { select: { logo: true, whatsappNumber: true, storeLanguage: true } },
     },
     orderBy: { createdAt: "asc" },
@@ -74,6 +75,7 @@ export default async function OnboardingPage() {
       initialWhatsapp={store?.settings?.whatsappNumber ?? store?.user.phone_number ?? ""}
       initialLanguage={store?.settings?.storeLanguage === "en" ? "en" : "ar"}
       suggestedTheme={isThemePresetId(suggested) ? suggested : "default"}
+      importFrom={store ? importPlatformFor(store.user) : null}
       trialDaysLeft={trialDaysLeft}
       storeFamily={storeFamily}
       demo={{

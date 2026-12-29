@@ -34,6 +34,10 @@ model User {
   name                   String?
   country                String?
   businessType           String?
+  /// Why the merchant needs Casho, and the platform they're moving from (keys
+  /// in lib/onboarding/signup-need.ts). Null on accounts from before the question.
+  signupNeed             String?
+  currentPlatform        String?
   role                   UserRole                @default(USER)
   /// Merchant dashboard UI language: "ar" | "en".
   locale                 String                  @default("ar")

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { checkSignupNeed, cleanSignupNeed, signupNeedFields } from "@/lib/onboarding/signup-need";
 
 const passwordSchema = z
   .string()
@@ -41,6 +42,8 @@ export const registerSchema = z
 
     businessType: z.string().trim().min(1, "نوع النشاط مطلوب"),
 
+    ...signupNeedFields,
+
     email: z
       .string()
       .trim()
@@ -57,7 +60,22 @@ export const registerSchema = z
   .refine((data) => data.password === data.confirmPassword, {
     message: "كلمتا المرور غير متطابقتين",
     path: ["confirmPassword"],
-  });
+  })
+  .superRefine(checkSignupNeed)
+  .transform(cleanSignupNeed);
+
+/** What Google doesn't tell us, asked after the Google button. */
+export const completeGoogleSchema = z
+  .object({
+    storeName: z.string().trim().min(2, "اسم المتجر قصير جداً").max(60, "اسم المتجر طويل جداً"),
+    country: z.string().min(1, "اختر البلد"),
+    businessType: z.string().min(1, "اختر نوع النشاط"),
+    ...signupNeedFields,
+    // Google gives no phone: asked here, required like the email signup.
+    phoneNumber: egyptianPhoneSchema,
+  })
+  .superRefine(checkSignupNeed)
+  .transform(cleanSignupNeed);
 
 export const forgotPasswordSchema = z.object({
   email: z

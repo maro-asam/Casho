@@ -3,17 +3,11 @@
  * trial access and the charge itself, on an in-memory PGlite Postgres built
  * from prisma/schema.prisma (nothing here touches DATABASE_URL).
  */
-import { spawnSync } from "node:child_process";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { PrismaClient } from "@prisma/client";
+import { hasPglite, startPglite } from "@/lib/testing/pglite";
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
-
-const load = (specifier: string) => import(/* @vite-ignore */ specifier);
-const hasPglite = await load("@electric-sql/pglite-socket").then(
-  () => true,
-  () => false,
-);
 
 const state = vi.hoisted(() => ({ prisma: null as unknown as PrismaClient, userId: "" }));
 
@@ -54,31 +48,9 @@ let stop: (() => Promise<void>) | null = null;
 
 beforeAll(async () => {
   if (!hasPglite) return;
-  const ddl = spawnSync("npx", ["prisma", "migrate", "diff", "--from-empty", "--to-schema", "prisma/schema.prisma", "--script"], { encoding: "utf8" });
-  if (ddl.status !== 0) throw new Error(ddl.stderr);
-  const sql = ddl.stdout
-    .split("\n")
-    .filter((l) => !l.startsWith("Loaded Prisma config"))
-    .join("\n");
-
-  const { PGlite } = await load("@electric-sql/pglite");
-  const { PGLiteSocketServer } = await load("@electric-sql/pglite-socket");
-  const pg = await import("pg");
-  const { PrismaPg } = await import("@prisma/adapter-pg");
-  const { PrismaClient } = await import("@prisma/client");
-  const db = await PGlite.create();
-  await db.exec(sql);
-  const server = new PGLiteSocketServer({ db, port: 0, host: "127.0.0.1" });
-  await server.start();
-  const pool = new pg.default.Pool({ connectionString: `postgresql://postgres:postgres@${server.getServerConn()}/postgres`, max: 1 });
-  pool.on("error", () => {});
-  state.prisma = new PrismaClient({ adapter: new PrismaPg(pool) });
-  stop = async () => {
-    await state.prisma.$disconnect();
-    await pool.end();
-    await server.stop();
-    await db.close();
-  };
+  const db = await startPglite();
+  state.prisma = db.prisma;
+  stop = db.stop;
 
   const p = state.prisma;
   const pos = await p.feature.create({ data: { key: "pos", name: "POS", type: "BOOLEAN" } });

@@ -810,5 +810,13 @@
   "اتمسح الرأي": "Review deleted",
   "الرأي مش موجود": "Review not found",
   "اتضاف رأي «{0}»": "Added {0}'s review",
-  "اتحفظ رأي «{0}»": "Saved {0}'s review"
+  "اتحفظ رأي «{0}»": "Saved {0}'s review",
+  "احتياجه من كاشو": "What they need",
+  "عندي براند ومعنديش ويبسايت": "Has a brand, no website",
+  "لسه ببدأ مشروعي": "Just starting out",
+  "عندي ويبسايت وعايز أنقله": "Has a website and wants to move it",
+  "عندي محل": "Has a physical shop",
+  "بتفرّج لسه": "Just looking",
+  "منصة تانية": "Another platform",
+  "موقع برمجة خاصة": "Custom-built site"
 }

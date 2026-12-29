@@ -12,6 +12,8 @@ export type RegisterState = ActionState<{
   name?: string;
   country?: string;
   businessType?: string;
+  signupNeed?: string;
+  currentPlatform?: string;
   email?: string;
   phoneNumber?: string;
   password?: string;

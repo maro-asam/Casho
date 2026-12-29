@@ -4,6 +4,7 @@ import { isMailConfigured } from "@/lib/mail";
 import { createNotification } from "@/lib/notifications/in-app";
 import { deliver, inBackground } from "@/lib/notifications/email/deliver";
 import { infoRows, renderEmail } from "@/lib/notifications/email/layout";
+import { signupNeedParts } from "@/lib/onboarding/signup-need";
 import { prisma } from "@/lib/prisma";
 import { fmtDate, fmtMoney, fmtWhen } from "./format";
 import { formatRateBps } from "./rules";
@@ -40,7 +41,7 @@ const label = (c: Customer) => c.storeName ?? c.name ?? "عميل";
 
 // ─── Copy (pure, unit-tested) ───────────────────────────────────────────────
 
-export function signupNotice(c: Customer & { businessType?: string | null }): RepNotice {
+export function signupNotice(c: Customer & { businessType?: string | null; signupNeed?: string | null; currentPlatform?: string | null }): RepNotice {
   return {
     key: `signup:${c.id}`,
     title: "عميل جديد سجّل من رابطك",
@@ -53,6 +54,7 @@ export function signupNotice(c: Customer & { businessType?: string | null }): Re
         { label: "التاجر", value: c.name },
         { label: "الموبايل", value: c.phone, ltr: true },
         { label: "النشاط", value: c.businessType },
+        { label: "احتياجه", value: signupNeedParts(c).join(" · ") || null },
       ],
       cta: "افتح العميل",
     },
@@ -228,7 +230,7 @@ export function queueSignupNotice(customerUserId: string) {
       select: {
         salesRep: { select: REP_SELECT },
         customer: {
-          select: { id: true, name: true, phone_number: true, businessType: true, stores: { orderBy: { createdAt: "asc" }, take: 1, select: { name: true } } },
+          select: { id: true, name: true, phone_number: true, businessType: true, signupNeed: true, currentPlatform: true, stores: { orderBy: { createdAt: "asc" }, take: 1, select: { name: true } } },
         },
       },
     });
@@ -237,7 +239,7 @@ export function queueSignupNotice(customerUserId: string) {
     const { customer } = a;
     await sendRepNotice(
       rep,
-      signupNotice({ id: customer.id, name: customer.name, phone: customer.phone_number, storeName: customer.stores[0]?.name ?? null, businessType: customer.businessType }),
+      signupNotice({ id: customer.id, name: customer.name, phone: customer.phone_number, storeName: customer.stores[0]?.name ?? null, businessType: customer.businessType, signupNeed: customer.signupNeed, currentPlatform: customer.currentPlatform }),
     );
   });
 }

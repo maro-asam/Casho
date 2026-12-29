@@ -13,18 +13,22 @@ import { checkStoreSlugAvailability, type StoreSlugAvailabilityState } from "@/a
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { isNeedAnswered, type CurrentPlatform, type SignupNeed } from "@/lib/onboarding/signup-need";
 import { cn } from "@/lib/utils";
+import { NeedPicker } from "../need-picker";
 import { AuthSplit } from "../auth-split";
 import { GoogleButton, OrDivider, PasswordInput } from "../auth-controls";
 import { ReferralCodeField } from "../referral-code-field";
 import { StorePreview } from "../store-preview";
 import { FIELD_CLASS, FormAlert, FormField, PRIMARY_BUTTON_CLASS, SECONDARY_BUTTON_CLASS } from "./form-field";
 
-type Step = 1 | 2 | 3;
+type Step = 1 | 2 | 3 | 4;
+const LAST_STEP = 4;
 
 const STEPS: { title: string; description: string }[] = [
   { title: "سمّي متجرك", description: "الاسم ده هيظهر لعملائك، ومنه هنعمل لينك متجرك." },
   { title: "عرّفنا بيك", description: "عشان نجهّزلك المتجر على حسب نشاطك." },
+  { title: "إنت فين دلوقتي؟", description: "عشان نجهّزلك كاشو على حسب احتياجك." },
   { title: "بيانات الدخول", description: "هتستخدمهم عشان تدخل على لوحة التحكم." },
 ];
 
@@ -52,7 +56,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEP_FIELDS: Record<Step, string[]> = {
   1: ["storeName"],
   2: ["name", "country", "businessType"],
-  3: ["email", "phoneNumber", "password", "confirmPassword", "refCode"],
+  3: ["signupNeed", "currentPlatform"],
+  4: ["email", "phoneNumber", "password", "confirmPassword", "refCode"],
 };
 
 function passwordStrength(password: string) {
@@ -97,6 +102,10 @@ export function RegisterForm({
   const [businessType, setBusinessType] = useState("");
 
   // Step 3
+  const [need, setNeed] = useState<SignupNeed | null>(null);
+  const [platform, setPlatform] = useState<CurrentPlatform | null>(null);
+
+  // Step 4
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
@@ -115,7 +124,7 @@ export function RegisterForm({
     } else {
       // Send the merchant back to the step that holds the first invalid field.
       const failed = Object.keys(result.fieldErrors ?? {});
-      const target = ([1, 2, 3] as Step[]).find((s) => STEP_FIELDS[s].some((f) => failed.includes(f)));
+      const target = ([1, 2, 3, 4] as Step[]).find((s) => STEP_FIELDS[s].some((f) => failed.includes(f)));
       if (target) setStep(target);
       else if (result.error) toast.error(result.error);
     }
@@ -164,7 +173,8 @@ export function RegisterForm({
   const canContinue: Record<Step, boolean> = {
     1: storeName.trim().length >= 2 && !!slug?.suggestedSlug && !checking,
     2: name.trim().length >= 2 && !!country && !!businessType,
-    3: EMAIL_RE.test(email.trim()) && PHONE_RE.test(phone.trim()) && passwordOk,
+    3: isNeedAnswered(need, platform),
+    4: EMAIL_RE.test(email.trim()) && PHONE_RE.test(phone.trim()) && passwordOk,
   };
 
   if (done) {
@@ -234,8 +244,8 @@ export function RegisterForm({
         <form
           action={formAction}
           onSubmit={(e) => {
-            // Enter on steps 1–2 moves forward instead of submitting.
-            if (step < 3) {
+            // Enter before the last step moves forward instead of submitting.
+            if (step < LAST_STEP) {
               e.preventDefault();
               if (canContinue[step]) setStep((step + 1) as Step);
             }
@@ -254,6 +264,8 @@ export function RegisterForm({
           <input type="hidden" name="name" value={name} />
           <input type="hidden" name="country" value={country} />
           <input type="hidden" name="businessType" value={businessType} />
+          <input type="hidden" name="signupNeed" value={need ?? ""} />
+          <input type="hidden" name="currentPlatform" value={platform ?? ""} />
           <input type="hidden" name="email" value={email} />
           <input type="hidden" name="phoneNumber" value={phone} />
           <input type="hidden" name="password" value={password} />
@@ -341,7 +353,9 @@ export function RegisterForm({
               </>
             )}
 
-            {step === 3 && (
+            {step === 3 && <NeedPicker need={need} platform={platform} onNeed={setNeed} onPlatform={setPlatform} errors={errors} />}
+
+            {step === 4 && (
               <>
                 <FormField htmlFor="email" label="البريد الإلكتروني" error={emailError}>
                   <Input
@@ -418,7 +432,7 @@ export function RegisterForm({
                   <Loader2 className="size-4 animate-spin" />
                   بنعمل متجرك...
                 </>
-              ) : step < 3 ? (
+              ) : step < LAST_STEP ? (
                 <>
                   التالي
                   <ChevronLeft className="size-4" />
@@ -429,7 +443,7 @@ export function RegisterForm({
             </Button>
           </div>
 
-          {step === 3 && (
+          {step === LAST_STEP && (
             <p className="text-center text-[13px] leading-5 text-muted-foreground">
               لما تدوس &quot;اعمل متجري&quot; تبقى موافق على{" "}
               <Link href="/terms" className="underline underline-offset-2 hover:text-foreground">

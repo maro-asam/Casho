@@ -19,27 +19,20 @@ import { normalizeStoreSlug } from "@/lib/store/slug";
 import { getFreeTrialEndDate } from "@/lib/subscriptions";
 import { getDefaultTrialPlanId } from "@/lib/entitlements";
 import { getFieldErrors } from "@/lib/zod";
-import { z } from "zod";
 import type { ActionState } from "./auth.types";
 import { generateReferralCode } from "@/lib/referral";
 import { SIGNUP_REF_COOKIE, createSignupAttribution, readSignupFormReferral } from "@/lib/sales/attribution";
 import { queueSignupNotice } from "@/lib/sales/notify";
 import { signupRefCookieDelete } from "@/lib/sales/ref-cookie";
 import { isSignupPhoneTaken } from "@/lib/auth/signup-phone";
-import { egyptianPhoneSchema } from "@/validations/auth.schema";
-
-const completeGoogleSchema = z.object({
-  storeName: z.string().trim().min(2, "اسم المتجر قصير جداً").max(60, "اسم المتجر طويل جداً"),
-  country: z.string().min(1, "اختر البلد"),
-  businessType: z.string().min(1, "اختر نوع النشاط"),
-  // Google gives no phone: asked here, required like the email signup.
-  phoneNumber: egyptianPhoneSchema,
-});
+import { completeGoogleSchema } from "@/validations/auth.schema";
 
 export type CompleteGoogleState = ActionState<{
   storeName?: string;
   country?: string;
   businessType?: string;
+  signupNeed?: string;
+  currentPlatform?: string;
   phoneNumber?: string;
   refCode?: string;
 }>;
@@ -73,6 +66,8 @@ export async function RegisterGoogleAction(
     storeName: formData.get("storeName")?.toString() ?? "",
     country: formData.get("country")?.toString() ?? "",
     businessType: formData.get("businessType")?.toString() ?? "",
+    signupNeed: formData.get("signupNeed")?.toString() ?? "",
+    currentPlatform: formData.get("currentPlatform")?.toString() ?? "",
     phoneNumber: formData.get("phoneNumber")?.toString() ?? "",
   };
 
@@ -81,7 +76,7 @@ export async function RegisterGoogleAction(
     return { error: "يرجى مراجعة البيانات", fieldErrors: getFieldErrors(parsed.error) };
   }
 
-  const { storeName, country, businessType, phoneNumber } = parsed.data;
+  const { storeName, country, businessType, signupNeed, currentPlatform, phoneNumber } = parsed.data;
 
   try {
     const existingUser = await prisma.user.findFirst({
@@ -139,6 +134,8 @@ export async function RegisterGoogleAction(
           phone_number: phoneNumber,
           country,
           businessType,
+          signupNeed,
+          currentPlatform,
           referralCode: generateReferralCode(),
           referredById: referredById || null,
           stores: {
