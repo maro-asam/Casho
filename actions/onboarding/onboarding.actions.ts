@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { z } from "zod";
 
 import { prisma } from "@/lib/prisma";
@@ -9,6 +10,9 @@ import { getThemePreset, isPresetOpenTo, isThemePresetId, type ThemePresetId } f
 import { mutateAppearance } from "@/lib/studio/mutate";
 import { clearDemoData, seedDemoData } from "@/lib/demo-data/seed";
 import { buildStoreUrl } from "@/helpers/BuildStoreURL";
+import { readMainVisit, recordServerEvent } from "@/lib/analytics/server-events";
+import { priceForCycle } from "@/lib/billing/plan-quote";
+import { SIGNUP_PLAN_COOKIE, signupPlanCookieDelete, signupPlanCookieOptions, signupPlanValue } from "@/lib/onboarding/plan-cookie";
 
 const handle = z.string().trim().max(255).optional().default("");
 
@@ -42,6 +46,9 @@ const onboardingSchema = z.object({
   /** EGP, 0 = free shipping. */
   shippingPrice: z.number().int().min(0).max(100000),
   start: z.enum(["demo", "empty", "import"]),
+  /** What they'll pay for after the trial. The price is never taken from here. Null only when no plan is on sale. */
+  planId: z.string().min(1, "اختار باقتك الأول").max(64).nullable(),
+  billingCycle: z.enum(["MONTHLY", "YEARLY"]),
 });
 
 export type OnboardingInput = z.input<typeof onboardingSchema>;
@@ -49,6 +56,13 @@ export type OnboardingInput = z.input<typeof onboardingSchema>;
 export type CompleteOnboardingResult =
   | { success: true; storeUrl: string; seeded: { products: number; orders: number } | null }
   | { success: false; message: string };
+
+/** Leaving the plan step: kept in a cookie only, because `planSelected` would mark the whole setup as done. */
+export async function RememberPlanChoiceAction(slug: string, cycle: "MONTHLY" | "YEARLY"): Promise<void> {
+  await requireUserId();
+  const value = signupPlanValue(slug, cycle);
+  if (value) (await cookies()).set(SIGNUP_PLAN_COOKIE, value, signupPlanCookieOptions());
+}
 
 export async function CompleteOnboardingAction(input: OnboardingInput): Promise<CompleteOnboardingResult> {
   const parsed = onboardingSchema.safeParse(input);
@@ -64,7 +78,7 @@ export async function CompleteOnboardingAction(input: OnboardingInput): Promise<
         id: true,
         slug: true,
         onboardingCompleted: true,
-        user: { select: { businessType: true } },
+        user: { select: { businessType: true, signupNeed: true } },
         storePaymentSettings: { select: { manualPaymentDetails: true } },
       },
       orderBy: { createdAt: "asc" },
@@ -73,6 +87,14 @@ export async function CompleteOnboardingAction(input: OnboardingInput): Promise<
 
     const storeUrl = buildStoreUrl(store.slug);
     if (store.onboardingCompleted) return { success: true, storeUrl, seeded: null };
+
+    // Checked before anything is written: only a plan that's on sale can be chosen.
+    const plan = data.planId
+      ? await prisma.plan.findFirst({ where: { id: data.planId, isActive: true }, select: { id: true, key: true, monthlyPrice: true, yearlyPrice: true } })
+      : null;
+    if (!plan && (data.planId || (await prisma.plan.count({ where: { isActive: true } })) > 0)) {
+      return { success: false, message: "الباقة دي مش متاحة دلوقتي. ارجع لخطوة الباقات واختار باقة تانية." };
+    }
 
     // Look: theme preset + logo + language, through the same path the Studio uses.
     await mutateAppearance(store.id, (a) => ({
@@ -124,13 +146,48 @@ export async function CompleteOnboardingAction(input: OnboardingInput): Promise<
     // Sample catalog before the store is marked done, so a failure can be retried.
     const seeded = data.start === "demo" ? await seedDemoData(store.id, store.user.businessType) : null;
 
-    await prisma.store.update({
-      where: { id: store.id },
-      data: {
-        businessCategory: store.user.businessType || undefined,
-        onboardingCompleted: true,
-      },
+    // Setup done and the plan chosen, in one write. Nothing is charged and no date moves.
+    const chosen = await prisma.$transaction(async (tx) => {
+      const done = { businessCategory: store.user.businessType || undefined, onboardingCompleted: true };
+      if (plan) {
+        const price = priceForCycle(plan, data.billingCycle);
+        const before = await tx.store.findUniqueOrThrow({ where: { id: store.id }, select: { planId: true, billingCycle: true, monthlyPrice: true } });
+        // Only while nothing was chosen: a store that already picked (or paid for) a plan changes it
+        // on the change-plan page, where the difference is charged.
+        const res = await tx.store.updateMany({
+          where: { id: store.id, onboardingCompleted: false, planSelected: false },
+          data: { ...done, planId: plan.id, planName: plan.key, billingCycle: data.billingCycle, monthlyPrice: price, planSelected: true },
+        });
+        if (res.count === 1) {
+          await tx.planAuditLog.create({
+            data: {
+              actorUserId: userId,
+              storeId: store.id,
+              planId: plan.id,
+              action: "subscription_selected",
+              before: { planId: before.planId, billingCycle: before.billingCycle, price: before.monthlyPrice },
+              after: { planId: plan.id, billingCycle: data.billingCycle, price, charge: 0, mode: "onboarding" },
+            },
+          });
+          return true;
+        }
+      }
+      await tx.store.update({ where: { id: store.id }, data: done });
+      return false;
     });
+    (await cookies()).delete(signupPlanCookieDelete());
+
+    if (plan && chosen) {
+      // Analytics Center funnel: the store picked its plan (first selection only).
+      await recordServerEvent({
+        name: "subscription_selected",
+        scope: "APP",
+        dedupeKey: `subscription_selected_${store.id}`,
+        refId: store.id,
+        props: { via: "onboarding", plan: plan.key, cycle: data.billingCycle, need: store.user.signupNeed ?? "none" },
+        visit: await readMainVisit(),
+      });
+    }
 
     return { success: true, storeUrl, seeded: seeded && { products: seeded.products, orders: seeded.orders } };
   } catch (error) {

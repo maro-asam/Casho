@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ReactNode } from "react";
 import { requireAuth } from "@/actions/auth/require.actions";
@@ -21,8 +22,11 @@ export default async function OnboardingLayout({
     orderBy: { createdAt: "asc" },
   });
 
-  // If onboarding was already completed (either flag), send to dashboard
-  if (store?.onboardingCompleted || store?.planSelected) {
+  // If onboarding was already completed (either flag), send to dashboard. Not while answering the
+  // wizard's own finishing action: that re-renders this layout too, and would skip its last screen
+  // («متجرك جاهز», with the button to the import they picked).
+  const isActionResponse = (await headers()).has("next-action");
+  if (!isActionResponse && (store?.onboardingCompleted || store?.planSelected)) {
     redirect("/dashboard");
   }
 

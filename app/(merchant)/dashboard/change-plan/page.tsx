@@ -12,9 +12,9 @@ import { prisma } from "@/lib/prisma";
 import { isTrialActive } from "@/lib/subscriptions";
 import { cn } from "@/lib/utils";
 import { PlanPicker } from "./_components/plan-picker";
-import { featureValueLabel, nf, type PlanForUI } from "./_components/plan-types";
+import { PlanCompareTable } from "./_components/plan-compare";
+import { nf, toPlansForUI } from "./_components/plan-types";
 import { SubscriptionHero } from "./_components/subscription-hero";
-import { TierGlyph } from "@/components/plans/tier-glyph";
 import { lazyIntl, tdir, tr, trv } from "@/lib/i18n/dashboard";
 import { loadDashboardLocale } from "@/lib/i18n/dashboard/server";
 
@@ -101,30 +101,7 @@ export default async function ChangePlanRoute() {
     }),
   ]);
 
-  const plans: PlanForUI[] = allPlans.map((plan) => ({
-    id: plan.id,
-    key: plan.key,
-    slug: plan.slug,
-    // Plan/feature names live in the DB in Arabic; shown in the dashboard language.
-    name: trv(plan.name),
-    description: trv(plan.description),
-    monthlyPrice: plan.monthlyPrice,
-    yearlyPrice: plan.yearlyPrice,
-    originalMonthlyPrice: plan.originalMonthlyPrice,
-    originalYearlyPrice: plan.originalYearlyPrice,
-    sortOrder: plan.sortOrder,
-    features: plan.planFeatures
-      .filter((pf) => pf.feature.isActive)
-      .sort((a, b) => a.feature.sortOrder - b.feature.sortOrder)
-      .map((pf) => ({
-        key: pf.feature.key,
-        name: trv(pf.feature.name),
-        unit: trv(pf.feature.unit),
-        enabled: pf.enabled,
-        isUnlimited: pf.isUnlimited,
-        limitValue: pf.limitValue,
-      })),
-  }));
+  const plans = toPlansForUI(allPlans);
   const planById = new Map(plans.map((p) => [p.id, p]));
   // The plan the store pays for (the entry plan when it never chose), not the trial's.
   const currentPlanId = due.plan?.id ?? null;
@@ -162,8 +139,6 @@ export default async function ChangePlanRoute() {
     const gold = plans.find((p) => p.key === PLAN_KEYS.GOLD);
     if (gold && (inTrial || !currentPlan || currentPlan.sortOrder < gold.sortOrder)) recommendedPlanId = gold.id;
   }
-
-  const cols = { gridTemplateColumns: `minmax(10rem,1.4fr) repeat(${plans.length}, minmax(6.5rem,1fr))` };
 
   return (
     <div className="space-y-10" dir={tdir()}>
@@ -242,51 +217,7 @@ export default async function ChangePlanRoute() {
             {tr("قارن كل المميزات")}
           </h2>
           <div className="apple-card overflow-x-auto">
-            <div className="min-w-[560px]" role="table" aria-labelledby="compare-title">
-              <div role="row" className="sticky top-0 grid items-end bg-card px-5 pt-6 pb-4" style={cols}>
-                <span role="columnheader" className="sr-only">
-                  {tr("الميزة")}
-                </span>
-                {plans.map((p) => (
-                  <div role="columnheader" key={p.id} className="flex flex-col items-center gap-2 text-center">
-                    <TierGlyph tier={p.key} size="sm" />
-                    <span className="text-[15px] font-semibold">{p.name}</span>
-                    <span className="text-[13px] text-muted-foreground tabular-nums">
-                      {formatMoney(p.monthlyPrice)} / {tr("شهر")}
-                    </span>
-                    <span className={cn("h-4 text-[12px] font-semibold", p.id === currentPlanId ? "text-primary" : "")}>
-                      {p.id === currentPlanId ? tr("باقتك") : ""}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="apple-rows border-t-[0.5px] border-border pb-2 [--row-inset:20px]">
-                {plans[0].features.map((f) => (
-                  <div role="row" key={f.key} className="grid min-h-12 items-center px-5 py-2.5" style={cols}>
-                    <span role="rowheader" className="text-[15px]">
-                      {f.name}
-                    </span>
-                    {plans.map((p) => {
-                      const pf = p.features.find((x) => x.key === f.key);
-                      const value = pf ? featureValueLabel(pf) : null;
-                      return (
-                        <span role="cell" key={p.id} className="text-center text-[15px]">
-                          {!pf?.enabled ? (
-                            <span className="text-(--label-3)" aria-label={tr("مش متاح")}>
-                              —
-                            </span>
-                          ) : value ? (
-                            <span className="tabular-nums">{value}</span>
-                          ) : (
-                            <Check className="mx-auto size-[18px] text-primary" strokeWidth={2.6} aria-label={tr("متاح")} />
-                          )}
-                        </span>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <PlanCompareTable plans={plans} currentPlanId={currentPlanId} labelledBy="compare-title" />
           </div>
         </section>
       )}

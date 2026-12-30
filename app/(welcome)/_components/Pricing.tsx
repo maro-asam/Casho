@@ -23,6 +23,7 @@ export type WelcomePlanFeature = {
 export type WelcomePlan = {
   id: string;
   key: string;
+  slug: string;
   name: string;
   monthlyPrice: number;
   yearlyPrice: number;

@@ -243,7 +243,7 @@ function PlanCard({
           )}
         </p>
 
-        <Link href="/register" className={cn("al-btn plan-cta", highlighted ? "al-btn-filled" : "al-btn-gray")}>
+        <Link href={`/register?plan=${plan.slug}&cycle=${yearly ? "yearly" : "monthly"}`} className={cn("al-btn plan-cta", highlighted ? "al-btn-filled" : "al-btn-gray")}>
           {c.cta}
         </Link>
       </div>

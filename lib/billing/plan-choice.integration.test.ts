@@ -9,7 +9,7 @@ import { hasPglite, startPglite } from "@/lib/testing/pglite";
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
 
-const state = vi.hoisted(() => ({ prisma: null as unknown as PrismaClient, userId: "" }));
+const state = vi.hoisted(() => ({ prisma: null as unknown as PrismaClient, userId: "", cookies: new Map<string, string>() }));
 
 vi.mock("@/lib/prisma", () => ({
   get prisma() {
@@ -21,7 +21,11 @@ vi.mock("@/actions/auth/require-user-id.actions", () => ({ requireUserId: async 
 vi.mock("react", async (original) => ({ ...(await original<typeof import("react")>()), createContext: undefined, cache: <T,>(fn: T) => fn }));
 vi.mock("next/cache", () => ({ revalidatePath: () => {}, revalidateTag: () => {}, unstable_cache: <T,>(fn: T) => fn }));
 vi.mock("next/headers", () => ({
-  cookies: async () => ({ get: () => undefined, set: () => {}, delete: () => {} }),
+  cookies: async () => ({
+    get: (name: string) => (state.cookies.has(name) ? { name, value: state.cookies.get(name) } : undefined),
+    set: (name: string, value: string) => void state.cookies.set(name, value),
+    delete: (c: { name: string }) => void state.cookies.delete(c.name),
+  }),
   headers: async () => new Map<string, string>(),
 }));
 vi.mock("@/lib/notifications/email/deliver", () => ({
@@ -34,7 +38,7 @@ vi.mock("@/lib/i18n/dashboard/context", () => ({ LocaleContext: undefined }));
 vi.mock("@/lib/i18n/storefront/context", () => ({ StoreLocaleContext: undefined, StoreCurrencyContext: undefined }));
 vi.mock("@/lib/sse/sse-manager", () => ({ broadcastToUser: () => {} }));
 
-const { CompleteOnboardingAction } = await import("@/actions/onboarding/onboarding.actions");
+const { CompleteOnboardingAction, RememberPlanChoiceAction } = await import("@/actions/onboarding/onboarding.actions");
 const { ConfirmPlanChangeAction, PreviewPlanChangeAction } = await import("@/actions/subscription/change-plan.actions");
 const { checkLimit, hasFeature } = await import("@/lib/entitlements");
 const { getRenewalQuote, renewIfDue } = await import("./renewal");
@@ -118,7 +122,7 @@ const chargesOf = (storeId: string) => state.prisma.balanceTransaction.findMany(
 describe.skipIf(!hasPglite)("price shown = price charged", () => {
   it("activates a store that tops up exactly what its screens ask for after onboarding", async () => {
     const { id } = await signup();
-    expect(await CompleteOnboardingAction(SETUP)).toMatchObject({ success: true });
+    expect(await CompleteOnboardingAction({ ...SETUP, planId: plans.GOLD, billingCycle: "MONTHLY" })).toMatchObject({ success: true });
 
     const store = await read(id);
     const shown = store.monthlyPrice;
@@ -206,5 +210,70 @@ describe.skipIf(!hasPglite)("the trial opens everything", () => {
     expect(res.preview.featuresLost.map((f) => f.key)).toEqual(["pos"]);
     expect(res.quote).toMatchObject({ mode: "trial", charge: 0 });
     expect(res.trialEndsAt).toBeInstanceOf(Date);
+  });
+});
+
+describe.skipIf(!hasPglite)("the plan step in onboarding", () => {
+  const choose = (planId: string | null, billingCycle: "MONTHLY" | "YEARLY" = "MONTHLY", extra: object = {}) =>
+    CompleteOnboardingAction({ ...SETUP, planId, billingCycle, ...extra });
+
+  for (const key of Object.keys(PRICES) as Key[]) {
+    for (const [i, cycle] of (["MONTHLY", "YEARLY"] as const).entries()) {
+      it(`${key} ${cycle}: saved at the DB's price, charging nothing and moving no date`, async () => {
+        const { id } = await signup();
+        const before = await read(id);
+        expect(await choose(plans[key], cycle, { monthlyPrice: 1, price: 1 })).toMatchObject({ success: true });
+
+        const after = await read(id);
+        const price = PRICES[key][i];
+        expect(after).toMatchObject({ onboardingCompleted: true, planSelected: true, planId: plans[key], planName: key, billingCycle: cycle, monthlyPrice: price, balance: 0 });
+        expect([after.trialEndDate, after.subscriptionEndsAt]).toEqual([before.trialEndDate, before.subscriptionEndsAt]);
+        expect((await getRenewalQuote(after)).price).toBe(price);
+        expect(await chargesOf(id)).toEqual([]);
+        expect(await state.prisma.planAuditLog.findMany({ where: { storeId: id } })).toMatchObject([
+          { action: "subscription_selected", planId: plans[key], actorUserId: state.userId, after: { price, billingCycle: cycle, charge: 0 } },
+        ]);
+      });
+    }
+  }
+
+  it("leaving after the plan step keeps the choice in the cookie and the store unfinished", async () => {
+    state.cookies.clear();
+    const { id } = await signup();
+    await RememberPlanChoiceAction("growth", "YEARLY");
+    expect(await read(id)).toMatchObject({ onboardingCompleted: false, planSelected: false });
+    expect(state.cookies.get("signupPlan")).toBe("growth.yearly");
+
+    await choose(plans.GOLD, "YEARLY");
+    expect(state.cookies.has("signupPlan")).toBe(false);
+  });
+
+  it("refuses a plan that isn't on sale, or none, and writes nothing", async () => {
+    const { id } = await signup();
+    const old = await state.prisma.plan.create({ data: { key: "OLD", slug: "old", name: "Old", monthlyPrice: 100, yearlyPrice: 1000, sortOrder: 9, isActive: false } });
+    for (const planId of [old.id, "00000000-0000-4000-8000-000000000000", null]) expect(await choose(planId)).toMatchObject({ success: false });
+    expect(await read(id)).toMatchObject({ onboardingCompleted: false, planSelected: false, planId: plans.PLATINUM });
+  });
+
+  it("can't be used to move off a plan that was already paid for", async () => {
+    const { id } = await signup({ balance: PRICES.SILVER[0] });
+    expect(await renewIfDue(id, { payTrial: true })).toBe("renewed");
+    expect(await choose(plans.PLATINUM)).toMatchObject({ success: true });
+    expect(await read(id)).toMatchObject({ onboardingCompleted: true, planId: plans.SILVER, monthlyPrice: PRICES.SILVER[0] });
+  });
+
+  it("a store that finished before is untouched", async () => {
+    const { id } = await signup({ onboardingCompleted: true });
+    const before = await read(id);
+    await choose(plans.GOLD, "YEARLY");
+    expect(await read(id)).toEqual(before);
+  });
+
+  it("the funnel event carries the plan, the cycle and the need", async () => {
+    const { id } = await signup();
+    await state.prisma.user.update({ where: { id: state.userId }, data: { signupNeed: "PHYSICAL_SHOP" } });
+    await choose(plans.PLATINUM, "YEARLY");
+    const event = await state.prisma.analyticsEvent.findFirst({ where: { name: "subscription_selected", refId: id } });
+    expect(event?.props).toMatchObject({ plan: "PLATINUM", cycle: "YEARLY", need: "PHYSICAL_SHOP" });
   });
 });

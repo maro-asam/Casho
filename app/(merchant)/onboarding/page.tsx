@@ -9,6 +9,11 @@ import { cookies } from "next/headers";
 import { isPresetOpenTo, isThemePresetId, type ThemePresetId } from "@/constants/store-themes";
 import { SIGNUP_THEME_COOKIE, normalizeSignupTheme } from "@/lib/onboarding/theme-cookie";
 import { importPlatformFor } from "@/lib/onboarding/signup-need";
+import { openingPlan, recommendPlan } from "@/lib/onboarding/plan-choice";
+import { SIGNUP_PLAN_COOKIE, readSignupPlan } from "@/lib/onboarding/plan-cookie";
+import { getAllActivePlans } from "@/lib/entitlements";
+import { FREE_TRIAL_DAYS, isTrialActive } from "@/lib/subscriptions";
+import { toPlansForUI } from "@/app/(merchant)/dashboard/change-plan/_components/plan-types";
 import { DEMO_ORDER_COUNT } from "@/lib/demo-data/seed";
 import { storeFamilyOf } from "@/lib/store-family/rules";
 import { loadStoreFamily } from "@/lib/store-family/server";
@@ -50,6 +55,7 @@ export default async function OnboardingPage() {
       name: true,
       slug: true,
       trialEndDate: true,
+      subscriptionStatus: true,
       user: { select: { name: true, businessType: true, phone_number: true, signupNeed: true, currentPlatform: true } },
       settings: { select: { logo: true, whatsappNumber: true, storeLanguage: true } },
     },
@@ -62,6 +68,10 @@ export default async function OnboardingPage() {
   const picked = normalizeSignupTheme((await cookies()).get(SIGNUP_THEME_COOKIE)?.value);
   const suggested = picked && isPresetOpenTo(picked) ? picked : (SUGGESTED_THEME[kit.id] ?? "default");
   const trialDaysLeft = store?.trialEndDate ? daysUntil(store.trialEndDate) : null;
+  const plans = toPlansForUI(await getAllActivePlans());
+  const need = store?.user.signupNeed;
+  // A plan picked on the pricing page (or before leaving the wizard) wins over the recommendation.
+  const opening = openingPlan(readSignupPlan((await cookies()).get(SIGNUP_PLAN_COOKIE)?.value), need, plans);
   const familyInbox = storeFamilyOf(user.email);
   const storeFamily = familyInbox ? await loadStoreFamily(familyInbox, user.id) : null;
 
@@ -76,6 +86,11 @@ export default async function OnboardingPage() {
       initialLanguage={store?.settings?.storeLanguage === "en" ? "en" : "ar"}
       suggestedTheme={isThemePresetId(suggested) ? suggested : "default"}
       importFrom={store ? importPlatformFor(store.user) : null}
+      plans={plans}
+      initialPlan={opening}
+      recommendation={recommendPlan(need, plans)}
+      trialDays={FREE_TRIAL_DAYS}
+      trialEndsAt={store && isTrialActive(store) ? (store.trialEndDate?.toISOString() ?? null) : null}
       trialDaysLeft={trialDaysLeft}
       storeFamily={storeFamily}
       demo={{

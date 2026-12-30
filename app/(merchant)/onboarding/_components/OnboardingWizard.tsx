@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
+  BadgeCheck,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -25,7 +26,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { CompleteOnboardingAction } from "@/actions/onboarding/onboarding.actions";
+import { CompleteOnboardingAction, RememberPlanChoiceAction } from "@/actions/onboarding/onboarding.actions";
 import { THEME_PREVIEWS } from "@/app/(merchant)/(builder)/builder/_components/theme-previews";
 import { WhatsAppIcon } from "@/app/store/[slug]/_components/conversion/WhatsAppButton";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/app/store/[slug]/_themes/shared/social";
@@ -38,16 +39,18 @@ import { compressImage, ONE_MB } from "@/lib/image-compress";
 import { cn } from "@/lib/utils";
 import { lazyIntl, tdir, tr, trv } from "@/lib/i18n/dashboard";
 import { ProviderMark } from "@/app/(merchant)/dashboard/integrations/_import/provider-ui";
+import { PlanStep } from "./PlanStep";
 import { StorePreview } from "./StorePreview";
+import type { Cycle, PlanForUI } from "@/app/(merchant)/dashboard/change-plan/_components/plan-types";
 import { StoreFamilySwitch } from "@/app/(merchant)/_components/main/StoreFamilyMenu";
 import type { StoreFamilyEntry } from "@/lib/store-family/rules";
 
 const nf = lazyIntl.number();
 
-type Step = "welcome" | "look" | "contact" | "checkout" | "start" | "done";
-const FLOW: Step[] = ["welcome", "look", "contact", "checkout", "start", "done"];
+type Step = "welcome" | "plan" | "look" | "contact" | "checkout" | "start" | "done";
+const FLOW: Step[] = ["welcome", "plan", "look", "contact", "checkout", "start", "done"];
 /** Steps counted in the progress bar. */
-const COUNTED: Step[] = ["look", "contact", "checkout", "start"];
+const COUNTED: Step[] = ["plan", "look", "contact", "checkout", "start"];
 
 type Start = "demo" | "empty" | "import";
 
@@ -69,6 +72,13 @@ type Props = {
   suggestedTheme: ThemePresetId;
   /** Moving from a platform we import (asked at signup): the last step opens on it. */
   importFrom: ImportFrom | null;
+  /** The active plans; empty = nothing on sale, and the plan step is skipped. */
+  plans: PlanForUI[];
+  initialPlan: { planId: string; cycle: Cycle } | null;
+  recommendation: { planId: string; reason: string | null } | null;
+  trialDays: number;
+  /** ISO; null once the trial is over. */
+  trialEndsAt: string | null;
   trialDaysLeft: number | null;
   demo: {
     products: number;
@@ -90,6 +100,10 @@ export default function OnboardingWizard(props: Props) {
   const [step, setStep] = useState<Step>("welcome");
   const [direction, setDirection] = useState<1 | -1>(1);
 
+  // Plan: lives here (and in a cookie) until the wizard finishes and saves it.
+  const [planId, setPlanId] = useState<string | null>(props.initialPlan?.planId ?? null);
+  const [cycle, setCycle] = useState<Cycle>(props.initialPlan?.cycle ?? "MONTHLY");
+  const plan = props.plans.find((p) => p.id === planId) ?? null;
   // Look
   const [theme, setTheme] = useState<ThemePresetId>(suggestedTheme);
   const [logo, setLogo] = useState<string | null>(props.initialLogo);
@@ -142,10 +156,25 @@ export default function OnboardingWizard(props: Props) {
     window.scrollTo({ top: 0 });
   }
 
-  const next = () => go(FLOW[FLOW.indexOf(step) + 1]);
-  const back = () => go(FLOW[Math.max(0, FLOW.indexOf(step) - 1)]);
+  const isShown = (s: Step) => s !== "plan" || props.plans.length > 0;
+  const flow = FLOW.filter(isShown);
+  const steps = COUNTED.filter(isShown);
+
+  /** Leaving the plan step: a refresh or a later visit opens on the same choice. */
+  function rememberPlan() {
+    if (step === "plan" && plan) void RememberPlanChoiceAction(plan.slug, cycle).catch(() => {});
+  }
+  const next = () => {
+    rememberPlan();
+    go(flow[flow.indexOf(step) + 1]);
+  };
+  const back = () => {
+    rememberPlan();
+    go(flow[Math.max(0, flow.indexOf(step) - 1)]);
+  };
 
   function continueFrom() {
+    if (step === "plan" && !plan) return toast.error(tr("اختار باقتك الأول"));
     if (step === "contact" && contactErrors.whatsapp) return toast.error(contactErrors.whatsapp);
     if (step === "checkout") {
       const first = checkoutErrors.none || checkoutErrors.vodafone || checkoutErrors.instapay || checkoutErrors.shipping;
@@ -170,6 +199,8 @@ export default function OnboardingWizard(props: Props) {
         instapay: instapayOn ? instapay : "",
         shippingPrice: shipping,
         start,
+        planId,
+        billingCycle: cycle,
       });
       if (!res.success) {
         toast.error(trv(res.message));
@@ -181,9 +212,10 @@ export default function OnboardingWizard(props: Props) {
     });
   }
 
-  const counted = COUNTED.indexOf(step);
+  const counted = steps.indexOf(step);
   const captions: Record<Step, string> = {
     welcome: tr("ده متجرك — هيتبني قدامك مع كل اختيار."),
+    plan: tr("متجرك زي ما هو، مهما كانت الباقة اللي هتختارها."),
     look: tr("جرّب الثيمات وشوف متجرك بيتغيّر هنا."),
     contact: tr("أيقونات التواصل بتنوّر مع كل حساب تضيفه."),
     checkout: tr("ده اللي عميلك هيشوفه في صفحة الدفع."),
@@ -192,7 +224,7 @@ export default function OnboardingWizard(props: Props) {
   };
 
   const ctaLabel =
-    step === "welcome" ? tr("يلا نبدأ") : step === "start" ? (isPending ? tr("بنجهّز متجرك…") : tr("جهّز متجري")) : tr("التالي");
+    step === "welcome" ? tr("يلا نبدأ") : step === "plan" && plan ? tr("كمّل بباقة {0}", plan.name) : step === "start" ? (isPending ? tr("بنجهّز متجرك…") : tr("جهّز متجري")) : tr("التالي");
 
   return (
     <div dir={tdir()} className="apple-ui grid min-h-svh bg-background text-foreground lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -218,8 +250,8 @@ export default function OnboardingWizard(props: Props) {
             )}
 
             {counted >= 0 && (
-              <div className="flex flex-1 items-center gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={COUNTED.length} aria-valuenow={counted + 1} aria-label={tr("خطوة {0} من {1}", nf.format(counted + 1), nf.format(COUNTED.length))}>
-                {COUNTED.map((s, i) => (
+              <div className="flex flex-1 items-center gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={counted + 1} aria-label={tr("خطوة {0} من {1}", nf.format(counted + 1), nf.format(steps.length))}>
+                {steps.map((s, i) => (
                   <span key={s} className="h-1.5 flex-1 overflow-hidden rounded-full bg-(--fill-3)">
                     <span
                       className="block h-full rounded-full bg-primary transition-[width] duration-500 ease-(--ease-apple)"
@@ -249,7 +281,19 @@ export default function OnboardingWizard(props: Props) {
               direction === 1 ? "motion-safe:slide-in-from-bottom-3" : "motion-safe:slide-in-from-top-3",
             )}
           >
-            {step === "welcome" && <Welcome ownerName={ownerName} storeName={storeName} />}
+            {step === "welcome" && <Welcome ownerName={ownerName} storeName={storeName} steps={steps.length} />}
+            {step === "plan" && (
+              <PlanStep
+                plans={props.plans}
+                planId={planId}
+                setPlanId={setPlanId}
+                cycle={cycle}
+                setCycle={setCycle}
+                recommendation={props.recommendation}
+                trialDays={props.trialDays}
+                trialEndsAt={props.trialEndsAt}
+              />
+            )}
             {step === "look" && (
               <LookStep
                 theme={theme}
@@ -386,8 +430,9 @@ function IconTile({ className, children }: { className: string; children: React.
 
 /* ── Welcome ─────────────────────────────────────────────────────────────── */
 
-function Welcome({ ownerName, storeName }: { ownerName: string; storeName: string }) {
+function Welcome({ ownerName, storeName, steps }: { ownerName: string; storeName: string; steps: number }) {
   const items: [LucideIcon, string, string, string][] = [
+    [BadgeCheck, "bg-(--sys-green)", tr("باقتك"), tr("اختارها دلوقتي، والدفع بعد التجربة.")],
     [Palette, "bg-(--sys-indigo)", tr("شكل متجرك"), tr("ثيم يناسب نشاطك ولوجو براندك.")],
     [MessageCircle, "bg-[#25d366]", tr("التواصل"), tr("واتساب وحساباتك عشان العميل يوصلك.")],
     [CreditCard, "bg-(--sys-orange)", tr("الدفع والشحن"), tr("إزاي عميلك هيدفع، وبكام التوصيل.")],
@@ -404,7 +449,7 @@ function Welcome({ ownerName, storeName }: { ownerName: string; storeName: strin
         <span className="text-muted-foreground">{tr("يلا نجهّز {0}.", storeName || tr("متجرك"))}</span>
       </h1>
       <p className="mt-3 text-[17px] leading-7 text-muted-foreground">
-        {tr("٤ خطوات سريعة، حوالي دقيقتين. كل حاجة هنا تقدر تغيّرها بعدين.")}
+        {tr("{0} خطوات سريعة، حوالي دقيقتين. كل حاجة هنا تقدر تغيّرها بعدين.", nf.format(steps))}
       </p>
 
       <ul className="mt-8 space-y-5">

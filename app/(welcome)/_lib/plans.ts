@@ -9,6 +9,7 @@ export async function loadWelcomePlans(): Promise<WelcomePlan[]> {
   return plans.map((plan) => ({
     id: plan.id,
     key: plan.key,
+    slug: plan.slug,
     name: plan.name,
     monthlyPrice: plan.monthlyPrice,
     yearlyPrice: plan.yearlyPrice,

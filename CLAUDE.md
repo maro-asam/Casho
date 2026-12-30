@@ -56,6 +56,8 @@ Signup flood protection ([lib/auth/signup-guard.ts](lib/auth/signup-guard.ts)): 
 
 Email confirmation: email/password signups get `User.mustVerifyEmail` and a 6-digit emailed code; the dashboard, onboarding, builder and POS layouts redirect them to `/verify-email` until it's entered (`requireVerifiedEmail` in [lib/auth/email-verification.ts](lib/auth/email-verification.ts)). Older accounts (`mustVerifyEmail = false`) are never locked — they get a dismissible dashboard notice. Google signups are verified on creation. `/verify-email` is in `AUTH_PATHS` in `proxy.ts` so the app subdomain doesn't rewrite it under `/dashboard`.
 
+Signup asks why the merchant needs Casho («إنت فين دلوقتي؟», required, step 3 of `/register` and in the Google completion form): `User.signupNeed` + `User.currentPlatform` (only when moving a site), keys, labels and validation in [lib/onboarding/signup-need.ts](lib/onboarding/signup-need.ts). Null on older accounts. It shows on the admin user page and in the rep's signup notice, opens onboarding's last step on the Shopify / WooCommerce import, and decides the recommended plan.
+
 ### Database (Prisma + PostgreSQL)
 
 Prisma client uses the `@prisma/adapter-pg` driver adapter (not the default connector). The singleton is in [lib/prisma.ts](lib/prisma.ts). Always run `npx prisma generate` after editing `prisma/schema.prisma`.
@@ -87,6 +89,10 @@ Merchants record what the store spends besides the goods (rent, salaries, ads, s
 ### Subscription & Balance
 
 Subscriptions are billed from the store's internal balance (not Stripe). Balance is stored in piasters (`Store.balance`). Merchants top up online on Casho's Kashier account (cards + mobile wallets, see below) or by manual transfer (Vodafone Cash, InstaPay, bank — `TOPUP_METHODS`) that an admin approves; Casho's own Paymob account is retired. The subscription logic is in [lib/subscriptions.ts](lib/subscriptions.ts) — statuses are `INACTIVE`, `ACTIVE`, `PAST_DUE`, `CANCELED`. There is no grace period: when a period or the 3-day trial ends and the balance can't cover renewal, the store goes straight to `PAST_DUE` (closed) on the next renewal sweep (`/api/cron/renew-subscriptions`, hourly on cron-job.org — see Scheduled jobs below). `GRACE_PERIOD` is legacy — only stores from before the change carry it. A top-up during the trial (an admin-approved transfer or Kashier) that covers the plan pays the first period right away — it still starts when the trial ends — so it counts as subscription revenue, commission and lead conversion the day it's paid (`paysTrialEarly`, `renewIfDue({ payTrial })`).
+
+During the trial **every feature is open whatever plan is chosen**, even when the first period was paid early: `getEntitlementContext` answers with Scale's features while `isTrialActive(store)`. `Store.planId` is the plan they'll pay for once `planSelected`; until then `getRenewalQuote` prices the entry plan. Every screen that shows a plan price reads it from `getRenewalQuote`, which is also what `chargePeriod` takes.
+
+The plan is picked in onboarding (`welcome → plan → look → contact → checkout → start → done`, `PlanStep.tsx`). What it recommends and opens on is pure in [lib/onboarding/plan-choice.ts](lib/onboarding/plan-choice.ts): a plan picked on the pricing cards (`/register?plan=<slug>&cycle=<monthly|yearly>`, kept 7 days in the `signupPlan` cookie, [lib/onboarding/plan-cookie.ts](lib/onboarding/plan-cookie.ts)) wins over the one for the signup need, then the entry plan; a reason is shown only when the DB says the plan has what it names. Leaving the step saves only the cookie: `planSelected = true` counts as a finished setup, so `CompleteOnboardingAction` writes it with `onboardingCompleted`, at the DB's price, and only while no plan was chosen. Choosing charges nothing and moves no date.
 
 ### Scheduled jobs (`lib/cron/`)
 
